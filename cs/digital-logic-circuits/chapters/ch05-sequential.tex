@@ -89,9 +89,22 @@
   \[
     Q_2^{n+1} = Q_1^n,\qquad Q_1^{n+1} = Q_0^n,\qquad Q_0^{n+1} = \lnotbar{Q_2^n}.
   \]
-  枚举全部 8 个现态 $Q_2^n Q_1^n Q_0^n$，可画出如图~\ref{fig:ch05-state-diagrams}(a) 所示的状态图：
+  枚举全部 8 个现态 $Q_2^n Q_1^n Q_0^n$，列出完整状态转换表（见下表，表中同时核对 $Y = \lnotbar{Q_1^n} Q_2^n$ 进位输出）：
+  {\small\[
+    \begin{array}{ccc|ccc|c||ccc|ccc|c}
+      \toprule
+      Q_2^n & Q_1^n & Q_0^n & Q_2^{n+1} & Q_1^{n+1} & Q_0^{n+1} & Y & Q_2^n & Q_1^n & Q_0^n & Q_2^{n+1} & Q_1^{n+1} & Q_0^{n+1} & Y \\
+      \midrule
+      0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 \\
+      0 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 \\
+      0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 0 \\
+      0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 \\
+      \bottomrule
+    \end{array}
+  \]}
+  由此可画出如图~\ref{fig:ch05-state-diagrams}(a) 所示的状态图：
   \begin{itemize}
-    \item 主循环包含 6 个状态：$000 \to 001 \to 011 \to 111 \to 110 \to 100 \to 000$，相邻状态仅有一位跳变，正是扭环形（约翰逊）\textbf{格雷码六进制同步加法计数器}，第 6 个脉冲由 $100 \to 000$ 复位前在 $111 \to 110$ 及 $110$ 阶段输出 $Y=1$（注：课件图按 $Y=\lnotbar{Q_1^n}Q_2^n$ 标于 $100 \to 000$ 进位，读者作题时务必严格按给定门电路核对输出方程）；
+    \item 主循环包含 6 个状态：$000 \to 001 \to 011 \to 111 \to 110 \to 100 \to 000$，相邻状态仅有一位跳变，正是扭环形（约翰逊）\textbf{格雷码六进制同步加法计数器}，第 6 个脉冲由 $100 \to 000$ 时产生进位 $Y=1$；
     \item 剩余两个无效状态 $010 \leftrightarrow 101$ 构成封闭的\textbf{无效循环}，因此该电路\textbf{不能自启动}。
   \end{itemize}
 \end{example}
@@ -106,19 +119,33 @@
   \label{ex:ch05-updown}
   某同步电路含两个 T 触发器 $\text{FF}_0, \text{FF}_1$ 及控制输入 $X$，驱动方程与输出方程分别为
   \[
-    T_0 = 1,\qquad T_1 = X \lxor Q_0^n,\qquad Y = \lnotbar{X} + Q_1^n \text{（或视进/借位门而定）}.
+    T_0 = 1,\qquad T_1 = X \lxor Q_0^n,\qquad Y = \lnotbar{X\lnotbar{Q_1^n}} = \lnotbar{X} + Q_1^n.
   \]
   代入 T 触发器特性方程 $\qnext = T \lxor \qcurr$，得状态方程：
   \[
     Q_0^{n+1} = \lnotbar{Q_0^n},\qquad Q_1^{n+1} = X \lxor Q_0^n \lxor Q_1^n.
   \]
-  分输入取值讨论状态转移：
-  \begin{itemize}
-    \item 当 $X=0$ 时，$Q_1^{n+1} = Q_0^n \lxor Q_1^n$，状态按 $00 \to 01 \to 10 \to 11 \to 00$ 递增（加法计数）；
-    \item 当 $X=1$ 时，$Q_1^{n+1} = \lnotbar{Q_0^n \lxor Q_1^n}$，状态按 $00 \to 11 \to 10 \to 01 \to 00$ 递减（减法计数）。
-  \end{itemize}
-  由于输出直接依赖输入 $X$，这是一个 \textbf{Mealy 型 2 位二进制同步可逆计数器}，且 4 个状态全部位于有效循环中，天然无无效状态。
+  枚举输入 $X$ 与现态 $Q_1^n Q_0^n$ 的全部 8 种组合，列出完整状态转换表：
+  {\small\[
+    \begin{array}{c|cc|cc|c||c|cc|cc|c}
+      \toprule
+      X & Q_1^n & Q_0^n & Q_1^{n+1} & Q_0^{n+1} & Y & X & Q_1^n & Q_0^n & Q_1^{n+1} & Q_0^{n+1} & Y \\
+      \midrule
+      0 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 0 \\
+      0 & 0 & 1 & 1 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 0 \\
+      0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+      0 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 \\
+      \bottomrule
+    \end{array}
+  \]}
+  由此画出如图~\ref{fig:ch05-updown-state} 所示的 Mealy 型状态图：当 $X=0$ 时按 $00 \to 01 \to 10 \to 11 \to 00$ 递增计数；当 $X=1$ 时按 $00 \to 11 \to 10 \to 01 \to 00$ 递减计数。由于输出直接依赖输入 $X$，这是一个 \textbf{Mealy 型 2 位二进制同步可逆计数器}，且 4 个状态全部位于有效循环中，天然无无效状态。
 \end{example}
+
+\lcfigure[
+  caption={2 位二进制同步可逆计数器的 Mealy 型状态转换图},
+  label={fig:ch05-updown-state},
+  placement=htbp
+]{ch05-updown-state}
 
 \begin{example}[title={异步时序电路分析——3 位二进制异步减法计数器}]
   \label{ex:ch05-async-down}
@@ -133,11 +160,20 @@
     Q_1^{n+1} = \lnotbar{Q_1^n}\;(Q_0\clkedge),\qquad
     Q_2^{n+1} = \lnotbar{Q_2^n}\;(Q_1\clkedge).
   \]
-  以现态 $000$ 为例：来一个 $CP\clkedge$，首先 $\text{FF}_0$ 由 $0 \to 1$（产生 $Q_0\clkedge$）；该上升沿随即触发 $\text{FF}_1$ 由 $0 \to 1$（产生 $Q_1\clkedge$）；进而触发 $\text{FF}_2$ 由 $0 \to 1$，故 $000 \to 111$。再如现态 $111$：$CP\clkedge$ 使 $Q_0$ 由 $1 \to 0$（下降沿，不触发 $\text{FF}_1$），故 $\text{FF}_1, \text{FF}_2$ 保持，得 $111 \to 110$。逐项推算得状态循环：
-  \[
-    000 \to 111 \to 110 \to 101 \to 100 \to 011 \to 010 \to 001 \to 000,
-  \]
-  可见这是一个\textbf{3 位二进制异步减法计数器}。若改用下降沿触发（或以 $\lnotbar{Q}$ 作后级上升沿时钟），则变为 3 位异步加法计数器。
+  按“无时钟有效沿则保持、有时钟有效沿才翻转”的原则，逐行写出全部 8 个现态对应的时钟触发条件与次态：
+  {\small\[
+    \begin{array}{ccc|ccc|l||ccc|ccc|l}
+      \toprule
+      Q_2^n & Q_1^n & Q_0^n & Q_2^{n+1} & Q_1^{n+1} & Q_0^{n+1} & \text{有效时钟} & Q_2^n & Q_1^n & Q_0^n & Q_2^{n+1} & Q_1^{n+1} & Q_0^{n+1} & \text{有效时钟} \\
+      \midrule
+      0 & 0 & 0 & 1 & 1 & 1 & CP_0,CP_1,CP_2 & 1 & 0 & 0 & 0 & 1 & 1 & CP_0,CP_1,CP_2 \\
+      0 & 0 & 1 & 0 & 0 & 0 & CP_0           & 1 & 0 & 1 & 1 & 0 & 0 & CP_0 \\
+      0 & 1 & 0 & 0 & 0 & 1 & CP_0,CP_1      & 1 & 1 & 0 & 1 & 0 & 1 & CP_0,CP_1 \\
+      0 & 1 & 1 & 0 & 1 & 0 & CP_0           & 1 & 1 & 1 & 1 & 1 & 0 & CP_0 \\
+      \bottomrule
+    \end{array}
+  \]}
+  状态循环为 $000 \to 111 \to 110 \to 101 \to 100 \to 011 \to 010 \to 001 \to 000$，可见这是一个\textbf{3 位二进制异步减法计数器}。若改用下降沿触发（或以 $\lnotbar{Q}$ 作后级上升沿时钟），则变为 3 位异步加法计数器。
 \end{example}
 
 % ======================================================================
@@ -153,6 +189,15 @@
   \item \textbf{画逻辑电路图}：画出各触发器（共用 $CP$）与组合驱动/输出门电路；
   \item \textbf{检查自启动}：将全部无效状态代入最终状态方程，核实它们能否在有限拍内进入有效循环；若不能，须修改无关项圈法或附加清零/置数逻辑。
 \end{enumerate}
+
+\begin{method}[JK 触发器次态卡诺图的“拆区圈选对比法”]\label{met:jk-kmap}
+  用 JK 触发器设计时序电路时，为从次态卡诺图直接读出最简驱动方程 $J_i, K_i$，切忌盲目跨区化简，而应将卡诺图按自身现态 $Q_i^n = 0$ 与 $Q_i^n = 1$ 划为两个半区\textbf{分别独立圈选}：
+  \begin{enumerate}
+    \item 在 $Q_i^n = 0$ 半区圈出所有 $1$ 格（结合 $\dc$ 格），所得乘积项之和即为 \textbf{$J_i$}（对应 $\qnext = J_i\lnotbar{Q_i^n} + \dots$）；
+    \item 在 $Q_i^n = 1$ 半区圈出所有 $1$ 格，所得表达式为 $\lnotbar{K_i}$；或者更直接地，\textbf{在 $Q_i^n = 1$ 半区圈出所有 $0$ 格}，所得表达式即为 \textbf{$K_i$}！
+  \end{enumerate}
+  这一技巧省去了繁琐的代数配项，既快又不易出错。
+\end{method}
 
 \begin{example}[title={同步七进制加法计数器设计（JK 触发器）}]
   \label{ex:ch05-sync-mod7}
@@ -196,6 +241,14 @@
   placement=htbp
 ]{ch05-seq-detector}
 
+\begin{remark}[电路不能自启动时的两种改造方法]
+  若第 6 步检验发现无效状态形成了封闭无效循环（如例~\ref{ex:ch05-gray-counter} 中的 $010 \leftrightarrow 101$），可通过以下两种标准方法改造：
+  \begin{enumerate}
+    \item \textbf{修改无关项圈法}：回到第 4 步的次态卡诺图，强制指定无效循环中至少一个状态的次态指向某个有效状态（不再将其当作 $\dc$），重新化简该触发器的驱动方程；
+    \item \textbf{附加异步清零/置数逻辑}：用门电路译出无效循环中的某个状态，产生短暂清零脉冲接至各触发器的异步复位端 $\lnotbar{R_D}$（或预置端），强迫电路立即跳回有效初态。
+  \end{enumerate}
+\end{remark}
+
 % ======================================================================
 \section{异步时序逻辑电路的设计方法}
 \label{sec:async-design}
@@ -215,13 +268,34 @@
   使用 3 个上升沿触发的 D 触发器设计自然二进制异步六进制加法计数器（$000 \to 001 \to 010 \to 011 \to 100 \to 101 \to 000$，现态 $101$ 时进位输出 $Y=1$）。
   \begin{enumerate}
     \item \textbf{输出方程}：有效态 $101$ 输出 $1$，无效态 $110, 111$ 作 $\dc$，由卡诺图得 $Y = Q_2^n Q_0^n$。
-    \item \textbf{时钟方程}：列出 6 个节拍 $t_1\text{--}t_6$ 下 $Q_2 Q_1 Q_0$ 的变化：
+    \item \textbf{时钟方程}：画出 6 个节拍 $t_1\text{--}t_6$ 的理想时序波形图（见图~\ref{fig:ch05-async-mod6-wave}），对照各触发器的翻转时刻：
       \begin{itemize}
         \item $Q_0$ 每拍均翻转 $\implies$ 只能取 $CP_0 = CP$；
-        \item $Q_1$ 在 $001 \to 010$、$011 \to 100$ 翻转，均恰逢 $Q_0: 1 \to 0$（即 $\lnotbar{Q_0}\clkedge$）$\implies$ 取 $CP_1 = \lnotbar{Q_0}$；
-        \item $Q_2$ 在 $011 \to 100$、$101 \to 000$ 翻转，同样恰逢 $\lnotbar{Q_0}\clkedge$ $\implies$ 取 $CP_2 = \lnotbar{Q_0}$。
+        \item $Q_1$ 仅在 $t_2$（$001 \to 010$）和 $t_4$（$011 \to 100$）翻转，均恰逢 $Q_0: 1 \to 0$（即 $\lnotbar{Q_0}\clkedge$）$\implies$ 取 $CP_1 = \lnotbar{Q_0}$；
+        \item $Q_2$ 仅在 $t_4$（$011 \to 100$）和 $t_6$（$101 \to 000$）翻转，同样恰逢 $\lnotbar{Q_0}\clkedge$ $\implies$ 取 $CP_2 = \lnotbar{Q_0}$。
       \end{itemize}
-    \item \textbf{状态与驱动方程}：对 $\text{FF}_1$ 和 $\text{FF}_2$，凡现态 $Q_0^n = 0$ 时，$CP$ 到来后 $Q_0$ 由 $0 \to 1$（$\lnotbar{Q_0}$ 为下降沿，无有效触发沿），故 $Q_0^n=0$ 的整行最小项在 $Q_1^{n+1}$ 与 $Q_2^{n+1}$ 卡诺图中全部填 $\dc$！仅在 $Q_0^n = 1$ 的有效态（$001 \to 010,\, 011 \to 100,\, 101 \to 000$）填入次态值，并利用 $111$ 为 $\dc$ 化简，立得：
+    \item \textbf{状态与驱动方程（无时钟条件填 $\dc$）}：对 $\text{FF}_1$ 和 $\text{FF}_2$，凡现态 $Q_0^n = 0$ 时，$CP$ 上升沿使 $Q_0: 0 \to 1$（$\lnotbar{Q_0}$ 为下降沿，无有效触发沿），故 $Q_0^n=0$ 的整行最小项在 $Q_1^{n+1}$ 与 $Q_2^{n+1}$ 卡诺图中全部填 $\dc$！仅在 $Q_0^n = 1$ 行填入有效态次态（$001\to 010,\, 011\to 100,\, 101\to 000$，$111$ 为 $\dc$）：
+      {\small\[
+        \begin{array}{c|cccc}
+          \toprule
+          Q_0^n \backslash Q_2^n Q_1^n & 00 & 01 & 11 & 10 \\
+          \midrule
+          0 & \dc & \dc & \dc & \dc \\
+          1 & 1 & 0 & \dc & 0 \\
+          \bottomrule
+        \end{array}
+        \;\;(Q_1^{n+1})\qquad\qquad
+        \begin{array}{c|cccc}
+          \toprule
+          Q_0^n \backslash Q_2^n Q_1^n & 00 & 01 & 11 & 10 \\
+          \midrule
+          0 & \dc & \dc & \dc & \dc \\
+          1 & 0 & 1 & \dc & 0 \\
+          \bottomrule
+        \end{array}
+        \;\;(Q_2^{n+1})
+      \]}
+      化简立得最简驱动方程：
       \[
         D_0 = Q_0^{n+1} = \lnotbar{Q_0^n},\qquad
         D_1 = Q_1^{n+1} = \lnotbar{Q_2^n}\,\lnotbar{Q_1^n},\qquad
@@ -235,6 +309,12 @@
       因此 $110 \to 111 \to 100$，电路\textbf{能够自启动}。
   \end{enumerate}
 \end{example}
+
+\lcfigure[
+  caption={异步六进制加法计数器的 6 拍理想时序波形图（红色虚线标出 $\lnotbar{Q_0}\clkedge$ 触发沿）},
+  label={fig:ch05-async-mod6-wave},
+  placement=htbp
+]{ch05-async-mod6-wave}
 
 \lcfigure[
   caption={异步六进制加法计数器的上升沿 D 触发器实现电路},

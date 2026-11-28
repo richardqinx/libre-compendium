@@ -1,0 +1,56 @@
+\begin{tikzpicture}[font=\small]
+  % 6-cycle ideal waveform for asynchronous mod-6 up-counter (000..101)
+  % Rising edges of CP at x = 1.0, 2.2, 3.4, 4.6, 5.8, 7.0 (t1..t6)
+
+  % Top time labels
+  \foreach \i/\x in {1/1.0, 2/2.2, 3/3.4, 4/4.6, 5/5.8, 6/7.0} {
+    \node[font=\scriptsize, text=lc-note] at (\x, 5.15) {$t_{\i}$};
+  }
+
+  % CP (6 pulses, rising edge at x = 1.0, 2.2, 3.4, 4.6, 5.8, 7.0)
+  \node[left=1.5mm] at (0, 4.45) {$CP$};
+  \draw[lc curve 1, line width=0.9pt]
+    (0, 4.2) -- (1.0, 4.2) -- (1.0, 4.7) -- (1.6, 4.7) -- (1.6, 4.2)
+    -- (2.2, 4.2) -- (2.2, 4.7) -- (2.8, 4.7) -- (2.8, 4.2)
+    -- (3.4, 4.2) -- (3.4, 4.7) -- (4.0, 4.7) -- (4.0, 4.2)
+    -- (4.6, 4.2) -- (4.6, 4.7) -- (5.2, 4.7) -- (5.2, 4.2)
+    -- (5.8, 4.2) -- (5.8, 4.7) -- (6.4, 4.7) -- (6.4, 4.2)
+    -- (7.0, 4.2) -- (7.0, 4.7) -- (7.6, 4.7) -- (7.6, 4.2) -- (8.2, 4.2);
+
+  % Q0: 0 on [0,1.0], 1 on [1.0,2.2], 0 on [2.2,3.4], 1 on [3.4,4.6], 0 on [4.6,5.8], 1 on [5.8,7.0], 0 on [7.0,8.2]
+  \node[left=1.5mm] at (0, 3.35) {$Q_0$};
+  \draw[lc curve 1, line width=0.9pt]
+    (0, 3.1) -- (1.0, 3.1) -- (1.0, 3.6) -- (2.2, 3.6) -- (2.2, 3.1)
+    -- (3.4, 3.1) -- (3.4, 3.6) -- (4.6, 3.6) -- (4.6, 3.1)
+    -- (5.8, 3.1) -- (5.8, 3.6) -- (7.0, 3.6) -- (7.0, 3.1) -- (8.2, 3.1);
+
+  % Q0_bar (clock for FF1 and FF2; rising edges at t2, t4, t6)
+  \node[left=1.5mm, text=lc-force] at (0, 2.25) {$\lnotbar{Q_0}$};
+  \draw[lc curve 2, line width=0.9pt]
+    (0, 2.5) -- (1.0, 2.5) -- (1.0, 2.0) -- (2.2, 2.0) -- (2.2, 2.5)
+    -- (3.4, 2.5) -- (3.4, 2.0) -- (4.6, 2.0) -- (4.6, 2.5)
+    -- (5.8, 2.5) -- (5.8, 2.0) -- (7.0, 2.0) -- (7.0, 2.5) -- (8.2, 2.5);
+
+  % Q1: 1 on [2.2, 4.6] (flips at t2 and t4)
+  \node[left=1.5mm, text=lc-hint] at (0, 1.25) {$Q_1$};
+  \draw[draw=lc-hint, line width=0.95pt]
+    (0, 1.0) -- (2.2, 1.0) -- (2.2, 1.5) -- (4.6, 1.5) -- (4.6, 1.0) -- (8.2, 1.0);
+
+  % Q2: 1 on [4.6, 7.0] (flips at t4 and t6)
+  \node[left=1.5mm, text=lc-hint] at (0, 0.25) {$Q_2$};
+  \draw[draw=lc-hint, line width=0.95pt]
+    (0, 0.0) -- (4.6, 0.0) -- (4.6, 0.5) -- (7.0, 0.5) -- (7.0, 0.0) -- (8.2, 0.0);
+
+  % Vertical dashed guides: t1, t3, t5 light; t2, t4, t6 highlighted in lc-force (Q0_bar rising edges)
+  \foreach \x in {1.0, 3.4, 5.8} {
+    \draw[lc aux] (\x, -0.15) -- (\x, 4.9);
+  }
+  \foreach \x in {2.2, 4.6, 7.0} {
+    \draw[dashed, lc-force!80, line width=0.75pt] (\x, -0.15) -- (\x, 4.9);
+  }
+
+  % State labels at bottom
+  \foreach \x/\st in {0.5/000, 1.6/001, 2.8/010, 4.0/011, 5.2/100, 6.4/101, 7.6/000} {
+    \node[font=\scriptsize, text=lc-ink] at (\x, -0.4) {\st};
+  }
+\end{tikzpicture}

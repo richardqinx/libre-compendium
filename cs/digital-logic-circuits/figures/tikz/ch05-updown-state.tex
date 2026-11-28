@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  \tikzset{
+    st/.style={circle, draw=lc-ink, fill=lc-subtle, minimum size=9mm, inner sep=1pt, font=\small\bfseries}
+  }
+  % Four states in a square: 00 (top-left), 01 (top-right), 10 (bottom-right), 11 (bottom-left)
+  \node[st] (s00) at (0, 2.8)   {00};
+  \node[st] (s01) at (3.6, 2.8) {01};
+  \node[st] (s10) at (3.6, 0)   {10};
+  \node[st] (s11) at (0, 0)     {11};
+
+  % X = 0 (count UP: 00 -> 01 -> 10 -> 11 -> 00, outer clockwise arcs in lc-def)
+  \draw[->, line width=0.85pt, lc-def, bend left=20] (s00) to node[above, font=\scriptsize] {0/1} (s01);
+  \draw[->, line width=0.85pt, lc-def, bend left=20] (s01) to node[right, font=\scriptsize] {0/1} (s10);
+  \draw[->, line width=0.85pt, lc-def, bend left=20] (s10) to node[below, font=\scriptsize] {0/1} (s11);
+  \draw[->, line width=0.85pt, lc-def, bend left=20] (s11) to node[left,  font=\scriptsize] {0/1} (s00);
+
+  % X = 1 (count DOWN: 00 -> 11 -> 10 -> 01 -> 00, inner counter-clockwise arcs in lc-force)
+  \draw[->, line width=0.85pt, lc-force, bend left=20] (s00) to node[right, font=\scriptsize] {1/0} (s11);
+  \draw[->, line width=0.85pt, lc-force, bend left=20] (s11) to node[above, font=\scriptsize] {1/1} (s10);
+  \draw[->, line width=0.85pt, lc-force, bend left=20] (s10) to node[left,  font=\scriptsize] {1/1} (s01);
+  \draw[->, line width=0.85pt, lc-force, bend left=20] (s01) to node[below, font=\scriptsize] {1/0} (s00);
+
+  % Legend on right
+  \draw[->, line width=0.85pt, lc-def]   (5.2, 1.85) -- (6.0, 1.85) node[right, font=\scriptsize, text=lc-ink] {$X=0$：递增计数（$00\to01\to10\to11$）};
+  \draw[->, line width=0.85pt, lc-force] (5.2, 1.15) -- (6.0, 1.15) node[right, font=\scriptsize, text=lc-ink] {$X=1$：递减计数（$00\to11\to10\to01$）};
+  \node[right, font=\scriptsize, text=lc-note] at (5.2, 0.45) {箭线标注格式：$X / Y$（Mealy 型）};
+\end{tikzpicture}
