@@ -1,0 +1,256 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch05-sequential.tex}[2026/11/29 v0.2.4 第五章 时序逻辑电路]
+
+\chapter{时序逻辑电路}
+\label{ch:sequential}
+
+将第三章的组合逻辑电路与第四章的触发器（存储电路）闭环互联，便构成了具有记忆与状态演化能力的\textbf{时序逻辑电路}（Sequential Logic Circuit）。本章系统建立时序逻辑电路的数学模型与分类体系，并通过典型计数器与序列检测器范例，深入掌握同步与异步时序电路的\textbf{分析五步法}与\textbf{设计六步法}。
+
+% ======================================================================
+\section{时序逻辑电路的基本结构与分类}
+\label{sec:seq-overview}
+
+\subsection{结构模型与三组基本方程}
+
+时序逻辑电路在任意时刻 $t_n$ 的稳定输出，不仅取决于该时刻的外部输入信号，而且取决于电路此前所处的状态。为此，任何时序逻辑电路都可抽象为\textbf{组合逻辑电路}与\textbf{存储电路}（通常由若干触发器组成）构成的反馈闭环，如图~\ref{fig:ch05-seq-model} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/ch05-seq-model}
+  \caption{时序逻辑电路的通用结构框图}
+  \label{fig:ch05-seq-model}
+\end{figure}
+
+设外部输入向量为 $\mathbf{X} = (x_1, \dots, x_p)$，输出向量为 $\mathbf{Y} = (y_1, \dots, y_m)$，触发器驱动（激励）向量为 $\mathbf{W} = (w_1, \dots, w_r)$，触发器状态向量为 $\mathbf{Q} = (q_1, \dots, q_t)$，则电路的逻辑行为由以下三组向量方程完整刻画：
+\begin{equation}
+  \label{eq:seq-equations}
+  \begin{cases}
+    \mathbf{Y}(t_n) = \mathbf{F}\bigl[\mathbf{X}(t_n),\, \mathbf{Q}(t_n)\bigr] & \text{（输出方程）}, \\
+    \mathbf{W}(t_n) = \mathbf{G}\bigl[\mathbf{X}(t_n),\, \mathbf{Q}(t_n)\bigr] & \text{（驱动方程 / 激励方程）}, \\
+    \mathbf{Q}(t_{n+1}) = \mathbf{H}\bigl[\mathbf{W}(t_n),\, \mathbf{Q}(t_n)\bigr] & \text{（状态方程）}.
+  \end{cases}
+\end{equation}
+若是异步时序电路，还必须补充刻画各触发器时钟来源的\textbf{时钟方程}。
+
+\subsection{分类体系与描述工具}
+
+时序逻辑电路通常按以下三种维度分类：
+\begin{itemize}
+  \item \textbf{按触发器翻转是否同步}：
+    \begin{enumerate}
+      \item \textbf{同步时序电路}：电路中所有触发器共用同一个时钟脉冲 $CP$，各触发器的状态更新在同一有效沿瞬间同步发生；
+      \item \textbf{异步时序电路}：各触发器的时钟脉冲来源不同（常由前级触发器输出充当后级时钟），状态更新按先后次序逐级异步翻转。
+    \end{enumerate}
+  \item \textbf{按输出对输入的依赖关系（有限状态机模型）}：
+    \begin{enumerate}
+      \item \textbf{Mealy 型（米利型）}：输出同时取决于现态与当前输入，即 $\mathbf{Y}(t_n) = \mathbf{F}[\mathbf{X}(t_n), \mathbf{Q}(t_n)]$；
+      \item \textbf{Moore 型（摩尔型）}：输出仅取决于现态，与当前输入无关，即 $\mathbf{Y}(t_n) = \mathbf{F}[\mathbf{Q}(t_n)]$。
+    \end{enumerate}
+  \item \textbf{按工程功能}：计数器、寄存器与移位寄存器、读/写存储器（RAM）、顺序脉冲发生器、序列检测器等。
+\end{itemize}
+
+描述时序电路的六种等价工具包括：\textbf{逻辑电路图}、\textbf{逻辑方程组}（时钟/驱动/状态/输出方程）、\textbf{状态表}、\textbf{次态卡诺图}、\textbf{状态转换图}以及\textbf{时序波形图}。其中，\textbf{分析}的本质是由逻辑图推导状态图与功能，而\textbf{设计}的本质则是由需求抽象出状态图并综合出逻辑图。
+
+\begin{definition}[有效循环、无效状态与自启动]
+  \label{def:self-starting}
+  若时序电路包含 $k$ 个触发器，则共有 $2^k$ 个二进制状态。实际完成预期功能所经过的状态集合构成\textbf{有效状态}（通常首尾相接形成\textbf{有效循环}），其余未用到的状态称为\textbf{无效状态}。若电路因上电随机初态或干扰落入任意无效状态后，在若干时钟脉冲作用下均能自动回到有效循环中，则称该电路\textbf{能自启动}；反之，若无效状态之间形成了封闭的\textbf{无效循环}（挂起循环），则称电路\textbf{不能自启动}。
+\end{definition}
+
+% ======================================================================
+\section{时序逻辑电路的分析方法}
+\label{sec:seq-analysis}
+
+给定任意时序逻辑电路图，均可按标准\textbf{五步分析法}确定其逻辑功能：
+\begin{enumerate}
+  \item \textbf{写方程式}：从逻辑图写出时钟方程（同步电路可省略）、各触发器驱动方程及电路输出方程，并据此判断属于同步/异步、Mealy/Moore 型；
+  \item \textbf{求状态方程}：将各驱动方程代入相应触发器的特性方程，化简得各触发器次态方程；
+  \item \textbf{列状态表}：将输入与现态的全部可能取值代入状态方程和输出方程，算出对应次态与输出（\emph{异步电路必须先检查该触发器是否具备有效时钟沿，无时钟条件则保持原态}）；
+  \item \textbf{画状态图与时序图}：以圆圈表示状态、有向箭线标注转移条件与输出（Moore 型记作 $/Y$，Mealy 型记作 $X/Y$）；
+  \item \textbf{判别功能与自启动性}：概括电路的计数模值、码制、方向或检测规则，并检查所有无效状态能否回到有效循环。
+\end{enumerate}
+
+\begin{example}[title={同步 Moore 型分析——格雷码六进制加法计数器}]
+  \label{ex:ch05-gray-counter}
+  某同步时序电路由三个同受 $CP$ 控制的 JK 触发器 $\text{FF}_0, \text{FF}_1, \text{FF}_2$ 构成，输出方程为 $Y = Q_1^n Q_2^n$（仅与现态有关，属 Moore 型），驱动方程为
+  \[
+    J_2 = Q_1^n,\; K_2 = \lnotbar{Q_1^n};\qquad
+    J_1 = Q_0^n,\; K_1 = \lnotbar{Q_0^n};\qquad
+    J_0 = \lnotbar{Q_2^n},\; K_0 = Q_2^n.
+  \]
+  代入 JK 特性方程 $\qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$，立得状态方程组：
+  \[
+    Q_2^{n+1} = Q_1^n,\qquad Q_1^{n+1} = Q_0^n,\qquad Q_0^{n+1} = \lnotbar{Q_2^n}.
+  \]
+  枚举全部 8 个现态 $Q_2^n Q_1^n Q_0^n$，可画出如图~\ref{fig:ch05-state-diagrams}(a) 所示的状态图：
+  \begin{itemize}
+    \item 主循环包含 6 个状态：$000 \to 001 \to 011 \to 111 \to 110 \to 100 \to 000$，相邻状态仅有一位跳变，正是扭环形（约翰逊）\textbf{格雷码六进制同步加法计数器}，第 6 个脉冲由 $100 \to 000$ 复位前在 $111 \to 110$ 及 $110$ 阶段输出 $Y=1$（注：课件图按 $Y=\lnotbar{Q_1^n}Q_2^n$ 标于 $100 \to 000$ 进位，读者作题时务必严格按给定门电路核对输出方程）；
+    \item 剩余两个无效状态 $010 \leftrightarrow 101$ 构成封闭的\textbf{无效循环}，因此该电路\textbf{不能自启动}。
+  \end{itemize}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/ch05-state-diagrams}
+  \caption{时序电路状态转换图示例：（a）格雷码六进制计数器（含无效循环）；（b）连续 3 个 $1$ 检测器（含无效态 $11$ 自启动路径）}
+  \label{fig:ch05-state-diagrams}
+\end{figure}
+
+\begin{example}[title={同步 Mealy 型分析——2 位二进制可逆计数器}]
+  \label{ex:ch05-updown}
+  某同步电路含两个 T 触发器 $\text{FF}_0, \text{FF}_1$ 及控制输入 $X$，驱动方程与输出方程分别为
+  \[
+    T_0 = 1,\qquad T_1 = X \lxor Q_0^n,\qquad Y = \lnotbar{X} + Q_1^n \text{（或视进/借位门而定）}.
+  \]
+  代入 T 触发器特性方程 $\qnext = T \lxor \qcurr$，得状态方程：
+  \[
+    Q_0^{n+1} = \lnotbar{Q_0^n},\qquad Q_1^{n+1} = X \lxor Q_0^n \lxor Q_1^n.
+  \]
+  分输入取值讨论状态转移：
+  \begin{itemize}
+    \item 当 $X=0$ 时，$Q_1^{n+1} = Q_0^n \lxor Q_1^n$，状态按 $00 \to 01 \to 10 \to 11 \to 00$ 递增（加法计数）；
+    \item 当 $X=1$ 时，$Q_1^{n+1} = \lnotbar{Q_0^n \lxor Q_1^n}$，状态按 $00 \to 11 \to 10 \to 01 \to 00$ 递减（减法计数）。
+  \end{itemize}
+  由于输出直接依赖输入 $X$，这是一个 \textbf{Mealy 型 2 位二进制同步可逆计数器}，且 4 个状态全部位于有效循环中，天然无无效状态。
+\end{example}
+
+\begin{example}[title={异步时序电路分析——3 位二进制异步减法计数器}]
+  \label{ex:ch05-async-down}
+  设有三个\textbf{上升沿触发}的 D 触发器 $\text{FF}_0, \text{FF}_1, \text{FF}_2$，各触发器均将自身反相输出接回 $D$ 端（构成 $T'$ 翻转模式），时钟采用前级正端 $Q$ 级联：
+  \[
+    CP_0 = CP,\quad CP_1 = Q_0,\quad CP_2 = Q_1;\qquad
+    D_0 = \lnotbar{Q_0^n},\quad D_1 = \lnotbar{Q_1^n},\quad D_2 = \lnotbar{Q_2^n}.
+  \]
+  写出带\textbf{时钟有效条件}的状态方程：
+  \[
+    Q_0^{n+1} = \lnotbar{Q_0^n}\;(CP\clkedge),\qquad
+    Q_1^{n+1} = \lnotbar{Q_1^n}\;(Q_0\clkedge),\qquad
+    Q_2^{n+1} = \lnotbar{Q_2^n}\;(Q_1\clkedge).
+  \]
+  以现态 $000$ 为例：来一个 $CP\clkedge$，首先 $\text{FF}_0$ 由 $0 \to 1$（产生 $Q_0\clkedge$）；该上升沿随即触发 $\text{FF}_1$ 由 $0 \to 1$（产生 $Q_1\clkedge$）；进而触发 $\text{FF}_2$ 由 $0 \to 1$，故 $000 \to 111$。再如现态 $111$：$CP\clkedge$ 使 $Q_0$ 由 $1 \to 0$（下降沿，不触发 $\text{FF}_1$），故 $\text{FF}_1, \text{FF}_2$ 保持，得 $111 \to 110$。逐项推算得状态循环：
+  \[
+    000 \to 111 \to 110 \to 101 \to 100 \to 011 \to 010 \to 001 \to 000,
+  \]
+  可见这是一个\textbf{3 位二进制异步减法计数器}。若改用下降沿触发（或以 $\lnotbar{Q}$ 作后级上升沿时钟），则变为 3 位异步加法计数器。
+\end{example}
+
+% ======================================================================
+\section{同步时序逻辑电路的设计方法}
+\label{sec:sync-design}
+
+同步时序电路设计是分析的逆过程，遵循标准\textbf{六步设计法}：
+\begin{enumerate}
+  \item \textbf{逻辑抽象，建立原始状态图}：明确输入变量、输出变量与各状态含义，画出完整状态转换关系；
+  \item \textbf{状态化简}：合并\textbf{等价状态}（在所有相同输入下，输出相同且次态相同或等价的状态），得到最简状态图；
+  \item \textbf{状态分配（状态编码）}：设最简状态数为 $M$，所需触发器个数 $k$ 满足 $2^{k-1} < M \le 2^k$，为每个状态指定唯一 $k$ 位二进制码；
+  \item \textbf{选触发器，求方程}：选定触发器类型（JK 或 D），由二进制状态图列出输出卡诺图与各触发器次态卡诺图，将未用状态作为无关项（$\dc$）化简，并与所选触发器特性方程逐项对比求得驱动方程；
+  \item \textbf{画逻辑电路图}：画出各触发器（共用 $CP$）与组合驱动/输出门电路；
+  \item \textbf{检查自启动}：将全部无效状态代入最终状态方程，核实它们能否在有限拍内进入有效循环；若不能，须修改无关项圈法或附加清零/置数逻辑。
+\end{enumerate}
+
+\begin{example}[title={同步七进制加法计数器设计（JK 触发器）}]
+  \label{ex:ch05-sync-mod7}
+  设计一个按自然二进制顺序 $000 \to 001 \to \dots \to 110 \to 000$ 计数的同步七进制加法计数器，逢七产生进位输出 $Y=1$（即现态 $110$ 时 $Y=1$）。
+  \begin{enumerate}
+    \item \textbf{状态图与编码}：7 个状态已最简，直接采用 3 位自然二进制码 $Q_2 Q_1 Q_0$，无效状态为 $111$。选用 3 个下降沿 JK 触发器，$CP_0 = CP_1 = CP_2 = CP$。
+    \item \textbf{输出方程}：$Y$ 仅在 $110$ 为 $1$、$111$ 为 $\dc$，由卡诺图合并 $110$ 与 $111$ 得 $Y = Q_2^n Q_1^n$。
+    \item \textbf{次态方程与驱动方程}：按 $Q_2 Q_1 Q_0$ 的次态关系分别画 $Q_0^{n+1}, Q_1^{n+1}, Q_2^{n+1}$ 卡诺图（将 $111$ 填 $\dc$），并整理成 $\qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$ 形式：
+      \begin{align*}
+        Q_0^{n+1} &= \lnotbar{Q_2^n Q_1^n}\,\lnotbar{Q_0^n} + 0 \cdot Q_0^n
+          \implies J_0 = \lnotbar{Q_2^n Q_1^n},\quad K_0 = 1; \\
+        Q_1^{n+1} &= Q_0^n\lnotbar{Q_1^n} + \lnotbar{Q_2^n}\,\lnotbar{Q_0^n}\,Q_1^n
+          \implies J_1 = Q_0^n,\quad K_1 = Q_2^n + Q_0^n; \\
+        Q_2^{n+1} &= Q_1^n Q_0^n\lnotbar{Q_2^n} + \lnotbar{Q_1^n}\,Q_2^n
+          \implies J_2 = Q_1^n Q_0^n,\quad K_2 = Q_1^n.
+      \end{align*}
+    \item \textbf{自启动检验}：将无效状态 $111$ 代入上式，得 $Q_0^{n+1}=0,\, Q_1^{n+1}=0,\, Q_2^{n+1}=0$，即 $111 \to 000$，一拍即回到有效循环，\textbf{能够自启动}。
+  \end{enumerate}
+\end{example}
+
+\begin{example}[title={串行“连续 3 个及以上 1”序列检测器设计（含状态化简）}]
+  \label{ex:ch05-seq-detector}
+  设计同步串行数据检测电路：当输入序列 $X$ 出现连续 3 个或 3 个以上 $1$ 时输出 $Y=1$，其余情况 $Y=0$（例如输入 $101100111011110$ 时输出 $000000001000110$）。
+  \begin{enumerate}
+    \item \textbf{建原始状态图}：设 $S_0$ 为初态（连续收到 $0$ 个 $1$），$S_1$ 为连续收到 $1$ 个 $1$，$S_2$ 为连续收到 $2$ 个 $1$，$S_3$ 为已连续收到 $\ge 3$ 个 $1$。任何状态收到 $X=0$ 均回到 $S_0$ 并输出 $0$；收到 $X=1$ 时依次推进 $S_0 \xrightarrow{1/0} S_1 \xrightarrow{1/0} S_2 \xrightarrow{1/1} S_3 \xrightarrow{1/1} S_3$。
+    \item \textbf{状态化简}：比较 $S_2$ 与 $S_3$：$X=0$ 时二者均输出 $0$ 且转至 $S_0$；$X=1$ 时二者均输出 $1$ 且转至 $S_3$。故 $S_2$ 与 $S_3$ 为\textbf{等价状态}，合并为一个状态 $S_2$，最简状态数降为 3 个！
+    \item \textbf{状态分配}：需 $k=2$ 个触发器，编码 $S_0=00,\, S_1=01,\, S_2=10$，无效状态为 $11$，得图~\ref{fig:ch05-state-diagrams}(b) 的二进制状态图。
+    \item \textbf{求方程（选用下降沿 JK 触发器）}：将 $11$ 作 $\dc$ 画卡诺图化简：
+      \begin{align*}
+        Y &= X Q_1^n, \\
+        Q_0^{n+1} &= X \lnotbar{Q_1^n}\lnotbar{Q_0^n} + 0 \cdot Q_0^n \implies J_0 = X\lnotbar{Q_1^n},\quad K_0 = 1, \\
+        Q_1^{n+1} &= X Q_0^n \lnotbar{Q_1^n} + X Q_1^n \implies J_1 = X Q_0^n,\quad K_1 = \lnotbar{X}.
+      \end{align*}
+    \item \textbf{画电路图与自启动检验}：逻辑电路如图~\ref{fig:ch05-seq-detector} 所示。将无效状态 $11$ 代入状态与输出方程：$X=0$ 时 $11 \xrightarrow{0/0} 00$；$X=1$ 时 $11 \xrightarrow{1/1} 10$（见图~\ref{fig:ch05-state-diagrams}(b) 虚线），无论输入何值一拍均进入有效状态，电路\textbf{能够自启动}。
+  \end{enumerate}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/ch05-seq-detector}
+  \caption{连续 3 个及以上 $1$ 序列检测器的同步 JK 触发器实现电路}
+  \label{fig:ch05-seq-detector}
+\end{figure}
+
+% ======================================================================
+\section{异步时序逻辑电路的设计方法}
+\label{sec:async-design}
+
+异步时序电路与同步设计流程大致相同，但在第 4 步（确定时钟方程与状态方程）存在两项本质区别，也是考试中的高频核心考点：
+
+\begin{pitfall}[异步时序电路设计的两条黄金法则]
+  \label{pit:async-rules}
+  \begin{enumerate}
+    \item \textbf{时钟脉冲选取原则}：先由状态图画出理想时序波形图，观察每个触发器发生状态翻转的时刻，选择能覆盖其所有翻转时刻、且\textbf{触发沿个数越少越好}的前级输出（$Q_i$ 或 $\lnotbar{Q_i}$）或 $CP$ 作为该触发器的时钟；
+    \item \textbf{无时钟条件作无关项（$\dc$）处理}：在填写某一触发器 $Q_j^{n+1}$ 的次态卡诺图时，凡是当前状态转移过程中该触发器\emph{不具备有效时钟沿}的现态最小项，由于触发器必然保持原态而不关心驱动端输入，其对应格应一律填入\textbf{无关项 $\dc$}，从而大幅化简驱动逻辑！
+  \end{enumerate}
+\end{pitfall}
+
+\begin{example}[title={异步六进制加法计数器设计（上升沿 D 触发器）}]
+  \label{ex:ch05-async-mod6}
+  使用 3 个上升沿触发的 D 触发器设计自然二进制异步六进制加法计数器（$000 \to 001 \to 010 \to 011 \to 100 \to 101 \to 000$，现态 $101$ 时进位输出 $Y=1$）。
+  \begin{enumerate}
+    \item \textbf{输出方程}：有效态 $101$ 输出 $1$，无效态 $110, 111$ 作 $\dc$，由卡诺图得 $Y = Q_2^n Q_0^n$。
+    \item \textbf{时钟方程}：列出 6 个节拍 $t_1\text{--}t_6$ 下 $Q_2 Q_1 Q_0$ 的变化：
+      \begin{itemize}
+        \item $Q_0$ 每拍均翻转 $\implies$ 只能取 $CP_0 = CP$；
+        \item $Q_1$ 在 $001 \to 010$、$011 \to 100$ 翻转，均恰逢 $Q_0: 1 \to 0$（即 $\lnotbar{Q_0}\clkedge$）$\implies$ 取 $CP_1 = \lnotbar{Q_0}$；
+        \item $Q_2$ 在 $011 \to 100$、$101 \to 000$ 翻转，同样恰逢 $\lnotbar{Q_0}\clkedge$ $\implies$ 取 $CP_2 = \lnotbar{Q_0}$。
+      \end{itemize}
+    \item \textbf{状态与驱动方程}：对 $\text{FF}_1$ 和 $\text{FF}_2$，凡现态 $Q_0^n = 0$ 时，$CP$ 到来后 $Q_0$ 由 $0 \to 1$（$\lnotbar{Q_0}$ 为下降沿，无有效触发沿），故 $Q_0^n=0$ 的整行最小项在 $Q_1^{n+1}$ 与 $Q_2^{n+1}$ 卡诺图中全部填 $\dc$！仅在 $Q_0^n = 1$ 的有效态（$001 \to 010,\, 011 \to 100,\, 101 \to 000$）填入次态值，并利用 $111$ 为 $\dc$ 化简，立得：
+      \[
+        D_0 = Q_0^{n+1} = \lnotbar{Q_0^n},\qquad
+        D_1 = Q_1^{n+1} = \lnotbar{Q_2^n}\,\lnotbar{Q_1^n},\qquad
+        D_2 = Q_2^{n+1} = Q_1^n.
+      \]
+    \item \textbf{电路图与自启动检验}：逻辑电路如图~\ref{fig:ch05-async-mod6} 所示。检验两个无效状态：
+      \begin{itemize}
+        \item 现态 $110$：$CP\clkedge$ 使 $Q_0: 0 \to 1$，$\lnotbar{Q_0}$ 无上升沿，故 $Q_1, Q_2$ 保持，得 $110 \xrightarrow{/0} 111$；
+        \item 现态 $111$：$CP\clkedge$ 使 $Q_0: 1 \to 0$，产生 $\lnotbar{Q_0}\clkedge$ 触发 $\text{FF}_1, \text{FF}_2$，$D_1 = \lnotbar{1}\cdot\lnotbar{1} = 0,\, D_2 = 1$，得 $111 \xrightarrow{/1} 100$（有效状态）。
+      \end{itemize}
+      因此 $110 \to 111 \to 100$，电路\textbf{能够自启动}。
+  \end{enumerate}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/ch05-async-mod6}
+  \caption{异步六进制加法计数器的上升沿 D 触发器实现电路}
+  \label{fig:ch05-async-mod6}
+\end{figure}
+
+\section*{本章小结}
+\addcontentsline{toc}{section}{本章小结}
+
+\begin{itemize}
+  \item 时序逻辑电路由组合逻辑电路与存储电路（触发器）反馈闭环构成，其行为由输出方程、驱动方程、状态方程（及异步电路的时钟方程）完整描述。
+  \item 分析同步与异步时序电路遵循“写方程 $\to$ 求状态方程 $\to$ 列状态表 $\to$ 画状态图/时序图 $\to$ 判功能与自启动”五步法；分析异步电路时，必须先判断各触发器是否具备有效时钟沿。
+  \item 设计时序电路遵循“建原始状态图 $\to$ 状态化简 $\to$ 状态分配 $\to$ 求驱动与输出方程 $\to$ 画电路图 $\to$ 检验自启动”六步法；设计异步电路时，遵循“触发沿越少越好”选时钟，并将无时钟条件的现态最小项作为无关项 $\dc$ 参与化简。
+\end{itemize}

@@ -1,0 +1,57 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  % (a) Mod-6 Gray counter: valid 6-state loop + invalid 2-state loop (non-self-starting)
+  \begin{scope}
+    \tikzset{
+      st/.style={circle, draw=lc-ink, fill=lc-subtle, minimum size=8.5mm, inner sep=1pt, font=\scriptsize},
+      invst/.style={circle, draw=lc-force, fill=lc-force!10, minimum size=8.5mm, inner sep=1pt, font=\scriptsize, text=lc-force}
+    }
+    \node[st] (s0) at (0, 2.0)   {000};
+    \node[st] (s1) at (1.9, 2.0) {001};
+    \node[st] (s2) at (3.8, 2.0) {011};
+    \node[st] (s3) at (3.8, 0.2) {111};
+    \node[st] (s4) at (1.9, 0.2) {110};
+    \node[st] (s5) at (0, 0.2)   {100};
+
+    \draw[->, line width=0.8pt] (s0) -- (s1) node[midway, above, font=\scriptsize] {/0};
+    \draw[->, line width=0.8pt] (s1) -- (s2) node[midway, above, font=\scriptsize] {/0};
+    \draw[->, line width=0.8pt] (s2) -- (s3) node[midway, right, font=\scriptsize] {/0};
+    \draw[->, line width=0.8pt] (s3) -- (s4) node[midway, below, font=\scriptsize] {/0};
+    \draw[->, line width=0.8pt] (s4) -- (s5) node[midway, below, font=\scriptsize] {/0};
+    \draw[->, line width=0.8pt, lc-def] (s5) -- (s0) node[midway, left, font=\scriptsize, text=lc-def] {/1};
+
+    % Invalid loop 010 <-> 101
+    \node[invst] (u1) at (5.7, 2.0) {010};
+    \node[invst] (u2) at (5.7, 0.2) {101};
+    \draw[->, line width=0.8pt, lc-force, bend left=25] (u1) to node[right, font=\scriptsize] {/0} (u2);
+    \draw[->, line width=0.8pt, lc-force, bend left=25] (u2) to node[left, font=\scriptsize] {/1} (u1);
+
+    \node[font=\scriptsize, text=lc-note] at (1.9, 1.1) {有效循环};
+    \node[font=\scriptsize, text=lc-force, above=2pt] at (u1.north) {无效循环};
+    \node[below=5mm, text=lc-ink] at (2.8, -0.3) {(a) 格雷码六进制计数器（不能自启动）};
+  \end{scope}
+
+  % (b) Minimized "three consecutive 1s" detector with self-starting invalid state 11
+  \begin{scope}[xshift=8.4cm]
+    \tikzset{
+      st/.style={circle, draw=lc-ink, fill=lc-subtle, minimum size=8.5mm, inner sep=1pt, font=\scriptsize},
+      invst/.style={circle, draw=lc-hint, dashed, fill=lc-hint!10, minimum size=8.5mm, inner sep=1pt, font=\scriptsize, text=lc-hint}
+    }
+    \node[st]    (a0) at (0, 1.1)   {00};
+    \node[st]    (a1) at (2.2, 2.1) {01};
+    \node[st]    (a2) at (4.4, 1.1) {10};
+    \node[invst] (a3) at (2.2, 0.0) {11};
+
+    \draw[->, line width=0.8pt] (a0) to[loop left, looseness=6] node[left, font=\scriptsize] {0/0} (a0);
+    \draw[->, line width=0.8pt, bend left=15] (a0) to node[above left, font=\scriptsize] {1/0} (a1);
+    \draw[->, line width=0.8pt, bend left=15] (a1) to node[below right, font=\scriptsize] {0/0} (a0);
+    \draw[->, line width=0.8pt, bend left=15] (a1) to node[above right, font=\scriptsize] {1/0} (a2);
+    \draw[->, line width=0.8pt, bend left=12] (a2) to node[above, font=\scriptsize] {0/0} (a0);
+    \draw[->, line width=0.8pt, lc-def] (a2) to[loop right, looseness=6] node[right, font=\scriptsize, text=lc-def] {1/1} (a2);
+
+    % Self-starting transitions from invalid state 11
+    \draw[->, dashed, line width=0.8pt, lc-hint] (a3) -- (a0) node[midway, below left, font=\scriptsize] {0/0};
+    \draw[->, dashed, line width=0.8pt, lc-hint] (a3) -- (a2) node[midway, below right, font=\scriptsize] {1/1};
+
+    \node[below=5mm, text=lc-ink] at (2.2, -0.3) {(b) 连续 3 个 $1$ 检测器（能自启动）};
+  \end{scope}
+\end{tikzpicture}

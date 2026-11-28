@@ -1,0 +1,250 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch05-sequential.tex}[2026/11/29 v0.2.4 第五章习题]
+
+\section{时序逻辑电路}
+
+% ----------------------------------------------------------------------
+% 题目 1：时序电路基本概念与模型判别（基础）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={同步/异步、Mealy/Moore 型与自启动概念辨析},level=basic,points=10,tags={时序电路分类,Mealy型,Moore型,自启动}]\label{ex:ch05-concepts}
+  简要回答下列问题：
+  \begin{enumerate}
+    \item 同步时序电路与异步时序电路的根本区别是什么？各有什么优缺点？
+    \item 如何仅从输出方程判断一个时序电路属于 Mealy 型还是 Moore 型？
+    \item 什么叫“能自启动”？在分析或设计含无效状态的计数器时，为什么要专门检验自启动性？
+  \end{enumerate}
+  \begin{answer}
+    (1) 同步电路所有触发器共用同一时钟 $CP$，工作速度快、无冒险传播但时钟负载重；异步电路各触发器时钟来源不同，结构简单但存在逐级传输延迟累积。
+    (2) 输出方程中显含当前外部输入变量 $\mathbf{X}$ 为 Mealy 型；仅含触发器现态 $\mathbf{Q}$ 为 Moore 型。
+    (3) 任何无效状态在有限个时钟脉冲后都能进入有效循环称为能自启动；否则电路一旦因上电或干扰落入无效循环将永久死锁。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 根本区别在于\textbf{各触发器的时钟脉冲是否统一}：同步电路所有触发器受同一时钟 $CP$ 控制，状态同时翻转，速度高、抗毛刺能力强；异步电路各触发器由不同脉冲源（常为前级输出）驱动，电路往往更简洁，但状态逐级纹波翻转导致延迟累加，最高工作频率受限。
+      \item 观察输出方程 $\mathbf{Y}(t_n)$：若表达式中直接包含当前输入变量 $\mathbf{X}(t_n)$，则属 \textbf{Mealy 型}；若仅由触发器现态 $\mathbf{Q}(t_n)$ 决定，则属 \textbf{Moore 型}。
+      \item 当电路存在未使用的无效状态时，若所有无效状态经若干拍转移后均能回到有效循环（未形成封闭无效循环），则称电路\textbf{能自启动}。实际电路上电初态随机，或受电磁干扰可能误跳入无效状态；若不能自启动，电路会陷入无效循环而永久无法恢复正常工作。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 2：同步时序电路五步分析（基础）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={同步二进制计数器电路分析与自启动检验},level=basic,points=15,tags={同步时序分析,JK触发器,自启动}]\label{ex:ch05-sync-analysis}
+  某同步时序电路由三个下降沿 JK 触发器 $\text{FF}_0, \text{FF}_1, \text{FF}_2$ 构成，共用时钟 $CP$，其驱动方程与输出方程如下：
+  \[
+    J_0 = \lnotbar{Q_2^n},\quad K_0 = 1;\qquad
+    J_1 = Q_0^n,\quad K_1 = Q_0^n;\qquad
+    J_2 = Q_1^n Q_0^n,\quad K_2 = 1;\qquad
+    Y = Q_2^n.
+  \]
+  \begin{enumerate}
+    \item 写出该电路的状态方程组；
+    \item 列出完整状态转换表（含全部 8 个现态），说明电路的逻辑功能（模值与码制）；
+    \item 判断该电路是否能够自启动。
+  \end{enumerate}
+  \begin{answer}
+    (1) $Q_0^{n+1} = \lnotbar{Q_2^n}\lnotbar{Q_0^n}$，$Q_1^{n+1} = Q_0^n \lxor Q_1^n$，$Q_2^{n+1} = Q_1^n Q_0^n \lnotbar{Q_2^n}$；
+    (2) 五进制自然二进制同步加法计数器（$000 \to 001 \to 010 \to 011 \to 100 \to 000$）；
+    (3) 能够自启动（无效态 $101 \to 010,\, 110 \to 010,\, 111 \to 000$）。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 将驱动方程代入 JK 触发器特性方程 $\qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$：
+        \[
+          Q_0^{n+1} = \lnotbar{Q_2^n}\lnotbar{Q_0^n},\qquad
+          Q_1^{n+1} = Q_0^n\lnotbar{Q_1^n} + \lnotbar{Q_0^n}Q_1^n = Q_0^n \lxor Q_1^n,\qquad
+          Q_2^{n+1} = Q_1^n Q_0^n \lnotbar{Q_2^n}.
+        \]
+      \item 逐一计算全部 8 个现态 $Q_2^n Q_1^n Q_0^n$ 的次态与输出 $Y = Q_2^n$：
+        \[
+          \begin{array}{ccc|ccc|c}
+            Q_2^n & Q_1^n & Q_0^n & Q_2^{n+1} & Q_1^{n+1} & Q_0^{n+1} & Y \\
+            \hline
+            0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+            0 & 0 & 1 & 0 & 1 & 0 & 0 \\
+            0 & 1 & 0 & 0 & 1 & 1 & 0 \\
+            0 & 1 & 1 & 1 & 0 & 0 & 0 \\
+            1 & 0 & 0 & 0 & 0 & 0 & 1 \\
+            1 & 0 & 1 & 0 & 1 & 0 & 1 \\
+            1 & 1 & 0 & 0 & 1 & 0 & 1 \\
+            1 & 1 & 1 & 0 & 0 & 0 & 1 \\
+          \end{array}
+        \]
+        有效状态构成五拍循环：$000 \to 001 \to 010 \to 011 \to 100 \to 000$，因此该电路是\textbf{同步五进制自然二进制加法计数器}，在计满 $100$ 时输出 $Y=1$。
+      \item 检查全部 3 个无效状态：$101 \to 010$、$110 \to 010$、$111 \to 000$，均在一拍之内进入有效循环，故该电路\textbf{能够自启动}。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 3：异步时序电路分析（标准）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={异步二进制计数器电路分析},level=standard,points=15,tags={异步时序分析,时钟方程,JK触发器}]\label{ex:ch05-async-analysis}
+  某异步时序电路由三个下降沿触发的 JK 触发器 $\text{FF}_0, \text{FF}_1, \text{FF}_2$ 构成，其时钟方程与驱动方程为：
+  \[
+    CP_0 = CP,\quad CP_1 = Q_0,\quad CP_2 = Q_1;\qquad
+    J_0 = K_0 = 1,\quad J_1 = K_1 = 1,\quad J_2 = K_2 = 1.
+  \]
+  \begin{enumerate}
+    \item 写出带时钟有效条件的状态方程组；
+    \item 设初态为 $000$，逐拍列出前 8 个时钟脉冲后的状态 $Q_2 Q_1 Q_0$，判断该电路的逻辑功能。
+  \end{enumerate}
+  \begin{answer}
+    (1) $Q_0^{n+1} = \lnotbar{Q_0^n}\,(CP\clkfall)$，$Q_1^{n+1} = \lnotbar{Q_1^n}\,(Q_0\clkfall)$，$Q_2^{n+1} = \lnotbar{Q_2^n}\,(Q_1\clkfall)$；
+    (2) $000 \to 001 \to 010 \to 011 \to 100 \to 101 \to 110 \to 111 \to 000$，为 3 位二进制异步加法计数器。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 因各触发器均满足 $J=K=1$，在其各自时钟下降沿到达时翻转，故状态方程为：
+        \[
+          Q_0^{n+1} = \lnotbar{Q_0^n}\;(CP\clkfall),\qquad
+          Q_1^{n+1} = \lnotbar{Q_1^n}\;(Q_0\clkfall),\qquad
+          Q_2^{n+1} = \lnotbar{Q_2^n}\;(Q_1\clkfall).
+        \]
+      \item 从初态 $000$ 起逐拍推演：
+        \begin{itemize}
+          \item 第 1 拍：$Q_0: 0 \to 1$（上升沿，不触发 $\text{FF}_1$）$\implies 001$；
+          \item 第 2 拍：$Q_0: 1 \to 0$（触发 $\text{FF}_1$ 使 $Q_1: 0 \to 1$，不触发 $\text{FF}_2$）$\implies 010$；
+          \item 第 3 拍：$Q_0: 0 \to 1 \implies 011$；
+          \item 第 4 拍：$Q_0: 1 \to 0 \Rightarrow Q_1: 1 \to 0 \Rightarrow Q_2: 0 \to 1 \implies 100$；
+          \item 依此类推得 $100 \to 101 \to 110 \to 111 \to 000$。
+        \end{itemize}
+        因此这是一个\textbf{3 位二进制异步（纹波）加法计数器}。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 4：不可重叠 101 序列检测器设计（标准，呼应作业8第1题）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={不可重叠“101”序列检测器设计（JK 触发器）},level=standard,points=20,tags={同步时序设计,序列检测器,JK触发器}]\label{ex:ch05-101-detector}
+  试用边沿 JK 触发器设计一个检测串行输入序列 $101$ 的同步时序电路，要求\textbf{输入数码不可重复使用}。例如，当串行输入 $X = 0010101101$ 时，输出依次为 $Y = 0000100001$。
+  \begin{enumerate}
+    \item 建立最简状态图并完成状态分配；
+    \item 求出输出方程与各 JK 触发器的驱动方程；
+    \item 检验所设计电路是否能够自启动，并验证测试序列 $0010101101$。
+  \end{enumerate}
+  \begin{answer}
+    (1) 需 3 个状态：$S_0(00)$、$S_1(01)$、$S_2(10)$；
+    (2) $Y = X Q_1^n$，$J_1 = \lnotbar{X} Q_0^n,\, K_1 = 1$，$J_0 = X\lnotbar{Q_1^n},\, K_0 = \lnotbar{X} + Q_1^n$；
+    (3) 能自启动（无效态 $11$ 无论 $X=0$ 或 $1$ 均在一拍内回到 $00$）。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item \textbf{逻辑抽象与状态分配}：定义 3 个状态（已最简）：
+        \begin{itemize}
+          \item $S_0\,(00)$：初始态（尚未匹配有效前缀）；
+          \item $S_1\,(01)$：已匹配首位 $1$；
+          \item $S_2\,(10)$：已匹配前两位 $10$。
+        \end{itemize}
+        状态转移关系（$X/Y$）：
+        \begin{itemize}
+          \item $S_0(00)$：$0/0 \to S_0(00)$，$1/0 \to S_1(01)$；
+          \item $S_1(01)$：$0/0 \to S_2(10)$，$1/0 \to S_1(01)$（连续输入 $1$ 仍保留末位 $1$ 作为前缀）；
+          \item $S_2(10)$：$0/0 \to S_0(00)$，$1/1 \to S_0(00)$（\emph{因不可重复使用，检测成功后直接返回 $S_0$}）。
+        \end{itemize}
+      \item \textbf{求输出方程与驱动方程}：选用 2 个 JK 触发器（无效态 $11$ 作无关项 $\dc$）：
+        \begin{itemize}
+          \item 输出仅在 $(Q_1 Q_0 = 10,\, X=1)$ 时为 $1$，利用 $11$ 作 $\dc$ 得 $Y = X Q_1^n$；
+          \item 次态 $Q_1^{n+1}$ 仅在 $(Q_1 Q_0 = 01,\, X=0)$ 时为 $1$，得
+            \[
+              Q_1^{n+1} = \lnotbar{X} Q_0^n \lnotbar{Q_1^n} + 0 \cdot Q_1^n
+              \implies J_1 = \lnotbar{X} Q_0^n,\quad K_1 = 1;
+            \]
+          \item 次态 $Q_0^{n+1}$ 在 $(00, X=1)$ 与 $(01, X=1)$ 为 $1$，得
+            \[
+              Q_0^{n+1} = X\lnotbar{Q_1^n} = X\lnotbar{Q_1^n}\lnotbar{Q_0^n} + X\lnotbar{Q_1^n}Q_0^n
+              \implies J_0 = X\lnotbar{Q_1^n},\quad K_0 = \lnotbar{X\lnotbar{Q_1^n}} = \lnotbar{X} + Q_1^n.
+            \]
+        \end{itemize}
+      \item \textbf{自启动与序列验证}：将无效态 $Q_1 Q_0 = 11$ 代入，$J_1=\lnotbar{X}, K_1=1 \Rightarrow Q_1^{n+1}=0$；$J_0=0, K_0=1 \Rightarrow Q_0^{n+1}=0$。故无论 $X=0$ 还是 $X=1$，均有 $11 \to 00$，电路\textbf{能够自启动}。
+
+        验证输入 $0010101101$（初态 $S_0$）：
+        \[
+          S_0 \xrightarrow{0/0} S_0 \xrightarrow{0/0} S_0 \xrightarrow{1/0} S_1 \xrightarrow{0/0} S_2 \xrightarrow{1/1} S_0
+          \xrightarrow{0/0} S_0 \xrightarrow{1/0} S_1 \xrightarrow{1/0} S_1 \xrightarrow{0/0} S_2 \xrightarrow{1/1} S_0,
+        \]
+        输出恰为 $0000100001$，完全符合题目要求。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 5：异步七进制加法计数器设计（标准，呼应作业8第2题）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={异步七进制自然二进制加法计数器设计（JK 触发器）},level=standard,points=20,tags={异步时序设计,计数器,JK触发器}]\label{ex:ch05-async-mod7}
+  试用下降沿触发的 JK 触发器设计一个按自然二进制数码 $000 \to 001 \to \dots \to 110 \to 000$ 循环计数的\textbf{异步七进制加法计数器}，写出时钟方程与驱动方程，并检验电路能否自启动。
+  \begin{answer}
+    方案一（纯时钟驱动）：$CP_0 = CP_1 = CP,\, CP_2 = Q_1$；$J_0 = \lnotbar{Q_2^n Q_1^n},\, K_0 = 1$；$J_1 = Q_0^n,\, K_1 = Q_2^n + Q_0^n$；$J_2 = K_2 = 1$（能自启动，$111 \to 000$）。
+    方案二（纹波反馈清零）：3 位标准异步加法计数器（$CP_0=CP, CP_1=Q_0, CP_2=Q_1$，各 $J=K=1$），附加三输入与非门 $\lnotbar{R_D} = \lnotbar{Q_2 Q_1 Q_0}$ 接至全部异步复位端。
+  \end{answer}
+  \begin{solution}
+    \textbf{方案一（按异步时钟方程法设计，无异步清零毛刺）：}
+    \begin{enumerate}
+      \item \textbf{确定时钟方程}：观察 $000 \to 001 \to 010 \to 011 \to 100 \to 101 \to 110 \to 000$ 中各触发器的翻转时刻：
+        \begin{itemize}
+          \item $Q_2$ 仅在 $011 \to 100$ 与 $110 \to 000$ 两处翻转，而这两处恰是 $Q_1$ 发生下降沿（$1 \to 0$）的全部时刻，故取 $CP_2 = Q_1$；
+          \item $Q_0$ 在多数拍翻转，$Q_1$ 在 $110 \to 000$ 处翻转时 $Q_0$ 恒为 $0$ 不变，故令 $CP_0 = CP_1 = CP$。
+        \end{itemize}
+      \item \textbf{求驱动方程}：
+        \begin{itemize}
+          \item 对 $\text{FF}_2$：每逢 $Q_1\clkfall$ 必翻转（其余时刻无时钟沿作 $\dc$），故直接取 $J_2 = 1,\, K_2 = 1$；
+          \item 对 $\text{FF}_0$：除 $110 \to 000$ 保持 $0$ 外每拍翻转（$111$ 作 $\dc$），得
+            \[
+              Q_0^{n+1} = \lnotbar{Q_2^n Q_1^n}\lnotbar{Q_0^n} + 0 \cdot Q_0^n \implies J_0 = \lnotbar{Q_2^n Q_1^n},\quad K_0 = 1;
+            \]
+          \item 对 $\text{FF}_1$：由次态卡诺图（$111$ 作 $\dc$）得
+            \[
+              Q_1^{n+1} = Q_0^n\lnotbar{Q_1^n} + \lnotbar{Q_2^n}\lnotbar{Q_0^n}Q_1^n \implies J_1 = Q_0^n,\quad K_1 = Q_2^n + Q_0^n.
+            \]
+        \end{itemize}
+      \item \textbf{自启动检验}：将无效态 $111$ 代入，$CP\clkfall$ 到来时 $J_0=0, K_0=1 \Rightarrow Q_0^{n+1}=0$；$J_1=1, K_1=1 \Rightarrow Q_1^{n+1}=0$（产生 $Q_1\clkfall$）；该下降沿立即触发 $\text{FF}_2$ 翻转使 $Q_2^{n+1}=0$，即 $111 \to 000$，\textbf{能够自启动}。
+    \end{enumerate}
+
+    \textbf{方案二（纹波计数器加异步反馈清零，工程简便法）：}
+    用三片带低电平有效异步清零端 $\lnotbar{R_D}$ 的下降沿 JK 触发器（如 74LS112）接成 3 位自然二进制异步加法计数器（$CP_0=CP, CP_1=Q_0, CP_2=Q_1$，全部 $J=K=1$），再外加一个三输入与非门产生 $\lnotbar{R_D} = \lnotbar{Q_2 Q_1 Q_0}$ 接至三片触发器的清零端。当计数由 $110$ 跳入瞬态 $111$ 时，$\lnotbar{R_D}=0$ 立即将电路异步清零回 $000$，实现模 7 计数且天然自启动。
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 6：不可自启动电路的改造（挑战）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={不可自启动同步计数器的改造设计},level=advanced,points=20,tags={自启动改造,状态方程,约翰逊计数器}]\label{ex:ch05-self-start-fix}
+  已知 3 位扭环形（约翰逊）六进制同步计数器的状态方程为
+  \[
+    Q_2^{n+1} = Q_1^n,\qquad Q_1^{n+1} = Q_0^n,\qquad Q_0^{n+1} = \lnotbar{Q_2^n},
+  \]
+  其在无效状态 $010 \leftrightarrow 101$ 之间形成无效循环而不能自启动。现要求\textbf{仅修改 $\text{FF}_0$ 的次态方程}（保持 $Q_2^{n+1} = Q_1^n$、$Q_1^{n+1} = Q_0^n$ 以及全部 6 个有效状态的转移关系完全不变），使电路能够自启动。请写出修改后的最简 $Q_0^{n+1}$（即 D 触发器驱动方程 $D_0$），并验证新的无效状态转移路径。
+  \begin{answer}
+    可令 $D_0 = Q_0^{n+1} = \lnotbar{Q_2^n} + \lnotbar{Q_1^n} Q_0^n$（使 $101 \to 011$ 进入有效循环，而 $010 \to 101 \to 011$）；或令 $D_0 = \lnotbar{Q_2^n}(\lnotbar{Q_1^n} + Q_0^n)$（使 $010 \to 100$，而 $101 \to 010 \to 100$）。
+  \end{answer}
+  \begin{solution}
+    6 个有效状态对 $Q_0^{n+1}$ 的要求为：
+    \[
+      000 \to Q_0^{n+1}=1,\; 001 \to 1,\; 011 \to 1,\; 111 \to 0,\; 110 \to 0,\; 100 \to 0.
+    \]
+    只需打破 $010 \leftrightarrow 101$ 中的任意一条边即可消除无效循环：
+    \begin{itemize}
+      \item \textbf{改法一}：将无效态 $101$ 的 $Q_0^{n+1}$ 由 $0$ 改为 $1$（此时 $101 \to 011$，直接进入有效循环），保持 $010 \to 101$。画出 $Q_0^{n+1}$ 卡诺图（$000, 001, 010, 011, 101$ 格为 $1$），圈出 $\lnotbar{Q_2^n}$ 与 $\lnotbar{Q_1^n} Q_0^n$，得
+        \[
+          D_0 = Q_0^{n+1} = \lnotbar{Q_2^n} + \lnotbar{Q_1^n} Q_0^n.
+        \]
+        验证无效态：$010 \to 101 \to 011$（两拍内全部进入有效循环，能自启动）。
+      \item \textbf{改法二}：将无效态 $010$ 的 $Q_0^{n+1}$ 由 $1$ 改为 $0$（此时 $010 \to 100$），保持 $101 \to 010$。由卡诺图（$000, 001, 011$ 格为 $1$）化简得
+        \[
+          D_0 = Q_0^{n+1} = \lnotbar{Q_2^n}\lnotbar{Q_1^n} + \lnotbar{Q_2^n}Q_0^n = \lnotbar{Q_2^n}(\lnotbar{Q_1^n} + Q_0^n).
+        \]
+        验证无效态：$101 \to 010 \to 100$（同样能自启动）。
+    \end{itemize}
+  \end{solution}
+\end{exercise}

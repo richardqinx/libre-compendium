@@ -1,0 +1,55 @@
+\begin{circuitikz}[font=\small]
+  % Gates for J0 = X Q1_bar, J1 = X Q0, Y = X Q1, K1 = X_bar
+  \node[and port] (and0) at (1.8, 2.8) {};
+  \node[and port] (and1) at (6.8, 2.8) {};
+  \node[not port] (invX) at (6.8, 1.3) {};
+  \node[and port] (andY) at (11.5, 3.0) {};
+
+  % FF0 (falling-edge JK)
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (3.2, 0.9) rectangle (4.8, 3.2);
+  \node[font=\scriptsize\bfseries, above=2pt] at (4.0, 3.2) {$\text{FF}_0$};
+  \node[right, font=\scriptsize] at (3.2, 2.8) {$1J$};
+  \node[right, font=\scriptsize] at (3.38, 2.05) {$C1$};
+  \draw (3.2, 2.17) -- (3.4, 2.05) -- (3.2, 1.93);
+  \draw (3.13, 2.05) circle (0.07);
+  \node[right, font=\scriptsize] at (3.2, 1.3) {$1K$};
+  \node[left,  font=\scriptsize] at (4.8, 2.65) {$Q_0$};
+  \node[left,  font=\scriptsize] at (4.8, 1.45) {$\lnotbar{Q_0}$};
+
+  % FF1 (falling-edge JK)
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (8.2, 0.9) rectangle (9.8, 3.2);
+  \node[font=\scriptsize\bfseries, above=2pt] at (9.0, 3.2) {$\text{FF}_1$};
+  \node[right, font=\scriptsize] at (8.2, 2.8) {$1J$};
+  \node[right, font=\scriptsize] at (8.38, 2.05) {$C1$};
+  \draw (8.2, 2.17) -- (8.4, 2.05) -- (8.2, 1.93);
+  \draw (8.13, 2.05) circle (0.07);
+  \node[right, font=\scriptsize] at (8.2, 1.3) {$1K$};
+  \node[left,  font=\scriptsize] at (9.8, 2.65) {$Q_1$};
+  \node[left,  font=\scriptsize] at (9.8, 1.45) {$\lnotbar{Q_1}$};
+
+  % Input X bus along top (y = 3.85)
+  \draw (-0.2, 3.85) node[left] {$X$} -- (10.3, 3.85) |- (andY.in 1);
+  \draw (0.4, 3.85) to[short, *-] (0.4, 0 |- and0.in 1) -- (and0.in 1);
+  \draw (5.4, 3.85) to[short, *-] (5.4, 0 |- and1.in 1) -- (and1.in 1);
+  \draw (5.4, 0 |- and1.in 1) to[short, *-] (5.4, 1.3) -- (invX.in);
+
+  % Clock CP bus along bottom (y = 0.2)
+  \draw (-0.2, 0.2) node[left] {$CP$} -- (7.85, 0.2) -- (7.85, 2.05) -- (8.06, 2.05);
+  \draw (2.85, 0.2) to[short, *-] (2.85, 2.05) -- (3.06, 2.05);
+
+  % Gate outputs to FF inputs
+  \draw (and0.out) -- (3.2, 2.8);
+  \draw (2.5, 1.3) node[left, text=lc-def] {$1$} -- (3.2, 1.3);
+  \draw (and1.out) -- (8.2, 2.8);
+  \draw (invX.out) -- (8.2, 1.3);
+
+  % Q0 -> and1.in 2
+  \draw (4.8, 2.65) -- (5.8, 2.65) |- (and1.in 2);
+
+  % Q1 -> andY.in 2
+  \draw (9.8, 2.65) -- (10.3, 2.65) |- (andY.in 2);
+  \draw (andY.out) -- ++(0.6, 0) node[right] {$Y$};
+
+  % Q1_bar feedback along bottom (y = -0.35) -> and0.in 2
+  \draw (9.8, 1.45) -- (10.3, 1.45) -- (10.3, -0.35) -- (0.7, -0.35) -- (0.7, 0 |- and0.in 2) -- (and0.in 2);
+\end{circuitikz}
