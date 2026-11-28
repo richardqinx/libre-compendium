@@ -1,0 +1,24 @@
+\begin{circuitikz}[font=\small]
+  % First level: three NAND gates
+  \node[nand port, number inputs=3] (g1) at (0, 2.2) {};
+  \draw (g1.in 1) -- ++(-0.35,0) -- ++(0,0.22) -- ++(-0.35,0) node[left] {$\lnotbar{A}$};
+  \draw (g1.in 2) -- ++(-0.7,0) node[left] {$B$};
+  \draw (g1.in 3) -- ++(-0.35,0) -- ++(0,-0.22) -- ++(-0.35,0) node[left] {$\lnotbar{C}$};
+
+  \node[nand port] (g2) at (0, 0) {};
+  \draw (g2.in 1) -- ++(-0.7,0) node[left] {$A$};
+  \draw (g2.in 2) -- ++(-0.7,0) node[left] {$\lnotbar{B}$};
+
+  \node[nand port] (g3) at (0, -2.2) {};
+  \draw (g3.in 1) -- ++(-0.7,0) node[left] {$A$};
+  \draw (g3.in 2) -- ++(-0.7,0) node[left] {$C$};
+
+  % Second level: 3-input NAND gate
+  \node[nand port, number inputs=3] (gout) at (5.0, 0) {};
+
+  \draw (g1.out) -- ++(1.4,0) node[midway, above, font=\scriptsize, text=lc-note] {$\lnotbar{\lnotbar{A}B\lnotbar{C}}$} |- (gout.in 1);
+  \draw (g2.out) -- (gout.in 2) node[pos=0.22, above, font=\scriptsize, text=lc-note] {$\lnotbar{A\lnotbar{B}}$};
+  \draw (g3.out) -- ++(1.4,0) node[midway, below, font=\scriptsize, text=lc-note] {$\lnotbar{AC}$} |- (gout.in 3);
+
+  \draw (gout.out) -- ++(0.8,0) node[right] {$Y = \lnotbar{A}B\lnotbar{C} + A\lnotbar{B} + AC$};
+\end{circuitikz}

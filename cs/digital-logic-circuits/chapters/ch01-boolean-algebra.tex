@@ -1,0 +1,625 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch01-boolean-algebra.tex}[2026/11/29 v0.2.0 数字电路与逻辑代数基础]
+
+\chapter{数字电路与逻辑代数基础}\label{ch:boolean-algebra}
+
+数字逻辑电路是现代计算机硬件体系结构的底层基石：无论是中央处理器（CPU）中的运算器与控制器，还是存储器、总线与外设接口芯片，归根结底都是由海量基本逻辑门和存储单元按严谨的逻辑规则互连而成的数字系统。本章建立全课程的数学与概念基础，系统讨论数字信号与电路分类、常用进位制与二进制编码、逻辑代数公理与三大规则、逻辑函数的标准形式（最小项与最大项）、公式化简与卡诺图化简（含无关项与圈 $0$ 法），以及五种逻辑表示方法之间的双向工程转换。
+
+% ====================================================================
+\section{数字电路概述}\label{sec:digital-overview}
+% ====================================================================
+
+\subsection{模拟信号与数字信号}
+
+自然界中的物理量（如温度、声波电压、光照强度）大多随时间连续变化，其在时间和幅值上均连续，称为\textbf{模拟信号（analog signal）}；对模拟信号进行放大、滤波、调制与变换的电子线路称为\textbf{模拟电路}。
+
+与之相对，\textbf{数字信号（digital signal）}在时间上和数值上都是离散的（如\cref{fig:ch01-signals}所示）。数字系统通常仅以高、低两种离散电平 $V_H$ 与 $V_L$ 分别表示二值逻辑符号 $1$ 与 $0$（称为\textbf{正逻辑体制}；若以低电平表示 $1$、高电平表示 $0$，则称为\textbf{负逻辑体制}，无特别说明时均默认正逻辑）。模拟量经过采样与量化即可转换为数字量，进而由\textbf{数字电路（digital circuit）}完成算术运算、逻辑判断、存储与可靠传输。
+
+\lcfigure[
+  caption={模拟信号与数字信号的波形对比},
+  label={fig:ch01-signals},
+  placement=htbp
+]{ch01-signals}
+
+\subsection{数字电路的特点与分类}
+
+与模拟电路相比，数字电路具有三项突出工程特点：
+\begin{enumerate}
+  \item \textbf{工作信号离散，抗干扰能力强}：电路只区分高电平（$1$）与低电平（$0$）两种状态，只要叠加在信号上的噪声未跨越高低电平的阈值禁带，就能被逻辑门无失真地整形恢复，因此存储与传输可靠性极高；
+  \item \textbf{对元器件精度要求较低}：无需精密线性器件匹配，只要半导体开关能够可靠区分截止与导通两种状态即可，非常便于大规模集成制造；
+  \item \textbf{研究核心是逻辑功能}：数字电路分析与设计的重点在于输入状态组合与输出状态之间的逻辑因果关系，以及延迟、功耗与冒险等时序特性。
+\end{enumerate}
+
+按不同工程维度，数字电路可分为以下四类：
+\begin{itemize}
+  \item \textbf{按集成度}：小规模集成电路（SSI，每片数十器件，如基本逻辑门）、中规模集成电路（MSI，每片数百器件，如译码器、加法器、计数器）、大规模集成电路（LSI，每片数千器件）与超大规模集成电路（VLSI，每片器件数大于 $10^4$，如现代 CPU 与 GPU）；
+  \item \textbf{按应用范围}：通用型数字集成电路与专用型集成电路（ASIC）；
+  \item \textbf{按半导体工艺}：双极型（以 TTL 为代表，高速但功耗较高）与单极型（以 CMOS 为代表，静态功耗极低、集成度高，是当代主流工艺）；
+  \item \textbf{按电路结构与记忆功能（本课程核心分类）}：
+    \begin{enumerate}
+      \item \textbf{组合逻辑电路（combinational logic circuit）}：无记忆元件与反馈回路，任意时刻的输出状态\textbf{仅取决于该时刻的输入状态组合}；
+      \item \textbf{时序逻辑电路（sequential logic circuit）}：包含触发器等记忆单元，任意时刻的输出不仅取决于当前输入，还与电路\textbf{过去的内部状态}有关。
+    \end{enumerate}
+\end{itemize}
+
+% ====================================================================
+\section{数制与编码}\label{sec:number-systems}
+% ====================================================================
+
+\subsection{进位计数制与按权展开}
+
+用有限个数码按固定的进位规则组成多位数以表示任意数值的体系称为\textbf{进位计数制（数制）}。任一进位制由三个要素唯一确定：\textbf{数码集合}、\textbf{基数（radix）}（该数制中使用的不同数码个数 $N$）以及\textbf{位权（weight）}（第 $k$ 位对应的固定权值 $N^k$）。
+
+\begin{definition}[一般 $N$ 进制数的按权展开式]\label{def:radix-expansion}
+设 $N\ge 2$ 为整数。一个包含 $n$ 位整数和 $m$ 位小数的 $N$ 进制数记作 $\numbase{a_{n-1}\dots a_1 a_0 \cdot a_{-1}\dots a_{-m}}{N}$（其中每位系数 $a_k\in\{0,1,\dots,N-1\}$），其对应的十进制数值由\textbf{按权展开式}给出：
+\begin{equation}\label{eq:radix-expansion}
+\numbase{a_{n-1}\dots a_1 a_0 \cdot a_{-1}\dots a_{-m}}{N}
+= \sum_{k=-m}^{n-1} a_k N^k
+= a_{n-1}N^{n-1} + \cdots + a_1 N^1 + a_0 N^0 + a_{-1}N^{-1} + \cdots + a_{-m}N^{-m}.
+\end{equation}
+\end{definition}
+
+数字系统中最常用的四种数制是：
+\begin{itemize}
+  \item \textbf{十进制（Decimal）}：基数 $10$，数码 $0\text{--}9$，逢十进一；
+  \item \textbf{二进制（Binary）}：基数 $2$，数码 $0,1$，逢二进一；加法规则为 $0+0=0,\; 0+1=1,\; 1+0=1,\; 1+1=10$，乘法规则为 $0\times 0=0,\; 0\times 1=0,\; 1\times 0=0,\; 1\times 1=1$；
+  \item \textbf{八进制（Octal）}：基数 $8$，数码 $0\text{--}7$，逢八进一；
+  \item \textbf{十六进制（Hexadecimal）}：基数 $16$，数码 $0\text{--}9$ 及 $\mathrm{A}\text{--}\mathrm{F}$（分别对应十进制 $10\text{--}15$），逢十六进一。
+\end{itemize}
+由于二进制仅有两种数码，天然适配电子开关的导通/截止物理状态且运算电路极简；八进制与十六进制则因与二进制存在整倍数位宽关系（$8=2^3,\; 16=2^4$），常作为二进制串的紧凑书写形式。
+
+\subsection{数制转换}
+
+不同数制之间的相互转换遵循三类标准方法：
+\begin{enumerate}
+  \item \textbf{任意 $N$ 进制 $\to$ 十进制（按权展开法）}：直接按 \cref{eq:radix-expansion} 展开求和。例如：
+  \begin{align*}
+    \numbase{101.01}{2} &= 1\times 2^2 + 0\times 2^1 + 1\times 2^0 + 0\times 2^{-1} + 1\times 2^{-2} = \numbase{5.25}{10}, \\
+    \numbase{207.04}{8} &= 2\times 8^2 + 0\times 8^1 + 7\times 8^0 + 0\times 8^{-1} + 4\times 8^{-2} = \numbase{135.0625}{10}, \\
+    \numbase{\mathrm{D}8.\mathrm{A}}{16} &= 13\times 16^1 + 8\times 16^0 + 10\times 16^{-1} = \numbase{216.625}{10}.
+  \end{align*}
+  \item \textbf{十进制 $\to$ 任意 $N$ 进制（整数连除、小数连乘法）}：将整数与小数部分分别转换后再拼接。
+    \begin{itemize}
+      \item \textbf{整数部分（除 $N$ 取余，逆序排列）}：用基数 $N$ 反复整除，先得余数为最低位 $a_0$，最后所得余数为最高位 $a_{n-1}$；
+      \item \textbf{小数部分（乘 $N$ 取整，顺序排列）}：用基数 $N$ 反复乘以当前纯小数并分离整数部分，先得整数为最高小数位 $a_{-1}$，后得整数为低位，直至小数部分归零或满足给定精度要求（注：有限十进制小数如 $\numbase{0.1}{10}$ 转为二进制可能是无限循环小数 $\numbase{0.000110011\dots}{2}$，需按规定位数截断或舍入）。
+    \end{itemize}
+  \item \textbf{二进制 $\leftrightarrow$ 八进制 / 十六进制（分组直接替换法）}：以小数点为界，整数部分向左、小数部分向右分别按每 $3$ 位（八进制）或每 $4$ 位（十六进制）分组，首尾不足位补 $0$ 后逐组替换即可。例如：
+  \begin{align*}
+    \numbase{1101010.01}{2} &= \numbase{001\;101\;010.010}{2} = \numbase{152.2}{8}, &
+    \numbase{374.26}{8} &= \numbase{011\;111\;100.010\;110}{2}, \\
+    \numbase{111010100.011}{2} &= \numbase{0001\;1101\;0100.0110}{2} = \numbase{1\mathrm{D}4.6}{16}, &
+    \numbase{\mathrm{AF}4.76}{16} &= \numbase{1010\;1111\;0100.0111\;0110}{2}.
+  \end{align*}
+\end{enumerate}
+
+\begin{example}[title={十进制带小数转换为二进制与十六进制}]\label{eg:dec-to-bin}
+将 $\numbase{44.375}{10}$ 转换为二进制数与十六进制数。
+\begin{solution}
+\textbf{整数部分 $44$（除 $2$ 取余）}：
+\begin{align*}
+44\div 2 &= 22\cdots 0, & 22\div 2 &= 11\cdots 0, & 11\div 2 &= 5\cdots 1,\\
+ 5\div 2 &= 2\cdots 1,  &  2\div 2 &= 1\cdots 0,  &  1\div 2 &= 0\cdots 1.
+\end{align*}
+余数逆序排列得 $\numbase{44}{10}=\numbase{101100}{2}$。
+
+\textbf{小数部分 $0.375$（乘 $2$ 取整）}：
+\[
+0.375\times 2 = 0.750\;\text{（取 $0$）},\quad
+0.750\times 2 = 1.500\;\text{（取 $1$）},\quad
+0.500\times 2 = 1.000\;\text{（取 $1$）}.
+\]
+顺序排列得 $\numbase{0.375}{10}=\numbase{0.011}{2}$。合并结果：$\numbase{44.375}{10}=\numbase{101100.011}{2}$。
+
+进一步按每 $4$ 位分组补零：$\numbase{0010\;1100.0110}{2} = \numbase{2\mathrm{C}.6}{16}$。
+\end{solution}
+\end{example}
+
+\subsection{常用二进制编码}
+
+数字系统只能直接识别 $0$ 和 $1$，用一定位数的二进制代码表示十进制数码、字母、符号或其他离散信息的过程称为\textbf{编码（encoding）}。其中，用 $4$ 位二进制码 $b_3 b_2 b_1 b_0$ 表示一位十进制数码 $0\text{--}9$ 称为\textbf{二--十进制代码（BCD 码）}。常见 BCD 码与循环码对照见\cref{tab:bcd-gray}：
+\begin{itemize}
+  \item \textbf{8421 BCD 码}：最常用的恒权码，各位权值依次为 $8,4,2,1$，取 $4$ 位自然二进制码的前 $10$ 个码字；其余 $6$ 个码字（$1010\text{--}1111$）为禁用伪码。注意 8421 BCD 码与自然二进制数的区别：例如十进制 $12$ 的自然二进制数为 $\numbase{1100}{2}$，而其 8421 BCD 码需按十进制各位独立编码，写作 $\numbase{0001\;0010}{\mathrm{8421BCD}}$；
+  \item \textbf{2421 码与 5421 码}：恒权 BCD 码，各位权值分别为 $2,4,2,1$ 与 $5,4,2,1$。其中 2421 码按\cref{tab:bcd-gray}取值时具有\textbf{对 $9$ 自补性}（即和为 $9$ 的两个十进制数，其码字恰好按位取反，如 $0$ 为 $0000$、$9$ 为 $1111$，$3$ 为 $0011$、$6$ 为 $1100$）；
+  \item \textbf{余 3 码（Excess-3）}：无权码，由 8421 码加上 $0011$ 构成，同样具有对 $9$ 自补特性，且两余 3 码相加若产生进位则自动补偿多出的 $6$，便于十进制加减运算；
+  \item \textbf{格雷码（Gray code）}：又称循环码，是一种无权可靠性编码，其核心特征是\textbf{任意两个相邻码字（含最大数与 $0$ 之间）有且仅有一位不同}。设 $n$ 位自然二进制码为 $B_{n-1}\dots B_1 B_0$，对应的格雷码 $G_{n-1}\dots G_1 G_0$ 满足如下转换公式（规定 $B_n=0$）：
+  \begin{equation}\label{eq:bin-gray}
+    G_i = B_{i+1} \lxor B_i \quad (i=n-1,\dots,0), \qquad
+    B_i = B_{i+1} \lxor G_i \quad (i=n-1,\dots,0).
+  \end{equation}
+  格雷码能有效消除多比特同时翻转因传输延迟差异引起的瞬态伪状态，广泛用于光电轴角编码器、异步 FIFO 指针跨时钟域同步，也是卡诺图行列编排的数学依据。
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{十进制数码 $0\text{--}9$ 的常用 BCD 码与 4 位格雷码对照表}\label{tab:bcd-gray}
+  \begin{tabular}{cccccc}
+    \toprule
+    十进制数 & 8421 码 & 2421 码 & 5421 码 & 余 3 码 & 格雷码 \\
+    \midrule
+    0 & 0000 & 0000 & 0000 & 0011 & 0000 \\
+    1 & 0001 & 0001 & 0001 & 0100 & 0001 \\
+    2 & 0010 & 0010 & 0010 & 0101 & 0011 \\
+    3 & 0011 & 0011 & 0011 & 0110 & 0010 \\
+    4 & 0100 & 0100 & 0100 & 0111 & 0110 \\
+    5 & 0101 & 1011 & 1000 & 1000 & 0111 \\
+    6 & 0110 & 1100 & 1001 & 1001 & 0101 \\
+    7 & 0111 & 1101 & 1010 & 1010 & 0100 \\
+    8 & 1000 & 1110 & 1011 & 1011 & 1100 \\
+    9 & 1001 & 1111 & 1100 & 1100 & 1101 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ====================================================================
+\section{逻辑代数基础}\label{sec:boolean-algebra}
+% ====================================================================
+
+\subsection{基本与常用逻辑运算}
+
+\textbf{逻辑代数（Boolean algebra）}是用代数方法描述事物因果逻辑关系的数学工具。在逻辑代数中，\textbf{逻辑常量} $0$ 和 $1$ 不代表数值大小，而是抽象表示两种对立状态（如真/假、通/断、高/低电平）；\textbf{逻辑变量}（通常以大写字母 $A,B,C,\dots$ 表示）仅取 $0$ 或 $1$。不含非号的字母称为\textbf{原变量}，带有非号的称为\textbf{反变量}（如 $\lnotbar{A}$）。
+
+三种\textbf{基本逻辑运算}及其开关物理模型如下：
+\begin{enumerate}
+  \item \textbf{与运算（AND）}：$Y = A\cdot B = AB$，对应\textbf{开关 $A,B$ 串联}控制灯泡 $Y$——仅当所有条件均满足（全 $1$）时结果才为 $1$（“有 $0$ 出 $0$，全 $1$ 出 $1$”）；
+  \item \textbf{或运算（OR）}：$Y = A + B$，对应\textbf{开关 $A,B$ 并联}控制灯泡 $Y$——只要至少一个条件满足（有 $1$）时结果即为 $1$（“有 $1$ 出 $1$，全 $0$ 出 $0$”）；
+  \item \textbf{非运算（NOT）}：$Y = \lnotbar{A}$，对应\textbf{开关 $A$ 与灯泡 $Y$ 并联并串联限流电阻}——开关闭合将灯泡短路熄灭，开关断开灯泡亮起，输出恒与输入相反。
+\end{enumerate}
+
+由基本运算可进一步复合出五种工程中最常用的\textbf{导出逻辑运算}：
+\begin{itemize}
+  \item \textbf{与非（NAND）}：$Y = \lnotbar{AB}$（先与后非，全 $1$ 出 $0$，有 $0$ 出 $1$）；
+  \item \textbf{或非（NOR）}：$Y = \lnotbar{A+B}$（先或后非，全 $0$ 出 $1$，有 $1$ 出 $0$）；
+  \item \textbf{与或非（AOI）}：$Y = \lnotbar{AB+CD}$（先各组相与、再相或、最后整体取非）；
+  \item \textbf{异或（XOR）}：$Y = A\lxor B = \lnotbar{A}B + A\lnotbar{B}$（相异为 $1$，相同为 $0$）；
+  \item \textbf{同或（XNOR）}：$Y = A\lxnor B = AB + \lnotbar{A}\lnotbar{B} = \lnotbar{A\lxor B}$（相同为 $1$，相异为 $0$）。
+\end{itemize}
+上述二变量运算的完整真值表汇总于\cref{tab:basic-truth}，其对应的国家标准 GB/T 4728（IEC 矩形方框）逻辑门符号见\cref{fig:ch01-logic-gates}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{基本逻辑运算与常用导出逻辑运算的真值表}\label{tab:basic-truth}
+  \begin{tabular}{cc|cccccc}
+    \toprule
+    $A$ & $B$ & 与 $AB$ & 或 $A+B$ & 与非 $\lnotbar{AB}$ & 或非 $\lnotbar{A+B}$ & 异或 $A\lxor B$ & 同或 $A\lxnor B$ \\
+    \midrule
+    0 & 0 & 0 & 0 & 1 & 1 & 0 & 1 \\
+    0 & 1 & 0 & 1 & 1 & 0 & 1 & 0 \\
+    1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 \\
+    1 & 1 & 1 & 1 & 0 & 0 & 0 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\lcfigure[
+  caption={常用逻辑门的国家标准（GB/T 4728 / IEC）矩形符号与逻辑表达式},
+  label={fig:ch01-logic-gates},
+  placement=htbp
+]{ch01-logic-gates}
+
+\subsection{逻辑函数相等与真值表证明法}
+
+如果对应于输入逻辑变量 $A,B,C,\dots$ 的每一组确定取值，输出变量 $Y$ 都有唯一确定的值，则称 $Y=f(A,B,C,\dots)$ 为\textbf{逻辑函数}。两个逻辑函数\textbf{相等（等价）}的充要条件是：对于输入变量的\textbf{任意一组取值}，两者的输出均相同，即\textbf{真值表完全一致}。
+
+因此，证明两个逻辑等式成立最直接、最通用的方法就是\textbf{列真值表逐行比对}。例如，验证德摩根定律 $\lnotbar{AB}=\lnotbar{A}+\lnotbar{B}$：
+
+\begin{center}
+\small
+\begin{tabular}{cc|cc|ccc}
+  \toprule
+  $A$ & $B$ & $AB$ & $\lnotbar{AB}$ & $\lnotbar{A}$ & $\lnotbar{B}$ & $\lnotbar{A}+\lnotbar{B}$ \\
+  \midrule
+  0 & 0 & 0 & 1 & 1 & 1 & 1 \\
+  0 & 1 & 0 & 1 & 1 & 0 & 1 \\
+  1 & 0 & 0 & 1 & 0 & 1 & 1 \\
+  1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+由表可见 $\lnotbar{AB}$ 列与 $\lnotbar{A}+\lnotbar{B}$ 列完全重合，故等式恒成立。
+
+\subsection{逻辑代数的基本公理、定理与常用公式}
+
+\cref{tab:boolean-laws} 系统汇总了逻辑代数的常量关系、基本定理与高频推导公式。表中同一行左右两式互为对偶关系。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{逻辑代数基本公理、定理与常用化简公式}\label{tab:boolean-laws}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}ll}
+    \toprule
+    名称 & 乘积（与）形式 & 求和（或）形式 \\
+    \midrule
+    常量关系 & $0\cdot 0=0,\; 0\cdot 1=0,\; 1\cdot 1=1$ & $1+1=1,\; 1+0=1,\; 0+0=0$ \\
+    0--1 律 & $A\cdot 1 = A,\quad A\cdot 0 = 0$ & $A + 0 = A,\quad A + 1 = 1$ \\
+    互补律 & $A\cdot\lnotbar{A} = 0$ & $A + \lnotbar{A} = 1$ \\
+    同一律（幂等律） & $A\cdot A = A$ & $A + A = A$ \\
+    交换律 & $AB = BA$ & $A + B = B + A$ \\
+    结合律 & $(AB)C = A(BC)$ & $(A+B)+C = A+(B+C)$ \\
+    分配律 & $A(B+C) = AB + AC$ & $A + BC = (A+B)(A+C)$ \\
+    德摩根定律 & $\lnotbar{AB} = \lnotbar{A} + \lnotbar{B}$ & $\lnotbar{A+B} = \lnotbar{A}\cdot\lnotbar{B}$ \\
+    还原律 & \multicolumn{2}{l}{$\lnotbar{\lnotbar{A}} = A$} \\
+    \midrule
+    并项公式 & $AB + A\lnotbar{B} = A$ & $(A+B)(A+\lnotbar{B}) = A$ \\
+    吸收公式 & $A + AB = A$ & $A(A+B) = A$ \\
+    消去多余因子 & $A + \lnotbar{A}B = A + B$ & $A(\lnotbar{A}+B) = AB$ \\
+    冗余项（配项）公式 & $AB + \lnotbar{A}C + BC = AB + \lnotbar{A}C$ & $(A+B)(\lnotbar{A}+C)(B+C) = (A+B)(\lnotbar{A}+C)$ \\
+    异或/同或关系 & \multicolumn{2}{l}{$\lnotbar{A\lnotbar{B}+\lnotbar{A}B} = AB + \lnotbar{A}\lnotbar{B}$（即 $\lnotbar{A\lxor B}=A\lxnor B$）} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+其中特别值得关注的是与普通代数不同的\textbf{第二分配律}与\textbf{冗余项公式}，其代数证明十分简洁：
+\begin{itemize}
+  \item $(A+B)(A+C) = AA + AC + AB + BC = A(1+C+B) + BC = A + BC$；
+  \item $A + \lnotbar{A}B = (A+\lnotbar{A})(A+B) = 1\cdot(A+B) = A+B$；
+  \item $AB + \lnotbar{A}C + BC = AB + \lnotbar{A}C + (A+\lnotbar{A})BC = AB(1+C) + \lnotbar{A}C(1+B) = AB + \lnotbar{A}C$。
+\end{itemize}
+
+\subsection{关于逻辑等式的三大规则}
+
+在逻辑表达式的书写中，运算优先级从高到低依次为：\textbf{括号 $>$ 非 $>$ 与 $>$ 或}，且与运算符“$\cdot$”常省略不写；对一组变量整体取非时可省去非号下的括号。基于\cref{tab:boolean-laws}，推导和变形常借助以下三条重要规则。
+
+\begin{theorem}[逻辑等式的三大规则]\label{thm:three-rules}
+\begin{enumerate}
+  \item \textbf{代入规则}：在任意已成立的逻辑等式中，将某一变量 $A$ 在等式两侧\textbf{所有出现的位置}同时替换为同一个逻辑函数 $G$，等式仍然成立。例如将 $A$ 换为 $AC$ 代入德摩根律可得 $\lnotbar{(AC)B} = \lnotbar{AC}+\lnotbar{B} = \lnotbar{A}+\lnotbar{B}+\lnotbar{C}$。
+  \item \textbf{反演规则}：对任意逻辑表达式 $Y$，若将其中所有的“$\cdot$”与“$+$”互换、“$0$”与“$1$”互换、原变量与反变量互换，则所得表达式恰为原函数的\textbf{反函数（补函数）} $\lnotbar{Y}$。
+  \item \textbf{对偶规则}：对任意逻辑表达式 $Y$，若仅将其中所有的“$\cdot$”与“$+$”互换、“$0$”与“$1$”互换，而\textbf{变量原反保持不变}，所得表达式称为 $Y$ 的\textbf{对偶函数} $Y'$。若两逻辑函数相等（$Y_1=Y_2$），则它们的对偶函数也必相等（$Y_1'=Y_2'$），这使得所需证明和记忆的公式数目减半。
+\end{enumerate}
+\end{theorem}
+
+\begin{pitfall}[应用反演规则与对偶规则的两项易错点]\label{pit:inv-dual}
+\begin{enumerate}
+  \item \textbf{严格保持原运算优先级}：互换“$\cdot$”与“$+$”前，必须遵守“先括号、再与、后或”的次序，必要时为原式中的与项补加括号。例如 $Y = AB + C\lnotbar{D}E$ 的反函数是 $\lnotbar{Y} = (\lnotbar{A}+\lnotbar{B})(\lnotbar{C}+D+\lnotbar{E})$，对偶函数是 $Y' = (A+B)(C+\lnotbar{D}+E)$。
+  \item \textbf{反演规则中长非号保持不变}：应用反演规则时，\textbf{覆盖两个及以上变量的长非号}必须保持不动，仅对其内部运算符、常量与单个变量执行反演。例如对 $Y = \lnotbar{A+B} + \lnotbar{C+D+E}$，应用反演规则得 $\lnotbar{Y} = \lnotbar{\lnotbar{A}\cdot\lnotbar{B}}\cdot\lnotbar{\lnotbar{C}\cdot\lnotbar{D}\cdot\lnotbar{E}} = (A+B)(C+D+E)$；而其对偶函数则是 $Y' = \lnotbar{A\cdot B}\cdot\lnotbar{C\cdot D\cdot E}$。
+\end{enumerate}
+\end{pitfall}
+
+\begin{example}[title={用基本公式证明逻辑等式}]\label{eg:boolean-proof}
+利用逻辑代数的基本定理与常用公式证明：
+(1) $A\lnotbar{B} + \lnotbar{A}C + B\lnotbar{C} = A\lnotbar{C} + \lnotbar{B}C + \lnotbar{A}B$；\quad
+(2) $\lnotbar{A + BC + D} = \lnotbar{A}\lnotbar{C}\lnotbar{D} + \lnotbar{A}\lnotbar{B}\lnotbar{D}$。
+\begin{solution}
+\begin{enumerate}
+  \item 对左式应用冗余项公式分别配出 $A\lnotbar{C}$、$\lnotbar{B}C$ 与 $\lnotbar{A}B$，再逆向消去原三项：
+  \begin{align*}
+    \text{左式}
+      &= A\lnotbar{B} + \lnotbar{A}C + B\lnotbar{C} + A\lnotbar{C} + \lnotbar{B}C + \lnotbar{A}B \\
+      &= (A\lnotbar{C} + \lnotbar{B}C + \lnotbar{A}B) + A\lnotbar{B} + \lnotbar{A}C + B\lnotbar{C} \\
+      &= A\lnotbar{C} + \lnotbar{B}C + \lnotbar{A}B = \text{右式}.
+  \end{align*}
+  \item 连续应用德摩根定律与分配律展开：
+  \[
+    \text{左式} = \lnotbar{A}\cdot\lnotbar{BC}\cdot\lnotbar{D}
+    = \lnotbar{A}(\lnotbar{B}+\lnotbar{C})\lnotbar{D}
+    = \lnotbar{A}\lnotbar{B}\lnotbar{D} + \lnotbar{A}\lnotbar{C}\lnotbar{D}
+    = \text{右式}.
+  \]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+% ====================================================================
+\section{逻辑函数的标准形式与化简}\label{sec:boolean-minimization}
+% ====================================================================
+
+\subsection{五种表达式形式与最简式变换}
+
+同一个逻辑函数可等价地写成五种常用表达式形式，各自对应不同的硬件门级电路拓扑：
+\begin{enumerate}
+  \item \textbf{与或式（Sum of Products, SOP）}：如 $Y = \lnotbar{A}B + AC$；
+  \item \textbf{或与式（Product of Sums, POS）}：如 $Y = (A+B)(\lnotbar{A}+C)$；
+  \item \textbf{与非--与非式}：如 $Y = \lnotbar{\lnotbar{\lnotbar{A}B}\cdot\lnotbar{AC}}$（两级全与非门电路）；
+  \item \textbf{或非--或非式}：如 $Y = \lnotbar{\lnotbar{A+B} + \lnotbar{\lnotbar{A}+C}}$（两级全或非门电路）；
+  \item \textbf{与或非式}：如 $Y = \lnotbar{\lnotbar{A}\lnotbar{B} + A\lnotbar{C}}$（与或非门电路）。
+\end{enumerate}
+
+所谓\textbf{最简与或式}，是指\textbf{乘积项数目最少，且在乘积项数目最少的前提下每个乘积项中变量因子总数也最少}的与或式。其余四种最简表达式均可由最简与或式按固定套路导出：
+
+\begin{method}[从最简与或式导出其余四种最简形式]\label{met:five-forms}
+以最简与或式 $Y = \lnotbar{A}B + AC$ 为例：
+\begin{enumerate}
+  \item \textbf{最简与非--与非式}：两次取反，再用德摩根律展开内层非号：
+  \[
+    Y = \lnotbar{\lnotbar{\lnotbar{A}B + AC}} = \lnotbar{\lnotbar{\lnotbar{A}B}\cdot\lnotbar{AC}}.
+  \]
+  \item \textbf{最简或与式}：先求反函数 $\lnotbar{Y}$ 的最简与或式：
+  \[
+    \lnotbar{Y} = \lnotbar{\lnotbar{A}B + AC} = (A+\lnotbar{B})(\lnotbar{A}+\lnotbar{C})
+    = A\lnotbar{C} + \lnotbar{A}\lnotbar{B} + \lnotbar{B}\lnotbar{C}
+    = A\lnotbar{C} + \lnotbar{A}\lnotbar{B},
+  \]
+  再对 $\lnotbar{Y}$ 应用反演规则即得 $Y = (\lnotbar{A}+C)(A+B)$。
+  \item \textbf{最简或非--或非式}：对最简或与式两次取反并展开内层非号：
+  \[
+    Y = \lnotbar{\lnotbar{(A+B)(\lnotbar{A}+C)}} = \lnotbar{\lnotbar{A+B} + \lnotbar{\lnotbar{A}+C}}.
+  \]
+  \item \textbf{最简与或非式}：对最简或非--或非式的大非号下方应用德摩根律展开（等价于对 $\lnotbar{Y}$ 的最简与或式整体加一长非号）：
+  \[
+    Y = \lnotbar{\lnotbar{A}\lnotbar{B} + A\lnotbar{C}}.
+  \]
+\end{enumerate}
+\end{method}
+
+\subsection{最小项、最大项与标准表达式}
+
+为了在真值表、表达式与卡诺图之间建立唯一的一一对应关系，我们引入最小项与最大项。
+
+\begin{definition}[最小项（Minterm）与最大项（Maxterm）]\label{def:minterm-maxterm}
+设逻辑函数包含 $n$ 个输入变量：
+\begin{enumerate}
+  \item \textbf{最小项}：包含全部 $n$ 个变量且每个变量以原变量或反变量形式恰好出现一次的\textbf{乘积项}。共有 $2^n$ 个最小项，记作 $\minterm{i}$（$0\le i\le 2^n-1$），下标 $i$ 按“原变量记 $1$、反变量记 $0$”对应的二进制数确定。
+  \item \textbf{最大项}：包含全部 $n$ 个变量且每个变量以原变量或反变量形式恰好出现一次的\textbf{求和项}。共有 $2^n$ 个最大项，记作 $\maxterm{i}$（$0\le i\le 2^n-1$），下标 $i$ 按“原变量记 $0$、反变量记 $1$”对应的二进制数确定（即使该求和项为 $0$ 的唯一输入组合）。
+\end{enumerate}
+\end{definition}
+
+三变量 $(A,B,C)$ 的全部 $8$ 个最小项与最大项对照如\cref{tab:min-max-terms}所示。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{三变量 $(A,B,C)$ 的最小项 $\minterm{i}$ 与最大项 $\maxterm{i}$ 对照表}\label{tab:min-max-terms}
+  \begin{tabular}{ccc|cc|cc}
+    \toprule
+    $A$ & $B$ & $C$ & 最小项符号 & 最小项表达式 & 最大项符号 & 最大项表达式 \\
+    \midrule
+    0 & 0 & 0 & $\minterm{0}$ & $\lnotbar{A}\lnotbar{B}\lnotbar{C}$ & $\maxterm{0}$ & $A+B+C$ \\
+    0 & 0 & 1 & $\minterm{1}$ & $\lnotbar{A}\lnotbar{B}C$ & $\maxterm{1}$ & $A+B+\lnotbar{C}$ \\
+    0 & 1 & 0 & $\minterm{2}$ & $\lnotbar{A}B\lnotbar{C}$ & $\maxterm{2}$ & $A+\lnotbar{B}+C$ \\
+    0 & 1 & 1 & $\minterm{3}$ & $\lnotbar{A}BC$ & $\maxterm{3}$ & $A+\lnotbar{B}+\lnotbar{C}$ \\
+    1 & 0 & 0 & $\minterm{4}$ & $A\lnotbar{B}\lnotbar{C}$ & $\maxterm{4}$ & $\lnotbar{A}+B+C$ \\
+    1 & 0 & 1 & $\minterm{5}$ & $A\lnotbar{B}C$ & $\maxterm{5}$ & $\lnotbar{A}+B+\lnotbar{C}$ \\
+    1 & 1 & 0 & $\minterm{6}$ & $AB\lnotbar{C}$ & $\maxterm{6}$ & $\lnotbar{A}+\lnotbar{B}+C$ \\
+    1 & 1 & 1 & $\minterm{7}$ & $ABC$ & $\maxterm{7}$ & $\lnotbar{A}+\lnotbar{B}+\lnotbar{C}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+最小项与最大项满足如下基本性质：
+\begin{enumerate}
+  \item \textbf{唯一触发性}：任意一组输入取值下，有且仅有一个最小项为 $1$，有且仅有一个最大项为 $0$；
+  \item \textbf{完备性与正交性}：$\sum_{i=0}^{2^n-1}\minterm{i} = 1$，$\minterm{i}\cdot\minterm{j}=0\;(i\neq j)$；对偶地 $\prod_{i=0}^{2^n-1}\maxterm{i}=0$，$\maxterm{i}+\maxterm{j}=1\;(i\neq j)$；
+  \item \textbf{互补关系}：同下标的最小项与最大项互为反函数，即 $\lnotbar{\minterm{i}} = \maxterm{i}$、$\lnotbar{\maxterm{i}} = \minterm{i}$；
+  \item \textbf{标准表达式的唯一性与互转}：将真值表中 $Y=1$ 的所有最小项相加得唯一\textbf{标准与或式} $Y=\sum m(\cdots)$；将 $Y=0$ 的所有最大项相乘得唯一\textbf{标准或与式} $Y=\prod M(\cdots)$（下标恰好与最小项集合互补），同时将 $Y=0$ 的最小项相加即得反函数 $\lnotbar{Y}$ 的最小项表达式。
+\end{enumerate}
+
+对于非标准与或式，可利用 $X+\lnotbar{X}=1$ 逐项配齐缺失变量。例如：
+\begin{align*}
+Y &= \lnotbar{A} + BC = \lnotbar{A}(B+\lnotbar{B})(C+\lnotbar{C}) + (A+\lnotbar{A})BC \\
+  &= \lnotbar{A}\lnotbar{B}\lnotbar{C} + \lnotbar{A}\lnotbar{B}C + \lnotbar{A}B\lnotbar{C} + \lnotbar{A}BC + ABC \\
+  &= \sum m(0,1,2,3,7) = \prod M(4,5,6).
+\end{align*}
+
+\subsection{公式化简法的五种常用技巧}
+
+公式化简法灵活运用\cref{tab:boolean-laws}中的基本定理，针对与或式（或通过反演/对偶针对或与式）逐步消去冗余项与多余因子，主要有五种典型技巧：
+
+\begin{example}[title={公式化简法五类技巧全解}]\label{eg:algebra-five-methods}
+分别用并项法、吸收法、消去法、配项法与对偶法化简下列逻辑函数：
+\begin{enumerate}
+  \item \textbf{并项法}（利用 $A+\lnotbar{A}=1$）：
+    \begin{align*}
+      Y_1 &= AB\lnotbar{C} + A\lnotbar{B}\lnotbar{C} + \lnotbar{B}C + BC
+           = A\lnotbar{C}(B+\lnotbar{B}) + C(\lnotbar{B}+B) = A\lnotbar{C} + C = A + C, \\
+      Y_2 &= ABC + A\lnotbar{B} + A\lnotbar{C}
+           = ABC + A(\lnotbar{B}+\lnotbar{C}) = ABC + A\lnotbar{BC} = A(BC+\lnotbar{BC}) = A.
+    \end{align*}
+  \item \textbf{吸收法}（利用 $A+AB=A$，若一项是另一项的因子则后者多余）：
+    \begin{align*}
+      Y_3 &= A\lnotbar{B} + A\lnotbar{B}CD(E+F) = A\lnotbar{B}, \\
+      Y_4 &= \lnotbar{A} + \lnotbar{B} + CD + \lnotbar{A}DB
+           = (\lnotbar{A} + \lnotbar{A}DB) + \lnotbar{B} + CD
+           = \lnotbar{A} + \lnotbar{B} + CD.
+    \end{align*}
+  \item \textbf{消去法}（利用 $A+\lnotbar{A}B=A+B$，消去乘积项中的多余因子）：
+    \[
+      Y_5 = \lnotbar{AB} + AC + BD = \lnotbar{A} + \lnotbar{B} + AC + BD
+          = (\lnotbar{A}+AC) + (\lnotbar{B}+BD) = \lnotbar{A} + \lnotbar{B} + C + D.
+    \]
+  \item \textbf{配项消去法}（利用 $AB+\lnotbar{A}C+BC=AB+\lnotbar{A}C$ 消去冗余项，或利用 $A+A=A$ 复制配项）：
+    \begin{align*}
+      Y_6 &= AB + \lnotbar{A}C + ADE + \lnotbar{C}D
+           = AB + (\lnotbar{A}C + \lnotbar{C}D + AD\cdot E) \\
+          &= AB + \lnotbar{A}C + \lnotbar{C}D \qquad\text{（$AD$ 为冗余项，故 $ADE$ 亦被吸收）}, \\
+      Y_7 &= AB + \lnotbar{B}C + AC(DE+FG) = AB + \lnotbar{B}C, \\
+      Y_8 &= \lnotbar{A}BC + A\lnotbar{B}C + AB\lnotbar{C} + ABC \\
+          &= (\lnotbar{A}BC+ABC) + (A\lnotbar{B}C+ABC) + (AB\lnotbar{C}+ABC) \\
+          &= BC + AC + AB.
+    \end{align*}
+  \item \textbf{对偶法}（用于简化或与式：先求对偶式按与或式化简，再取对偶还原）：
+    化简 $Y_9 = (B+D)(B+D+A+G)(C+E)(C+\lnotbar{G})(E+\lnotbar{G})$。
+    先写对偶函数并化简：
+    \[
+      Y_9' = BD + BDAG + CE + C\lnotbar{G} + E\lnotbar{G}
+           = BD + CE + C\lnotbar{G} + E\lnotbar{G}
+           = BD + CE + \lnotbar{G}(C+E).
+    \]
+    再对 $Y_9'$ 求对偶得 $Y_9 = (B+D)(C+E)(\lnotbar{G}+CE)$（若原式为 $(C+E)(\lnotbar{C}+G)(E+G)$ 则直接由冗余项消去 $(E+G)$）。
+\end{enumerate}
+\end{example}
+
+\subsection{卡诺图（Karnaugh Map）图形化简法}
+
+公式化简法需要较强的代数洞察力，且难以直观检验结果是否已达最简。对于 $2\text{--}4$ 变量逻辑函数，\textbf{卡诺图}将全部 $2^n$ 个最小项按\textbf{格雷码顺序}（$00, 01, 11, 10$）排布为二维方格阵列，使所有\textbf{逻辑相邻}（恰有一位变量取反不同）的最小项在几何位置上也相邻（包含最左列与最右列、最顶行与最底行以及四个角格的卷绕相邻）。2、3、4 变量最小项的卡诺图编号布局如\cref{fig:ch01-kmap-layouts}所示。
+
+\lcfigure[
+  caption={2 变量、3 变量与 4 变量最小项的卡诺图格雷码排布（上下边缘与左右边缘互为逻辑相邻）},
+  label={fig:ch01-kmap-layouts},
+  placement=htbp
+]{ch01-kmap-layouts}
+
+\subsubsection*{1. 卡诺图的两种填图方法}
+\begin{itemize}
+  \item \textbf{由真值表或最小项表达式填图}：将函数值为 $1$ 的最小项对应方格填入 $1$，其余方格填入 $0$；
+  \item \textbf{由一般表达式直接填图（免展开技巧）}：先将函数化为与或式，不必展开为最小项，而是直接找出每个乘积项所覆盖的全部方格并填 $1$。例如对 $Y = (A+D)(B+C) = AB + AC + BD + CD$，直接将 $AB=11$ 整行、$AC=11$ 区域、$BD=11$ 区域和 $CD=11$ 整列填 $1$，其余填 $0$ 即可。若已知反函数 $\lnotbar{Y}$，也可将 $\lnotbar{Y}$ 覆盖的方格填 $0$、其余填 $1$。
+\end{itemize}
+
+\subsubsection*{2. 合并规律与圈选四准则}
+卡诺图化简的实质是\textbf{相邻最小项合并}：$2^k$ 个几何相邻的 $1$ 格（$k=0,1,2,3,4$）可合并为一个乘积项，消去 $k$ 个在该区域内取 $0$ 和 $1$ 均出现的变量，保留取值恒定的公共因子（$2$ 格消 $1$ 变量、$4$ 格消 $2$ 变量、$8$ 格消 $3$ 变量）。圈选时须严格遵循四条准则：
+\begin{enumerate}
+  \item \textbf{$2^k$ 合法性}：每个包围圈只能包含 $2^k$ 个相邻 $1$ 格（矩形或卷绕矩形）；
+  \item \textbf{圈大原则}：在合法前提下包围圈应尽可能大（优先找被圈法唯一的\textbf{实质蕴含项}，如孤立 $1$ 格或仅能被唯一大圈覆盖的 $1$ 格）；
+  \item \textbf{无冗余原则}：同一 $1$ 格可被多个圈复用，但每个圈必须包含至少一个\textbf{未被其他圈覆盖的新 $1$ 格}，否则该圈为多余冗余圈；
+  \item \textbf{全覆盖原则}：所有标 $1$ 的方格均须被至少一个圈覆盖。
+\end{enumerate}
+
+\begin{example}[title={4 变量卡诺图化简与冗余圈辨析}]\label{eg:kmap-4var}
+用卡诺图化简 $Y(A,B,C,D) = \sum m(3,5,7,8,11,12,13,15)$。
+\begin{solution}
+按行 $AB$、列 $CD$ 填入各最小项，得到卡诺图如\cref{fig:ch01-kmap-example}所示：
+\begin{itemize}
+  \item 优先看 $\minterm{5}$ 与 $\minterm{13}$，其所在最大合法圈为 $\{\minterm{5},\minterm{7},\minterm{13},\minterm{15}\}$（$4$ 格），消去 $A,C$ 得 $BD$；
+  \item 再看 $\minterm{3}$ 与 $\minterm{11}$，其所在最大合法圈为整列 $\{\minterm{3},\minterm{7},\minterm{11},\minterm{15}\}$（$4$ 格），消去 $A,B$ 得 $CD$；
+  \item 剩余未覆盖的 $\minterm{8}$ 与 $\minterm{12}$ 构成 $\{\minterm{12},\minterm{8}\}$（$2$ 格），消去 $B$ 得 $A\lnotbar{C}\lnotbar{D}$。
+\end{itemize}
+注意：虽然 $\{\minterm{12},\minterm{13}\}$ 也可圈出 $AB\lnotbar{C}$，但 $\minterm{12}$ 已被 $A\lnotbar{C}\lnotbar{D}$ 覆盖且 $\minterm{13}$ 已被 $BD$ 覆盖，若额外画圈则形成冗余项。因此唯一最简与或式为
+\[
+Y(A,B,C,D) = BD + CD + A\lnotbar{C}\lnotbar{D}.
+\]
+\end{solution}
+\end{example}
+
+\lcfigure[
+  caption={$Y(A,B,C,D)=\sum m(3,5,7,8,11,12,13,15)$ 的 4 变量卡诺图化简},
+  label={fig:ch01-kmap-example},
+  placement=htbp
+]{ch01-kmap-example}
+
+\begin{method}[卡诺图求最简或与式（“圈 $0$ 法”）与多解检验]\label{met:kmap-zeros}
+\begin{itemize}
+  \item \textbf{圈 $0$ 法求最简或与式（高频考点）}：在卡诺图中改为\textbf{圈选全部 $0$ 格}，按同样规则写出反函数 $\lnotbar{Y}$ 的最简与或式，再对 $\lnotbar{Y}$ 直接应用反演规则，即可一步得到 $Y$ 的最简或与式（当卡诺图中 $0$ 格远少于 $1$ 格时尤为快捷）。
+  \item \textbf{最简解不唯一性}：当存在多种覆盖方案且圈数相同、各圈面积之和也相同时，逻辑函数的最简与或式\textbf{不唯一}，各解在逻辑上完全等价；若两种圈法圈数不同，则圈数更少者更简。
+\end{itemize}
+\end{method}
+
+\subsection{含约束项（无关项）的逻辑函数化简}
+
+在许多实际数字系统中，输入变量之间存在物理互斥或编码限制，某些输入取值组合永远不会出现，这些组合对应的最小项称为\textbf{约束项（无关项，don't-care term）}，在真值表与卡诺图中以 $\dc$ 表示。所有约束项之和恒为 $0$，构成\textbf{约束条件} $\sum d(\cdots)=0$，含约束项的逻辑函数记作
+\[
+Y = \sum m(\cdots) + \sum d(\cdots).
+\]
+由于约束项对应的输入组合永不发生，在卡诺图化简时，\textbf{可将 $\dc$ 格按需当作 $1$ 来扩大包围圈，也可将其当作 $0$ 而不予覆盖}（绝对不要为了单独覆盖 $\dc$ 格而增加新圈！）。
+
+\begin{example}[title={利用约束项化简 8421 BCD 码偶校验函数}]\label{eg:kmap-dc}
+设 4 位 8421 BCD 码 $(A,B,C,D)$ 表示一位十进制数 $0\text{--}9$，当该十进制数为偶数时输出 $Y=1$，奇数时输出 $Y=0$。试比较不利用约束项与充分利用约束项的化简结果。
+\begin{solution}
+$0\text{--}9$ 中偶数为 $0,2,4,6,8$；禁用伪码 $10\text{--}15$（$1010\text{--}1111$）永不出现，作为约束项：
+\[
+Y(A,B,C,D) = \sum m(0,2,4,6,8) + \sum d(10,11,12,13,14,15).
+\]
+卡诺图如\cref{fig:ch01-kmap-dc}所示：
+\begin{itemize}
+  \item \textbf{若不利用约束项}（把 $\dc$ 全部视为 $0$）：只能将 $\minterm{0},\minterm{2},\minterm{4},\minterm{6}$ 合并为 $\lnotbar{A}\lnotbar{D}$，再将 $\minterm{0},\minterm{8}$ 合并为 $\lnotbar{B}\lnotbar{C}\lnotbar{D}$，得 $Y = \lnotbar{A}\lnotbar{D} + \lnotbar{B}\lnotbar{C}\lnotbar{D}$（需要多个与门、或门与非门）；
+  \item \textbf{充分利用约束项}：将最左列（$CD=00$）与最右列（$CD=10$）中的所有 $1$ 格与 $\dc$ 格卷绕合并为一个 $8$ 格大圈，直接消去 $A,B,C$，得
+  \[
+    Y = \lnotbar{D}.
+  \]
+\end{itemize}
+硬件电路骤减至仅需 $1$ 个非门，且与“二进制末位为 $0$ 即偶数”的数学本质完全吻合。
+\end{solution}
+\end{example}
+
+\lcfigure[
+  caption={8421 BCD 码偶校验函数的含约束项卡诺图化简（左右两列卷绕合并为 8 格大圈，得 $Y=\lnotbar{D}$）},
+  label={fig:ch01-kmap-dc},
+  placement=htbp
+]{ch01-kmap-dc}
+
+% ====================================================================
+\section{逻辑函数的表示方法及其相互转换}\label{sec:representations}
+% ====================================================================
+
+\subsection{五种常用表示方法}
+
+描述同一逻辑函数共有五种基本表示形式，各有侧重：
+\begin{enumerate}
+  \item \textbf{真值表}：列出全部 $2^n$ 组输入组合及对应输出，唯一确定逻辑功能，适合等价性验证；
+  \item \textbf{卡诺图}：真值表的二维格雷码几何排布，适合 $2\text{--}4$ 变量直观化简；
+  \item \textbf{逻辑表达式}：便于代数推演及向特定门型（如全与非门）变换；
+  \item \textbf{逻辑图}：以标准逻辑门符号和连线直接呈现电路结构，面向硬件实现；
+  \item \textbf{波形图（时序图）}：以时间为横轴、高低电平为纵轴，动态刻画各输入组合下输出的电平变化。例如，对函数 $Y = AB + BC = \sum m(3,6,7)$，其遍历全部 $8$ 组输入组合的波形图见\cref{fig:ch01-waveform}。
+\end{enumerate}
+
+\lcfigure[
+  caption={逻辑函数 $Y = AB + BC$ 遍历 8 组输入组合的输入输出波形图},
+  label={fig:ch01-waveform},
+  placement=htbp
+]{ch01-waveform}
+
+\subsection{正向设计与逆向分析的双向转换闭环}
+
+\subsubsection*{1. 正向设计：真值表 $\to$ 化简 $\to$ 逻辑图}
+由真值表出发写出标准与或式或直接填入卡诺图 $\to$ 化简为最简与或式 $\to$ 按器件约束转换为目标门型表达式（如与非--与非式）$\to$ 绘制国标逻辑图。例如，对 $Y(A,B,C)=\sum m(2,4,5,7)$，化简得最简与或式 $Y=\lnotbar{A}B\lnotbar{C}+A\lnotbar{B}+AC$，进一步变换为与非--与非式
+\[
+Y = \lnotbar{\lnotbar{\lnotbar{A}B\lnotbar{C}}\cdot\lnotbar{A\lnotbar{B}}\cdot\lnotbar{AC}},
+\]
+其二级全与非门国标逻辑电路图如\cref{fig:ch01-nand-circuit}所示。
+
+\lcfigure[
+  caption={$Y=\lnotbar{A}B\lnotbar{C}+A\lnotbar{B}+AC$ 的二级与非--与非国标（GB/T 4728）逻辑电路图},
+  label={fig:ch01-nand-circuit},
+  placement=htbp
+]{ch01-nand-circuit}
+
+\subsubsection*{2. 逆向分析：逻辑图 $\to$ 表达式 $\to$ 化简 $\to$ 真值表}
+
+\begin{example}[title={由国标逻辑电路图逆向分析真值表}]\label{eg:reverse-analysis}
+已知\cref{fig:ch01-reverse-circuit}所示的两级或--与逻辑电路，试写出其输出逻辑表达式、化为最简与或式并列出完整真值表。
+\begin{solution}
+\textbf{第一步：从输入端向输出端逐级写出表达式}。第一级三个或门输出分别为
+\[
+Y_1 = A + B + C, \qquad Y_2 = \lnotbar{A} + B, \qquad Y_3 = A + \lnotbar{C}.
+\]
+经第二级三输入与门汇聚得总输出 $Y = Y_1 Y_2 Y_3 = (A+B+C)(\lnotbar{A}+B)(A+\lnotbar{C})$。
+
+\textbf{第二步：代数化简为最简与或式}。先利用第二分配律合并前两项，再与第三项展开：
+\begin{align*}
+  Y &= \bigl[B + (A+C)\lnotbar{A}\bigr](A+\lnotbar{C})
+     = (B + \lnotbar{A}C)(A+\lnotbar{C}) \\
+    &= AB + B\lnotbar{C} + \lnotbar{A}AC + \lnotbar{A}C\lnotbar{C}
+     = AB + B\lnotbar{C}.
+\end{align*}
+
+\textbf{第三步：列真值表}。代入全部 $8$ 组输入取值（当 $B=1$ 且 $A=1$ 或 $C=0$ 时 $Y=1$）：
+\begin{center}
+\small
+\begin{tabular}{cccc|cccc}
+  \toprule
+  $A$ & $B$ & $C$ & $Y$ & $A$ & $B$ & $C$ & $Y$ \\
+  \midrule
+  0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+  0 & 0 & 1 & 0 & 1 & 0 & 1 & 0 \\
+  0 & 1 & 0 & 1 & 1 & 1 & 0 & 1 \\
+  0 & 1 & 1 & 0 & 1 & 1 & 1 & 1 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+由此可见，原电路等价于 $Y = B(A+\lnotbar{C}) = \sum m(2,6,7)$，远比原始四门电路简洁。
+\end{solution}
+\end{example}
+
+\lcfigure[
+  caption={逆向分析例题的国标（GB/T 4728）或--与逻辑电路图},
+  label={fig:ch01-reverse-circuit},
+  placement=htbp
+]{ch01-reverse-circuit}
+
+\begin{summary}[本章核心要点回顾]\label{sum:ch01}
+\begin{enumerate}
+  \item \textbf{数字系统基础}：理解离散电平的抗干扰优势，明确组合逻辑电路（无记忆）与时序逻辑电路（有记忆）的根本区别。
+  \item \textbf{数制与编码}：熟练掌握按权展开、除基取余/乘基取整、二--八/十六进制分组转换；分清 8421 BCD 码与自然二进制数的区别，掌握余 3 码自补性与格雷码的逐位异或转换公式。
+  \item \textbf{逻辑代数与规则}：熟记基本公理、第二分配律 $A+BC=(A+B)(A+C)$、德摩根律及四条常用化简公式；准确区分反演规则（长非号保持不变）与对偶规则（变量原反不变）。
+  \item \textbf{标准式与化简}：理解最小项 $\minterm{i}$ 与最大项 $\maxterm{i}$ 的互补对偶性；熟练综合运用五类公式化简技巧与卡诺图（含直接表达式填图、圈 $0$ 法求或与式、冗余圈辨析及约束项 $\dc$ 的按需利用）。
+  \item \textbf{五种表示互转}：贯通“真值表 $\leftrightarrow$ 卡诺图 $\leftrightarrow$ 表达式 $\leftrightarrow$ 国标逻辑图 $\leftrightarrow$ 波形图”的正向设计与逆向分析闭环。
+\end{enumerate}
+\end{summary}

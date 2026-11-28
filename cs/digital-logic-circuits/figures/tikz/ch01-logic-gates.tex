@@ -1,0 +1,38 @@
+\begin{circuitikz}[font=\small]
+  % Row 1: AND, OR, NOT
+  \node[and port] (andg) at (0, 2.2) {};
+  \draw (andg.in 1) -- ++(-0.5,0) node[left] {$A$};
+  \draw (andg.in 2) -- ++(-0.5,0) node[left] {$B$};
+  \draw (andg.out) -- ++(0.5,0) node[right] {$Y$};
+  \node[below=5mm of andg, align=center, text=lc-ink] {与门\\{\footnotesize $Y=AB$}};
+
+  \node[or port] (org) at (4.4, 2.2) {};
+  \draw (org.in 1) -- ++(-0.5,0) node[left] {$A$};
+  \draw (org.in 2) -- ++(-0.5,0) node[left] {$B$};
+  \draw (org.out) -- ++(0.5,0) node[right] {$Y$};
+  \node[below=5mm of org, align=center, text=lc-ink] {或门\\{\footnotesize $Y=A+B$}};
+
+  \node[not port] (notg) at (8.8, 2.2) {};
+  \draw (notg.in) -- ++(-0.5,0) node[left] {$A$};
+  \draw (notg.out) -- ++(0.5,0) node[right] {$Y$};
+  \node[below=5mm of notg, align=center, text=lc-ink] {非门\\{\footnotesize $Y=\lnotbar{A}$}};
+
+  % Row 2: NAND, NOR, XOR
+  \node[nand port] (nandg) at (0, -0.5) {};
+  \draw (nandg.in 1) -- ++(-0.5,0) node[left] {$A$};
+  \draw (nandg.in 2) -- ++(-0.5,0) node[left] {$B$};
+  \draw (nandg.out) -- ++(0.5,0) node[right] {$Y$};
+  \node[below=5mm of nandg, align=center, text=lc-ink] {与非门\\{\footnotesize $Y=\lnotbar{AB}$}};
+
+  \node[nor port] (norg) at (4.4, -0.5) {};
+  \draw (norg.in 1) -- ++(-0.5,0) node[left] {$A$};
+  \draw (norg.in 2) -- ++(-0.5,0) node[left] {$B$};
+  \draw (norg.out) -- ++(0.5,0) node[right] {$Y$};
+  \node[below=5mm of norg, align=center, text=lc-ink] {或非门\\{\footnotesize $Y=\lnotbar{A+B}$}};
+
+  \node[xor port] (xorg) at (8.8, -0.5) {};
+  \draw (xorg.in 1) -- ++(-0.5,0) node[left] {$A$};
+  \draw (xorg.in 2) -- ++(-0.5,0) node[left] {$B$};
+  \draw (xorg.out) -- ++(0.5,0) node[right] {$Y$};
+  \node[below=5mm of xorg, align=center, text=lc-ink] {异或门\\{\footnotesize $Y=A\lxor B$}};
+\end{circuitikz}

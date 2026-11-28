@@ -1,0 +1,213 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch01-boolean-algebra.tex}[2026/11/29 v0.2.0 第一章习题]
+
+\section{数字电路与逻辑代数基础}
+
+\begin{exercise}[title={数制转换与常用二进制编码},level=basic,points=10,tags={数制转换,BCD码,格雷码}]\label{ex:ch01-number-code}
+完成下列数制转换与编码题：
+\begin{enumerate}
+  \item 将 $\numbase{11101.01}{2}$ 转换为十进制数与八进制数；将 $\numbase{106.6875}{10}$ 转换为二进制数与十六进制数。
+  \item 写出十进制数 $59$ 的 8421 BCD 码与余 3 码，并简述格雷码最核心的编码特征及其工程价值。
+\end{enumerate}
+\begin{answer}
+(1) $\numbase{11101.01}{2}=\numbase{29.25}{10}=\numbase{35.2}{8}$；$\numbase{106.6875}{10}=\numbase{1101010.1011}{2}=\numbase{6\mathrm{A}.\mathrm{B}}{16}$。
+(2) 8421 BCD 码为 $0101\;1001$，余 3 码为 $1000\;1100$；格雷码任意相邻码字仅有一位不同，可消除多比特同时翻转引起的瞬态误码。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 按权展开得
+  \[
+    \numbase{11101.01}{2} = 2^4 + 2^3 + 2^2 + 2^0 + 2^{-2} = 16+8+4+1+0.25 = \numbase{29.25}{10}.
+  \]
+  以小数点为界每 $3$ 位分组补零：$\numbase{011\;101.010}{2} = \numbase{35.2}{8}$。
+
+  对 $\numbase{106.6875}{10}$：整数部分 $106 = 64+32+8+2 = \numbase{1101010}{2}$；小数部分乘 $2$ 取整：$0.6875\times 2=1.375$（取 $1$），$0.375\times 2=0.75$（取 $0$），$0.75\times 2=1.5$（取 $1$），$0.5\times 2=1.0$（取 $1$），故 $\numbase{106.6875}{10}=\numbase{1101010.1011}{2}$。按每 $4$ 位分组补零：$\numbase{0110\;1010.1011}{2}=\numbase{6\mathrm{A}.\mathrm{B}}{16}$。
+  \item 逐位编码：$5\to 0101$、$9\to 1001$，故 $59$ 的 8421 BCD 码为 $0101\;1001$；各位加 $0011$ 得余 3 码为 $1000\;1100$。格雷码是循环无权码，\textbf{任意相邻两个码字仅有一位不同}，在机械编码器采样或跨时钟域计数传递时可防止多位跳变不同步造成的错误中间值。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={反演规则与对偶规则应用},level=basic,points=10,tags={反演规则,对偶规则,德摩根律}]\label{ex:ch01-inv-dual}
+给定逻辑函数 $Y = \lnotbar{A+B} + C(\lnotbar{D} + E)$，请完成：
+\begin{enumerate}
+  \item 应用反演规则直接写出反函数 $\lnotbar{Y}$，再化简为与或表达式；
+  \item 应用对偶规则写出对偶函数 $Y'$。
+\end{enumerate}
+\begin{answer}
+(1) $\lnotbar{Y} = \lnotbar{\lnotbar{A}\cdot\lnotbar{B}}\cdot(\lnotbar{C}+D\lnotbar{E}) = A\lnotbar{C}+AD\lnotbar{E}+B\lnotbar{C}+BD\lnotbar{E}$；
+(2) $Y' = \lnotbar{A\cdot B}\cdot(C+\lnotbar{D}E)$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 应用反演规则时须遵守原运算优先级，且覆盖多个变量的长非号 $\lnotbar{A+B}$ 保持不变，仅对其内部及外部逐项反演：
+  \begin{align*}
+    \lnotbar{Y}
+      &= \lnotbar{\lnotbar{A}\cdot\lnotbar{B}} \cdot (\lnotbar{C} + D\lnotbar{E})
+       = (A+B)(\lnotbar{C} + D\lnotbar{E}) \\
+      &= A\lnotbar{C} + AD\lnotbar{E} + B\lnotbar{C} + BD\lnotbar{E}.
+  \end{align*}
+  \item 应用对偶规则时将“$\cdot$”与“$+$”互换并保持原运算优先级，变量原反不变：
+  \[
+    Y' = \lnotbar{A\cdot B}\cdot(C + \lnotbar{D}E).
+  \]
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={逻辑等式的代数证明},level=standard,points=15,tags={公式证明,吸收律,冗余项}]\label{ex:ch01-proof}
+仅使用逻辑代数的基本公式和定理证明下列两式：
+\begin{enumerate}
+  \item $BC + D + \lnotbar{D}(\lnotbar{B}+\lnotbar{C})(AD+B) = B + D$；
+  \item $A\lnotbar{B} + \lnotbar{A}C + B\lnotbar{C} = \lnotbar{A}B + A\lnotbar{C} + \lnotbar{B}C$。
+\end{enumerate}
+\begin{answer}
+(1) 依次运用消去律 $D+\lnotbar{D}X=D+X$、吸收律 $D+XD=D$ 与互补律 $B\lnotbar{B}=0$、$C+\lnotbar{C}=1$；
+(2) 借助冗余项公式 $XY+\lnotbar{X}Z+YZ=XY+\lnotbar{X}Z$ 引入三个冗余项后再逆向消去原三项。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 从左端出发，先由消去律 $D+\lnotbar{D}X = D+X$ 消去 $\lnotbar{D}$：
+  \begin{align*}
+    \text{左式}
+      &= BC + D + (\lnotbar{B}+\lnotbar{C})(AD+B) \\
+      &= BC + D + (\lnotbar{B}+\lnotbar{C})AD + \lnotbar{B}B + B\lnotbar{C} \\
+      &= \bigl[D + (\lnotbar{B}+\lnotbar{C})AD\bigr] + B(C + \lnotbar{C}) \\
+      &= D + B = B + D = \text{右式}.
+  \end{align*}
+  \item 对左式反复应用冗余项公式（$XY+\lnotbar{X}Z = XY+\lnotbar{X}Z+YZ$）：由 $A\lnotbar{B}$ 与 $B\lnotbar{C}$ 配出 $A\lnotbar{C}$，由 $A\lnotbar{B}$ 与 $\lnotbar{A}C$ 配出 $\lnotbar{B}C$，由 $\lnotbar{A}C$ 与 $B\lnotbar{C}$ 配出 $\lnotbar{A}B$：
+  \begin{align*}
+    \text{左式}
+      &= A\lnotbar{B} + \lnotbar{A}C + B\lnotbar{C} + A\lnotbar{C} + \lnotbar{B}C + \lnotbar{A}B \\
+      &= (\lnotbar{A}B + A\lnotbar{C} + \lnotbar{B}C) + A\lnotbar{B} + \lnotbar{A}C + B\lnotbar{C}.
+  \end{align*}
+  再逆向观察括号内三项：$\lnotbar{A}B$ 与 $\lnotbar{B}C$ 的冗余项为 $\lnotbar{A}C$，$A\lnotbar{C}$ 与 $\lnotbar{B}C$ 的冗余项为 $A\lnotbar{B}$，$\lnotbar{A}B$ 与 $A\lnotbar{C}$ 的冗余项为 $B\lnotbar{C}$，故括号外三项均可消去，得
+  \[
+    \text{左式} = \lnotbar{A}B + A\lnotbar{C} + \lnotbar{B}C = \text{右式}.
+  \]
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={公式法化简与多形式最简变换},level=standard,points=15,tags={公式化简,与非-与非式,或与式}]\label{ex:ch01-algebra-forms}
+\begin{enumerate}
+  \item 用公式法将 $Y_1 = \lnotbar{A}\lnotbar{B}C + \lnotbar{A}BC + A\lnotbar{B}C + ABC + A\lnotbar{B}\lnotbar{C}$ 化简为最简与或表达式。
+  \item 将最简与或式 $Y_2 = A\lnotbar{B} + \lnotbar{A}C$ 分别变换为最简与非--与非式、最简或与式和最简或非--或非式。
+\end{enumerate}
+\begin{answer}
+(1) $Y_1 = C + A\lnotbar{B}$；
+(2) 与非--与非式：$Y_2 = \lnotbar{\lnotbar{A\lnotbar{B}}\cdot\lnotbar{\lnotbar{A}C}}$；或与式：$Y_2 = (A+C)(\lnotbar{A}+\lnotbar{B})$；或非--或非式：$Y_2 = \lnotbar{\lnotbar{A+C}+\lnotbar{\lnotbar{A}+\lnotbar{B}}}$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 提取前四项的公因子 $C$ 并应用并项与消去律：
+  \begin{align*}
+    Y_1 &= (\lnotbar{A}\lnotbar{B} + \lnotbar{A}B + A\lnotbar{B} + AB)C + A\lnotbar{B}\lnotbar{C} \\
+        &= \bigl[\lnotbar{A}(\lnotbar{B}+B) + A(\lnotbar{B}+B)\bigr]C + A\lnotbar{B}\lnotbar{C} \\
+        &= (\lnotbar{A}+A)C + A\lnotbar{B}\lnotbar{C} = C + A\lnotbar{B}\lnotbar{C} = C + A\lnotbar{B}.
+  \end{align*}
+  \item 依次变换：
+  \begin{itemize}
+    \item \textbf{与非--与非式}（两次取反并展开内层非号）：
+    \[
+      Y_2 = \lnotbar{\lnotbar{A\lnotbar{B} + \lnotbar{A}C}} = \lnotbar{\lnotbar{A\lnotbar{B}}\cdot\lnotbar{\lnotbar{A}C}}.
+    \]
+    \item \textbf{或与式}：先求反函数最简与或式，
+    \[
+      \lnotbar{Y_2} = (\lnotbar{A}+B)(A+\lnotbar{C}) = \lnotbar{A}\lnotbar{C} + AB + B\lnotbar{C} = \lnotbar{A}\lnotbar{C} + AB,
+    \]
+    再对 $\lnotbar{Y_2}$ 应用反演规则得 $Y_2 = (A+C)(\lnotbar{A}+\lnotbar{B})$。
+    \item \textbf{或非--或非式}（对最简或与式两次取反并展开内层非号）：
+    \[
+      Y_2 = \lnotbar{\lnotbar{(A+C)(\lnotbar{A}+\lnotbar{B})}} = \lnotbar{\lnotbar{A+C} + \lnotbar{\lnotbar{A}+\lnotbar{B}}}.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={4 变量卡诺图化简与含约束项函数设计},level=advanced,points=20,tags={卡诺图,约束项,BCD码}]\label{ex:ch01-kmap-dc}
+\begin{enumerate}
+  \item 用卡诺图求逻辑函数 $F(A,B,C,D) = \sum m(0,1,2,4,5,6,8,9,12,13,14)$ 的最简与或表达式。
+  \item 设 4 位 8421 BCD 码 $(A,B,C,D)$ 表示一位十进制数 $0\text{--}9$，要求当该十进制数大于等于 $5$ 时输出 $Y=1$，否则输出 $Y=0$。写出含约束项的标准与或式，并利用卡诺图求出最简与或表达式。
+\end{enumerate}
+\begin{answer}
+(1) $F = \lnotbar{C} + \lnotbar{A}\lnotbar{D} + B\lnotbar{D}$；
+(2) $Y = \sum m(5,6,7,8,9) + \sum d(10,11,12,13,14,15)$，最简与或式为 $Y = A + BD + BC$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 在 4 变量卡诺图（行 $AB$、列 $CD$）中填入 $11$ 个 $1$ 格，其余 $5$ 个 $0$ 格位于 $\minterm{3},\minterm{7},\minterm{10},\minterm{11},\minterm{15}$：
+  \begin{itemize}
+    \item 列 $CD=00$ 与 $CD=01$ 全部为 $1$（共 $8$ 格：$\minterm{0},\minterm{1},\minterm{4},\minterm{5},\minterm{8},\minterm{9},\minterm{12},\minterm{13}$），合并得 $\lnotbar{C}$；
+    \item 剩余未覆盖的 $1$ 格为 $\minterm{2},\minterm{6},\minterm{14}$（位于列 $CD=10$）：将 $\minterm{2},\minterm{6}$ 与 $\minterm{0},\minterm{4}$ 卷绕合并为 $4$ 格圈得 $\lnotbar{A}\lnotbar{D}$；将 $\minterm{6},\minterm{14}$ 与 $\minterm{4},\minterm{12}$ 卷绕合并为 $4$ 格圈得 $B\lnotbar{D}$。
+  \end{itemize}
+  合并即得最简与或式 $F = \lnotbar{C} + \lnotbar{A}\lnotbar{D} + B\lnotbar{D}$。
+  \item $8421$ BCD 码中 $5\text{--}9$ 使 $Y=1$，禁用伪码 $10\text{--}15$ 为约束项，故
+  \[
+    Y(A,B,C,D) = \sum m(5,6,7,8,9) + \sum d(10,11,12,13,14,15).
+  \]
+  在卡诺图中充分利用 $\dc$ 格圈选：
+  \begin{itemize}
+    \item 行 $AB=10$ 与 $AB=11$（含 $\minterm{8},\minterm{9}$ 及全部 $6$ 个 $\dc$ 格）构成 $8$ 格大圈，得 $A$；
+    \item $\minterm{5},\minterm{7}$ 与约束项 $d_{13},d_{15}$ 构成 $4$ 格圈，得 $BD$；
+    \item $\minterm{6},\minterm{7}$ 与约束项 $d_{14},d_{15}$ 构成 $4$ 格圈，得 $BC$。
+  \end{itemize}
+  由此得最简与或式 $Y = A + BD + BC$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={三人多数表决器的全流程设计},level=advanced,points=20,tags={真值表,与非门实现,组合设计}]\label{ex:ch01-voter}
+设计一个三人多数表决逻辑电路：输入变量 $A,B,C$ 分别表示三位评委的投票（$1$ 为赞成，$0$ 为反对），当且仅当至少有两人赞成时输出 $Y=1$（通过），否则输出 $Y=0$。
+\begin{enumerate}
+  \item 列出该电路的真值表，并写出标准与或式（最小项之和）；
+  \item 化简求出最简与或表达式；
+  \item 若仅允许使用与非门实现该电路，将最简与或式变换为与非--与非表达式，并说明所需与非门的数目与各门输入端数。
+\end{enumerate}
+\begin{answer}
+(1) $Y(A,B,C) = \sum m(3,5,6,7)$；
+(2) $Y = AB + BC + AC$；
+(3) $Y = \lnotbar{\lnotbar{AB}\cdot\lnotbar{BC}\cdot\lnotbar{AC}}$，共需 $3$ 个二输入与非门和 $1$ 个三输入与非门（合计 $4$ 个与非门）。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 当 $(A,B,C)$ 中至少有两个 $1$ 时 $Y=1$，对应真值表如下：
+  \begin{center}
+  \small
+  \begin{tabular}{cccc|cccc}
+    \toprule
+    $A$ & $B$ & $C$ & $Y$ & $A$ & $B$ & $C$ & $Y$ \\
+    \midrule
+    0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 1 & 0 & 1 & 1 \\
+    0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 \\
+    0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  将使 $Y=1$ 的最小项相加得标准与或式：
+  \[
+    Y(A,B,C) = \lnotbar{A}BC + A\lnotbar{B}C + AB\lnotbar{C} + ABC = \sum m(3,5,6,7).
+  \]
+  \item 利用同一律将 $ABC$ 复制配项并与其余三项分别合并：
+  \begin{align*}
+    Y &= (\lnotbar{A}BC + ABC) + (A\lnotbar{B}C + ABC) + (AB\lnotbar{C} + ABC) \\
+      &= BC + AC + AB = AB + BC + AC.
+  \end{align*}
+  \item 两次取反并应用德摩根律化为与非--与非式：
+  \[
+    Y = \lnotbar{\lnotbar{AB + BC + AC}} = \lnotbar{\lnotbar{AB}\cdot\lnotbar{BC}\cdot\lnotbar{AC}}.
+  \]
+  硬件实现共需 $4$ 个与非门：第一级 $3$ 个二输入与非门分别产生 $\lnotbar{AB}$、$\lnotbar{BC}$、$\lnotbar{AC}$，第二级 $1$ 个三输入与非门将其汇总输出 $Y$。
+\end{enumerate}
+\end{solution}
+\end{exercise}

@@ -1,0 +1,24 @@
+\begin{circuitikz}[font=\small]
+  % First level: three OR gates
+  \node[or port, number inputs=3] (o1) at (0, 2.2) {};
+  \draw (o1.in 1) -- ++(-0.35,0) -- ++(0,0.22) -- ++(-0.35,0) node[left] {$A$};
+  \draw (o1.in 2) -- ++(-0.7,0) node[left] {$B$};
+  \draw (o1.in 3) -- ++(-0.35,0) -- ++(0,-0.22) -- ++(-0.35,0) node[left] {$C$};
+
+  \node[or port] (o2) at (0, 0) {};
+  \draw (o2.in 1) -- ++(-0.7,0) node[left] {$\lnotbar{A}$};
+  \draw (o2.in 2) -- ++(-0.7,0) node[left] {$B$};
+
+  \node[or port] (o3) at (0, -2.2) {};
+  \draw (o3.in 1) -- ++(-0.7,0) node[left] {$A$};
+  \draw (o3.in 2) -- ++(-0.7,0) node[left] {$\lnotbar{C}$};
+
+  % Second level: 3-input AND gate
+  \node[and port, number inputs=3] (aout) at (5.4, 0) {};
+
+  \draw (o1.out) -- ++(1.8,0) node[midway, above, font=\scriptsize, text=lc-note] {$Y_1 = A+B+C$} |- (aout.in 1);
+  \draw (o2.out) -- (aout.in 2) node[pos=0.25, above, font=\scriptsize, text=lc-note] {$Y_2 = \lnotbar{A}+B$};
+  \draw (o3.out) -- ++(1.8,0) node[midway, below, font=\scriptsize, text=lc-note] {$Y_3 = A+\lnotbar{C}$} |- (aout.in 3);
+
+  \draw (aout.out) -- ++(0.8,0) node[right] {$Y$};
+\end{circuitikz}

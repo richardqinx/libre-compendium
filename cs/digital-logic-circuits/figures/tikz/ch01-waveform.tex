@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\small]
+  % Grid lines for 8 time slots (0..8)
+  \foreach \x in {0,1,...,8} {
+    \draw[lc aux] (\x*1.1, 0) -- (\x*1.1, 5.2);
+  }
+  % Time slot labels at top
+  \foreach \i in {0,1,...,7} {
+    \node[font=\scriptsize, text=lc-note] at (\i*1.1 + 0.55, 5.45) {$t_{\i}$};
+  }
+
+  % Signal A: 0 0 0 0 1 1 1 1 (y baseline 4.2, high 4.9)
+  \node[left=2mm, text=lc-ink] at (0, 4.55) {$A$};
+  \draw[lc curve 1, line width=0.95pt]
+    (0,4.2) -- (4.4,4.2) -- (4.4,4.9) -- (8.8,4.9);
+
+  % Signal B: 0 0 1 1 0 0 1 1 (y baseline 2.9, high 3.6)
+  \node[left=2mm, text=lc-ink] at (0, 3.25) {$B$};
+  \draw[lc curve 1, line width=0.95pt]
+    (0,2.9) -- (2.2,2.9) -- (2.2,3.6) -- (4.4,3.6) -- (4.4,2.9)
+    -- (6.6,2.9) -- (6.6,3.6) -- (8.8,3.6);
+
+  % Signal C: 0 1 0 1 0 1 0 1 (y baseline 1.6, high 2.3)
+  \node[left=2mm, text=lc-ink] at (0, 1.95) {$C$};
+  \draw[lc curve 1, line width=0.95pt]
+    (0,1.6) -- (1.1,1.6) -- (1.1,2.3) -- (2.2,2.3) -- (2.2,1.6)
+    -- (3.3,1.6) -- (3.3,2.3) -- (4.4,2.3) -- (4.4,1.6)
+    -- (5.5,1.6) -- (5.5,2.3) -- (6.6,2.3) -- (6.6,1.6)
+    -- (7.7,1.6) -- (7.7,2.3) -- (8.8,2.3);
+
+  % Output Y = AB + BC: 0 0 0 1 0 0 1 1 (y baseline 0.2, high 0.9)
+  \node[left=2mm, text=lc-force] at (0, 0.55) {$Y$};
+  \draw[lc curve 2, line width=1.1pt]
+    (0,0.2) -- (3.3,0.2) -- (3.3,0.9) -- (4.4,0.9) -- (4.4,0.2)
+    -- (6.6,0.2) -- (6.6,0.9) -- (8.8,0.9);
+\end{tikzpicture}

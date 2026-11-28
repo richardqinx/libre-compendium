@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small]
+  % Left: Analog signal
+  \begin{scope}
+    \draw[lc axis] (0,0) -- (4.6,0) node[right] {$t$};
+    \draw[lc axis] (0,0) -- (0,2.4) node[above] {$u(t)$};
+    \draw[lc curve 1, smooth, domain=0.1:4.2, samples=80]
+      plot (\x, {1.15 + 0.65*sin(110*\x) + 0.25*cos(240*\x)});
+    \node[below=2mm, text=lc-ink] at (2.2,0) {(a) 模拟信号（时间与幅值均连续）};
+  \end{scope}
+
+  % Right: Digital signal
+  \begin{scope}[xshift=6.0cm]
+    \draw[lc axis] (0,0) -- (4.6,0) node[right] {$t$};
+    \draw[lc axis] (0,0) -- (0,2.4) node[above] {$u(t)$};
+    \draw[lc aux] (0,1.7) -- (4.3,1.7);
+    \draw[lc aux] (0,0.35) -- (4.3,0.35);
+    \node[left, font=\scriptsize, text=lc-note] at (0,1.7) {$V_H (1)$};
+    \node[left, font=\scriptsize, text=lc-note] at (0,0.35) {$V_L (0)$};
+    \draw[lc curve 2, line width=1.0pt]
+      (0.2,0.35) -- (0.8,0.35) -- (0.8,1.7) -- (1.4,1.7) -- (1.4,0.35)
+      -- (2.0,0.35) -- (2.0,1.7) -- (3.2,1.7) -- (3.2,0.35)
+      -- (3.8,0.35) -- (3.8,1.7) -- (4.3,1.7);
+    \node[font=\scriptsize, text=lc-def] at (0.5,1.95) {0};
+    \node[font=\scriptsize, text=lc-def] at (1.1,1.95) {1};
+    \node[font=\scriptsize, text=lc-def] at (1.7,1.95) {0};
+    \node[font=\scriptsize, text=lc-def] at (2.3,1.95) {1};
+    \node[font=\scriptsize, text=lc-def] at (2.9,1.95) {1};
+    \node[font=\scriptsize, text=lc-def] at (3.5,1.95) {0};
+    \node[font=\scriptsize, text=lc-def] at (4.05,1.95) {1};
+    \node[below=2mm, text=lc-ink] at (2.2,0) {(b) 数字信号（时间与幅值均离散）};
+  \end{scope}
+\end{tikzpicture}

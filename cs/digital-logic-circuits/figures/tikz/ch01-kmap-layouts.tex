@@ -1,0 +1,61 @@
+\begin{tikzpicture}[font=\small]
+  % 3-variable K-map (rows: C, cols: AB or standard karnaugh-map: rows A, cols BC)
+  % Draw clean 2-var, 3-var, 4-var cell-index grids
+  % 2-variable (row A, col B)
+  \begin{scope}
+    \draw[lc-ink, line width=0.7pt] (0,0) grid[step=0.9] (1.8,1.8);
+    \draw[lc-ink, line width=0.6pt] (0,1.8) -- (-0.55,2.35);
+    \node[font=\scriptsize] at (-0.12,2.22) {$B$};
+    \node[font=\scriptsize] at (-0.42,1.95) {$A$};
+    \node[font=\scriptsize] at (0.45,2.05) {$0$};
+    \node[font=\scriptsize] at (1.35,2.05) {$1$};
+    \node[font=\scriptsize] at (-0.25,1.35) {$0$};
+    \node[font=\scriptsize] at (-0.25,0.45) {$1$};
+    \node at (0.45,1.35) {$\minterm{0}$};
+    \node at (1.35,1.35) {$\minterm{1}$};
+    \node at (0.45,0.45) {$\minterm{2}$};
+    \node at (1.35,0.45) {$\minterm{3}$};
+    \node[below=3mm, font=\scriptsize, text=lc-ink] at (0.9,0) {(a) 2 变量卡诺图};
+  \end{scope}
+
+  % 3-variable (row A, col BC)
+  \begin{scope}[xshift=3.1cm]
+    \draw[lc-ink, line width=0.7pt] (0,0) grid[step=0.9] (3.6,1.8);
+    \draw[lc-ink, line width=0.6pt] (0,1.8) -- (-0.55,2.35);
+    \node[font=\scriptsize] at (-0.05,2.25) {$BC$};
+    \node[font=\scriptsize] at (-0.42,1.95) {$A$};
+    \foreach \x/\lbl in {0.45/00, 1.35/01, 2.25/11, 3.15/10} {
+      \node[font=\scriptsize] at (\x,2.05) {\lbl};
+    }
+    \node[font=\scriptsize] at (-0.25,1.35) {$0$};
+    \node[font=\scriptsize] at (-0.25,0.45) {$1$};
+    \node at (0.45,1.35) {$\minterm{0}$};
+    \node at (1.35,1.35) {$\minterm{1}$};
+    \node at (2.25,1.35) {$\minterm{3}$};
+    \node at (3.15,1.35) {$\minterm{2}$};
+    \node at (0.45,0.45) {$\minterm{4}$};
+    \node at (1.35,0.45) {$\minterm{5}$};
+    \node at (2.25,0.45) {$\minterm{7}$};
+    \node at (3.15,0.45) {$\minterm{6}$};
+    \node[below=3mm, font=\scriptsize, text=lc-ink] at (1.8,0) {(b) 3 变量卡诺图};
+  \end{scope}
+
+  % 4-variable (row AB, col CD)
+  \begin{scope}[xshift=8.1cm, yshift=-0.9cm]
+    \draw[lc-ink, line width=0.7pt] (0,0) grid[step=0.9] (3.6,3.6);
+    \draw[lc-ink, line width=0.6pt] (0,3.6) -- (-0.55,4.15);
+    \node[font=\scriptsize] at (-0.02,4.05) {$CD$};
+    \node[font=\scriptsize] at (-0.45,3.72) {$AB$};
+    \foreach \x/\lbl in {0.45/00, 1.35/01, 2.25/11, 3.15/10} {
+      \node[font=\scriptsize] at (\x,3.85) {\lbl};
+    }
+    \foreach \y/\lbl in {3.15/00, 2.25/01, 1.35/11, 0.45/10} {
+      \node[font=\scriptsize] at (-0.28,\y) {\lbl};
+    }
+    \node at (0.45,3.15) {$\minterm{0}$};  \node at (1.35,3.15) {$\minterm{1}$};  \node at (2.25,3.15) {$\minterm{3}$};  \node at (3.15,3.15) {$\minterm{2}$};
+    \node at (0.45,2.25) {$\minterm{4}$};  \node at (1.35,2.25) {$\minterm{5}$};  \node at (2.25,2.25) {$\minterm{7}$};  \node at (3.15,2.25) {$\minterm{6}$};
+    \node at (0.45,1.35) {$\minterm{12}$}; \node at (1.35,1.35) {$\minterm{13}$}; \node at (2.25,1.35) {$\minterm{15}$}; \node at (3.15,1.35) {$\minterm{14}$};
+    \node at (0.45,0.45) {$\minterm{8}$};  \node at (1.35,0.45) {$\minterm{9}$};  \node at (2.25,0.45) {$\minterm{11}$}; \node at (3.15,0.45) {$\minterm{10}$};
+    \node[below=3mm, font=\scriptsize, text=lc-ink] at (1.8,0) {(c) 4 变量卡诺图};
+  \end{scope}
+\end{tikzpicture}
