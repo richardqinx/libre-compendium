@@ -1,0 +1,23 @@
+\begin{circuitikz}[font=\small]
+  % 74LS153 4-to-1 MUX block
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0,0) rectangle (3.0, 4.2);
+  \node[font=\small\bfseries, text=lc-ink] at (1.5, 3.7) {74LS153};
+  \node[font=\scriptsize, text=lc-note] at (1.5, 3.25) {4 选 1 数据选择器};
+
+  % Data inputs D0..D3 on left
+  \draw (-1.2, 2.8) node[left, text=lc-def] {$C$} -- (0, 2.8) node[right, font=\scriptsize] {$D_0$};
+  \draw (-1.2, 2.2) node[left, text=lc-def] {$\lnotbar{C}$} -- (0, 2.2) node[right, font=\scriptsize] {$D_1$};
+  \draw (-1.2, 1.6) node[left, text=lc-note] {$0$} -- (0, 1.6) node[right, font=\scriptsize] {$D_2$};
+  \draw (-1.2, 1.0) node[left, text=lc-def] {$1$} -- (0, 1.0) node[right, font=\scriptsize] {$D_3$};
+
+  % Select inputs A1, A0 and Enable S_bar on bottom
+  \draw (0.7, -0.8) node[below] {$A$} -- (0.7, 0) node[above, font=\scriptsize] {$A_1$};
+  \draw (1.5, -0.8) node[below] {$B$} -- (1.5, 0) node[above, font=\scriptsize] {$A_0$};
+  \draw (2.3, -0.8) node[below, text=lc-note] {$0$} -- (2.3, -0.12);
+  \draw (2.3, -0.06) circle (0.06);
+  \node[above, font=\scriptsize] at (2.3, 0) {$\lnotbar{S}$};
+
+  % Output Y on right
+  \draw (3.0, 2.1) -- (4.2, 2.1) node[right] {$Y = L = \lnotbar{A}\lnotbar{B}C + \lnotbar{A}B\lnotbar{C} + AB$};
+  \node[left, font=\scriptsize] at (3.0, 2.1) {$Y$};
+\end{circuitikz}

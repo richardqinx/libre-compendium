@@ -1,0 +1,47 @@
+\begin{tikzpicture}[font=\small]
+  % 4x4 ROM simplified array: Fixed AND array (left) + Programmable OR array (right)
+  % Vertical input lines: A1, A1_bar, A0, A0_bar
+  \foreach \x/\lbl in {0.8/$A_1$, 1.5/$\lnotbar{A_1}$, 2.2/$A_0$, 2.9/$\lnotbar{A_0}$} {
+    \draw[lc-ink, line width=0.65pt] (\x, 0.3) -- (\x, 4.1) node[above] {\lbl};
+  }
+
+  % Horizontal word lines W0..W3 (m0..m3)
+  \foreach \y/\wlbl in {3.5/$W_0(\minterm{0})$, 2.6/$W_1(\minterm{1})$, 1.7/$W_2(\minterm{2})$, 0.8/$W_3(\minterm{3})$} {
+    \draw[lc-def, line width=0.75pt] (0.5, \y) -- (8.8, \y);
+    \node[font=\scriptsize, text=lc-def, fill=white, inner sep=1pt] at (4.5, \y+0.25) {\wlbl};
+  }
+
+  % Fixed AND array dots (m0=00, m1=01, m2=10, m3=11)
+  % m0: A1_bar (1.5), A0_bar (2.9)
+  \fill[lc-ink] (1.5, 3.5) circle (2pt) (2.9, 3.5) circle (2pt);
+  % m1: A1_bar (1.5), A0 (2.2)
+  \fill[lc-ink] (1.5, 2.6) circle (2pt) (2.2, 2.6) circle (2pt);
+  % m2: A1 (0.8), A0_bar (2.9)
+  \fill[lc-ink] (0.8, 1.7) circle (2pt) (2.9, 1.7) circle (2pt);
+  % m3: A1 (0.8), A0 (2.2)
+  \fill[lc-ink] (0.8, 0.8) circle (2pt) (2.2, 0.8) circle (2pt);
+
+  % Vertical bit lines D3, D2, D1, D0
+  \foreach \x/\dlbl in {6.0/$D_3$, 6.8/$D_2$, 7.6/$D_1$, 8.4/$D_0$} {
+    \draw[lc-method, line width=0.65pt] (\x, 4.0) -- (\x, 0.1) node[below, text=lc-method] {\dlbl};
+  }
+
+  % Programmable OR array crosses (connections):
+  % D3 = m0 + m2 -> (6.0, 3.5), (6.0, 1.7)
+  % D2 = m1 + m2 + m3 -> (6.8, 2.6), (6.8, 1.7), (6.8, 0.8)
+  % D1 = m0 + m3 -> (7.6, 3.5), (7.6, 0.8)
+  % D0 = m0 + m1 + m3 -> (8.4, 3.5), (8.4, 2.6), (8.4, 0.8)
+  \foreach \x/\y in {
+    6.0/3.5, 6.0/1.7,
+    6.8/2.6, 6.8/1.7, 6.8/0.8,
+    7.6/3.5, 7.6/0.8,
+    8.4/3.5, 8.4/2.6, 8.4/0.8
+  } {
+    \draw[lc-force, line width=0.9pt] (\x-0.11, \y-0.11) -- (\x+0.11, \y+0.11);
+    \draw[lc-force, line width=0.9pt] (\x-0.11, \y+0.11) -- (\x+0.11, \y-0.11);
+  }
+
+  % Array labels
+  \node[font=\scriptsize, text=lc-note] at (1.85, -0.35) {固定与阵列（地址译码器）};
+  \node[font=\scriptsize, text=lc-note] at (7.2, -0.65) {可编程或阵列（存储矩阵）};
+\end{tikzpicture}

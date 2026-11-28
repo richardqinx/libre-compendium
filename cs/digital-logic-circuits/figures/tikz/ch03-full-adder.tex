@@ -1,0 +1,36 @@
+\begin{circuitikz}[font=\small]
+  % First XOR and AND
+  \node[xor port] (x1) at (2.2, 2.6) {};
+  \node[xor port] (x2) at (5.6, 2.2) {};
+  \node[and port] (a1) at (5.6, 0.4) {};
+  \node[and port] (a2) at (5.6, -1.2) {};
+  \node[or port]  (o1) at (8.4, -0.4) {};
+
+  % Inputs A_i, B_i, C_{i-1} aligned strictly to gate pins
+  \coordinate (inA) at (0,0 |- x1.in 1);
+  \coordinate (inB) at (0,0 |- x1.in 2);
+  \coordinate (inC) at (0,0 |- a1.in 2);
+
+  \draw (inA) node[left] {$A_i$} -- (x1.in 1);
+  \draw (inB) node[left] {$B_i$} -- (x1.in 2);
+
+  % Branch A_i and B_i down to a2
+  \draw (0.6,0 |- x1.in 1) to[short, *-] (0.6,0 |- a2.in 1) -- (a2.in 1);
+  \draw (1.1,0 |- x1.in 2) to[short, *-] (1.1,0 |- a2.in 2) -- (a2.in 2);
+
+  % Output of x1 -> x2.in 1 and a1.in 1
+  \draw (x1.out) -- (3.6,0 |- x1.out) node[midway, above, font=\scriptsize, text=lc-note] {$P_i$} |- (x2.in 1);
+  \draw (3.6,0 |- x1.out) to[short, *-] (3.6,0 |- a1.in 1) -- (a1.in 1);
+
+  % C_{i-1} -> a1.in 2 and x2.in 2
+  \draw (inC) node[left] {$C_{i-1}$} -- (a1.in 2);
+  \draw (4.1,0 |- a1.in 2) to[short, *-] (4.1,0 |- x2.in 2) -- (x2.in 2);
+
+  % Sum output S_i
+  \draw (x2.out) -- ++(2.6, 0) node[right] {$S_i = A_i \lxor B_i \lxor C_{i-1}$};
+
+  % Carry gates -> OR gate -> C_i
+  \draw (a1.out) -- ++(0.6, 0) |- (o1.in 1);
+  \draw (a2.out) -- ++(0.6, 0) |- (o1.in 2);
+  \draw (o1.out) -- ++(0.6, 0) node[right] {$C_i$};
+\end{circuitikz}

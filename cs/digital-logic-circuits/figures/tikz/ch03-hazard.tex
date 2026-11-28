@@ -1,0 +1,56 @@
+\begin{tikzpicture}[font=\small]
+  % Left: 3-variable K-map showing tangent loops AB and B_bar C + redundant loop AC
+  \begin{scope}
+    \draw[lc-ink, line width=0.7pt] (0,0) grid[step=0.9] (3.6, 1.8);
+    \draw[lc-ink, line width=0.6pt] (0,1.8) -- (-0.55, 2.35);
+    \node[font=\scriptsize] at (-0.05, 2.25) {$BC$};
+    \node[font=\scriptsize] at (-0.42, 1.95) {$A$};
+    \foreach \x/\lbl in {0.45/00, 1.35/01, 2.25/11, 3.15/10} {
+      \node[font=\scriptsize] at (\x, 2.05) {\lbl};
+    }
+    \node[font=\scriptsize] at (-0.25, 1.35) {$0$};
+    \node[font=\scriptsize] at (-0.25, 0.45) {$1$};
+
+    % Loop 1: B_bar C (col 01: x in 0.9..1.8, y in 0..1.8)
+    \draw[draw=lc-def, fill=lc-def!15, rounded corners=4pt, line width=0.9pt]
+      (1.02, 0.12) rectangle (1.68, 1.68);
+    % Loop 2: AB (row A=1, cols 11 & 10: x in 1.8..3.6, y in 0..0.9)
+    \draw[draw=lc-hint, fill=lc-hint!15, rounded corners=4pt, line width=0.9pt]
+      (1.92, 0.12) rectangle (3.48, 0.78);
+    % Redundant bridge loop AC (row A=1, cols 01 & 11: x in 0.9..2.7, y in 0..0.9)
+    \draw[draw=lc-force, dashed, rounded corners=5pt, line width=1.0pt]
+      (0.96, 0.06) rectangle (2.64, 0.84);
+
+    % Cell values for Y = AB + B_bar C (drawn on top of loops)
+    % Row A=0: 00->0, 01->1, 11->0, 10->0
+    \node at (0.45,1.35) {$0$}; \node at (1.35,1.35) {$1$}; \node at (2.25,1.35) {$0$}; \node at (3.15,1.35) {$0$};
+    % Row A=1: 00->0, 01->1, 11->1, 10->1
+    \node at (0.45,0.45) {$0$}; \node at (1.35,0.45) {$1$}; \node at (2.25,0.45) {$1$}; \node at (3.15,0.45) {$1$};
+
+    \node[font=\scriptsize, text=lc-force] at (1.8, -0.35) {虚线冗余圈 $AC$ 桥接两相切圈};
+    \node[below=6mm, text=lc-ink] at (1.8, -0.2) {(a) 卡诺图相切圈与冗余项消险};
+  \end{scope}
+
+  % Right: Glitch waveform for Y = B + B_bar when A=C=1
+  \begin{scope}[xshift=5.5cm, yshift=-0.2cm]
+    % Signal B: 1 -> 0
+    \node[left=1.5mm] at (0, 2.25) {$B$};
+    \draw[lc curve 1, line width=0.9pt] (0, 2.55) -- (1.6, 2.55) -- (1.6, 1.95) -- (4.2, 1.95);
+
+    % Signal B_bar (delayed by t_pd): 0 -> 1
+    \node[left=1.5mm] at (0, 1.3) {$\lnotbar{B}$};
+    \draw[lc curve 1, line width=0.9pt] (0, 1.0) -- (2.1, 1.0) -- (2.1, 1.6) -- (4.2, 1.6);
+
+    % Output Y = B + B_bar (has negative glitch between 1.6 and 2.1)
+    \node[left=1.5mm, text=lc-force] at (0, 0.35) {$Y$};
+    \draw[lc curve 2, line width=1.0pt]
+      (0, 0.65) -- (1.6, 0.65) -- (1.6, 0.05) -- (2.1, 0.05) -- (2.1, 0.65) -- (4.2, 0.65);
+
+    % Dashed guides for delay window
+    \draw[lc aux] (1.6, -0.1) -- (1.6, 2.7);
+    \draw[lc aux] (2.1, -0.1) -- (2.1, 2.7);
+    \node[font=\scriptsize, text=lc-force] at (3.25, 0.25) {负尖峰毛刺};
+
+    \node[below=6mm, text=lc-ink] at (2.1, 0.0) {(b) $A=C=1$ 时的静态 1 型冒险};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,193 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch03-combinational.tex}[2026/11/29 v0.2.2 第三章习题]
+
+\section{组合逻辑电路}
+
+\begin{exercise}[title={组合电路核心概念、完全译码与竞争--冒险},level=basic,points=10,tags={组合电路,优先编码器,完全译码,竞争冒险}]\label{ex:ch03-concepts}
+回答下列关于组合逻辑电路的基本问题：
+\begin{enumerate}
+  \item 说明普通编码器与优先编码器的核心区别，以及 74LS148 中扩展标志 $\lnotbar{Y_{EX}}$ 的作用。
+  \item 在 8421 BCD 码译码器（4 线--10 线）中，为什么工程上常采用“完全译码方案”而不把伪码 $1010\text{--}1111$ 当作约束项化简？
+  \item 简述组合电路中竞争--冒险的产生原因，并列举至少三种工程消除方法。
+\end{enumerate}
+\begin{answer}
+(1) 普通编码器要求输入互斥（同时仅允许一个有效），优先编码器允许同时多输入并只编码最高优先级；$\lnotbar{Y_{EX}}=0$ 指示当前存在有效输入，用于区分“有效输入 $I_0$”与“无输入空闲态”。
+(2) 完全译码保证当电路因干扰误输入 $1010\text{--}1111$ 伪码时，全部 10 个输出均保持无效而不产生错误响应。
+(3) 同一信号经不同延迟路径以相反方向到达同一门引起尖峰毛刺；消除方法包括增加冗余项、输出并接滤波电容、引入封锁脉冲或选通脉冲。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{普通编码器}假设输入端互相排斥，任意时刻只允许一个输入有效，若多端同时有效则会输出错误编码；\textbf{优先编码器}允许多个输入同时有效，并按预设优先级只对最高优先级输入编码。在 74LS148 中，当无任何输入有效与仅最低位 $\lnotbar{I_0}=0$ 有效时，输出编码端均为 $111$，必须借助 $\lnotbar{Y_{EX}}$（有有效输入时为 $0$，无输入时为 $1$）加以区分。
+  \item 若利用伪码 $1010\text{--}1111$ 作为约束项化简，虽可减少门数，但一旦输入端受噪声干扰出现伪码，电路就会错误地激活某个十进制输出端；采用\textbf{完全译码}（每个输出严格对应 4 变量完整最小项），可确保任何伪码输入下 10 个输出全为无效，提升系统鲁棒性。
+  \item \textbf{成因}：输入信号经不同级数（不同传输延迟）路径到达同一逻辑门，且在跳变时刻变化方向相反（如退化为 $A+\lnotbar{A}$ 或 $A\lnotbar{A}$），在延迟差时间窗内产生错误尖峰脉冲。\textbf{消除方法}：（a）修改逻辑设计增加冗余项（卡诺图跨切圈桥接）；（b）输出端并联小滤波电容；（c）引入封锁脉冲；（d）引入选通脉冲在信号稳定后采样。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={ROM 存储器字扩展与位扩展综合计算},level=basic,points=10,tags={ROM,位扩展,字扩展}]\label{ex:ch03-rom-expand}
+现有若干片容量为 $16\mathrm{K}\times 8$ 位的 EPROM 芯片（带低有效片选 $\lnotbar{CS}$ 与输出使能 $\lnotbar{OE}$），需要扩展构成容量为 $64\mathrm{K}\times 16$ 位的只读存储器系统。
+\begin{enumerate}
+  \item 共需要多少片 $16\mathrm{K}\times 8$ 位芯片？说明需要几组字扩展、每组包含几片位扩展芯片。
+  \item 整个 $64\mathrm{K}\times 16$ 位存储器共有多少根地址线与数据线？简述低位地址线、高位地址线与片选译码器的连接方式。
+\end{enumerate}
+\begin{answer}
+(1) 共需 $8$ 片（$4$ 组字扩展 $\times$ 每组 $2$ 片位扩展）。
+(2) 共有 $16$ 根地址线（$A_{15}\text{--}A_0$）与 $16$ 根数据线（$D_{15}\text{--}D_0$）；低 $14$ 位 $A_{13}\text{--}A_0$ 并联接入全部 $8$ 片，高 $2$ 位 $A_{15}, A_{14}$ 经 2--4 译码器产生 $4$ 路片选信号分别选通 $4$ 组芯片。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 字数扩展倍数为 $64\mathrm{K} / 16\mathrm{K} = 4$ 组，字长（位）扩展倍数为 $16 / 8 = 2$ 片/组，故共需芯片
+  \[
+    N = 4 \times 2 = 8\text{ 片}.
+  \]
+  \item 因 $64\mathrm{K} = 2^{16}$，系统共需 $16$ 根地址线 $A_{15}\text{--}A_0$ 与 $16$ 根数据线 $D_{15}\text{--}D_0$；单片 $16\mathrm{K} = 2^{14}$ 需要 $14$ 根片内地址线。连线方案如下：
+  \begin{itemize}
+    \item 低 $14$ 位地址线 $A_{13}\text{--}A_0$ 及输出使能 $\lnotbar{OE}$ 并联接入全部 $8$ 片芯片；
+    \item 每组 $2$ 片芯片构成 $16\mathrm{K}\times 16$ 位：一片输出接 $D_7\text{--}D_0$，另一片接 $D_{15}\text{--}D_8$，两片 $\lnotbar{CS}$ 并联；
+    \item 高 $2$ 位地址线 $A_{15}, A_{14}$ 接至一片 2 线--4 线译码器（低有效输出），其 $4$ 个输出端分别接至 $4$ 组芯片的片选端 $\lnotbar{CS}$，保证任意时刻仅有一组（$2$ 片）处于读出状态，其余 $3$ 组呈高阻态。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={用 74LS138 译码器实现多输出组合逻辑函数},level=standard,points=15,tags={74LS138,译码器,组合设计}]\label{ex:ch03-decoder-design}
+试用\textbf{一片} 3 线--8 线译码器 74LS138 和若干个与非门同时实现下列两个三变量逻辑函数：
+\[
+F_1(A,B,C) = A \lxor B \lxor C, \qquad F_2(A,B,C) = AB + \lnotbar{A}C.
+\]
+要求写出两函数的最小项表达式、与非--与非变换式，并说明 74LS138 的地址端、使能端及各与非门的接线方式。
+\begin{answer}
+$F_1 = \sum m(1,2,4,7) = \lnotbar{\lnotbar{Y_1}\cdot\lnotbar{Y_2}\cdot\lnotbar{Y_4}\cdot\lnotbar{Y_7}}$；
+$F_2 = \sum m(1,3,6,7) = \lnotbar{\lnotbar{Y_1}\cdot\lnotbar{Y_3}\cdot\lnotbar{Y_6}\cdot\lnotbar{Y_7}}$；
+$A_2 A_1 A_0 = ABC$，$G_1=1,\; \lnotbar{G_{2A}}=\lnotbar{G_{2B}}=0$，外加两个四输入与非门即可实现。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 将两个函数展开为标准与或式（最小项之和）：
+  \begin{align*}
+    F_1(A,B,C) &= A \lxor B \lxor C = \sum m(1,2,4,7), \\
+    F_2(A,B,C) &= AB(C+\lnotbar{C}) + \lnotbar{A}(B+\lnotbar{B})C
+                = ABC + AB\lnotbar{C} + \lnotbar{A}BC + \lnotbar{A}\lnotbar{B}C
+                = \sum m(1,3,6,7).
+  \end{align*}
+  \item 74LS138 在正常工作时输出 $\lnotbar{Y_i}=\lnotbar{\minterm{i}}$。对两式两次取反并应用德摩根律：
+  \[
+    F_1 = \lnotbar{\lnotbar{\minterm{1}}\cdot\lnotbar{\minterm{2}}\cdot\lnotbar{\minterm{4}}\cdot\lnotbar{\minterm{7}}}
+        = \lnotbar{\lnotbar{Y_1}\cdot\lnotbar{Y_2}\cdot\lnotbar{Y_4}\cdot\lnotbar{Y_7}}, \qquad
+    F_2 = \lnotbar{\lnotbar{\minterm{1}}\cdot\lnotbar{\minterm{3}}\cdot\lnotbar{\minterm{6}}\cdot\lnotbar{\minterm{7}}}
+        = \lnotbar{\lnotbar{Y_1}\cdot\lnotbar{Y_3}\cdot\lnotbar{Y_6}\cdot\lnotbar{Y_7}}.
+  \]
+  \item \textbf{接线方案}：令地址端 $A_2=A,\; A_1=B,\; A_0=C$，使能端接 $G_1=1,\; \lnotbar{G_{2A}}=0,\; \lnotbar{G_{2B}}=0$；将 $\lnotbar{Y_1},\lnotbar{Y_2},\lnotbar{Y_4},\lnotbar{Y_7}$ 接入第一个四输入与非门输出 $F_1$，将 $\lnotbar{Y_1},\lnotbar{Y_3},\lnotbar{Y_6},\lnotbar{Y_7}$ 接入第二个四输入与非门输出 $F_2$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={用 74LS153（4 选 1 MUX）实现三变量逻辑函数},level=standard,points=15,tags={74LS153,数据选择器,降维法}]\label{ex:ch03-mux-design}
+已知三变量逻辑函数 $Y(A,B,C) = \sum m(0,2,3,5,6)$。试用一片 4 选 1 数据选择器 74LS153（允许配用反相器）实现该函数：
+\begin{enumerate}
+  \item 取 $A_1=A,\; A_0=B$ 作为地址选择端，求出四个数据输入端 $D_0, D_1, D_2, D_3$ 的表达式；
+  \item 若改选 $A_1=B,\; A_0=C$ 作为地址选择端，重新求出 $D_0, D_1, D_2, D_3$，并比较两种方案所需附加逻辑门的数量。
+\end{enumerate}
+\begin{answer}
+(1) $A_1 A_0 = AB$ 时：$D_0=\lnotbar{C},\; D_1=1,\; D_2=C,\; D_3=\lnotbar{C}$（需 1 个非门）；
+(2) $A_1 A_0 = BC$ 时：$D_0=\lnotbar{A},\; D_1=A,\; D_2=1,\; D_3=\lnotbar{A}$（同样仅需 1 个非门）。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 按地址变量 $(A,B)$ 将全部 $8$ 个最小项两两分组：
+  \begin{itemize}
+    \item $AB=00$（$\minterm{0}=1,\; \minterm{1}=0$）：$C=0$ 时为 $1$、$C=1$ 时为 $0$，故 $D_0 = \lnotbar{C}$；
+    \item $AB=01$（$\minterm{2}=1,\; \minterm{3}=1$）：恒为 $1$，故 $D_1 = 1$；
+    \item $AB=10$（$\minterm{4}=0,\; \minterm{5}=1$）：与 $C$ 一致，故 $D_2 = C$；
+    \item $AB=11$（$\minterm{6}=1,\; \minterm{7}=0$）：与 $\lnotbar{C}$ 一致，故 $D_3 = \lnotbar{C}$。
+  \end{itemize}
+  使能端接 $\lnotbar{S}=0$，外加 $1$ 个非门产生 $\lnotbar{C}$ 即可。
+  \item 改取 $(B,C)$ 为地址变量，按 $BC$ 分组考察剩余变量 $A$：
+  \begin{itemize}
+    \item $BC=00$（$\minterm{0}=1,\; \minterm{4}=0$）：$D_0 = \lnotbar{A}$；
+    \item $BC=01$（$\minterm{1}=0,\; \minterm{5}=1$）：$D_1 = A$；
+    \item $BC=10$（$\minterm{2}=1,\; \minterm{6}=1$）：$D_2 = 1$；
+    \item $BC=11$（$\minterm{3}=1,\; \minterm{7}=0$）：$D_3 = \lnotbar{A}$。
+  \end{itemize}
+  两种地址分配方案复杂度相同，均仅需 1 片 74LS153 加 1 个非门。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={2 位无符号二进制乘法器组合电路设计},level=advanced,points=20,tags={乘法器,半加器,组合设计}]\label{ex:ch03-multiplier}
+设计一个 2 位无符号二进制数乘法电路：输入为两个 2 位二进制数 $A = A_1 A_0$ 与 $B = B_1 B_0$，输出为 4 位乘积 $P = P_3 P_2 P_1 P_0$（满足 $P = A \times B$）。
+\begin{enumerate}
+  \item 写出 4 个部分积 $p_{00}, p_{10}, p_{01}, p_{11}$ 的逻辑表达式，并列出竖式乘法按位相加的关系；
+  \item 说明如何仅用 $4$ 个二输入与门和 $2$ 个半加器（HA）构成该 2 位乘法器，写出各输出位 $P_3, P_2, P_1, P_0$ 与进位的逻辑式；
+  \item 代入最大输入 $A=11_2,\; B=11_2$ 与 $A=10_2,\; B=11_2$ 验证电路输出的正确性。
+\end{enumerate}
+\begin{answer}
+(1) $p_{00}=A_0 B_0,\; p_{10}=A_1 B_0,\; p_{01}=A_0 B_1,\; p_{11}=A_1 B_1$；
+(2) $P_0=A_0 B_0$；HA1 将 $p_{10}$ 与 $p_{01}$ 相加得和 $P_1$ 与进位 $C_1$；HA2 将 $p_{11}$ 与 $C_1$ 相加得和 $P_2$ 与进位 $P_3$；
+(3) $11_2\times 11_2\to 1001_2(9)$，$10_2\times 11_2\to 0110_2(6)$，完全正确。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 两个 2 位二进制数相乘的 $4$ 个部分积均由单比特与运算产生：
+  \[
+    p_{00} = A_0 B_0, \qquad p_{10} = A_1 B_0, \qquad p_{01} = A_0 B_1, \qquad p_{11} = A_1 B_1.
+  \]
+  按二进制乘法竖式错位对齐：
+  \begin{itemize}
+    \item $2^0$ 位：仅有 $p_{00}$；
+    \item $2^1$ 位：$p_{10} + p_{01}$；
+    \item $2^2$ 位：$p_{11}$ 加上 $2^1$ 位产生的进位 $C_1$；
+    \item $2^3$ 位：$2^2$ 位产生的进位 $C_2$。
+  \end{itemize}
+  \item 由竖式结构，无需全加器，仅需 $4$ 个二输入与门产生 $4$ 个部分积，外加 $2$ 个半加器：
+  \begin{itemize}
+    \item 最低位直接输出：$P_0 = p_{00} = A_0 B_0$；
+    \item 第一级半加器 HA1（输入 $p_{10}, p_{01}$）：$P_1 = p_{10} \lxor p_{01}$，进位 $C_1 = p_{10} p_{01} = A_1 A_0 B_1 B_0$；
+    \item 第二级半加器 HA2（输入 $p_{11}, C_1$）：$P_2 = p_{11} \lxor C_1$，最高位 $P_3 = p_{11} C_1 = A_1 A_0 B_1 B_0$。
+  \end{itemize}
+  \item 验证两组典型输入：
+  \begin{itemize}
+    \item $A=11_2(3),\; B=11_2(3)$：$p_{00}=p_{10}=p_{01}=p_{11}=1$，得 $P_0=1$、$P_1=1\lxor 1=0$、$C_1=1$、$P_2=1\lxor 1=0$、$P_3=1\cdot 1=1$，输出 $1001_2 = 9$；
+    \item $A=10_2(2),\; B=11_2(3)$：$p_{00}=0,\; p_{10}=1,\; p_{01}=0,\; p_{11}=1$，得 $P_0=0$、$P_1=1$、$C_1=0$、$P_2=1$、$P_3=0$，输出 $0110_2 = 6$。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={组合电路竞争--冒险的判别与冗余项消险},level=advanced,points=20,tags={竞争冒险,卡诺图,冗余项消险}]\label{ex:ch03-hazard-elim}
+考虑四变量组合逻辑电路 $Y(A,B,C,D) = A\lnotbar{B} + BC + \lnotbar{C}D$。
+\begin{enumerate}
+  \item 用代数判别法找出该电路存在静态 1 型竞争--冒险的全部单变量跳变条件（指出其余变量的固定取值及跳变变量）；
+  \item 在 4 变量卡诺图视角下解释上述冒险的成因，并通过增加最少的冗余乘积项写出无静态 1 型冒险的新表达式 $Y_{\mathrm{safe}}$；
+  \item 简述验证 $Y_{\mathrm{safe}}$ 不再存在静态 1 型冒险的依据。
+\end{enumerate}
+\begin{answer}
+(1) 存在两处静态 1 型冒险：（a）$A=1, C=1, D=0$ 时 $B$ 跳变（$Y=\lnotbar{B}+B$）；（b）$A=0, B=1, D=1$ 时 $C$ 跳变（$Y=C+\lnotbar{C}$）；
+(2) 增加两个冗余项 $AC$ 与 $BD$，得 $Y_{\mathrm{safe}} = A\lnotbar{B} + BC + \lnotbar{C}D + AC + BD$；
+(3) $Y_{\mathrm{safe}}$ 的卡诺图中所有相邻 $1$ 格均已被至少一个包围圈共同覆盖，不存在相切未桥接的圈。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 依次考察原式中含有互反变量因子的乘积项对：
+  \begin{itemize}
+    \item $A\lnotbar{B}$ 与 $BC$ 含有互反变量 $\lnotbar{B}, B$：当 $A=1, C=1, D=0$ 时，原式退化为 $Y = \lnotbar{B} + B$，故 $B$ 跳变时存在静态 1 型冒险；
+    \item $BC$ 与 $\lnotbar{C}D$ 含有互反变量 $C, \lnotbar{C}$：当 $A=0, B=1, D=1$ 时，原式退化为 $Y = C + \lnotbar{C}$，故 $C$ 跳变时存在静态 1 型冒险；
+    \item $A\lnotbar{B}$ 与 $\lnotbar{C}D$ 不含互反变量，不构成直接竞争。
+  \end{itemize}
+  \item 在卡诺图中，$A\lnotbar{B}$ 与 $BC$ 两圈相切、$BC$ 与 $\lnotbar{C}D$ 两圈相切。分别引入它们的共识冗余项 $AC$（桥接 $A\lnotbar{B}$ 与 $BC$）和 $BD$（桥接 $BC$ 与 $\lnotbar{C}D$），得到消险表达式：
+  \[
+    Y_{\mathrm{safe}} = A\lnotbar{B} + BC + \lnotbar{C}D + AC + BD.
+  \]
+  \item 检验新增项是否引入新冒险：唯一新增的互反变量对是 $AC$ 与 $\lnotbar{C}D$（在 $A=1, D=1$ 时 $C$ 跳变）。但此时无论 $B=0$（由 $A\lnotbar{B}=1$ 钳位）还是 $B=1$（由 $BD=1$ 钳位），总有另一常 $1$ 项封锁输出，因此 $Y_{\mathrm{safe}}$ 已覆盖全部相切相邻 $1$ 格，彻底消除所有静态 1 型竞争--冒险。
+\end{enumerate}
+\end{solution}
+\end{exercise}

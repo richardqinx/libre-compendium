@@ -1,0 +1,44 @@
+\begin{circuitikz}[font=\small]
+  % 74LS138 block
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0,0) rectangle (2.6, 5.2);
+  \node[font=\small\bfseries, text=lc-ink] at (1.3, 4.7) {74LS138};
+  \node[font=\scriptsize, text=lc-note] at (1.3, 4.25) {3--8 译码器};
+
+  % Left pins: A2, A1, A0 and enables G1, G2A, G2B
+  \foreach \y/\pin/\sig in {3.6/$A_2$/$A_i$, 2.9/$A_1$/$B_i$, 2.2/$A_0$/$C_{i-1}$} {
+    \draw (-1.0, \y) node[left] {\sig} -- (0, \y) node[right, font=\scriptsize] {\pin};
+  }
+  \draw (-1.0, 1.3) node[left, text=lc-def] {$1$} -- (0, 1.3) node[right, font=\scriptsize] {$G_1$};
+  \draw (-1.0, 0.8) node[left, text=lc-note] {$0$} -- (-0.12, 0.8);
+  \draw (-0.06, 0.8) circle (0.06);
+  \node[right, font=\scriptsize] at (0, 0.8) {$\lnotbar{G_{2A}}$};
+  \draw (-1.0, 0.3) node[left, text=lc-note] {$0$} -- (-0.12, 0.3);
+  \draw (-0.06, 0.3) circle (0.06);
+  \node[right, font=\scriptsize] at (0, 0.3) {$\lnotbar{G_{2B}}$};
+
+  % Right output pins Y0..Y7 (active-low bubbles)
+  \foreach \i/\y in {0/4.5, 1/3.95, 2/3.4, 3/2.85, 4/2.3, 5/1.75, 6/1.2, 7/0.65} {
+    \node[left, font=\scriptsize] at (2.6, \y) {$\lnotbar{Y_{\i}}$};
+    \draw (2.66, \y) circle (0.06);
+    \coordinate (Y\i) at (2.72, \y);
+  }
+
+  % Two 4-input NAND gates for S_i and C_i
+  \node[nand port, number inputs=4] (gS) at (6.2, 3.4) {};
+  \node[nand port, number inputs=4] (gC) at (6.2, 1.3) {};
+
+  % Connect Y1, Y2, Y4, Y7 to gS
+  \draw (Y1) -- (4.2, 3.95) |- (gS.in 1);
+  \draw (Y2) -- (4.5, 3.4)  |- (gS.in 2);
+  \draw (Y4) -- (4.8, 2.3)  |- (gS.in 3);
+  \draw (Y7) -- (3.6, 0.65) |- (gS.in 4);
+
+  % Connect Y3, Y5, Y6, Y7 to gC
+  \draw (Y3) -- (4.0, 2.85) |- (gC.in 1);
+  \draw (Y5) -- (4.4, 1.75) |- (gC.in 2);
+  \draw (Y6) -- (4.8, 1.2)  |- (gC.in 3);
+  \draw (3.6, 0.65) to[short, *-] (4.4, 0.65) |- (gC.in 4);
+
+  \draw (gS.out) -- ++(0.7, 0) node[right] {$S_i = \sum m(1,2,4,7)$};
+  \draw (gC.out) -- ++(0.7, 0) node[right] {$C_i = \sum m(3,5,6,7)$};
+\end{circuitikz}
