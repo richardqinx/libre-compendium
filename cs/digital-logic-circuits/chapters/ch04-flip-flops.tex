@@ -59,7 +59,18 @@
   \item $\lnotbar{R}=0, \lnotbar{S}=0$（\textbf{不允许 / 不定态}）：此时 $Q = \lnotbar{Q} = 1$，破坏互补关系；更重要的是，当两个 $0$ 信号\emph{同时}撤除（变回 $11$）时，由于 $G_1, G_2$ 传输延迟不可能完全相等，最终稳定于 $0$ 态还是 $1$ 态完全不确定（若分时撤除，则最终状态由\emph{后撤除}的有效信号决定）。
 \end{enumerate}
 
-将 $\lnotbar{R}, \lnotbar{S}, \qcurr$ 填入真值表并用卡诺图化简（把 $\lnotbar{R}\lnotbar{S}=00$ 视为无关项 $\dc$），可得与非门基本 RS 触发器的特性方程与约束条件：
+将 $\lnotbar{R}, \lnotbar{S}, \qcurr$ 填入真值表并画出次态 $\qnext$ 的卡诺图（把禁用组合 $\lnotbar{R}\lnotbar{S}=00$ 视为\textbf{无关项 $\dc$}）：
+\[
+  \begin{array}{c|cccc}
+    \toprule
+    \qcurr \backslash \lnotbar{R}\lnotbar{S} & 00 & 01 & 11 & 10 \\
+    \midrule
+    0 & \dc & 0 & 0 & 1 \\
+    1 & \dc & 0 & 1 & 1 \\
+    \bottomrule
+  \end{array}
+\]
+在卡诺图中，圈选右列 $\lnotbar{S}=0$（即 $\lnotbar{\lnotbar{S}}=S$）与右下两格 $\lnotbar{R}\qcurr$，即得与非门基本 RS 触发器的特性方程与约束条件：
 \begin{equation}
   \label{eq:nand-rs}
   \begin{cases}
@@ -67,6 +78,9 @@
     \lnotbar{R} + \lnotbar{S} = 1 \quad (\text{等价于 } RS = 0).
   \end{cases}
 \end{equation}
+\begin{remark}[禁用态 $(0,0)$ 的“同时撤除”与“分时撤除”]
+  对与非门基本 RS 触发器，若 $(\lnotbar{S},\lnotbar{R})$ 由 $(0,0)$ \emph{同时}跳回 $(1,1)$，因两门延迟竞争将导致终态不确定；但若\emph{分时撤除}（例如先 $\lnotbar{S}$ 回 $1$、再 $\lnotbar{R}$ 回 $1$，即 $(0,0)\to(1,0)\to(1,1)$），则在中间阶段 $(1,0)$ 已完成确定置 $0$，不会出现不定态——\textbf{分时撤除时，终态由最后撤除的有效端唯一决定}。
+\end{remark}
 
 \subsection{用或非门组成的基本 RS 触发器}
 
@@ -123,7 +137,24 @@
     \end{equation}
 \end{itemize}
 
-在 GB/T 4728 国标逻辑符号中，控制端标注为 $C1$，受其关联控制的同步输入端标注为 $1S, 1R$。
+在 GB/T 4728 国标逻辑符号中，电平敏感控制端标注为 $C1$（\textbf{无动态触发三角形}），受其关联控制的同步输入端标注为 $1S, 1R$（或 $1D$）。$CP=1$ 期间接收输入的称为\textbf{正电平触发}，$CP=0$ 期间接收输入的称为\textbf{负电平触发}（$C1$ 外侧加小圆圈）。同步 RS 触发器的完整特性表见表~\ref{tab:sync-rs}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{同步 RS 触发器完整特性表}\label{tab:sync-rs}
+  \begin{tabular}{cccc|cl}
+    \toprule
+    $CP$ & $S$ & $R$ & $\qcurr$ & $\qnext$ & 逻辑功能 \\
+    \midrule
+    $0$ & $\dc$ & $\dc$ & $\qcurr$ & $\qcurr$ & 封锁保持（与 $S,R$ 无关） \\
+    $1$ & $0$ & $0$ & $0/1$ & $\qcurr$ & 保持 \\
+    $1$ & $0$ & $1$ & $0/1$ & $0$      & 置 $0$（复位） \\
+    $1$ & $1$ & $0$ & $0/1$ & $1$      & 置 $1$（置位） \\
+    $1$ & $1$ & $1$ & $0/1$ & 不定     & 不允许（约束 $RS=0$） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{同步 D 触发器与“空翻”现象}
 
@@ -193,15 +224,25 @@
   \qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr \qquad (\text{无约束，仅在 } CP \text{ 触发沿有效}).
 \end{equation}
 
-对照特性方程可知，JK 触发器在保留 RS 触发器全部三种功能的基础上，将原本禁用的 $11$ 状态转化为极有用的\textbf{翻转（计数）功能}：
-\begin{itemize}
-  \item $J=0, K=0$：$\qnext = \qcurr$（保持）；
-  \item $J=0, K=1$：$\qnext = 0$（置 $0$）；
-  \item $J=1, K=0$：$\qnext = 1$（置 $1$）；
-  \item $J=1, K=1$：$\qnext = \lnotbar{\qcurr}$（翻转）。
-\end{itemize}
+对照特性方程可知，JK 触发器在保留 RS 触发器全部三种功能的基础上，将原本禁用的 $11$ 状态转化为极有用的\textbf{翻转（计数）功能}，完整 8 行特性表见表~\ref{tab:edge-jk}。
 
-\begin{example}[title={含异步端的边沿触发器波形分析方法}]
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{边沿 JK 触发器完整特性表（仅在 $CP$ 触发沿有效）}\label{tab:edge-jk}
+  \begin{tabular}{ccc|cl||ccc|cl}
+    \toprule
+    $J$ & $K$ & $\qcurr$ & $\qnext$ & 功能 & $J$ & $K$ & $\qcurr$ & $\qnext$ & 功能 \\
+    \midrule
+    0 & 0 & 0 & 0 & 保持 & 1 & 0 & 0 & 1 & 置 $1$ \\
+    0 & 0 & 1 & 1 & 保持 & 1 & 0 & 1 & 1 & 置 $1$ \\
+    0 & 1 & 0 & 0 & 置 $0$ & 1 & 1 & 0 & 1 & 翻转 \\
+    0 & 1 & 1 & 0 & 置 $0$ & 1 & 1 & 1 & 0 & 翻转 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}[title={含异步端的边沿 JK 触发器波形分析四步法与实战}]
   \label{ex:ch04-waveform}
   画边沿触发器输出波形时，应严格遵循\textbf{四步法}：
   \begin{enumerate}
@@ -210,8 +251,14 @@
     \item \textbf{采样沿前瞬间}：读取每个有效触发沿到来\emph{前瞬间}的输入信号值（例如 $D$ 或 $J, K$）；
     \item \textbf{代入特性方程}：由当前 $\qcurr$ 与沿前输入算出 $\qnext$，且该状态持续保持到下一个有效触发沿（或下一个有效异步脉冲）。
   \end{enumerate}
-  例如，将上升沿 D 触发器的 $\lnotbar{Q}$ 反馈接至 $D$ 端（$D = \lnotbar{\qcurr}$），则 $\qnext = \lnotbar{\qcurr}$，每来一个 $CP$ 上升沿输出翻转一次，构成\textbf{二分频器}（$f_Q = f_{CP}/2$）。
+  如图~\ref{fig:ch04-jk-async-wave} 所示（74LS112 下降沿触发，初态 $Q=0$）：第 1 个 $CP\clkfall$ 前 $J=1,K=0$ 将 $Q$ 置 $1$；随后 $\lnotbar{R_D}=0$ 立即异步清零；第 2 个 $CP\clkfall$ 前 $J=K=1$ 使 $Q$ 翻转为 $1$；第 3 个 $CP\clkfall$ 前 $J=0,K=1$ 置 $0$；随后 $\lnotbar{S_D}=0$ 立即异步置 $1$；第 4 个 $CP\clkfall$ 前 $J=K=0$ 保持为 $1$。此外，将边沿 D 触发器的 $\lnotbar{Q}$ 接回 $D$（$D=\lnotbar{\qcurr}$），每拍翻转一次，构成\textbf{二分频器}（$f_Q = f_{CP}/2$）。
 \end{example}
+
+\lcfigure[
+  caption={含低电平有效异步端 $\lnotbar{S_D},\lnotbar{R_D}$ 的下降沿 JK 触发器（74LS112）工作波形分析},
+  label={fig:ch04-jk-async-wave},
+  placement=htbp
+]{ch04-jk-async-wave}
 
 % ======================================================================
 \section{触发器的功能分类、激励表与相互转换}
@@ -260,6 +307,14 @@
     \bottomrule
   \end{tabular}
 \end{table}
+
+为直观把握各触发器在 $0$ 态与 $1$ 态之间的转移条件，图~\ref{fig:ch04-state-diagrams} 给出了 RS、JK、D、T（含 $T'$）四类基本触发器的状态转换图。
+
+\lcfigure[
+  caption={RS、JK、D、T（含 $T'$）时钟触发器的状态转换图},
+  label={fig:ch04-state-diagrams},
+  placement=htbp
+]{ch04-state-diagrams}
 
 \subsection{不同类型触发器间的相互转换}
 
@@ -325,9 +380,13 @@
   \item \textbf{最高时钟频率（Maximum Clock Frequency，$f_{\max}$）}：触发器能可靠翻转的时钟频率上限。由于内部门级联存在固有延迟，实际工作时钟频率 $f_{CP}$ 必须满足 $f_{CP} \le f_{\max}$（例如 7474 的典型指标为 $f_{\max} \ge \qty{15}{MHz}$，即工作时应控制 $f_{CP} \le \qty{15}{MHz}$）。在同步时序系统中，相邻两级触发器之间还需满足时钟周期约束：
     \begin{equation}
       \label{eq:timing-constraint}
-      T_{CP} = \frac{1}{f_{CP}} \ge t_{pd,\text{FF}} + t_{pd,\text{comb}} + t_{\mathrm{su}},
+      T_{CP} = \frac{1}{f_{CP}} \ge t_{pd,\text{FF},\max} + t_{pd,\text{comb},\max} + t_{\mathrm{su}},
     \end{equation}
-    其中 $t_{pd,\text{FF}} = \max(t_{PLH}, t_{PHL})$ 为前级触发器时钟到输出延迟，$t_{pd,\text{comb}}$ 为两级触发器之间组合逻辑的关键路径延迟。
+    其中 $t_{pd,\text{FF},\max} = \max(t_{PLH}, t_{PHL})$ 为前级触发器最大传输延迟，$t_{pd,\text{comb},\max}$ 为两级触发器之间组合逻辑的最长关键路径延迟。与之对称，为避免新数据过快到达后级触发器破坏当前沿的采样，还必须满足\textbf{保持时间约束}（最短路径约束）：
+    \begin{equation}
+      \label{eq:hold-constraint}
+      t_{pd,\text{FF},\min} + t_{pd,\text{comb},\min} \ge t_{\mathrm{h}}.
+    \end{equation}
 \end{enumerate}
 
 \begin{summary}[本章核心要点回顾]\label{sum:ch04}

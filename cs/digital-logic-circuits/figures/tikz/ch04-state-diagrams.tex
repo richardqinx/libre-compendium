@@ -1,0 +1,49 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  \tikzset{
+    st/.style={circle, draw=lc-ink, fill=lc-subtle, minimum size=8mm, inner sep=1pt, font=\small\bfseries}
+  }
+
+  % (a) RS Flip-Flop (S R)
+  \begin{scope}
+    \node[st] (r0) at (0, 0) {0};
+    \node[st] (r1) at (3.2, 0) {1};
+    \draw[->, line width=0.8pt] (r0) to[loop left, looseness=6] node[left, font=\scriptsize] {$0\dc$} (r0);
+    \draw[->, line width=0.8pt, bend left=22] (r0) to node[above, font=\scriptsize] {$10$} (r1);
+    \draw[->, line width=0.8pt, bend left=22] (r1) to node[below, font=\scriptsize] {$01$} (r0);
+    \draw[->, line width=0.8pt] (r1) to[loop right, looseness=6] node[right, font=\scriptsize] {$\dc 0$} (r1);
+    \node[below=8mm, text=lc-ink] at (1.6, -0.25) {(a) RS 触发器（标注 $SR$）};
+  \end{scope}
+
+  % (b) JK Flip-Flop (J K)
+  \begin{scope}[xshift=6.8cm]
+    \node[st] (j0) at (0, 0) {0};
+    \node[st] (j1) at (3.2, 0) {1};
+    \draw[->, line width=0.8pt] (j0) to[loop left, looseness=6] node[left, font=\scriptsize] {$0\dc$} (j0);
+    \draw[->, line width=0.8pt, bend left=22] (j0) to node[above, font=\scriptsize] {$1\dc$} (j1);
+    \draw[->, line width=0.8pt, bend left=22] (j1) to node[below, font=\scriptsize] {$\dc 1$} (j0);
+    \draw[->, line width=0.8pt] (j1) to[loop right, looseness=6] node[right, font=\scriptsize] {$\dc 0$} (j1);
+    \node[below=8mm, text=lc-ink] at (1.6, -0.25) {(b) JK 触发器（标注 $JK$）};
+  \end{scope}
+
+  % (c) D Flip-Flop
+  \begin{scope}[yshift=-3.1cm]
+    \node[st] (d0) at (0, 0) {0};
+    \node[st] (d1) at (3.2, 0) {1};
+    \draw[->, line width=0.8pt] (d0) to[loop left, looseness=6] node[left, font=\scriptsize] {$D=0$} (d0);
+    \draw[->, line width=0.8pt, bend left=22] (d0) to node[above, font=\scriptsize] {$D=1$} (d1);
+    \draw[->, line width=0.8pt, bend left=22] (d1) to node[below, font=\scriptsize] {$D=0$} (d0);
+    \draw[->, line width=0.8pt] (d1) to[loop right, looseness=6] node[right, font=\scriptsize] {$D=1$} (d1);
+    \node[below=8mm, text=lc-ink] at (1.6, -0.25) {(c) D 触发器};
+  \end{scope}
+
+  % (d) T Flip-Flop
+  \begin{scope}[xshift=6.8cm, yshift=-3.1cm]
+    \node[st] (t0) at (0, 0) {0};
+    \node[st] (t1) at (3.2, 0) {1};
+    \draw[->, line width=0.8pt] (t0) to[loop left, looseness=6] node[left, font=\scriptsize] {$T=0$} (t0);
+    \draw[->, line width=0.8pt, bend left=22] (t0) to node[above, font=\scriptsize] {$T=1$} (t1);
+    \draw[->, line width=0.8pt, bend left=22] (t1) to node[below, font=\scriptsize] {$T=1$} (t0);
+    \draw[->, line width=0.8pt] (t1) to[loop right, looseness=6] node[right, font=\scriptsize] {$T=0$} (t1);
+    \node[below=8mm, text=lc-ink] at (1.6, -0.25) {(d) T 触发器（$T=1$ 即 $T'$）};
+  \end{scope}
+\end{tikzpicture}
