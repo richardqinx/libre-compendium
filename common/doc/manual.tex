@@ -455,6 +455,15 @@ LC_ENGINE=lualatex latexmk main.tex
 \item 算法伪代码：\code{\textbackslash{}begin\{algorithm\}[名称]} … \code{\textbackslash{}end\{algorithm\}}（及不编号版本 \code{algorithm*}），按最高级标题编号为 \code{算法 2.1}，支持 \code{\textbackslash{}cref\{alg:...\}}，内部提供 \code{\textbackslash{}alginput\{...\}}、\code{\textbackslash{}algoutput\{...\}} 与基于 \code{algpseudocode} 的 \code{algsteps} 环境。
 \end{itemize}
 
+\subsection{电子工程与数字逻辑（\texttt{lc-ee.sty}）}
+
+需要绘制电路图、逻辑门图、卡诺图或有限状态机的文档可在 \code{settings.tex} 中加载 \code{\textbackslash{}usepackage\{lc-ee\}}：
+\begin{itemize}
+\item 符号标准选项：支持 \code{logic=ieee|iec}（默认 \code{ieee}，美标特征图形逻辑门；\code{iec} 对应国标 GB/T 4728 矩形框逻辑门）与 \code{passive=ieee|iec}（默认 \code{ieee}，锯齿形电阻；\code{iec} 为国标矩形电阻）；
+\item 绘图宏包：自动加载 \code{siunitx}、\code{circuitikz}（统一绑定 \code{lc-ink} 语义线条色）、\code{karnaugh-map} 与 TikZ \code{automata} 库；
+\item 逻辑与状态记号：提供逻辑非 \code{\textbackslash{}lnotbar\{A\}}、异或 \code{\textbackslash{}lxor}、同或 \code{\textbackslash{}lxnor}、最小项/最大项 \code{\textbackslash{}minterm\{i\}} / \code{\textbackslash{}maxterm\{i\}}、进制记号 \code{\textbackslash{}numbase\{1011\}\{2\}}、无关项 \code{\textbackslash{}dc}、现态/次态 \code{\textbackslash{}qcurr} / \code{\textbackslash{}qnext} 以及时钟边沿 \code{\textbackslash{}clkedge} / \code{\textbackslash{}clkfall}。
+\end{itemize}
+
 \subsection{语义样式}
 
 以下语义样式全部定义在 \code{/tikz/} 下：
