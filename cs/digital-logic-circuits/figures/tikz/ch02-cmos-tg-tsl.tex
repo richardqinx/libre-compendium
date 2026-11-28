@@ -1,0 +1,55 @@
+\begin{circuitikz}[font=\small]
+  % (a) CMOS Transmission Gate (TG)
+  \begin{scope}
+    \node[pmos, rotate=-90] (TP) at (2.2, 2.8) {};
+    \node[nmos, rotate=90] (TN) at (2.2, 0.8) {};
+
+    \draw (TP.G) -- ++(0, 0.45) node[above, text=lc-def] {$\lnotbar{C}$};
+    \draw (TN.G) -- ++(0, -0.45) node[below, text=lc-method] {$C$};
+
+    \node[font=\scriptsize, text=lc-def] at (2.2, 2.05) {$T_P$};
+    \node[font=\scriptsize, text=lc-method] at (2.2, 1.55) {$T_N$};
+
+    \draw (0.2, 1.8) node[left] {$u_i$} to[short, o-*] (1.0, 1.8);
+    \draw (1.0, 1.8) |- (TP.S);
+    \draw (1.0, 1.8) |- (TN.D);
+
+    \draw (TP.D) -| (3.4, 1.8);
+    \draw (TN.S) -| (3.4, 1.8);
+    \draw (3.4, 1.8) to[short, *-o] (4.2, 1.8) node[right] {$u_o$};
+
+    \node[text=lc-ink] at (2.2, -1.6) {(a) CMOS 传输门（TG）};
+  \end{scope}
+
+  % (b) CMOS Tri-State Inverter (TSL)
+  \begin{scope}[xshift=7.0cm, yshift=-0.8cm]
+    \node[pmos] (TP2) at (2.2, 4.9) {};
+    \node[pmos] (TP1) at (2.2, 3.5) {};
+    \node[nmos] (TN1) at (2.2, 1.9) {};
+    \node[nmos] (TN2) at (2.2, 0.5) {};
+
+    \node[right=1mm of TP2, font=\scriptsize, text=lc-def] {$T_{P2}$};
+    \node[right=1mm of TP1, font=\scriptsize, text=lc-def] {$T_{P1}$};
+    \node[right=1mm of TN1, font=\scriptsize, text=lc-method] {$T_{N1}$};
+    \node[right=1mm of TN2, font=\scriptsize, text=lc-method] {$T_{N2}$};
+
+    \draw (TP2.S) -- (2.2, 5.7) node[vcc] {$+V_{DD}$};
+    \draw (TP2.D) -- (TP1.S);
+    \draw (TP1.D) -- (TN1.D);
+    \draw (TN1.S) -- (TN2.D);
+    \draw (TN2.S) -- (2.2, -0.2) node[ground] {};
+
+    % Output Y
+    \draw (2.2, 2.7) to[short, *-o] (3.8, 2.7) node[right] {$Y$};
+
+    % Input A to TP1 and TN1
+    \draw (TP1.G) -- (0.8, 3.5) -- (0.8, 1.9) -- (TN1.G);
+    \draw (0.8, 2.7) to[short, *-o] (0, 2.7) node[left] {$A$};
+
+    % Enable signals: EN_bar to TP2, EN to TN2
+    \draw (TP2.G) -- ++(-0.8, 0) node[left] {$\lnotbar{E}$};
+    \draw (TN2.G) -- ++(-0.8, 0) node[left] {$E$};
+
+    \node[text=lc-ink] at (2.0, -0.8) {(b) CMOS 三态反相器（TSL）};
+  \end{scope}
+\end{circuitikz}

@@ -1,0 +1,17 @@
+\begin{circuitikz}[font=\small]
+  \node[npn] (Q) at (3.2, 1.4) {};
+  \node[above right=0.5mm and 1.5mm of Q.C, font=\scriptsize, text=lc-note] {$c$};
+  \node[above left=0.5mm and 1mm of Q.B, font=\scriptsize, text=lc-note] {$b$};
+  \node[right=1mm of Q.E, font=\scriptsize, text=lc-note] {$e$};
+  \node[right=4mm of Q, font=\scriptsize, text=lc-def] {$\beta=50$};
+
+  % Base circuit
+  \draw (0, 1.4) node[left] {$u_i$} to[R, l=$R_B$, a=\qty{10}{k\ohm}, o-, i>^=$i_B$] (Q.B);
+
+  % Collector circuit
+  \draw (Q.C) to[short, *-o] ++(1.4, 0) node[right] {$u_o$};
+  \draw (Q.C) to[R, l=$R_C$, a=\qty{1}{k\ohm}, i<^=$i_C$] (3.2, 4.0) node[vcc] {$+V_{CC}=\qty{5}{V}$};
+
+  % Emitter to ground
+  \draw (Q.E) -- (3.2, 0) node[ground] {};
+\end{circuitikz}

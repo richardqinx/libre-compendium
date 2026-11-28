@@ -1,0 +1,73 @@
+\begin{circuitikz}[font=\small]
+  % (a) 2-input CMOS NAND gate: PMOS parallel, NMOS series
+  \begin{scope}
+    \node[pmos] (TP1) at (1.3, 4.4) {};
+    \node[pmos] (TP2) at (4.1, 4.4) {};
+    \node[nmos] (TN1) at (2.7, 2.2) {};
+    \node[nmos] (TN2) at (2.7, 0.6) {};
+
+    \node[right=1mm of TP1, font=\scriptsize, text=lc-def] {$T_{P1}$};
+    \node[right=1mm of TP2, font=\scriptsize, text=lc-def] {$T_{P2}$};
+    \node[right=1mm of TN1, font=\scriptsize, text=lc-method] {$T_{N1}$};
+    \node[right=1mm of TN2, font=\scriptsize, text=lc-method] {$T_{N2}$};
+
+    % VDD rail
+    \draw (TP1.S) -- (1.3, 5.4) -- (4.1, 5.4) -- (TP2.S);
+    \draw (2.7, 5.4) to[short, *-] (2.7, 5.7) node[vcc] {$+V_{DD}$};
+
+    % Output node
+    \draw (TP1.D) -- (1.3, 3.2) -- (4.1, 3.2) -- (TP2.D);
+    \draw (2.7, 3.2) to[short, *-] (TN1.D);
+    \draw (4.1, 3.2) to[short, *-o] (5.2, 3.2) node[right] {$Y=\lnotbar{AB}$};
+
+    % Series NMOS to GND
+    \draw (TN1.S) -- (TN2.D);
+    \draw (TN2.S) -- (2.7, -0.3) node[ground] {};
+
+    % Input A -> TP1, TN1
+    \draw (TP1.G) -- ++(-0.5,0) node[left] {$A$};
+    \draw (TN1.G) -- ++(-1.9,0) node[left] {$A$};
+
+    % Input B -> TP2, TN2
+    \draw (TP2.G) -- ++(-0.4,0) node[left] {$B$};
+    \draw (TN2.G) -- ++(-1.9,0) node[left] {$B$};
+
+    \node[text=lc-ink] at (2.7, -1.2) {(a) CMOS 二输入与非门};
+  \end{scope}
+
+  % (b) 2-input CMOS NOR gate: PMOS series, NMOS parallel
+  \begin{scope}[xshift=8.2cm]
+    \node[pmos] (QP1) at (2.7, 4.8) {};
+    \node[pmos] (QP2) at (2.7, 3.2) {};
+    \node[nmos] (QN1) at (1.3, 1.0) {};
+    \node[nmos] (QN2) at (4.1, 1.0) {};
+
+    \node[right=1mm of QP1, font=\scriptsize, text=lc-def] {$T_{P1}$};
+    \node[right=1mm of QP2, font=\scriptsize, text=lc-def] {$T_{P2}$};
+    \node[right=1mm of QN1, font=\scriptsize, text=lc-method] {$T_{N1}$};
+    \node[right=1mm of QN2, font=\scriptsize, text=lc-method] {$T_{N2}$};
+
+    % VDD to series PMOS
+    \draw (QP1.S) -- (2.7, 5.7) node[vcc] {$+V_{DD}$};
+    \draw (QP1.D) -- (QP2.S);
+
+    % Output node
+    \draw (QP2.D) -- (2.7, 2.1);
+    \draw (QN1.D) -- (1.3, 2.1) -- (4.1, 2.1) -- (QN2.D);
+    \draw (2.7, 2.1) to[short, *-] (4.1, 2.1) to[short, *-o] (5.2, 2.1) node[right] {$Y=\lnotbar{A+B}$};
+
+    % Parallel NMOS to GND
+    \draw (QN1.S) -- (1.3, 0.0) -- (4.1, 0.0) -- (QN2.S);
+    \draw (2.7, 0.0) to[short, *-] (2.7, -0.3) node[ground] {};
+
+    % Input A -> QP1, QN1
+    \draw (QP1.G) -- ++(-1.9,0) node[left] {$A$};
+    \draw (QN1.G) -- ++(-0.5,0) node[left] {$A$};
+
+    % Input B -> QP2, QN2
+    \draw (QP2.G) -- ++(-1.9,0) node[left] {$B$};
+    \draw (QN2.G) -- ++(-0.4,0) node[left] {$B$};
+
+    \node[text=lc-ink] at (2.7, -1.2) {(b) CMOS 二输入或非门};
+  \end{scope}
+\end{circuitikz}

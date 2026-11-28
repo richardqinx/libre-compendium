@@ -1,0 +1,19 @@
+\begin{circuitikz}[font=\small]
+  \node[pmos] (TP) at (2.4, 3.2) {};
+  \node[nmos] (TN) at (2.4, 1.2) {};
+
+  \node[right=1mm of TP, font=\scriptsize, text=lc-def] {$T_P$（PMOS）};
+  \node[right=1mm of TN, font=\scriptsize, text=lc-method] {$T_N$（NMOS）};
+
+  % Supply and Ground
+  \draw (TP.S) -- (2.4, 4.3) node[vcc] {$+V_{DD}$};
+  \draw (TN.S) -- (2.4, 0.1) node[ground] {};
+
+  % Drains connected to output Y
+  \draw (TP.D) -- (TN.D);
+  \draw (2.4, 2.2) to[short, *-o] (4.0, 2.2) node[right] {$Y = \lnotbar{A}$};
+
+  % Gates connected to input A
+  \draw (TP.G) -- (1.0, 3.2) -- (1.0, 1.2) -- (TN.G);
+  \draw (1.0, 2.2) to[short, *-o] (0, 2.2) node[left] {$A$};
+\end{circuitikz}

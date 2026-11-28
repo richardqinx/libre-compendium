@@ -1,0 +1,313 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch02-logic-gates.tex}[2026/11/29 v0.2.1 门电路]
+
+\chapter{门电路}\label{ch:logic-gates}
+
+第\ref{ch:boolean-algebra}章在数学层面上建立了逻辑代数体系，把逻辑门抽象为仅具输入输出映射关系的黑盒符号。本章深入硬件物理层面，回答一个根本问题：\textbf{抽象的逻辑运算（与、或、非、与非、或非等）是如何利用半导体电子开关在物理电路中实现的？}
+
+我们从半导体物理与 PN 结单向导电性出发，依次剖析二极管、双极型三极管（BJT）和金属--氧化物--半导体场效应管（MOSFET）的静态与动态开关特性，随后通过分立元器件门电路理解高低电平的形成机制与级联局限，最后重点讨论当代超大规模集成电路的核心——\textbf{CMOS 集成门电路}（反相器、与非/或非门、复合门、传输门与三态门）及其主要电气参数与工程使用规范。
+
+% ====================================================================
+\section{半导体物理与 PN 结基础}\label{sec:semiconductor-pn}
+% ====================================================================
+
+\subsection{本征半导体与杂质半导体}
+
+物质按导电能力可分为\textbf{导体}（金属中大量外层电子易挣脱原子核束缚成为自由电子）、\textbf{绝缘体}（外层电子束缚极紧，几乎无自由载流子）和\textbf{半导体}（导电性能介于导体与绝缘体之间，且对温度、光照与杂质极为敏感）。
+
+\textbf{本征半导体（intrinsic semiconductor）}是指完全纯净、结构完整的晶体半导体，典型代表为四价元素硅（Si）与锗（Ge）。在晶体内部，每个四价原子与相邻四个原子各共用一对价电子，形成稳定的\textbf{共价键结构}。常温下仅有极少数价电子因热激发挣脱共价键，同时产生一个自由电子和一个带正电的\textbf{空穴（hole）}，因而本征半导体的导电能力很弱。
+
+在工业制造中，通过在本征半导体中精准掺入微量三价或五价杂质元素，可将其导电能力提高数个数量级，形成两类\textbf{杂质半导体}：
+\begin{itemize}
+  \item \textbf{P 型半导体（Positive）}：在四价硅中掺入三价元素（如硼 B、铝 Al），每个杂质原子因缺少一个价电子而在共价键中形成一个空穴。在 P 型半导体中，\textbf{空穴是多数载流子（多子）}，热激发产生的自由电子是少数载流子（少子）。
+  \item \textbf{N 型半导体（Negative）}：在四价硅中掺入五价元素（如磷 P、砷 As），每个杂质原子多出一个极易挣脱束缚的自由电子。在 N 型半导体中，\textbf{自由电子是多数载流子（多子）}，空穴是少数载流子（少子）。
+\end{itemize}
+需要强调的是，无论是 P 型还是 N 型半导体，晶体整体对外仍然呈电中性。
+
+\subsection{PN 结的形成与单向导电性}
+
+在同一块硅片上采用不同掺杂工艺，使一侧形成 P 型区、另一侧形成 N 型区，交界面附近的过渡区域称为 \textbf{PN 结}。其物理机制由一对相互制约的载流子运动决定：
+\begin{enumerate}
+  \item \textbf{扩散运动}：因浓度差，P 区的多子空穴向 N 区扩散，N 区的多子电子向 P 区扩散。扩散的结果是在交界面两侧留下不能移动的带电杂质离子——P 区一侧带负电、N 区一侧带正电，形成很薄的\textbf{空间电荷区（阻挡层/耗尽层）}，并建立起方向\textbf{由 N 区指向 P 区}的\textbf{内电场}。
+  \item \textbf{漂移运动}：内电场阻碍多子继续扩散，同时推动两侧少子做反向漂移。随着空间电荷区加宽、内电场增强，扩散电流与漂移电流最终达到动态平衡，PN 结厚度趋于稳定。
+\end{enumerate}
+
+当在 PN 结两端施加外部偏置电压时，便呈现出极有价值的\textbf{单向导电性}：
+\begin{itemize}
+  \item \textbf{正向偏置（P 接正、N 接负）$\to$ 导通}：外电场方向与内电场相反，削弱内电场，阻挡层变窄，多子扩散运动剧增，形成较大的正向电流，PN 结等效为极小电阻；
+  \item \textbf{反向偏置（P 接负、N 接正）$\to$ 截止}：外电场方向与内电场相同，加强内电场，阻挡层变宽，多子扩散几乎完全被抑制，仅有极微弱的少子反向漏电流，PN 结等效为极大电阻。
+\end{itemize}
+
+% ====================================================================
+\section{半导体器件的开关特性}\label{sec:device-switching}
+% ====================================================================
+
+数字电路的本质是利用电子器件的“开”与“关”两种极端状态产生高、低电平。对于一个\textbf{理想开关}，其静态特性满足：断开时等效电阻 $R_{\mathrm{off}}=\infty$、电流 $I=0$；闭合时等效电阻 $R_{\mathrm{on}}=0$、两端压降 $U=0$；其动态特性满足开通与关断均无时间延迟。实际半导体器件（二极管、三极管、MOS 管）均是对理想开关的物理逼近。
+
+\subsection{半导体二极管的开关特性}
+
+将单个 PN 结封装并引出阳极（P 区）和阴极（N 区）即构成\textbf{半导体二极管}。对于常用硅开关二极管：
+\begin{itemize}
+  \item \textbf{静态开关特性}：
+    \begin{itemize}
+      \item \textbf{截止条件}：外加正向电压 $U_D < \qty{0.5}{V}$（硅管死区/开启电压 $U_{\mathrm{ON}}\approx\qty{0.5}{V}$）或加反向电压（未击穿）时，二极管截止，$I_D\approx 0$，近似等效为\textbf{断开的开关}；
+      \item \textbf{导通条件}：外加正向电压 $U_D > \qty{0.7}{V}$ 时，二极管正向导通，此后其管压降近似恒定为 $U_D\approx\qty{0.7}{V}$，近似等效为\textbf{带有 $\qty{0.7}{V}$ 恒定压降的闭合开关}。
+    \end{itemize}
+  \item \textbf{动态开关特性}：PN 结存在结电容与扩散电容效应，由导通转向截止时须先消散存储在中性区的过剩少数载流子，因而存在开关延迟。通常开通时间 $t_{\mathrm{on}}$ 远小于关断时间 $t_{\mathrm{off}}$（反向恢复时间 $t_{rr}$），高速平面硅开关管（如 2CK 系列）的 $t_{\mathrm{off}}\le\qty{5}{ns}$。
+\end{itemize}
+
+\subsection{双极型三极管（BJT）的开关特性}
+
+\textbf{双极型三极管（BJT）}由两个背靠背的 PN 结组成，分为 \textbf{NPN 型}与 \textbf{PNP 型}，具有基极（$b$）、集电极（$c$）和发射极（$e$）三个电极。以最常用的硅 NPN 管共发射极接法为例，其输入特性（$i_B = f(u_{BE})$）具有开启电压 $U_{\mathrm{ON}}\approx\qty{0.5}{V}\text{--}\qty{0.7}{V}$（锗管为 $\qty{0.2}{V}\text{--}\qty{0.3}{V}$）；输出特性（$i_C = f(u_{CE})|_{i_B}$）可划分为三个工作区：
+\begin{enumerate}
+  \item \textbf{截止区}：$u_{BE} < \qty{0.5}{V}$（发射结反偏或零偏），$i_B = 0$，$i_C \approx 0$，$c\text{--}e$ 间近似开路；
+  \item \textbf{放大区}：发射结正偏（$u_{BE}\approx\qty{0.7}{V}$）、集电结反偏，$i_C = \beta i_B$（$\beta$ 为共射直流电流放大系数）；
+  \item \textbf{饱和区}：发射结与集电结均正偏，$i_C$ 不再随 $i_B$ 线性增大而趋于饱和，$c\text{--}e$ 间压降降至饱和压降 $U_{CES}\le\qty{0.3}{V}$，$c\text{--}e$ 间近似短路。
+\end{enumerate}
+
+在数字开关电路（见\cref{fig:ch02-bjt-switch}）中，三极管\textbf{只工作于截止与饱和两种稳态}，放大区只是电平翻转时转瞬即逝的过渡状态。判定三极管是否进入饱和的关键判据是\textbf{临界饱和基极电流}：
+\begin{equation}\label{eq:bjt-ibs}
+I_{BS} = \frac{I_{CS}}{\beta} = \frac{V_{CC} - U_{CES}}{\beta R_C}.
+\end{equation}
+当且仅当实际基极电流 $i_B = \frac{u_i - U_{BE}}{R_B} \ge I_{BS}$ 时，三极管进入饱和导通状态，输出 $u_o = U_{CES}\approx\qty{0.3}{V}$。
+
+\lcfigure[
+  caption={硅 NPN 三极管基本共射开关电路（$+V_{CC}=\qty{5}{V},\; R_C=\qty{1}{k\ohm},\; R_B=\qty{10}{k\ohm},\; \beta=50$）},
+  label={fig:ch02-bjt-switch},
+  placement=htbp
+]{ch02-bjt-switch}
+
+\begin{example}[title={三极管开关电路三种工作状态的定量判别}]\label{eg:bjt-switch}
+在\cref{fig:ch02-bjt-switch}所示电路中，已知 $V_{CC}=\qty{5}{V}$、$R_C=\qty{1}{k\ohm}$、$R_B=\qty{10}{k\ohm}$、$\beta=50$，取硅管导通压降 $U_{BE}=\qty{0.7}{V}$、饱和压降 $U_{CES}=\qty{0.3}{V}$。试分别计算输入 $u_i = \qty{0.3}{V}$、$\qty{1}{V}$ 和 $\qty{3}{V}$ 时的工作状态与输出电压 $u_o$。
+\begin{solution}
+首先由 \cref{eq:bjt-ibs} 计算临界饱和基极电流：
+\[
+I_{BS} = \frac{V_{CC} - U_{CES}}{\beta R_C}
+       = \frac{5 - 0.3}{50 \times 1} = \qty{0.094}{mA}.
+\]
+\begin{enumerate}
+  \item \textbf{当 $u_i=\qty{0.3}{V}$ 时}：因 $u_{BE} < \qty{0.5}{V}$，发射结未导通，$i_B=0,\; i_C=0$，三极管处于\textbf{截止状态}，输出电压 $u_o = V_{CC} = \qty{5}{V}$。
+  \item \textbf{当 $u_i=\qty{1}{V}$ 时}：发射结正偏导通，基极电流
+  \[
+    i_B = \frac{u_i - U_{BE}}{R_B} = \frac{1 - 0.7}{10} = \qty{0.03}{mA}.
+  \]
+  因 $0 < i_B < I_{BS}$，三极管工作在\textbf{放大状态}，$i_C = \beta i_B = 50\times 0.03 = \qty{1.5}{mA}$，输出电压 $u_o = V_{CC} - i_C R_C = 5 - 1.5\times 1 = \qty{3.5}{V}$。
+  \item \textbf{当 $u_i=\qty{3}{V}$ 时}：基极电流
+  \[
+    i_B = \frac{3 - 0.7}{10} = \qty{0.23}{mA} > I_{BS}.
+  \]
+  三极管进入深度\textbf{饱和状态}，输出电压 $u_o = U_{CES} = \qty{0.3}{V}$。
+\end{enumerate}
+\end{solution}
+\end{example}
+
+动态特性方面，三极管从饱和转向截止时同样存在基区过剩少子的存储时间，故一般有 $t_{\mathrm{on}} < t_{\mathrm{off}}$（3DK 系列开关管约在几十纳秒量级）。
+
+\subsection{MOS 场效应管的开关特性}
+
+\textbf{金属--氧化物--半导体场效应管（MOSFET，简称 MOS 管）}是当代超大规模数字芯片的绝对主角。以\textbf{N 沟道增强型 MOS 管（NMOS）}为例：在 P 型硅衬底上扩散出两个高掺杂 $\mathrm{N}^+$ 区作为源极（S）和漏极（D），其间覆盖一层极薄的二氧化硅（$\mathrm{SiO}_2$）绝缘介质，上方淀积金属或多晶硅电极作为栅极（G）。由于栅极与衬底之间完全绝缘，静态栅极电流近乎为零，MOS 管属于\textbf{电压控制型}开关器件。
+
+NMOS 管的漏极输出特性分为三个区域：
+\begin{enumerate}
+  \item \textbf{截止区}：$u_{GS} \le U_{TN}$（$U_{TN}>0$ 为开启阈值电压），漏源之间未形成导电沟道，$i_D = 0$，等效为\textbf{断开的开关}；
+  \item \textbf{可变电阻区（线性区）}：$u_{GS} > U_{TN}$ 且 $u_{DS} < u_{GS} - U_{TN}$。此时栅极电场将衬底少子电子吸引至绝缘层下方形成 N 型反型层沟道，连通 D 与 S；$i_D$ 与 $u_{DS}$ 近似呈线性关系，管子等效为一个受 $u_{GS}$ 控制的小导通电阻 $R_{\mathrm{on}}$（通常仅数十至数百欧姆）；
+  \item \textbf{恒流区（饱和区）}：$u_{GS} > U_{TN}$ 且 $u_{DS} \ge u_{GS} - U_{TN}$，沟道在漏端夹断，$i_D$ 基本不随 $u_{DS}$ 变化。
+\end{enumerate}
+在数字电路中，MOS 管作为开关\textbf{只工作在截止区或可变电阻区}。
+
+\textbf{P 沟道增强型 MOS 管（PMOS）}与 NMOS 严格对偶：其衬底为 N 型硅、源漏为 $\mathrm{P}^+$ 区，工作电压 $u_{GS}, u_{DS}$ 与开启电压 $U_{TP}$ 均为负值，当 $u_{GS} < U_{TP}$（即 $|u_{GS}| > |U_{TP}|$，栅极接低电平而源极接 $+V_{DD}$）时导通，当 $u_{GS} \ge U_{TP}$（栅源同电位）时截止。动态方面，MOS 管的开关延迟由极间电容 $C_{GS}, C_{GD}, C_{DS}$ 与负载电容的充放电时间决定；除逻辑门外，MOS 管开关还直接构成 1T1C DRAM（单管单电容动态随机存储器）与 6T SRAM（六管静态随机存储器）的核心存储阵列。
+
+% ====================================================================
+\section{分立元器件门电路}\label{sec:discrete-gates}
+% ====================================================================
+
+\subsection{二极管与门和二极管或门}
+
+利用二极管的单向导电性配合上拉/下拉电阻，即可搭出最简单的分立逻辑门，如\cref{fig:ch02-diode-gates}所示。
+
+\lcfigure[
+  caption={分立元件构成的二极管与门与二极管或门电路},
+  label={fig:ch02-diode-gates},
+  placement=htbp
+]{ch02-diode-gates}
+
+\begin{itemize}
+  \item \textbf{二极管与门}（\cref{fig:ch02-diode-gates}(a)，$+V_{CC}=\qty{10}{V},\; R=\qty{3}{k\ohm}$，输入高电平 $\qty{3}{V}$、低电平 $\qty{0}{V}$）：只要 $A,B$ 中任一端输入低电平 $\qty{0}{V}$，对应二极管优先正向导通并将输出端 $Y$ 钳位在 $u_Y = 0 + 0.7 = \qty{0.7}{V}$（逻辑 $0$），同时使另一输入 $\qty{3}{V}$ 的二极管反偏截止；仅当 $A=B=\qty{3}{V}$ 时两管同时导通，$u_Y = 3 + 0.7 = \qty{3.7}{V}$（逻辑 $1$），实现 $Y=AB$。
+  \item \textbf{二极管或门}（\cref{fig:ch02-diode-gates}(b)，$R=\qty{3}{k\ohm}$，输入高电平 $\qty{5}{V}$、低电平 $\qty{0}{V}$）：当 $A=B=\qty{0}{V}$ 时两管均截止，$u_Y = \qty{0}{V}$（逻辑 $0$）；只要至少一端输入 $\qty{5}{V}$，对应二极管导通并将输出拉升至 $u_Y = 5 - 0.7 = \qty{4.3}{V}$（逻辑 $1$），实现 $Y=A+B$。
+\end{itemize}
+
+\cref{tab:diode-gates-truth} 汇总了两种二极管门电路的电平与管态对应关系。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{二极管与门与二极管或门的工作电平与二极管导通状态表}\label{tab:diode-gates-truth}
+  \begin{tabular}{cccc|cccc}
+    \toprule
+    \multicolumn{4}{c|}{二极管与门（$V_H=\qty{3}{V},\; V_L=\qty{0}{V}$）} & \multicolumn{4}{c}{二极管或门（$V_H=\qty{5}{V},\; V_L=\qty{0}{V}$）} \\
+    $u_A,\; u_B$ & $D_1,\; D_2$ 状态 & $u_Y$ & 逻辑 $Y$ & $u_A,\; u_B$ & $D_1,\; D_2$ 状态 & $u_Y$ & 逻辑 $Y$ \\
+    \midrule
+    $\qty{0}{V},\; \qty{0}{V}$ & 导通，导通 & $\qty{0.7}{V}$ & 0 & $\qty{0}{V},\; \qty{0}{V}$ & 截止，截止 & $\qty{0}{V}$ & 0 \\
+    $\qty{0}{V},\; \qty{3}{V}$ & 导通，截止 & $\qty{0.7}{V}$ & 0 & $\qty{0}{V},\; \qty{5}{V}$ & 截止，导通 & $\qty{4.3}{V}$ & 1 \\
+    $\qty{3}{V},\; \qty{0}{V}$ & 截止，导通 & $\qty{0.7}{V}$ & 0 & $\qty{5}{V},\; \qty{0}{V}$ & 导通，截止 & $\qty{4.3}{V}$ & 1 \\
+    $\qty{3}{V},\; \qty{3}{V}$ & 导通，导通 & $\qty{3.7}{V}$ & 1 & $\qty{5}{V},\; \qty{5}{V}$ & 导通，导通 & $\qty{4.3}{V}$ & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{pitfall}[二极管门电路的电平退化缺陷]\label{pit:diode-degradation}
+由于二极管存在 $\qty{0.7}{V}$ 正向导通压降，二极管与门会使低电平抬升 $\qty{0.7}{V}$，二极管或门会使高电平跌落 $\qty{0.7}{V}$；而且二极管无功率放大作用、带负载能力极弱。若将多级二极管门直接级联，高低电平差距会逐级缩小直至逻辑失真，因此无法用于大规模数字系统。
+\end{pitfall}
+
+\subsection{三极管非门与单管 NMOS 非门}
+
+为了克服电平退化并实现逻辑非运算，需引入具备信号放大与电平整形能力的有源开关管：
+\begin{itemize}
+  \item \textbf{三极管非门（反相器）}：即\cref{fig:ch02-bjt-switch}的共射开关电路。例如取 $V_{CC}=\qty{5}{V},\; R_C=\qty{1}{k\ohm},\; R_B=\qty{4.3}{k\ohm},\; \beta=30$：
+    \begin{itemize}
+      \item 输入 $u_A=\qty{0}{V}$ 时，三极管截止，$u_Y=V_{CC}=\qty{5}{V}$（逻辑 $1$）；
+      \item 输入 $u_A=\qty{5}{V}$ 时，$i_B = \frac{5-0.7}{4.3} = \qty{1.0}{mA} > I_{BS} = \frac{5-0.3}{30\times 1} \approx \qty{0.16}{mA}$，三极管深度饱和，$u_Y = U_{CES} = \qty{0.3}{V}$（逻辑 $0$）。
+    \end{itemize}
+  \item \textbf{单管 NMOS 非门}：将三极管替换为增强型 NMOS 管，漏极经负载电阻 $R_D=\qty{20}{k\ohm}$ 接 $+V_{DD}=\qty{10}{V}$。当 $u_A=\qty{0}{V}<U_{TN}$ 时管子截止，$u_Y=V_{DD}=\qty{10}{V}$；当 $u_A=\qty{10}{V}>U_{TN}$ 时管子导通于可变电阻区，$u_Y\approx\qty{0}{V}$。但输出低电平时电流持续流过 $R_D$ 产生可观的\textbf{静态功耗}，且片上制造大阻值电阻极占芯片面积——这直接催生了互补对称的 CMOS 电路。
+\end{itemize}
+
+% ====================================================================
+\section{CMOS 集成门电路}\label{sec:cmos-gates}
+% ====================================================================
+
+\textbf{CMOS（Complementary Metal Oxide Semiconductor，互补对称金属--氧化物--半导体）}集成电路将增强型 PMOS 管作为上拉网络、增强型 NMOS 管作为下拉网络，按互补对称结构组合而成，兼具极低静态功耗、宽电源电压范围、高抗干扰噪声容限与极高集成度。
+
+\subsection{CMOS 非门（反相器）}
+
+\cref{fig:ch02-cmos-inv}展示了最基本的 \textbf{CMOS 反相器}：上方 PMOS 管 $T_P$ 的源极接 $+V_{DD}$，下方 NMOS 管 $T_N$ 的源极接地；两管栅极相连作为输入 $A$，漏极相连作为输出 $Y$。
+
+\lcfigure[
+  caption={CMOS 反相器（非门）电路结构},
+  label={fig:ch02-cmos-inv},
+  placement=htbp
+]{ch02-cmos-inv}
+
+其互补工作原理极为简洁（设 $V_{DD}=\qty{10}{V}$）：
+\begin{enumerate}
+  \item \textbf{当输入 $u_A = \qty{0}{V}$（逻辑 $0$）时}：$T_N$ 的 $u_{GSN}=0 < U_{TN}$，故 $T_N$ 截止；$T_P$ 的 $u_{GSP}=0-V_{DD}=-V_{DD} < U_{TP}$，故 $T_P$ 导通于可变电阻区。输出端经小电阻 $R_{\mathrm{ONP}}$ 直接连至电源，$u_Y = V_{DD} = \qty{10}{V}$（逻辑 $1$）。
+  \item \textbf{当输入 $u_A = V_{DD}$（逻辑 $1$）时}：$T_N$ 的 $u_{GSN}=V_{DD}>U_{TN}$，故 $T_N$ 导通；$T_P$ 的 $u_{GSP}=0 > U_{TP}$，故 $T_P$ 截止。输出端经小电阻 $R_{\mathrm{ONN}}$ 直接连至地，$u_Y = \qty{0}{V}$（逻辑 $0$）。
+\end{enumerate}
+
+由此可见 CMOS 电路的两大本质优势：\textbf{（1）任意稳态下总有一管截止，电源到地之间不存在直流通路，静态功耗几乎为零}（仅纳瓦级微弱漏电流）；\textbf{（2）输出高电平满幅达 $V_{DD}$、低电平直达 $\qty{0}{V}$（轨到轨输出）}，逻辑摆幅最大。
+
+\subsection{CMOS 与非门、或非门与对偶构造法则}
+
+将反相器的单管扩展为多管串并联网络，即可直接构成 CMOS 与非门与或非门，如\cref{fig:ch02-cmos-nand-nor}所示。
+
+\lcfigure[
+  caption={CMOS 二输入与非门（PMOS 并联、NMOS 串联）与二输入或非门（PMOS 串联、NMOS 并联）},
+  label={fig:ch02-cmos-nand-nor},
+  placement=htbp
+]{ch02-cmos-nand-nor}
+
+\begin{itemize}
+  \item \textbf{CMOS 二输入与非门}（\cref{fig:ch02-cmos-nand-nor}(a)）：上拉网络 $T_{P1}, T_{P2}$ \textbf{并联}，下拉网络 $T_{N1}, T_{N2}$ \textbf{串联}。
+    \begin{itemize}
+      \item 仅当 $A=B=1$ 时，$T_{N1}, T_{N2}$ 同时导通将输出拉低至 $0$，且 $T_{P1}, T_{P2}$ 同时截止；
+      \item 只要 $A,B$ 中至少有一个为 $0$，串联的下拉支路便断开，同时并联的上拉支路至少有一管导通，输出拉高为 $1$，故 $Y = \lnotbar{AB}$。
+    \end{itemize}
+  \item \textbf{CMOS 二输入或非门}（\cref{fig:ch02-cmos-nand-nor}(b)）：上拉网络 $T_{P1}, T_{P2}$ \textbf{串联}，下拉网络 $T_{N1}, T_{N2}$ \textbf{并联}。
+    \begin{itemize}
+      \item 只要 $A,B$ 中至少有一个为 $1$，并联的下拉支路至少有一管导通且串联上拉支路断开，输出为 $0$；
+      \item 仅当 $A=B=0$ 时，$T_{P1}, T_{P2}$ 同时导通且 $T_{N1}, T_{N2}$ 同时截止，输出为 $1$，故 $Y = \lnotbar{A+B}$。
+    \end{itemize}
+\end{itemize}
+
+\begin{method}[任意 CMOS 静态复合门的对偶构造法则]\label{met:cmos-duality}
+由于单级静态 CMOS 门天然带有反相特性，给定任意形如 $Y = \lnotbar{F(A,B,C,\dots)}$ 的反相逻辑函数，可按两步系统构造其晶体管级电路：
+\begin{enumerate}
+  \item \textbf{构造下拉网络（NMOS）}：根据 $F$ 的表达式，“\textbf{与（$\cdot$）用串联，或（$+$）用并联}”；
+  \item \textbf{构造上拉网络（PMOS）}：将下拉网络的串并联结构\textbf{严格对偶互换}（串联变并联、并联变串联），对应同一输入变量连接同名栅极。
+\end{enumerate}
+由此生成的 CMOS 门对任意输入组合必然满足“上拉导通 $\iff$ 下拉截止”，保证零静态功耗。
+\end{method}
+
+\subsection{复合 CMOS 门：与门、或门、与或非门与异或门}
+
+基于 CMOS 反相器、与非门与或非门，可灵活构建所有常见逻辑门：
+\begin{itemize}
+  \item \textbf{CMOS 与门与或门}：分别在 CMOS 与非门后级联一个 CMOS 反相器（$Y=\lnotbar{\lnotbar{AB}}=AB$），或在 CMOS 或非门后级联一个反相器（$Y=\lnotbar{\lnotbar{A+B}}=A+B$）；
+  \item \textbf{CMOS 与或非门}：既可由两个与非门加反相器（或与门加或非门）级联实现，也可按\cref{met:cmos-duality}用单级 8 管复合 CMOS 电路实现 $Y=\lnotbar{AB+CD}$；
+  \item \textbf{全与非门构造异或门}：利用 $4$ 个二输入与非门即可构成异或门，其逻辑等价推导如下：
+  \begin{align*}
+    Y &= \lnotbar{\lnotbar{A\cdot\lnotbar{AB}} \cdot \lnotbar{B\cdot\lnotbar{AB}}}
+       = A\cdot\lnotbar{AB} + B\cdot\lnotbar{AB}
+       = A(\lnotbar{A}+\lnotbar{B}) + B(\lnotbar{A}+\lnotbar{B}) \\
+      &= A\lnotbar{B} + \lnotbar{A}B = A\lxor B.
+  \end{align*}
+\end{itemize}
+
+\subsection{CMOS 传输门（TG）与三态输出门（TSL）}
+
+除了常规布尔逻辑门，CMOS 工艺还提供了两种在数据选择、触发器设计与总线互连中极为关键的特殊门电路，见\cref{fig:ch02-cmos-tg-tsl}。
+
+\lcfigure[
+  caption={CMOS 传输门（TG）与 CMOS 三态输出反相器（TSL）电路结构},
+  label={fig:ch02-cmos-tg-tsl},
+  placement=htbp
+]{ch02-cmos-tg-tsl}
+
+\begin{enumerate}
+  \item \textbf{CMOS 传输门（Transmission Gate, TG）}（\cref{fig:ch02-cmos-tg-tsl}(a)）：由一只 PMOS 管 $T_P$ 与一只 NMOS 管 $T_N$ 源漏并联而成，分别由一对互补控制信号 $\lnotbar{C}$ 与 $C$ 驱动。
+    \begin{itemize}
+      \item 当 $C=0,\; \lnotbar{C}=1$ 时，$T_N$ 与 $T_P$ 均截止，输入 $u_i$ 与输出 $u_o$ 之间\textbf{双向断开}；
+      \item 当 $C=1,\; \lnotbar{C}=0$ 时，$T_N$ 与 $T_P$ 同时导通，构成近似理想的\textbf{双向模拟/数字开关}（$u_o = u_i$）。两管并联互补克服了单 NMOS 传输高电平损失阈值电压 $U_{TN}$、单 PMOS 传输低电平损失 $|U_{TP}|$ 的缺陷，可无损传输 $0\text{--}V_{DD}$ 全幅信号。
+    \end{itemize}
+  \item \textbf{CMOS 三态输出门（Tri-State Logic, TSL）}（\cref{fig:ch02-cmos-tg-tsl}(b)）：在标准 CMOS 反相器（$T_{P1}, T_{N1}$）外侧分别串联控制管 $T_{P2}$（受 $\lnotbar{E}$ 控制）与 $T_{N2}$（受 $E$ 控制）。
+    \begin{itemize}
+      \item \textbf{使能有效（$E=1,\; \lnotbar{E}=0$）}：$T_{P2}, T_{N2}$ 均导通，$T_{P1}, T_{N1}$ 构成正常工作反相器，输出 $Y=\lnotbar{A}$（高电平 $1$ 或低电平 $0$）；
+      \item \textbf{使能无效（$E=0,\; \lnotbar{E}=1$）}：$T_{P2}, T_{N2}$ 均截止，输出端 $Y$ 与 $+V_{DD}$ 和地完全断开，呈现极高阻抗的\textbf{高阻态（Hi-Z，亦称悬空态）}。
+    \end{itemize}
+    三态门允许多个器件的输出端共同挂接到同一条\textbf{数据总线}上，通过控制信号分时仅使能其中一个发送端、其余全部置于高阻态，从而安全实现总线分时复用与双向数据传输。
+\end{enumerate}
+
+\subsection{CMOS 门电路主要电气特性与工程使用规范}
+
+\cref{tab:cmos-metrics} 汇总了评价 CMOS 门电路性能的核心静态与动态电气参数。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{CMOS 集成门电路的核心电气性能指标}\label{tab:cmos-metrics}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.8cm}}
+    \toprule
+    参数名称 & 典型表达式 / 数值特征 & 物理意义与工程影响 \\
+    \midrule
+    逻辑阈值电压 $V_{TH}$ & $V_{TH}\approx \dfrac{1}{2}V_{DD}$ & 电压传输特性转折点，对称居中使抗干扰能力均衡 \\
+    噪声容限 $V_{NH}, V_{NL}$ & $V_{NH}=V_{OH}-V_{IH},\; V_{NL}=V_{IL}-V_{OL}$（约 $0.3\text{--}0.45\,V_{DD}$） & 允许叠加在输入高低电平上而不引起逻辑误判的最大噪声幅值 \\
+    传输延迟时间 $t_{pd}$ & $t_{pd}=\dfrac{t_{PHL}+t_{PLH}}{2}$（数纳秒至皮秒级） & 信号从输入跳变到输出响应的平均延迟，决定系统最高时钟频率 \\
+    静态功耗 $P_S$ & $P_S = V_{DD} I_{DDQ}$（微瓦至纳瓦级） & 稳态下电源到地无直流通路，仅由微弱漏电流产生 \\
+    动态功耗 $P_D$ & $P_D = \alpha C_L V_{DD}^2 f$ & 翻转时对负载电容 $C_L$ 充放电产生，与频率 $f$ 及 $V_{DD}^2$ 成正比 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{pitfall}[CMOS 集成电路的两项工程使用禁区]\label{pit:cmos-pitfalls}
+\begin{enumerate}
+  \item \textbf{严禁将多余输入端悬空}：MOS 管栅极输入阻抗极高（$>10^{12}\,\Omega$），悬空引脚极易感应外界静电噪声导致电位漂移至 $V_{DD}/2$ 附近，使上拉 PMOS 与下拉 NMOS 同时导通，引起剧烈电流冲击、逻辑误动作甚至烧毁芯片。正确接法为：\textbf{与门/与非门的多余输入端接 $+V_{DD}$ 或与有效输入端并联；或门/或非门的多余输入端接地（GND）或与有效输入端并联}。
+  \item \textbf{严禁普通 CMOS 门输出端直接并联（线与）}：若两门输出一高一低，将经导通的 PMOS 与 NMOS 形成电源到地的低阻短路大电流。多路输出共用总线必须使用\textbf{三态门（分时使能）}或\textbf{漏极开路门（OD 门 + 外接上拉电阻）}。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章核心要点回顾]\label{sum:ch02}
+\begin{enumerate}
+  \item \textbf{半导体与 PN 结}：P 型（空穴多子）与 N 型（电子多子）交界形成 PN 结，正偏导通、反偏截止的单向导电性是一切半导体开关的物理基础。
+  \item \textbf{器件开关模型}：数字电路中二极管（$U_D\approx\qty{0.7}{V}$）、BJT（截止与饱和，判据 $i_B\ge I_{BS}=\frac{V_{CC}-U_{CES}}{\beta R_C}$）和 MOS 管（截止区与可变电阻区）均作为开关工作；动态延迟由结电容与存储电荷决定。
+  \item \textbf{分立门局限}：二极管门无放大能力且存在 $\qty{0.7}{V}$ 电平退化；单管电阻负载非门存在持续静态功耗。
+  \item \textbf{CMOS 核心结构}：牢记反相器、与非门（PMOS 并联、NMOS 串联）、或非门（PMOS 串联、NMOS 并联）及对偶构造法则；掌握传输门的双向全幅无损传输和三态门的高阻态总线复用原理，严守“多余输入端不悬空、普通输出不直连”的工程规范。
+\end{enumerate}
+\end{summary}

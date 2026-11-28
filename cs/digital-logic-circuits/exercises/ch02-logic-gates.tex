@@ -1,0 +1,187 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch02-logic-gates.tex}[2026/11/29 v0.2.1 第二章习题]
+
+\section{门电路}
+
+\begin{exercise}[title={PN 结、BJT 与 MOSFET 的开关工作区辨析},level=basic,points=10,tags={PN结,BJT,MOSFET}]\label{ex:ch02-device-concepts}
+结合半导体器件的开关特性，回答下列问题：
+\begin{enumerate}
+  \item 说明 P 型半导体与 N 型半导体各自的多数载流子，并简述 PN 结正向偏置导通与反向偏置截止的物理原因。
+  \item 在数字开关电路中，双极型三极管（BJT）和增强型 MOS 管分别工作在输出特性曲线的哪两个区域？二者在控制方式（电流控制 vs. 电压控制）上有何本质差异？
+\end{enumerate}
+\begin{answer}
+(1) P 型多子为空穴，N 型多子为自由电子；正偏削弱内电场使阻挡层变窄而导通，反偏增强内电场使阻挡层变宽而截止。
+(2) BJT 工作在截止区与饱和区（电流控制型）；MOS 管工作在截止区与可变电阻区（电压控制型，静态输入电流近乎为零）。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item P 型半导体掺入三价元素（如硼），多数载流子是\textbf{空穴}；N 型半导体掺入五价元素（如磷），多数载流子是\textbf{自由电子}。PN 结内部存在由 N 指向 P 的内电场：施加正向偏置电压（P 正 N 负）时，外电场与内电场反向，削弱阻挡层使其变窄，多子大量扩散形成正向大电流而导通；施加反向偏置电压（P 负 N 正）时，外电场加强内电场，阻挡层变宽，多子扩散被抑制而截止。
+  \item 在数字电路中，BJT 作为开关工作在\textbf{截止区}（等效断开）和\textbf{饱和区}（等效闭合，压降 $U_{CES}\le\qty{0.3}{V}$），属于\textbf{电流控制型}器件（靠基极电流 $i_B$ 控制集电极电流 $i_C$）；增强型 MOS 管工作在\textbf{截止区}（$u_{GS}\le U_{TN}$）和\textbf{可变电阻区}（$u_{GS}>U_{TN},\; u_{DS}<u_{GS}-U_{TN}$），栅极经 $\mathrm{SiO}_2$ 绝缘层隔离，属于\textbf{电压控制型}器件（仅靠栅源电压 $u_{GS}$ 控制沟道通断，输入阻抗极高）。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={CMOS 门电路的多余输入端处理与三态门应用},level=basic,points=10,tags={CMOS,多余输入端,三态门}]\label{ex:ch02-cmos-rules}
+回答下列 CMOS 集成门电路的工程使用问题：
+\begin{enumerate}
+  \item 为什么 CMOS 逻辑门的多余输入端绝对不能悬空？对于四输入 CMOS 与非门和四输入 CMOS 或非门，若仅需使用其中两个输入端，其余两个多余输入端应如何正确连接？
+  \item 什么是 CMOS 三态门（TSL）的第三种状态？它与普通 CMOS 门相比有何独特工程用途？
+\end{enumerate}
+\begin{answer}
+(1) MOS 管栅极输入阻抗极高，悬空易感应静电使电位漂移至阈值附近，导致上下管同导通烧毁或误动作；与非门多余端接 $+V_{DD}$ 或与已用端并联，或非门多余端接 GND 或与已用端并联。
+(2) 第三种状态为高阻态（Hi-Z），输出与电源和地均断开，可用于多器件共享数据总线的分时复用，避免总线竞争短路。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item CMOS 门输入端为绝缘栅极（输入电阻超过 $10^{12}\,\Omega$），悬空时极易感应静电或电磁干扰，使栅极电压处于不确定的中间值（接近 $V_{DD}/2$），不仅导致逻辑输出紊乱，还会令上拉 PMOS 与下拉 NMOS 同时导通，产生大直通电流烧毁器件。正确处理原则是不改变原门逻辑功能：
+  \begin{itemize}
+    \item \textbf{与非门}：依据 $A\cdot 1 = A$ 与 $A\cdot A = A$，多余输入端接高电平 $+V_{DD}$（逻辑 $1$）或与有效输入端并联；
+    \item \textbf{或非门}：依据 $A+0 = A$ 与 $A+A = A$，多余输入端接地 GND（逻辑 $0$）或与有效输入端并联。
+  \end{itemize}
+  \item 三态门除高电平（$1$）和低电平（$0$）外，还具有\textbf{高阻态（Hi-Z）}：当使能端无效时，输出级上下控制管同时截止，输出端与电源和地彻底隔离，既不向外输出电流也不吸收电流。借此可将多个三态门的输出端直接挂接在同一条公共数据总线上，任意时刻只使能其中一个发送端，实现安全的总线分时共享与双向通信。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={硅 NPN 三极管开关电路的参数设计与状态判别},level=standard,points=15,tags={BJT开关,临界饱和,参数设计}]\label{ex:ch02-bjt-design}
+考虑共射硅 NPN 三极管开关电路，已知电源电压 $V_{CC}=\qty{5}{V}$，集电极电阻 $R_C=\qty{2}{k\ohm}$，三极管电流放大系数 $\beta=40$，导通时 $U_{BE}=\qty{0.7}{V}$，饱和压降 $U_{CES}=\qty{0.3}{V}$。
+\begin{enumerate}
+  \item 计算三极管的临界饱和基极电流 $I_{BS}$；
+  \item 若要求输入高电平 $u_i=\qty{5}{V}$ 时三极管可靠深度饱和（取过驱动系数为 $2$，即满足 $i_B \ge 2 I_{BS}$），求基极电阻 $R_B$ 允许的最大阻值；
+  \item 若误选 $R_B = \qty{100}{k\ohm}$，试判断 $u_i=\qty{5}{V}$ 时三极管处于何种工作状态，并求出此时的输出电压 $u_o$。
+\end{enumerate}
+\begin{answer}
+(1) $I_{BS} = \qty{0.05875}{mA}$；
+(2) $R_B \le \qty{36.6}{k\ohm}$；
+(3) 处于放大状态，$u_o = \qty{1.56}{V}$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 临界饱和集电极电流与基极电流分别为
+  \[
+    I_{CS} = \frac{V_{CC} - U_{CES}}{R_C} = \frac{5 - 0.3}{2} = \qty{2.35}{mA}, \qquad
+    I_{BS} = \frac{I_{CS}}{\beta} = \frac{2.35}{40} = \qty{0.05875}{mA}.
+  \]
+  \item 要求 $i_B = \frac{u_i - U_{BE}}{R_B} \ge 2 I_{BS} = \qty{0.1175}{mA}$，解得
+  \[
+    R_B \le \frac{5 - 0.7}{0.1175} \approx \qty{36.6}{k\ohm}.
+  \]
+  工程上可选取标准阻值（如 $\qty{20}{k\ohm}$ 或 $\qty{33}{k\ohm}$）以确保可靠深度饱和。
+  \item 当 $R_B=\qty{100}{k\ohm}$ 且 $u_i=\qty{5}{V}$ 时，实际基极电流为
+  \[
+    i_B = \frac{5 - 0.7}{100} = \qty{0.043}{mA} < I_{BS}.
+  \]
+  因此三极管未能饱和，而是工作在\textbf{放大状态}。此时集电极电流 $i_C = \beta i_B = 40\times 0.043 = \qty{1.72}{mA}$，输出电压为
+  \[
+    u_o = V_{CC} - i_C R_C = 5 - 1.72\times 2 = \qty{1.56}{V}.
+  \]
+  该电平远高于可靠低电平上限，会导致后级逻辑电路发生误判。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={二极管门电路电平计算与级联退化分析},level=standard,points=15,tags={二极管与门,二极管或门,电平退化}]\label{ex:ch02-diode-calc}
+设有标准硅二极管与门（上拉电阻 $R=\qty{3}{k\ohm}$ 接 $+V_{CC}=\qty{10}{V}$）与硅二极管或门（下拉电阻 $R=\qty{3}{k\ohm}$ 接地），所有硅二极管正向导通压降均取 $U_D=\qty{0.7}{V}$，输入信号逻辑高电平为 $\qty{4}{V}$、低电平为 $\qty{0}{V}$。
+\begin{enumerate}
+  \item 分别计算输入 $(u_A, u_B) = (\qty{0}{V}, \qty{4}{V})$ 与 $(\qty{4}{V}, \qty{4}{V})$ 时，二极管与门与二极管或门的输出电压 $u_Y$ 及各二极管导通/截止状态；
+  \item 若将 3 级相同的二极管或门直接串联级联，且首级输入均为高电平 $\qty{4}{V}$，估算末级输出高电平并说明二极管门不宜多级级联的原因。
+\end{enumerate}
+\begin{answer}
+(1) 与门：$(\qty{0}{V},\qty{4}{V})\to u_Y=\qty{0.7}{V}$（$D_1$ 通、$D_2$ 止）；$(\qty{4}{V},\qty{4}{V})\to u_Y=\qty{4.7}{V}$（均导通）。或门：$(\qty{0}{V},\qty{4}{V})\to u_Y=\qty{3.3}{V}$（$D_1$ 止、$D_2$ 通）；$(\qty{4}{V},\qty{4}{V})\to u_Y=\qty{3.3}{V}$（均导通）。
+(2) 末级高电平跌落至 $4 - 3\times 0.7 = \qty{1.9}{V}$，每级损失 $\qty{0.7}{V}$ 导致逻辑摆幅严重退化。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{二极管与门}：
+  \begin{itemize}
+    \item 当 $(u_A,u_B)=(\qty{0}{V},\qty{4}{V})$ 时，$D_1$ 阴极电位最低，优先正向导通，将输出钳位在 $u_Y = 0 + 0.7 = \qty{0.7}{V}$；此时 $D_2$ 两端压降为 $0.7 - 4 = -\qty{3.3}{V} < 0$，故 $D_2$ 反偏截止。
+    \item 当 $(u_A,u_B)=(\qty{4}{V},\qty{4}{V})$ 时，$D_1, D_2$ 同时正向导通，$u_Y = 4 + 0.7 = \qty{4.7}{V}$。
+  \end{itemize}
+  \textbf{二极管或门}：
+  \begin{itemize}
+    \item 当 $(u_A,u_B)=(\qty{0}{V},\qty{4}{V})$ 时，$D_2$ 阳极电位最高，正向导通，将输出拉升至 $u_Y = 4 - 0.7 = \qty{3.3}{V}$；此时 $D_1$ 承受反压 $-\qty{3.3}{V}$ 而截止。
+    \item 当 $(u_A,u_B)=(\qty{4}{V},\qty{4}{V})$ 时，$D_1, D_2$ 同时正向导通，$u_Y = 4 - 0.7 = \qty{3.3}{V}$。
+  \end{itemize}
+  \item 每经过一级二极管或门，高电平都会扣除一个正向导通压降 $\qty{0.7}{V}$。连续级联 3 级后，输出高电平跌落至
+  \[
+    u_{Y3} = 4 - 3 \times 0.7 = \qty{1.9}{V}.
+  \]
+  二极管本身没有功率放大与电平再生能力，多级级联会造成高电平逐级跌落（或门）或低电平逐级抬升（与门），使高低电平噪声容限迅速丧失。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={基于对偶法则设计静态 CMOS 复合逻辑门},level=advanced,points=20,tags={CMOS复合门,对偶法则,晶体管级设计}]\label{ex:ch02-cmos-compound}
+利用静态 CMOS 复合门的对偶构造法则，完成下列晶体管级电路设计：
+\begin{enumerate}
+  \item 写出单级静态 CMOS 门实现 $Y_1 = \lnotbar{A(B+C)}$ 时下拉网络（NMOS）与上拉网络（PMOS）的串并联拓扑结构，并统计所需 PMOS 与 NMOS 管总数；
+  \item 写出单级静态 CMOS 门实现 $Y_2 = \lnotbar{AB+C}$ 时的下拉网络与上拉网络拓扑；
+  \item 说明为何无法用\textbf{单级}静态 CMOS 门直接实现非反相逻辑函数 $Y_3 = AB$，而必须至少使用两级结构。
+\end{enumerate}
+\begin{answer}
+(1) $Y_1$：NMOS 为 $A$ 串联 $(B \parallel C)$，PMOS 为 $A$ 并联 $(B\text{--}C)$，共 6 管（3 PMOS + 3 NMOS）。
+(2) $Y_2$：NMOS 为 $(A\text{--}B)$ 并联 $C$，PMOS 为 $(A \parallel B)$ 串联 $C$，共 6 管。
+(3) 单级静态 CMOS 门的下拉网络仅在输入为高时导通拉低输出，天然是单调反相（负单调）函数，无法直接实现正单调的与运算，须在 CMOS 与非门后级联反相器。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 对于 $Y_1 = \lnotbar{A(B+C)}$，反相内部函数为 $F_1 = A(B+C)$：
+  \begin{itemize}
+    \item \textbf{下拉网络（NMOS）}：“与用串联、或用并联”，将受 $B,C$ 控制的两只 NMOS 管并联，再与受 $A$ 控制的 NMOS 管串联接地；
+    \item \textbf{上拉网络（PMOS）}：与下拉网络严格对偶，将受 $B,C$ 控制的两只 PMOS 管串联，再与受 $A$ 控制的 PMOS 管并联接至 $+V_{DD}$。
+  \end{itemize}
+  共需 3 只 PMOS 管和 3 只 NMOS 管，合计 6 管。
+  \item 对于 $Y_2 = \lnotbar{AB+C}$，内部函数 $F_2 = AB+C$：
+  \begin{itemize}
+    \item \textbf{下拉网络（NMOS）}：受 $A,B$ 控制的两只 NMOS 管串联，再与受 $C$ 控制的 NMOS 管并联接地；
+    \item \textbf{上拉网络（PMOS）}：受 $A,B$ 控制的两只 PMOS 管并联，再与受 $C$ 控制的 PMOS 管串联接至 $+V_{DD}$。
+  \end{itemize}
+  同样共需 6 只 MOS 管。
+  \item 在单级静态 CMOS 门中，任何输入变量由 $0$ 升至 $1$ 时，只会使对应 NMOS 管导通（增强下拉）并使对应 PMOS 管截止（减弱上拉），因此输出 $Y$ 只能随任一输入增大而\textbf{单调不增}（即必为负单调/反相函数）。而 $Y_3 = AB$ 随输入增大而单调不减（正单调），故无法由单级静态 CMOS 门实现，必须采用“CMOS 与非门 + CMOS 反相器”的两级结构（共 6 管）。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={CMOS 动态功耗计算与三态总线冲突分析},level=advanced,points=20,tags={动态功耗,电压缩放,三态总线}]\label{ex:ch02-power-bus}
+某高速 CMOS 数字芯片中的一个输出缓冲门驱动负载电容 $C_L = \qty{20}{pF}$，工作时钟频率 $f = \qty{100}{MHz}$，平均翻转活动因子 $\alpha = 0.5$，静态漏电功耗可忽略不计。
+\begin{enumerate}
+  \item 当供电电压 $V_{DD} = \qty{3.3}{V}$ 时，计算该门的动态功耗 $P_D = \alpha C_L V_{DD}^2 f$；
+  \item 若采用低功耗工艺将供电电压降至 $V_{DD}' = \qty{1.8}{V}$（$C_L, f, \alpha$ 保持不变），计算降压后的动态功耗 $P_D'$ 及功耗降幅百分比，并说明为何“降低电源电压”是现代处理器节能最有效的手段；
+  \item 若该芯片内部有两路三态输出缓冲器共用同一条数据总线，说明当两路使能信号因设计失误同时有效且输出数据相反时会发生什么物理后果。
+\end{enumerate}
+\begin{answer}
+(1) $P_D = \qty{10.89}{mW}$；
+(2) $P_D' = \qty{3.24}{mW}$，功耗降低约 $70.2\%$；动态功耗与 $V_{DD}^2$ 成正比，降压具有平方级节能收益；
+(3) 发生总线竞争（bus contention），两门一高一低在电源与地之间形成低阻直通路径，产生大短路电流、逻辑电平落入不确定区间并可能烧毁输出级晶体管。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 代入 CMOS 动态功耗公式：
+  \[
+    P_D = \alpha C_L V_{DD}^2 f
+        = 0.5 \times (20\times 10^{-12}) \times 3.3^2 \times (100\times 10^6)
+        = 10^{-3} \times 10.89 = \qty{10.89}{mW}.
+  \]
+  \item 供电电压降至 $\qty{1.8}{V}$ 后：
+  \[
+    P_D' = 0.5 \times (20\times 10^{-12}) \times 1.8^2 \times (100\times 10^6)
+         = 10^{-3} \times 3.24 = \qty{3.24}{mW}.
+  \]
+  功耗降幅为
+  \[
+    \frac{P_D - P_D'}{P_D} = \frac{10.89 - 3.24}{10.89} = \frac{7.65}{10.89} \approx 70.2\%.
+  \]
+  由于动态功耗与供电电压的\textbf{平方}（$V_{DD}^2$）成正比，在保证足够噪声容限和开关速度的前提下降低 $V_{DD}$ 可带来显著的平方级降耗收益。
+  \item 若两个三态门同时使能且一个输出高电平（上拉 PMOS 导通）、另一个输出低电平（下拉 NMOS 导通），就会在公共总线上发生\textbf{总线竞争（bus contention）}：电流直接从第一路的 $+V_{DD}$ 经导通 PMOS、总线流向第二路的导通 NMOS 入地，形成极低阻抗的短路通道。这不仅会使总线电平被拉扯到无效的中间区域导致数据读取错误，还会产生远超额定值的瞬态大电流，严重时导致芯片过热永久损坏。
+\end{enumerate}
+\end{solution}
+\end{exercise}
