@@ -1,0 +1,68 @@
+\begin{circuitikz}[font=\small]
+  % High-priority 74LS148 (I15..I8) on top, Low-priority 74LS148 (I7..I0) on bottom
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0, 3.2) rectangle (3.0, 6.2);
+  \node[font=\small\bfseries, text=lc-ink] at (1.5, 5.75) {74LS148（高）};
+  \node[font=\scriptsize, text=lc-note] at (1.5, 5.3) {$\lnotbar{I_{15}}\text{--}\lnotbar{I_8}$};
+
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0, 0.0) rectangle (3.0, 2.7);
+  \node[font=\small\bfseries, text=lc-ink] at (1.5, 2.25) {74LS148（低）};
+  \node[font=\scriptsize, text=lc-note] at (1.5, 1.8) {$\lnotbar{I_7}\text{--}\lnotbar{I_0}$};
+
+  % Inputs to High & Low chips
+  \draw (-1.0, 4.7) node[left] {$\lnotbar{I_{15}}\text{--}\lnotbar{I_8}$} -- (0, 4.7);
+  \draw (-1.0, 1.35) node[left] {$\lnotbar{I_7}\text{--}\lnotbar{I_0}$} -- (0, 1.35);
+
+  % ST_bar inputs
+  \draw (-1.0, 3.7) node[left, text=lc-def] {$0$} -- (-0.12, 3.7);
+  \draw (-0.06, 3.7) circle (0.06);
+  \node[right, font=\scriptsize] at (0, 3.7) {$\lnotbar{S_T}$};
+
+  \draw (-0.06, 0.55) circle (0.06);
+  \node[right, font=\scriptsize] at (0, 0.55) {$\lnotbar{S_T}$};
+
+  % Right pins of High chip: Y2_H, Y1_H, Y0_H, YEX_H, YS_H
+  \foreach \y/\lbl/\nm in {5.65/$\lnotbar{Y_2}$/h2, 5.1/$\lnotbar{Y_1}$/h1, 4.55/$\lnotbar{Y_0}$/h0, 4.0/$\lnotbar{Y_{EX}}$/hex, 3.45/$\lnotbar{Y_S}$/hs} {
+    \node[left, font=\scriptsize] at (3.0, \y) {\lbl};
+    \draw (3.06, \y) circle (0.06);
+    \coordinate (\nm) at (3.12, \y);
+  }
+
+  % Right pins of Low chip: Y2_L, Y1_L, Y0_L, YEX_L
+  \foreach \y/\lbl/\nm in {2.15/$\lnotbar{Y_2}$/l2, 1.6/$\lnotbar{Y_1}$/l1, 1.05/$\lnotbar{Y_0}$/l0, 0.5/$\lnotbar{Y_{EX}}$/lex} {
+    \node[left, font=\scriptsize] at (3.0, \y) {\lbl};
+    \draw (3.06, \y) circle (0.06);
+    \coordinate (\nm) at (3.12, \y);
+  }
+
+  % Cascade: YS_H -> ST_L (routed cleanly between chips)
+  \draw[lc-def, line width=0.8pt] (hs) -- (3.6, 3.45) -- (3.6, 2.95) -- (-0.45, 2.95) -- (-0.45, 0.55) -- (-0.12, 0.55);
+
+  % Output combining NAND gates for Y2, Y1, Y0 (active-high outputs) and AND for YEX_total
+  \node[nand port] (g2) at (6.8, 5.4) {};
+  \node[nand port] (g1) at (6.8, 4.1) {};
+  \node[nand port] (g0) at (6.8, 2.8) {};
+  \node[not port]  (g3) at (6.8, 1.5) {};
+  \node[and port]  (gx) at (6.8, 0.35) {};
+
+  % Connect High & Low outputs to NAND gates
+  \draw (h2) -- (4.4, 5.65) |- (g2.in 1);
+  \draw (l2) -- (4.8, 2.15) |- (g2.in 2);
+
+  \draw (h1) -- (4.1, 5.1)  |- (g1.in 1);
+  \draw (l1) -- (5.1, 1.6)  |- (g1.in 2);
+
+  \draw (h0) -- (3.85, 4.55) |- (g0.in 1);
+  \draw (l0) -- (5.4, 1.05)  |- (g0.in 2);
+
+  % Y3 = YEX_H_bar inverted (active-high MSB)
+  \draw (hex) -- (5.7, 4.0) |- (g3.in);
+  \draw (5.7, 1.5) to[short, *-] (5.7, 0 |- gx.in 1) -- (gx.in 1);
+  \draw (lex) -- (5.1, 0.5) |- (gx.in 2);
+
+  % Output labels
+  \draw (g2.out) -- ++(0.6, 0) node[right] {$Y_2$};
+  \draw (g1.out) -- ++(0.6, 0) node[right] {$Y_1$};
+  \draw (g0.out) -- ++(0.6, 0) node[right] {$Y_0$};
+  \draw (g3.out) -- ++(0.6, 0) node[right] {$Y_3$（高位）};
+  \draw (gx.out) -- ++(0.6, 0) node[right] {$\lnotbar{Y_{EX}}$（总有效标志）};
+\end{circuitikz}

@@ -23,12 +23,11 @@
 
 时序逻辑电路在任意时刻 $t_n$ 的稳定输出，不仅取决于该时刻的外部输入信号，而且取决于电路此前所处的状态。为此，任何时序逻辑电路都可抽象为\textbf{组合逻辑电路}与\textbf{存储电路}（通常由若干触发器组成）构成的反馈闭环，如图~\ref{fig:ch05-seq-model} 所示。
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/ch05-seq-model}
-  \caption{时序逻辑电路的通用结构框图}
-  \label{fig:ch05-seq-model}
-\end{figure}
+\lcfigure[
+  caption={时序逻辑电路的通用结构框图},
+  label={fig:ch05-seq-model},
+  placement=htbp
+]{ch05-seq-model}
 
 设外部输入向量为 $\mathbf{X} = (x_1, \dots, x_p)$，输出向量为 $\mathbf{Y} = (y_1, \dots, y_m)$，触发器驱动（激励）向量为 $\mathbf{W} = (w_1, \dots, w_r)$，触发器状态向量为 $\mathbf{Q} = (q_1, \dots, q_t)$，则电路的逻辑行为由以下三组向量方程完整刻画：
 \begin{equation}
@@ -97,12 +96,11 @@
   \end{itemize}
 \end{example}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/ch05-state-diagrams}
-  \caption{时序电路状态转换图示例：（a）格雷码六进制计数器（含无效循环）；（b）连续 3 个 $1$ 检测器（含无效态 $11$ 自启动路径）}
-  \label{fig:ch05-state-diagrams}
-\end{figure}
+\lcfigure[
+  caption={时序电路状态转换图示例：（a）格雷码六进制计数器（含无效循环）；（b）连续 3 个 $1$ 检测器（含无效态 $11$ 自启动路径）},
+  label={fig:ch05-state-diagrams},
+  placement=htbp
+]{ch05-state-diagrams}
 
 \begin{example}[title={同步 Mealy 型分析——2 位二进制可逆计数器}]
   \label{ex:ch05-updown}
@@ -192,12 +190,11 @@
   \end{enumerate}
 \end{example}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/ch05-seq-detector}
-  \caption{连续 3 个及以上 $1$ 序列检测器的同步 JK 触发器实现电路}
-  \label{fig:ch05-seq-detector}
-\end{figure}
+\lcfigure[
+  caption={连续 3 个及以上 $1$ 序列检测器的同步 JK 触发器实现电路},
+  label={fig:ch05-seq-detector},
+  placement=htbp
+]{ch05-seq-detector}
 
 % ======================================================================
 \section{异步时序逻辑电路的设计方法}
@@ -239,18 +236,16 @@
   \end{enumerate}
 \end{example}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/ch05-async-mod6}
-  \caption{异步六进制加法计数器的上升沿 D 触发器实现电路}
-  \label{fig:ch05-async-mod6}
-\end{figure}
+\lcfigure[
+  caption={异步六进制加法计数器的上升沿 D 触发器实现电路},
+  label={fig:ch05-async-mod6},
+  placement=htbp
+]{ch05-async-mod6}
 
-\section*{本章小结}
-\addcontentsline{toc}{section}{本章小结}
-
-\begin{itemize}
+\begin{summary}[本章核心要点回顾]\label{sum:ch05}
+\begin{enumerate}
   \item 时序逻辑电路由组合逻辑电路与存储电路（触发器）反馈闭环构成，其行为由输出方程、驱动方程、状态方程（及异步电路的时钟方程）完整描述。
   \item 分析同步与异步时序电路遵循“写方程 $\to$ 求状态方程 $\to$ 列状态表 $\to$ 画状态图/时序图 $\to$ 判功能与自启动”五步法；分析异步电路时，必须先判断各触发器是否具备有效时钟沿。
   \item 设计时序电路遵循“建原始状态图 $\to$ 状态化简 $\to$ 状态分配 $\to$ 求驱动与输出方程 $\to$ 画电路图 $\to$ 检验自启动”六步法；设计异步电路时，遵循“触发沿越少越好”选时钟，并将无时钟条件的现态最小项作为无关项 $\dc$ 参与化简。
-\end{itemize}
+\end{enumerate}
+\end{summary}

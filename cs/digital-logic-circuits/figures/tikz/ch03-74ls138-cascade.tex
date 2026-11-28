@@ -1,0 +1,61 @@
+\begin{circuitikz}[font=\small]
+  % Low-half 74LS138 (A3=0 -> Y0..Y7) on top, High-half 74LS138 (A3=1 -> Y8..Y15) on bottom
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (2.0, 3.0) rectangle (4.8, 5.6);
+  \node[font=\small\bfseries, text=lc-ink] at (3.4, 5.15) {74LS138（1）};
+  \node[font=\scriptsize, text=lc-note] at (3.4, 4.7) {$A_3=0$ 选中};
+
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (2.0, 0.0) rectangle (4.8, 2.6);
+  \node[font=\small\bfseries, text=lc-ink] at (3.4, 2.15) {74LS138（2）};
+  \node[font=\scriptsize, text=lc-note] at (3.4, 1.7) {$A_3=1$ 选中};
+
+  % Shared A2, A1, A0 address bus on left
+  \foreach \y/\lbl in {5.1/$A_2$, 4.65/$A_1$, 4.2/$A_0$} {
+    \node[right, font=\scriptsize] at (2.0, \y) {\lbl};
+  }
+  \foreach \y/\lbl in {2.1/$A_2$, 1.65/$A_1$, 1.2/$A_0$} {
+    \node[right, font=\scriptsize] at (2.0, \y) {\lbl};
+  }
+
+  \draw (0.0, 5.1)  node[left] {$A_2$} -- (2.0, 5.1);
+  \draw (0.4, 5.1)  to[short, *-] (0.4, 2.1) -- (2.0, 2.1);
+
+  \draw (0.0, 4.65) node[left] {$A_1$} -- (2.0, 4.65);
+  \draw (0.75, 4.65) to[short, *-] (0.75, 1.65) -- (2.0, 1.65);
+
+  \draw (0.0, 4.2)  node[left] {$A_0$} -- (2.0, 4.2);
+  \draw (1.1, 4.2)  to[short, *-] (1.1, 1.2) -- (2.0, 1.2);
+
+  % Enable pins of Chip 1: G1=1, G2A_bar=0, G2B_bar=A3
+  \draw (1.45, 3.75) node[left, font=\scriptsize, text=lc-def] {$1$} -- (2.0, 3.75) node[right, font=\scriptsize] {$G_1$};
+  \draw (1.45, 3.45) node[left, font=\scriptsize, text=lc-note] {$0$} -- (1.88, 3.45);
+  \draw (1.94, 3.45) circle (0.06);
+  \node[right, font=\scriptsize] at (2.0, 3.45) {$\lnotbar{G_{2A}}$};
+  \draw (1.94, 3.15) circle (0.06);
+  \node[right, font=\scriptsize] at (2.0, 3.15) {$\lnotbar{G_{2B}}$};
+
+  % Enable pins of Chip 2: G1=A3, G2A_bar=0, G2B_bar=0
+  \node[right, font=\scriptsize] at (2.0, 0.75) {$G_1$};
+  \draw (1.45, 0.45) node[left, font=\scriptsize, text=lc-note] {$0$} -- (1.88, 0.45);
+  \draw (1.94, 0.45) circle (0.06);
+  \node[right, font=\scriptsize] at (2.0, 0.45) {$\lnotbar{G_{2A}}$};
+  \draw (1.45, 0.15) node[left, font=\scriptsize, text=lc-note] {$0$} -- (1.88, 0.15);
+  \draw (1.94, 0.15) circle (0.06);
+  \node[right, font=\scriptsize] at (2.0, 0.15) {$\lnotbar{G_{2B}}$};
+
+  % A3 control line (highlighted in lc-force) -> Chip 1 G2B_bar and Chip 2 G1
+  \draw[lc-force, line width=0.9pt] (0.0, 3.15) node[left, text=lc-force] {$A_3$} -- (1.88, 3.15);
+  \draw[lc-force, line width=0.9pt] (0.15, 3.15) to[short, *-] (0.15, 0.75) -- (2.0, 0.75);
+
+  % Output buses on right
+  \draw (4.8, 5.25) -- (5.5, 5.25) node[right] {$\lnotbar{Y_0}$};
+  \node[font=\scriptsize, text=lc-note] at (5.15, 4.4) {$\vdots$};
+  \draw (4.8, 3.35) -- (5.5, 3.35) node[right] {$\lnotbar{Y_7}$};
+  \draw (4.86, 5.25) circle (0.06);
+  \draw (4.86, 3.35) circle (0.06);
+
+  \draw (4.8, 2.25) -- (5.5, 2.25) node[right] {$\lnotbar{Y_8}$};
+  \node[font=\scriptsize, text=lc-note] at (5.15, 1.4) {$\vdots$};
+  \draw (4.8, 0.35) -- (5.5, 0.35) node[right] {$\lnotbar{Y_{15}}$};
+  \draw (4.86, 2.25) circle (0.06);
+  \draw (4.86, 0.35) circle (0.06);
+\end{circuitikz}

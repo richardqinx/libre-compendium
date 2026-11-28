@@ -1,0 +1,53 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  % (a) Bit expansion: 2 x (32K x 8) -> 32K x 16
+  \begin{scope}
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0.8, 2.5) rectangle (3.2, 4.1);
+    \node[font=\small\bfseries] at (2.0, 3.55) {27256（高 8 位）};
+    \node[font=\scriptsize, text=lc-note] at (2.0, 3.05) {$32\mathrm{K}\times 8$};
+
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0.8, 0.4) rectangle (3.2, 2.0);
+    \node[font=\small\bfseries] at (2.0, 1.45) {27256（低 8 位）};
+    \node[font=\scriptsize, text=lc-note] at (2.0, 0.95) {$32\mathrm{K}\times 8$};
+
+    % Shared address A14..A0 & control CS, OE
+    \draw[->, line width=0.8pt, lc-def] (-0.8, 3.55) node[left, font=\scriptsize] {$A_{14}\text{--}A_0$} -- (0.8, 3.55);
+    \draw[->, line width=0.8pt, lc-def] (-0.3, 3.55) -- (-0.3, 1.45) -- (0.8, 1.45);
+    \fill[lc-def] (-0.3, 3.55) circle (1.5pt);
+
+    \draw[->, line width=0.8pt, lc-note] (-0.8, 2.85) node[left, font=\scriptsize] {$\lnotbar{CS},\lnotbar{OE}$} -- (0.8, 2.85);
+    \draw[->, line width=0.8pt, lc-note] (0.1, 2.85) -- (0.1, 0.75) -- (0.8, 0.75);
+    \fill[lc-note] (0.1, 2.85) circle (1.5pt);
+
+    % Separate 8-bit outputs forming 16-bit bus
+    \draw[->, line width=0.9pt, lc-hint] (3.2, 3.3) -- (4.6, 3.3) node[right, font=\scriptsize] {$D_{15}\text{--}D_8$};
+    \draw[->, line width=0.9pt, lc-hint] (3.2, 1.2) -- (4.6, 1.2) node[right, font=\scriptsize] {$D_7\text{--}D_0$};
+
+    \node[below=4mm, text=lc-ink] at (2.0, 0.1) {(a) 位扩展：$32\mathrm{K}\times 16$ 位};
+  \end{scope}
+
+  % (b) Word expansion: 4 x (32K x 8) -> 128K x 8 with 74LS139
+  \begin{scope}[xshift=7.4cm]
+    % 2-to-4 decoder 74LS139
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (-0.2, 0.5) rectangle (1.4, 3.9);
+    \node[font=\scriptsize\bfseries] at (0.6, 3.55) {74LS139};
+    \node[font=\scriptsize, text=lc-note] at (0.6, 3.15) {2--4 译码};
+    \draw[->, line width=0.8pt, lc-force] (-1.2, 2.6) node[left, font=\scriptsize, text=lc-force] {$A_{16}$} -- (-0.2, 2.6);
+    \draw[->, line width=0.8pt, lc-force] (-1.2, 1.9) node[left, font=\scriptsize, text=lc-force] {$A_{15}$} -- (-0.2, 1.9);
+
+    % 4 ROM chips stacked
+    \foreach \i/\y in {0/3.45, 1/2.55, 2/1.65, 3/0.75} {
+      \draw[draw=lc-ink, fill=lc-subtle, line width=0.7pt] (2.4, \y-0.32) rectangle (4.5, \y+0.32);
+      \node[font=\scriptsize] at (3.45, \y) {27256（\i）};
+      % CS_bar from decoder
+      \draw[->, line width=0.75pt, lc-force] (1.4, \y) -- (2.4, \y) node[midway, above=-1pt, font=\scriptsize] {$\lnotbar{Y_\i}$};
+      % Shared D7..D0 bus on right
+      \draw[line width=0.8pt, lc-hint] (4.5, \y) -- (5.1, \y);
+    }
+    % Common D7..D0 vertical bus
+    \draw[line width=1.0pt, lc-hint] (5.1, 0.75) -- (5.1, 3.45);
+    \draw[->, line width=1.0pt, lc-hint] (5.1, 2.1) -- (5.9, 2.1) node[right, font=\scriptsize, text=lc-hint] {$D_7\text{--}D_0$};
+    \node[font=\scriptsize, text=lc-def] at (3.45, 4.15) {低位 $A_{14}\text{--}A_0$、$\lnotbar{OE}$ 全部并联};
+
+    \node[below=4mm, text=lc-ink] at (2.8, 0.1) {(b) 字扩展：$128\mathrm{K}\times 8$ 位};
+  \end{scope}
+\end{tikzpicture}

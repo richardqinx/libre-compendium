@@ -1,0 +1,48 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  % Transmitter: 74LS151 (8-to-1 MUX)
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (0, 0.6) rectangle (2.8, 3.85);
+  \node[font=\small\bfseries, text=lc-ink] at (1.4, 3.0) {74LS151};
+  \node[font=\scriptsize, text=lc-note] at (1.4, 2.55) {8 选 1 选择器};
+  \node[font=\scriptsize, text=lc-note] at (1.4, 2.1) {（数据发送端）};
+
+  % Receiver: 74LS138 (1-to-8 DEMUX)
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (6.4, 0.6) rectangle (9.2, 3.85);
+  \node[font=\small\bfseries, text=lc-ink] at (7.8, 3.0) {74LS138};
+  \node[font=\scriptsize, text=lc-note] at (7.8, 2.55) {1--8 分配器};
+  \node[font=\scriptsize, text=lc-note] at (7.8, 2.1) {（数据接收端）};
+
+  % 8 parallel inputs D0..D7
+  \draw[->, line width=0.8pt] (-1.2, 3.1) -- (0, 3.1) node[right, font=\scriptsize] {$D_0$};
+  \node[font=\scriptsize, text=lc-note] at (-0.6, 2.55) {$\vdots$};
+  \draw[->, line width=0.8pt] (-1.2, 1.8) -- (0, 1.8) node[right, font=\scriptsize] {$D_7$};
+  \node[left, font=\scriptsize] at (-1.2, 2.45) {8 路数据};
+
+  % Single shared transmission line: Y_bar -> G2B_bar
+  \node[left, font=\scriptsize] at (2.8, 2.1) {$\lnotbar{Y}$};
+  \draw (2.87, 2.1) circle (0.07);
+  \draw[->, line width=1.1pt, lc-force] (2.94, 2.1) -- (6.26, 2.1)
+    node[midway, above=2pt, font=\scriptsize, text=lc-force] {单根公共传输线};
+  \draw (6.33, 2.1) circle (0.07);
+  \node[right, font=\scriptsize] at (6.4, 2.1) {$\lnotbar{G_{2B}}$};
+
+  % Enable pins
+  \draw (1.4, 0.1) node[below, font=\scriptsize, text=lc-note] {$\lnotbar{S}=0$} -- (1.4, 0.53);
+  \draw (1.4, 0.56) circle (0.05);
+  \draw (7.2, 0.1) node[below, font=\scriptsize, text=lc-def] {$G_1=1$} -- (7.2, 0.6);
+  \draw (8.4, 0.1) node[below, font=\scriptsize, text=lc-note] {$\lnotbar{G_{2A}}=0$} -- (8.4, 0.53);
+  \draw (8.4, 0.56) circle (0.05);
+
+  % 8 parallel outputs Y0_bar..Y7_bar
+  \draw (9.27, 3.1) circle (0.07);
+  \draw[->, line width=0.8pt] (9.34, 3.1) -- (10.5, 3.1) node[right, font=\scriptsize] {$\lnotbar{Y_0}$};
+  \node[font=\scriptsize, text=lc-note] at (9.9, 2.55) {$\vdots$};
+  \draw (9.27, 1.8) circle (0.07);
+  \draw[->, line width=0.8pt] (9.34, 1.8) -- (10.5, 1.8) node[right, font=\scriptsize] {$\lnotbar{Y_7}$};
+
+  % Synchronized address bus A2 A1 A0 along top
+  \draw[->, line width=0.9pt, lc-def] (4.6, 4.55) -- (1.4, 4.55) -- (1.4, 3.85);
+  \draw[->, line width=0.9pt, lc-def] (4.6, 4.55) -- (7.8, 4.55) -- (7.8, 3.85);
+  \node[above=1pt, font=\scriptsize, text=lc-def] at (4.6, 4.55) {同步地址控制线 $A_2 A_1 A_0$};
+  \node[below=2pt, font=\scriptsize] at (1.4, 3.85) {$A_2\text{--}A_0$};
+  \node[below=2pt, font=\scriptsize] at (7.8, 3.85) {$A_2\text{--}A_0$};
+\end{tikzpicture}
