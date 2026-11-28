@@ -45,8 +45,9 @@
   bipoles/length=1.1cm,
   color=lc-ink
 }
+\ExplSyntaxOff
 
-\NewDocumentCommand{\lnotbar}{m}{\overline{#1}}
+\NewDocumentCommand{\lnotbar}{m}{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
 \NewDocumentCommand{\lxor}{}{\oplus}
 \NewDocumentCommand{\lxnor}{}{\odot}
 \NewDocumentCommand{\minterm}{m}{m_{#1}}
@@ -57,4 +58,3 @@
 \NewDocumentCommand{\qnext}{}{Q^{n+1}}
 \NewDocumentCommand{\clkedge}{}{\uparrow}
 \NewDocumentCommand{\clkfall}{}{\downarrow}
-\ExplSyntaxOff

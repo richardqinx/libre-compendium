@@ -98,11 +98,12 @@ endef
 
 $(foreach t,$(DOC_TARGETS),$(eval $(call DOC_TARGET_RULES,$(t),$(call doc_out_name,$(t)))))
 
-$(SVG_DIST)/%.svg: $(PROJECT_SRC)/figures/tikz/%.tex
+$(SVG_DIST)/%.svg: $(PROJECT_SRC)/figures/tikz/%.tex $(wildcard $(PROJECT_SRC)/settings.tex)
 	@set -eu; mkdir -p "$(SVG_BUILD)/wrappers" "$(SVG_DIST)"; \
 	  wrapper="$(SVG_BUILD)/wrappers/$*.tex"; \
 	  { \
 	    printf '%s\n' '\documentclass{lc-figure}'; \
+	    if test -f "$(PROJECT_SRC)/settings.tex"; then printf '%s\n' '\input{settings}'; fi; \
 	    printf '%s\n' '\colorlet{CADef}{lc-def}'; \
 	    printf '%s\n' '\colorlet{CAThm}{lc-thm}'; \
 	    printf '%s\n' '\colorlet{CAMethod}{lc-method}'; \

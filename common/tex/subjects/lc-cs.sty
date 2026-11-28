@@ -32,9 +32,15 @@
     \AtBeginDocument{\counterwithin{lstlisting}{chapter}}
   }
   {
-    \newcounter{algorithm}[section]
-    \renewcommand{\thealgorithm}{\thesection.\arabic{algorithm}}
-    \AtBeginDocument{\counterwithin{lstlisting}{section}}
+    \cs_if_exist:NTF\section
+      {
+        \newcounter{algorithm}[section]
+        \renewcommand{\thealgorithm}{\thesection.\arabic{algorithm}}
+        \AtBeginDocument{\counterwithin{lstlisting}{section}}
+      }
+      {
+        \newcounter{algorithm}
+      }
   }
 
 \str_if_eq:eeTF{\lc@style}{boxed}
