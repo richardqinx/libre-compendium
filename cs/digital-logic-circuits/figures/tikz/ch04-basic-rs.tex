@@ -1,0 +1,49 @@
+\begin{circuitikz}[font=\small]
+  % (a) NAND-based Basic RS Latch (active-low inputs)
+  \begin{scope}
+    \node[nand port] (g1) at (2.2, 2.2) {};
+    \node[nand port] (g2) at (2.2, 0.2) {};
+    \node[font=\scriptsize, text=lc-note, above=1pt] at (g1.north) {$G_1$};
+    \node[font=\scriptsize, text=lc-note, below=1pt] at (g2.south) {$G_2$};
+
+    % Inputs S_bar and R_bar
+    \draw (0.1, 0 |- g1.in 1) node[left] {$\lnotbar{S}$} -- (g1.in 1);
+    \draw (0.1, 0 |- g2.in 2) node[left] {$\lnotbar{R}$} -- (g2.in 2);
+
+    % Outputs Q and Q_bar
+    \draw (g1.out) -- ++(1.1, 0) node[right] {$Q$};
+    \draw (g2.out) -- ++(1.1, 0) node[right] {$\lnotbar{Q}$};
+
+    % Cross-coupled feedback (strictly orthogonal)
+    \coordinate (qTap)  at ($(g1.out)+(0.5,0)$);
+    \coordinate (qbTap) at ($(g2.out)+(0.5,0)$);
+    \draw (qTap)  to[short, *-] ($(qTap)+(0,-0.65)$) -- (0.7, 1.55) -- (0.7, 0 |- g2.in 1) -- (g2.in 1);
+    \draw (qbTap) to[short, *-] ($(qbTap)+(0,0.65)$) -- (0.4, 0.85) -- (0.4, 0 |- g1.in 2) -- (g1.in 2);
+
+    \node[below=6mm, text=lc-ink] at (1.9, -0.5) {(a) 与非门基本 RS 触发器（低有效）};
+  \end{scope}
+
+  % (b) NOR-based Basic RS Latch (active-high inputs)
+  \begin{scope}[xshift=7.6cm]
+    \node[nor port] (n1) at (2.2, 2.2) {};
+    \node[nor port] (n2) at (2.2, 0.2) {};
+    \node[font=\scriptsize, text=lc-note, above=1pt] at (n1.north) {$G_1$};
+    \node[font=\scriptsize, text=lc-note, below=1pt] at (n2.south) {$G_2$};
+
+    % Inputs R (top -> Q) and S (bottom -> Q_bar)
+    \draw (0.1, 0 |- n1.in 1) node[left] {$R$} -- (n1.in 1);
+    \draw (0.1, 0 |- n2.in 2) node[left] {$S$} -- (n2.in 2);
+
+    % Outputs Q and Q_bar
+    \draw (n1.out) -- ++(1.1, 0) node[right] {$Q$};
+    \draw (n2.out) -- ++(1.1, 0) node[right] {$\lnotbar{Q}$};
+
+    % Cross-coupled feedback (strictly orthogonal)
+    \coordinate (nqTap)  at ($(n1.out)+(0.5,0)$);
+    \coordinate (nqbTap) at ($(n2.out)+(0.5,0)$);
+    \draw (nqTap)  to[short, *-] ($(nqTap)+(0,-0.65)$) -- (0.7, 1.55) -- (0.7, 0 |- n2.in 1) -- (n2.in 1);
+    \draw (nqbTap) to[short, *-] ($(nqbTap)+(0,0.65)$) -- (0.4, 0.85) -- (0.4, 0 |- n1.in 2) -- (n1.in 2);
+
+    \node[below=6mm, text=lc-ink] at (1.9, -0.5) {(b) 或非门基本 RS 触发器（高有效）};
+  \end{scope}
+\end{circuitikz}

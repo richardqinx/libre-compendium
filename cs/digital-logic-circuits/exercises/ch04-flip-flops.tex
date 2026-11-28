@@ -1,0 +1,212 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch04-flip-flops.tex}[2026/11/29 v0.2.3 第四章习题]
+
+\section{触发器}
+
+% ----------------------------------------------------------------------
+% 题目 1：基本 RS 触发器状态与分时撤除分析（基础）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={与非门基本 RS 触发器状态与约束分析},level=basic,points=10,tags={基本RS触发器,约束条件,分时撤除}]\label{ex:ch04-basic-rs}
+  某与非门构成的低电平有效基本 RS 触发器初态 $\qcurr = 0$，输入序列 $(\lnotbar{S}, \lnotbar{R})$ 依次经历以下阶段：
+  \[
+    (1,1) \to (0,1) \to (1,1) \to (0,0) \to (1,0) \to (1,1).
+  \]
+  \begin{enumerate}
+    \item 逐阶段写出输出 $(Q, \lnotbar{Q})$ 的值；
+    \item 在 $(0,0) \to (1,0)$ 这一“分时撤除”过程中，触发器是否会产生不定态？为什么？
+  \end{enumerate}
+  \begin{answer}
+    (1) 输出 $(Q, \lnotbar{Q})$ 依次为 $(0,1) \to (1,0) \to (1,0) \to (1,1) \to (0,1) \to (0,1)$；
+    (2) 不会产生不定态，因为分时撤除时由后撤除的有效信号（$\lnotbar{R}=0$）唯一决定终态（置 $0$）。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 逐阶段分析与非门基本 RS 触发器（低电平有效：$\lnotbar{S}=0$ 置 $1$，$\lnotbar{R}=0$ 置 $0$）：
+        \begin{itemize}
+          \item 初态：$Q=0, \lnotbar{Q}=1$；
+          \item $(1,1)$（保持）：$Q=0, \lnotbar{Q}=1$；
+          \item $(0,1)$（置 $1$）：$Q=1, \lnotbar{Q}=0$；
+          \item $(1,1)$（保持）：$Q=1, \lnotbar{Q}=0$；
+          \item $(0,0)$（禁用态，两与非门输出均被迫为 $1$）：$Q=1, \lnotbar{Q}=1$；
+          \item $(1,0)$（$\lnotbar{S}$ 先撤除回 $1$，$\lnotbar{R}$ 仍为 $0$，等效置 $0$）：$Q=0, \lnotbar{Q}=1$；
+          \item $(1,1)$（保持）：$Q=0, \lnotbar{Q}=1$。
+        \end{itemize}
+      \item \textbf{不会产生不定态}。不定态仅发生在 $(\lnotbar{S}, \lnotbar{R})$ 由 $(0,0)$ \emph{同时}跳变为 $(1,1)$ 时（两门传输延迟竞争）。若分时撤除，最后撤除的有效信号（本例为 $\lnotbar{R}=0$）将唯一确定最终稳定状态（置 $0$ 态）。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 2：同步触发器与边沿触发器响应对比（基础）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={同步 D 锁存器与上升沿 D 触发器的输出序列对比},level=basic,points=10,tags={同步触发器,空翻,边沿D触发器}]\label{ex:ch04-sync-vs-edge}
+  设两触发器初态均为 $Q=0$，时钟 $CP$ 共有两个高电平脉冲，期间输入 $D$ 的变化情况如下：
+  \begin{itemize}
+    \item 第 1 个时钟脉冲：$CP$ 上升沿瞬间 $D=1$；在 $CP=1$ 期间，$D$ 依次变为 $0 \to 1 \to 0$（下降沿瞬间 $D=0$）；
+    \item 第 2 个时钟脉冲：$CP$ 上升沿瞬间 $D=0$；在 $CP=1$ 期间，$D$ 变为 $1$ 并保持至下降沿之后。
+  \end{itemize}
+  分别写出\textbf{高电平有效同步 D 触发器}与\textbf{上升沿触发边沿 D 触发器}在两个脉冲期间及脉冲结束后的输出 $Q$ 变化过程，并指出哪种触发器发生了“空翻”。
+  \begin{answer}
+    同步 D 触发器：第 1 脉冲期间 $Q$ 随 $D$ 变化为 $1 \to 0 \to 1 \to 0$（发生空翻），脉冲后锁存 $0$；第 2 脉冲期间变为 $1$ 并锁存 $1$。上升沿边沿 D 触发器：第 1 上升沿后保持 $1$，第 2 上升沿后保持 $0$，无空翻。
+  \end{answer}
+  \begin{solution}
+    \begin{itemize}
+      \item \textbf{高电平有效同步 D 触发器}：在 $CP=1$ 期间输出透明跟随 $D$，$CP=0$ 期间锁存下降沿瞬间的值：
+        \begin{itemize}
+          \item 第 1 个脉冲期间：$Q$ 依次跟随 $D$ 变化为 $1 \to 0 \to 1 \to 0$，脉冲结束后锁存为 $Q=0$（发生了明显的\textbf{空翻}）；
+          \item 第 2 个脉冲期间：$Q$ 由 $0$ 变为 $1$，脉冲结束后锁存为 $Q=1$。
+        \end{itemize}
+      \item \textbf{上升沿边沿 D 触发器}：仅在 $CP$ 上升沿瞬间采样 $D$，其余时间保持不变：
+        \begin{itemize}
+          \item 第 1 个上升沿：$D=1 \implies Q$ 翻转为 $1$，且在整个第 1 周期内保持 $1$（无空翻）；
+          \item 第 2 个上升沿：$D=0 \implies Q$ 翻转为 $0$，且保持 $0$ 至下一个上升沿。
+        \end{itemize}
+    \end{itemize}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 3：带异步置位/复位端的边沿 JK 触发器状态序列分析（标准）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={74LS112 边沿 JK 触发器（含异步端）状态分析},level=standard,points=15,tags={JK触发器,74LS112,异步置位复位}]\label{ex:ch04-jk-async}
+  某下降沿触发的边沿 JK 触发器（74LS112，异步端 $\lnotbar{S_D}, \lnotbar{R_D}$ 低电平有效），已知初态 $Q=0$。按时间顺序给出以下控制事件，试求每一步后的输出 $Q$：
+  \begin{enumerate}
+    \item $\lnotbar{S_D}=1, \lnotbar{R_D}=1$，第 1 个 $CP\clkfall$ 前瞬间 $J=1, K=0$；
+    \item 在第 1、2 个 $CP$ 之间，$\lnotbar{R_D}$ 出现一个短暂的负脉冲（$\lnotbar{R_D}=0$），随后恢复为 $1$；
+    \item 第 2 个 $CP\clkfall$ 前瞬间 $J=1, K=1$；
+    \item 第 3 个 $CP\clkfall$ 前瞬间 $J=0, K=0$；
+    \item 第 4 个 $CP\clkfall$ 前瞬间 $J=1, K=1$。
+  \end{enumerate}
+  \begin{answer}
+    各阶段输出 $Q$ 依次为 $1 \to 0 \to 1 \to 1 \to 0$。
+  \end{answer}
+  \begin{solution}
+    利用边沿 JK 触发器特性方程 $\qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$ 及“异步端优先级最高”原则逐步求解：
+    \begin{enumerate}
+      \item 异步端无效，第 1 个 $CP\clkfall$ 时 $J=1, K=0$（置 $1$）$\implies Q = 1$；
+      \item $\lnotbar{R_D}=0$ 立即异步清零，无须等待时钟 $\implies Q = 0$（恢复 $\lnotbar{R_D}=1$ 后保持 $0$）；
+      \item 第 2 个 $CP\clkfall$ 时 $J=1, K=1$（翻转），由 $\qcurr=0 \implies Q = 1$；
+      \item 第 3 个 $CP\clkfall$ 时 $J=0, K=0$（保持），由 $\qcurr=1 \implies Q = 1$；
+      \item 第 4 个 $CP\clkfall$ 时 $J=1, K=1$（翻转），由 $\qcurr=1 \implies Q = 0$。
+    \end{enumerate}
+    因此各阶段输出依次为 $1 \to 0 \to 1 \to 1 \to 0$。
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 4：触发器特征方程推导与电路分析（标准）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={带外部门电路的触发器特性方程分析},level=standard,points=15,tags={特性方程,D触发器,等效分析}]\label{ex:ch04-char-eq}
+  已知某边沿 D 触发器的输入端 $D$ 经由外部门电路接成如下逻辑关系，试分别写出电路的特性方程，并判断其等效于何种类型的触发器：
+  \begin{enumerate}
+    \item $D = A \lxor Q$；
+    \item $D = \lnotbar{A\qcurr + B\lnotbar{\qcurr}}$（其中 $A, B$ 为外部输入变量）。
+  \end{enumerate}
+  \begin{answer}
+    (1) $\qnext = A \lxor \qcurr$，等效于 T 触发器；
+    (2) $\qnext = \lnotbar{B}\lnotbar{\qcurr} + \lnotbar{A}\qcurr$，等效于以 $J=\lnotbar{B},\, K=A$ 的 JK 触发器。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 代入 D 触发器特性方程 $\qnext = D$，得
+        \[
+          \qnext = A \lxor \qcurr = A\lnotbar{\qcurr} + \lnotbar{A}\qcurr.
+        \]
+        与 T 触发器特性方程完全一致，故该电路等效于以 $A$ 为输入的\textbf{T 触发器}。
+      \item 利用摩根定律化简 $D$：
+        \begin{align*}
+          \qnext = D &= \lnotbar{A\qcurr + B\lnotbar{\qcurr}}
+                      = (\lnotbar{A} + \lnotbar{\qcurr})(\lnotbar{B} + \qcurr) \\
+                     &= \lnotbar{A}\lnotbar{B} + \lnotbar{A}\qcurr + \lnotbar{B}\lnotbar{\qcurr} \\
+                     &= \lnotbar{B}\lnotbar{\qcurr} + \lnotbar{A}\qcurr \qquad (\text{利用冗余律消去 } \lnotbar{A}\lnotbar{B}).
+        \end{align*}
+        与 JK 触发器特性方程 $\qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$ 对比，可得 $J = \lnotbar{B},\, K = A$。因此该电路等效于一个\textbf{JK 触发器}（其中置 $1$ 端 $\lnotbar{B}$ 低有效，置 $0$ 端 $A$ 高有效）。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 5：利用特性方程对比法实现触发器转换（标准）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={自定义 $XY$ 触发器的 JK 与 D 触发器实现},level=standard,points=15,tags={触发器转换,特性方程对比法}]\label{ex:ch04-ff-convert}
+  设某新型时钟触发器（称为 $XY$ 触发器）具有两个输入端 $X, Y$，其逻辑功能定义为：
+  \begin{itemize}
+    \item $XY = 00$ 时翻转；$XY = 01$ 时置 $1$；
+    \item $XY = 10$ 时置 $0$；$XY = 11$ 时保持。
+  \end{itemize}
+  \begin{enumerate}
+    \item 写出 $XY$ 触发器的特性方程；
+    \item 分别用一片边沿 JK 触发器和一片边沿 D 触发器（允许附加最少门电路）实现该 $XY$ 触发器。
+  \end{enumerate}
+  \begin{answer}
+    (1) $\qnext = \lnotbar{X}\lnotbar{\qcurr} + Y\qcurr$；
+    (2) JK 实现：$J = \lnotbar{X},\, K = \lnotbar{Y}$；D 实现：$D = \lnotbar{X}\lnotbar{\qcurr} + Y\qcurr$。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 根据功能定义列出特性表达式并化简：
+        \begin{align*}
+          \qnext &= \lnotbar{X}\lnotbar{Y}\lnotbar{\qcurr} + \lnotbar{X}Y \cdot 1 + X\lnotbar{Y} \cdot 0 + XY\qcurr \\
+                 &= \lnotbar{X}\lnotbar{Y}\lnotbar{\qcurr} + \lnotbar{X}Y(\qcurr + \lnotbar{\qcurr}) + XY\qcurr \\
+                 &= \lnotbar{X}(\lnotbar{Y} + Y)\lnotbar{\qcurr} + Y(\lnotbar{X} + X)\qcurr \\
+                 &= \lnotbar{X}\lnotbar{\qcurr} + Y\qcurr.
+        \end{align*}
+      \item \textbf{用 JK 触发器实现}：将 $\qnext = \lnotbar{X}\lnotbar{\qcurr} + Y\qcurr$ 与 $\qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$ 逐项对比，立即得
+        \[
+          J = \lnotbar{X}, \qquad K = \lnotbar{Y}.
+        \]
+        仅需在 $X, Y$ 端各加一个反相器后分别接入 $J, K$ 即可。
+
+        \textbf{用 D 触发器实现}：由 $\qnext = D$，直接令
+        \[
+          D = \lnotbar{X}\lnotbar{\qcurr} + Y\qcurr = \lnotbar{\lnotbar{\lnotbar{X}\lnotbar{\qcurr}} \cdot \lnotbar{Y\qcurr}},
+        \]
+        用 1 个反相器和 3 个二输入与非门（或 2 个与门 + 1 个或门 + 1 个反相器）即可构成驱动网络。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 6：触发器动态时序约束与最高工作频率计算（挑战）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={同步时序路径的最高时钟频率与保持时间校验},level=advanced,points=15,tags={建立时间,保持时间,最高时钟频率}]\label{ex:ch04-timing}
+  某同步数字系统由两级相同的上升沿 D 触发器级联而成，两级触发器之间插有一级组合逻辑电路。已知器件参数如下：
+  \begin{itemize}
+    \item D 触发器：$t_{PLH} = \qty{18}{ns}$，$t_{PHL} = \qty{22}{ns}$，$t_{\mathrm{su}} = \qty{10}{ns}$，$t_{\mathrm{h}} = \qty{5}{ns}$；
+    \item 中间组合逻辑电路：最长路径延迟 $t_{pd,\max} = \qty{38}{ns}$，最短路径延迟 $t_{pd,\min} = \qty{8}{ns}$。
+  \end{itemize}
+  \begin{enumerate}
+    \item 假设时钟无偏斜（Clock Skew $= 0$），求该电路允许的最小工作时钟周期 $T_{\min}$ 与最高工作时钟频率 $f_{\max}$；
+    \item 校验该路径是否满足后级触发器的保持时间 $t_{\mathrm{h}}$ 约束。
+  \end{enumerate}
+  \begin{answer}
+    (1) $T_{\min} = \qty{70}{ns}$，$f_{\max} \approx \qty{14.29}{MHz}$；
+    (2) 最短到达时间为 $\qty{26}{ns} > t_{\mathrm{h}} = \qty{5}{ns}$，满足保持时间约束。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 为确保最坏情况下的建立时间约束得到满足，取前级触发器最大传输延迟 $t_{pd,\text{FF}} = \max(t_{PLH}, t_{PHL}) = \qty{22}{ns}$ 与组合逻辑最大延迟 $t_{pd,\max} = \qty{38}{ns}$，代入周期约束不等式：
+        \[
+          T_{\min} = t_{pd,\text{FF}} + t_{pd,\max} + t_{\mathrm{su}} = 22 + 38 + 10 = \qty{70}{ns}.
+        \]
+        因此最高允许工作时钟频率为
+        \[
+          f_{\max} = \frac{1}{T_{\min}} = \frac{1}{\qty{70e-9}{s}} \approx \qty{14.29}{MHz}.
+        \]
+      \item 校验保持时间约束时，取最快的信号到达时间（前级触发器最小延迟与组合逻辑最小延迟之和）：
+        \[
+          t_{\text{arrive},\min} = \min(t_{PLH}, t_{PHL}) + t_{pd,\min} = 18 + 8 = \qty{26}{ns} > t_{\mathrm{h}} = \qty{5}{ns},
+        \]
+        故后级触发器的保持时间约束留有 $\qty{21}{ns}$ 裕量，完全满足要求，不会发生保持时间违例。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
