@@ -70,3 +70,75 @@ $\sigma=Q/(4\pi R^2)$，
 \]
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=basic]
+内外半径分别为 $R_1=2.0\,\mathrm{cm}$、$R_2=4.0\,\mathrm{cm}$ 的真空球形电容器，求其电容 $C$；若将两个相同的该电容器先串联再分别并联，求串联与并联后的等效电容。
+\begin{answer}
+$C\approx 4.45\,\mathrm{pF}$；串联 $2.22\,\mathrm{pF}$，并联 $8.90\,\mathrm{pF}$。
+\end{answer}
+\begin{solution}
+由球形电容器电容公式 $C=\frac{4\pi\varepsilon_0 R_1R_2}{R_2-R_1}$ 得
+\[
+  C=\frac{0.02\times 0.04}{8.988\times 10^9\times(0.04-0.02)}\approx 4.45\times 10^{-12}\,\mathrm{F}=4.45\,\mathrm{pF}.
+\]
+两相同电容串联得 $C_{\text{串}}=C/2\approx 2.22\,\mathrm{pF}$，并联得 $C_{\text{并}}=2C\approx 8.90\,\mathrm{pF}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+平行板电容器极板面积为 $S$、间距为 $d$，极板带自由电荷 $\pm Q$。现将相对介电常量为 $\varepsilon_r$ 的均匀电介质板充满极板间。求介质内的电位移 $D$、电场强度 $E$、极化强度 $P$ 与介质表面的极化面电荷密度大小 $\sigma'$。
+\begin{answer}
+$D=\frac{Q}{S}$，$E=\frac{Q}{\varepsilon_0\varepsilon_r S}$，$P=\sigma'=\frac{\varepsilon_r-1}{\varepsilon_r}\frac{Q}{S}$。
+\end{answer}
+\begin{solution}
+由有介质高斯定理得 $D=\sigma_f=Q/S$。由线性本构关系得 $E=\frac{D}{\varepsilon_0\varepsilon_r}=\frac{Q}{\varepsilon_0\varepsilon_r S}$。极化强度与表面极化电荷面密度大小为
+\[
+  \sigma'=P=D-\varepsilon_0 E=\left(1-\frac{1}{\varepsilon_r}\right)\frac{Q}{S}=\frac{\varepsilon_r-1}{\varepsilon_r}\frac{Q}{S}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一平行板电容器极板面积为 $S$、间距为 $d$，中间一半厚度（$d/2$）填有相对介电常量为 $\varepsilon_r=3$ 的均匀电介质，另一半为空气（$\varepsilon_r\approx 1$）。求该电容器的电容 $C$ 与真空电容 $C_0=\varepsilon_0 S/d$ 之比。
+\begin{answer}
+$C/C_0=3/2=1.5$。
+\end{answer}
+\begin{solution}
+等价于两个间距均为 $d/2$ 的电容器串联，利用双层介质电容公式：
+\[
+  C=\frac{\varepsilon_0 S}{\dfrac{d/2}{3}+\dfrac{d/2}{1}}
+  =\frac{\varepsilon_0 S}{\frac{2}{3}d}=\frac{3}{2}\frac{\varepsilon_0 S}{d}=1.5\,C_0.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+真空平行板电容器电容为 $C_0$，充电至电压 $U_0$ 后，将相对介电常量为 $\varepsilon_r$ 的电介质充满板间。分别讨论：(1) 断开电源（保持电量 $Q_0=C_0 U_0$ 恒定）插入介质；(2) 保持与恒压电源 $U_0$ 相连插入介质。计算两种情形下插入介质后的静电能 $W$ 与原储能 $W_0=\frac{1}{2}C_0 U_0^2$ 之比，并说明能量增减的来源。
+\begin{answer}
+(1) $W/W_0=1/\varepsilon_r$（减小，电场力把介质吸入做正功）；(2) $W/W_0=\varepsilon_r$（增大，电源补充充电做功）。
+\end{answer}
+\begin{solution}
+插入介质后电容变为 $C=\varepsilon_r C_0$。
+\begin{itemize}
+  \item (1) 电量 $Q_0$ 恒定：$W=\frac{Q_0^2}{2C}=\frac{Q_0^2}{2\varepsilon_r C_0}=\frac{W_0}{\varepsilon_r}<W_0$。因极板边缘场对介质施加吸引力，静电能的减少转化为电场力吸入介质所做的功。
+  \item (2) 电压 $U_0$ 恒定：$W=\frac{1}{2}CU_0^2=\frac{1}{2}\varepsilon_r C_0 U_0^2=\varepsilon_r W_0>W_0$。电源向极板输送了额外电荷 $\Delta Q=(\varepsilon_r-1)C_0 U_0$，电源做功 $A_{\mathrm{src}}=\Delta Q U_0=2(\varepsilon_r-1)W_0$，其中一半增加电容器储能，另一半用于克服外力吸入介质。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+点电荷 $q$ 置于内外半径分别为 $R_1,R_2$ 的均匀各向同性电介质球壳（相对介电常量 $\varepsilon_r$）球心处。求空间各区域（$r<R_1$、$R_1<r<R_2$、$r>R_2$）的电位移 $D(r)$ 与电场强度 $E(r)$，并求球壳内外表面上的总极化电荷 $q_1'$ 与 $q_2'$。
+\begin{answer}
+全空间 $D(r)=\frac{q}{4\pi r^2}$；壳外与空腔内 $E=\frac{q}{4\pi\varepsilon_0 r^2}$，壳内 $E=\frac{q}{4\pi\varepsilon_0\varepsilon_r r^2}$；$q_1'=-\frac{\varepsilon_r-1}{\varepsilon_r}q$，$q_2'=+\frac{\varepsilon_r-1}{\varepsilon_r}q$。
+\end{answer}
+\begin{solution}
+由球对称性与有介质高斯定理 $\oint\bm D\cdot\dd\bm S=q_{\mathrm{free}}=q$，全空间各处均有 $D(r)=\frac{q}{4\pi r^2}$（径向向外）。由 $\bm E=\bm D/(\varepsilon_0\varepsilon_r)$ 得：
+\[
+  E(r)=\begin{cases}
+    \dfrac{q}{4\pi\varepsilon_0 r^2}, & r<R_1\text{ 或 }r>R_2,\\[6pt]
+    \dfrac{q}{4\pi\varepsilon_0\varepsilon_r r^2}, & R_1<r<R_2.
+  \end{cases}
+\]
+介质内极化强度 $P(r)=\frac{\varepsilon_r-1}{\varepsilon_r}D(r)=\frac{\varepsilon_r-1}{\varepsilon_r}\frac{q}{4\pi r^2}$（径向向外）。在内表面 $r=R_1$ 处介质外法线指向球心（与 $\bm P$ 反向），故 $\sigma_1'=-P(R_1)$，总极化电荷 $q_1'=4\pi R_1^2\sigma_1'=-\frac{\varepsilon_r-1}{\varepsilon_r}q$；在外表面 $r=R_2$ 处外法线与 $\bm P$ 同向，故 $q_2'=4\pi R_2^2 P(R_2)=+\frac{\varepsilon_r-1}{\varepsilon_r}q$，总束缚电荷 $q_1'+q_2'=0$ 满足电荷守恒。
+\end{solution}
+\end{exercise}

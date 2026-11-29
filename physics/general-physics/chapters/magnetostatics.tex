@@ -12,6 +12,8 @@
 \chapter{稳恒电流与磁场}
 \label{ch:magnetostatics}
 
+电荷的定向运动形成电流并在周围空间激发磁场。本章从电流密度与欧姆定律微分形式出发，建立磁感应强度、洛伦兹力与磁场高斯定理，系统掌握毕奥—萨伐尔定律、安培环路定理、安培力与霍尔效应，并进一步讨论磁介质的磁化机制、磁场强度 $\bm H$ 与有磁介质时的安培环路定理。
+
 \section{奥斯特实验与磁场来源}
 
 \begin{definition}[奥斯特实验的物理结论]\label{def:oersted-experiment}
@@ -70,6 +72,27 @@ $\bm J$ 的方向为正电荷在该点运动的方向，单位为 $\mathrm{A/m^2
 $J_0$ 是轴线上电流密度的最大值，不是截面平均电流密度；本题的平均电流密度为 $\overline J=I/(\pi R^2)=J_0/2$。只有 $\bm J$ 在截面上均匀时，才可直接写 $I=JS$。
 \end{solution}
 \end{example}
+
+
+\begin{theorem}[电流连续性方程与欧姆、焦耳定律微分形式]\label{thm:continuity-ohm-diff}
+\begin{enumerate}
+  \item \textbf{电流连续性方程（电荷守恒）}：穿出任意闭合曲面 $S$ 的电流等于曲面内电荷的减少率，
+  \[
+    \oint_S\bm j\cdot\dd\bm S=-\frac{\dd q_{\mathrm{in}}}{\dd t}.
+  \]
+  在稳恒电流条件下，空间各点电荷密度不随时间变化，故 $\oint_S\bm j\cdot\dd\bm S=0$（电流线连续闭合）。
+  \item \textbf{欧姆定律微分形式}：对各向同性线性导体（电导率 $\sigma=1/\rho$），局域电流密度与电场强度成正比：
+  \begin{equation}
+    \bm j=\sigma\bm E.
+    \label{eq:ohm-diff}
+  \end{equation}
+  \item \textbf{焦耳定律微分形式}：导体内单位体积的热功率（功率密度）为
+  \begin{equation}
+    p_V=\bm j\cdot\bm E=\sigma E^2=\rho j^2.
+    \label{eq:joule-diff}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
 
 \section{磁感应强度、洛伦兹力与磁通量}
 
@@ -430,10 +453,61 @@ $J_0$ 是轴线上电流密度的最大值，不是截面平均电流密度；�
 霍尔效应可用于测量磁场、判断半导体载流子类型、制作位置和转速传感器。若题目以选择题形式出现，常用三点：横向电势差来自洛伦兹力导致的电荷分离；稳定时电场力与磁场力平衡；霍尔电压与磁场、电流成正比，与载流子数密度和样品厚度成反比。
 \end{attention}
 
-\begin{definition}[磁场能量密度]\label{def:magnetic-energy-density}
-从场的观点，磁场也携带能量。真空中磁场能量密度为
-\[
-  w_m=\frac{B^2}{2\mu_0}.
-\]
-与电场能量密度 $w_e=\frac12\varepsilon_0E^2$ 类似，磁能量密度刻画单位体积磁场储能。
+
+\section{磁场中的磁介质}
+\label{sec:magnetic-media}
+
+将物质放入外磁场后，物质内部电子的轨道磁矩与自旋磁矩对外磁场作出响应，在宏观上呈现\textbf{磁化}现象，产生附加磁感应强度 $\bm B'$，使介质中总磁场为 $\bm B=\bm B_0+\bm B'$。按相对磁导率 $\mu_r:=B/B_0$（或磁化率 $\chi_m:=\mu_r-1$）的符号与量级，常见磁介质分为三类：
+\begin{itemize}
+  \item \textbf{顺磁质}（如铝、氧）：$\mu_r>1$ 且 $\chi_m\sim 10^{-5}\text{--}10^{-3}$，分子固有磁矩趋向顺外场排列，微弱增强磁场；
+  \item \textbf{抗磁质}（如铜、水、铋）：$\mu_r<1$ 且 $\chi_m\sim -10^{-5}$，外场诱发附加反向磁矩，微弱削弱磁场；
+  \item \textbf{铁磁质}（如铁、钴、镍）：$\mu_r\gg 1$（可达 $10^2\text{--}10^5$），存在自发磁化的\textbf{磁畴}结构，磁化呈强烈非线性并伴随\textbf{磁滞回线}与剩磁；当温度高于\textbf{居里温度 $T_C$} 时，热运动破坏磁畴，铁磁质转变为顺磁质。
+\end{itemize}
+
+\begin{definition}[磁化强度与磁化电流]\label{def:magnetization}
+单位体积内分子磁矩的矢量和称为\textbf{磁化强度} $\bm M=\frac{\sum\bm m_i}{\Delta V}$。在磁介质外法线为 $\bm n$ 的表面上，宏观测得的束缚\textbf{磁化面电流密度}为 $\bm j_m'=\bm M\times\bm n$。对均匀或一般磁介质中任意闭合回路 $L$，穿过的总磁化电流满足 $\sum I_m=\oint_L\bm M\cdot\dd\bm l$。
 \end{definition}
+
+\begin{theorem}[磁场强度与有磁介质时的安培环路定理]\label{thm:ampere-media}
+定义\textbf{磁场强度矢量}
+\begin{equation}
+  \bm H:=\frac{\bm B}{\mu_0}-\bm M.
+  \label{eq:magnetic-field-H}
+\end{equation}
+对各向同性线性磁介质（$\bm M=\chi_m\bm H$），有本构关系 $\bm B=\mu_0(1+\chi_m)\bm H=\mu_0\mu_r\bm H=\mu\bm H$。磁场强度沿任意闭合回路 $L$ 的环流等于该回路所包围的\textbf{传导电流（自由电流）}代数和：
+\begin{equation}
+  \oint_L\bm H\cdot\dd\bm l=\sum I_{\mathrm{free}}.
+  \label{eq:ampere-media}
+\end{equation}
+\end{theorem}
+\begin{proof}
+真空安培环路定理对总磁场 $\bm B$ 仍成立，但右端须同时计入传导电流与磁化电流：
+\[
+  \oint_L\frac{\bm B}{\mu_0}\cdot\dd\bm l=\sum I_{\mathrm{free}}+\sum I_m=\sum I_{\mathrm{free}}+\oint_L\bm M\cdot\dd\bm l.
+\]
+将右端的 $\oint_L\bm M\cdot\dd\bm l$ 移至左端合并，即得 $\oint_L\left(\frac{\bm B}{\mu_0}-\bm M\right)\cdot\dd\bm l=\oint_L\bm H\cdot\dd\bm l=\sum I_{\mathrm{free}}$。
+\end{proof}
+
+\begin{example}[title={充满均匀磁介质的螺绕环内的 $H$、$B$ 与 $M$}]\label{eg:toroid-media}
+一螺绕环总匝数为 $N$，平均周长为 $l$，通传导电流 $I$，环内充满相对磁导率为 $\mu_r$ 的均匀各向同性磁介质。求环内平均圆周上的磁场强度 $H$、磁感应强度 $B$ 与磁化强度 $M$。
+\begin{solution}
+沿环内平均圆周取闭合环路，由对称性与有介质安培环路定理\eqref{eq:ampere-media}得
+\[
+  H\cdot l=NI\implies H=\frac{NI}{l}.
+\]
+再由本构关系得
+\[
+  B=\mu_0\mu_r H=\mu_0\mu_r\frac{NI}{l},\qquad
+  M=(\mu_r-1)H=(\mu_r-1)\frac{NI}{l}.
+\]
+可见环内 $H$ 仅由传导电流决定，而 $B$ 被磁介质放大了 $\mu_r$ 倍。
+\end{solution}
+\end{example}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{稳恒电流}：连续性方程 $\oint_S\bm j\cdot\dd\bm S=0$，欧姆定律微分形式 $\bm j=\sigma\bm E$，焦耳定律微分形式 $p_V=\bm j\cdot\bm E$。
+  \item \textbf{磁场基本规律}：磁场高斯定理 $\oint_S\bm B\cdot\dd\bm S=0$（无磁单极子）；一般分布用毕奥—萨伐尔定律，高对称分布用安培环路定理；载流导线受安培力，运动电荷受洛伦兹力（衍生霍尔效应）。
+  \item \textbf{磁介质与 $\bm H$}：$\bm H=\frac{\bm B}{\mu_0}-\bm M$，线性介质 $\bm B=\mu_0\mu_r\bm H$，有介质安培环路定理 $\oint_L\bm H\cdot\dd\bm l=\sum I_{\mathrm{free}}$。
+\end{itemize}
+\end{summary}

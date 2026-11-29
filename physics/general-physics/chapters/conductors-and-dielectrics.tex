@@ -12,6 +12,8 @@
 \chapter{静电场中的导体与电介质}
 \label{ch:conductors-and-dielectrics}
 
+将导体或电介质放入静电场后，介质内部的自由电荷或束缚电荷会发生重新分布，从而反过来改变空间电场。本章依次建立导体静电平衡条件与静电屏蔽、典型电容器与电场能量密度，以及电介质极化、电位移矢量 $\bm D$ 与有电介质时的高斯定理。
+
 \section{导体的静电平衡}
 
 \begin{theorem}[导体静电平衡条件]\label{thm:conductor-equilibrium}
@@ -194,6 +196,96 @@
 \end{solution}
 \end{example}
 
-\begin{attention}[电介质极化]
-电介质是缺少自由移动电荷的绝缘介质。外电场作用下，无极分子可发生位移极化，即正负电荷中心产生微小相对位移；有极分子可发生取向极化，即固有电偶极矩趋向沿外电场排列。极化会改变介质内部实际电场和电容器电容，这也是介质影响电场与电容器性质的基本机制。
-\end{attention}
+\begin{example}[title={球形与圆柱形电容器的电容及串并联关系}]\label{eg:spherical-cylindrical-cap}
+求：(1) 内外半径分别为 $R_1,R_2$ 的真空球形电容器的电容；(2) 内外半径为 $R_1,R_2$、长为 $L\gg R_2$ 的同轴圆柱形电容器的电容；(3) 两电容器 $C_1,C_2$ 串联与并联时的等效电容。
+\begin{solution}
+(1) 设内球壳带电 $+Q$、外球壳内表面带电 $-Q$，两壳间 $E=\frac{Q}{4\pi\varepsilon_0 r^2}$，电势差
+\[
+  U=\int_{R_1}^{R_2}\frac{Q}{4\pi\varepsilon_0 r^2}\dd r=\frac{Q}{4\pi\varepsilon_0}\left(\frac{1}{R_1}-\frac{1}{R_2}\right)
+  \implies C=\frac{Q}{U}=\frac{4\pi\varepsilon_0 R_1R_2}{R_2-R_1}.
+\]
+(2) 沿用同轴圆柱面电势差 $U=\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{R_2}{R_1}$（其中总电量 $Q=\lambda L$），得
+\[
+  C=\frac{Q}{U}=\frac{2\pi\varepsilon_0 L}{\ln(R_2/R_1)}.
+\]
+(3) 串联时各电容器带电量相等、总电压相加 $U=U_1+U_2\implies\frac{1}{C_{\text{串}}}=\frac{1}{C_1}+\frac{1}{C_2}$；并联时电压相等、总电量相加 $Q=Q_1+Q_2\implies C_{\text{并}}=C_1+C_2$。
+\end{solution}
+\end{example}
+
+\section{静电场中的电介质}
+\label{sec:dielectrics}
+
+电介质是缺少自由移动电荷的绝缘体。外电场作用下，无极分子发生\textbf{位移极化}（正负电荷中心产生微小相对位移），有极分子发生\textbf{取向极化}（固有电偶极矩趋向沿外场排列），宏观上都在介质表面出现不能自由离开分子的\textbf{极化电荷（束缚电荷）}。
+
+\begin{definition}[电极化强度与束缚电荷]\label{def:polarization-vector}
+单位体积内分子电偶极矩的矢量和称为\textbf{电极化强度} $\bm P=\frac{\sum\bm p_i}{\Delta V}$。在电介质表面外法线单位矢量 $\bm n$ 处，极化面电荷密度满足
+\begin{equation}
+  \sigma'=\bm P\cdot\bm n.
+  \label{eq:bound-surface-charge}
+\end{equation}
+对于各向同性线性电介质，$\bm P$ 与介质内部总电场 $\bm E$ 成正比：$\bm P=\varepsilon_0\chi_e\bm E$，其中 $\chi_e$ 为电极化率，$\varepsilon_r:=1+\chi_e$ 称为\textbf{相对介电常量}。
+\end{definition}
+
+如图~\ref{fig:dielectric-capacitor} 所示，将厚度充满极板间的线性电介质放入平行板电容器中，极化电荷产生的附加退极化场 $\bm E'$ 与外场 $\bm E_0$ 反向，使介质内总场强削弱为 $\bm E=\bm E_0/\varepsilon_r$，从而电势差降为原来的 $1/\varepsilon_r$、电容增大为真空时的 $\varepsilon_r$ 倍：$C=\varepsilon_0\varepsilon_r S/d$。
+
+\lcfigure[caption={充满线性电介质的平行板电容器：极化面电荷 $\pm\sigma'$ 产生与外场 $\bm E_0$ 反向的退极化场 $\bm E'$，使介质内部总场强减弱为 $\bm E=\bm E_0/\varepsilon_r$。},label={fig:dielectric-capacitor}]{dielectric-capacitor}
+
+\begin{theorem}[电位移矢量与有电介质时的高斯定理]\label{thm:gauss-dielectric}
+定义\textbf{电位移矢量}
+\begin{equation}
+  \bm D:=\varepsilon_0\bm E+\bm P.
+  \label{eq:electric-displacement}
+\end{equation}
+对各向同性线性电介质，$\bm D=\varepsilon_0(1+\chi_e)\bm E=\varepsilon_0\varepsilon_r\bm E$。任意闭合曲面 $S$ 上的电位移通量等于该曲面所包围的\textbf{自由电荷}代数和：
+\begin{equation}
+  \oint_S\bm D\cdot\dd\bm S=q_{\mathrm{free}}.
+  \label{eq:gauss-dielectric}
+\end{equation}
+\end{theorem}
+\begin{proof}
+由真空高斯定理，空间总场强 $\bm E$ 满足 $\oint_S\varepsilon_0\bm E\cdot\dd\bm S=q_{\mathrm{free}}+q_{\mathrm{bound}}$，其中 $q_{\mathrm{bound}}$ 是闭合面 $S$ 内部包含的总极化电荷。在 $S$ 上任一面元 $\dd\bm S$ 处，外法向极化使穿出 $S$ 的净正束缚电荷量为 $\bm P\cdot\dd\bm S$，由电荷守恒知留在 $S$ 内部的净极化电荷必为 $q_{\mathrm{bound}}=-\oint_S\bm P\cdot\dd\bm S$。代入真空高斯定理并移项即得
+\[
+  \oint_S(\varepsilon_0\bm E+\bm P)\cdot\dd\bm S=\oint_S\bm D\cdot\dd\bm S=q_{\mathrm{free}}.
+\]
+\end{proof}
+
+类似地，在充满线性电介质的静电场中，电场能量密度推广为
+\begin{equation}
+  w_e=\frac{1}{2}\bm E\cdot\bm D=\frac{1}{2}\varepsilon_0\varepsilon_r E^2.
+  \label{eq:dielectric-energy-density}
+\end{equation}
+
+\begin{example}[title={用有介质高斯定理求双层电介质平行板电容器的电容}]\label{eg:two-layer-dielectric}
+平行板电容器极板面积为 $S$、总间距为 $d$，中间平行于极板填满两层相对介电常量分别为 $\varepsilon_{r1},\varepsilon_{r2}$、厚度为 $d_1,d_2$（$d_1+d_2=d$）的均匀电介质。求电容 $C$ 与两层介质中的场强之比 $E_1/E_2$。
+\begin{solution}
+设两极板自由电荷为 $\pm Q$（自由面密度 $\sigma_f=Q/S$）。取底面分别位于上导体内部和介质层内的圆柱高斯面，由\eqref{eq:gauss-dielectric}知两层介质中电位移大小相等：$D_1=D_2=\sigma_f=Q/S$。由 $D=\varepsilon_0\varepsilon_r E$ 得
+\[
+  E_1=\frac{Q}{\varepsilon_0\varepsilon_{r1}S},\qquad
+  E_2=\frac{Q}{\varepsilon_0\varepsilon_{r2}S},\qquad
+  \frac{E_1}{E_2}=\frac{\varepsilon_{r2}}{\varepsilon_{r1}}.
+\]
+总电势差 $U=E_1d_1+E_2d_2=\frac{Q}{\varepsilon_0 S}\left(\frac{d_1}{\varepsilon_{r1}}+\frac{d_2}{\varepsilon_{r2}}\right)$，故电容为
+\[
+  C=\frac{Q}{U}=\frac{\varepsilon_0 S}{\dfrac{d_1}{\varepsilon_{r1}}+\dfrac{d_2}{\varepsilon_{r2}}},
+\]
+等价于两个单层介质电容器的串联。
+\end{solution}
+\end{example}
+
+\begin{method}[有电介质静电题的求解流程]
+当自由电荷与介质分布具有球对称、柱对称或平面对称时，按以下三步求解：
+\begin{enumerate}
+  \item 由有介质高斯定理 $\oint_S\bm D\cdot\dd\bm S=q_{\mathrm{free}}$ 先求电位移 $\bm D$；
+  \item 由本构关系 $\bm E=\bm D/(\varepsilon_0\varepsilon_r)$ 求各区域电场强度 $\bm E$；
+  \item 积分求电势差 $U=\int\bm E\cdot\dd\bm l$、电容 $C=Q/U$，或由 $\bm P=(\varepsilon_r-1)\varepsilon_0\bm E$ 与 $\sigma'=\bm P\cdot\bm n$ 求极化电荷。
+\end{enumerate}
+\end{method}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{导体静电平衡}：内部 $\bm E=0$、整体等势、电荷全分布于外表面且表面外侧 $E=\sigma/\varepsilon_0$；接地导体壳可同时实现内外静电屏蔽。
+  \item \textbf{电容器与静电能}：平行板、圆柱、球形电容公式及串并联法则；电场能量密度 $w_e=\frac{1}{2}\bm E\cdot\bm D=\frac{1}{2}\varepsilon_0\varepsilon_r E^2$。
+  \item \textbf{电介质与 $\bm D$}：$\bm D=\varepsilon_0\bm E+\bm P=\varepsilon_0\varepsilon_r\bm E$，有介质高斯定理 $\oint_S\bm D\cdot\dd\bm S=q_{\mathrm{free}}$ 直接跳过未知极化电荷求解对称场。
+\end{itemize}
+\end{summary}
+

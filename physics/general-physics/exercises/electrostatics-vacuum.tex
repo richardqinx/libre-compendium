@@ -121,3 +121,34 @@
 $\bm p$ 与 $\bm E$ 平行时势能最小，为稳定平衡；反平行时势能最大，为不稳定平衡。
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=standard]
+某静电场在直角坐标系中的电势分布为 $V(x,y,z)=3x^2y-2yz^2$（SI 单位）。求点 $P(1,2,-1)$ 处的电场强度矢量 $\bm E$ 及其大小。
+\begin{answer}
+$\bm E=(-12\bm i-\bm j-8\bm k)\,\mathrm{V/m}$，大小 $E=\sqrt{209}\approx 14.5\,\mathrm{V/m}$。
+\end{answer}
+\begin{solution}
+由梯度关系 $\bm E=-\nabla V$ 分别求偏导数：
+\[
+  E_x=-\frac{\partial V}{\partial x}=-6xy,\qquad
+  E_y=-\frac{\partial V}{\partial y}=-(3x^2-2z^2),\qquad
+  E_z=-\frac{\partial V}{\partial z}=4yz.
+\]
+代入 $(1,2,-1)$ 得 $E_x=-12\,\mathrm{V/m}$、$E_y=-(3-2)=-1\,\mathrm{V/m}$、$E_z=-8\,\mathrm{V/m}$，故 $\bm E=(-12\bm i-\bm j-8\bm k)\,\mathrm{V/m}$，大小 $E=\sqrt{12^2+1^2+8^2}=\sqrt{209}\approx 14.5\,\mathrm{V/m}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+电偶极矩为 $\bm p$ 的电偶极子置于原点，求距离远大于偶极子长度（$r\gg l$）时，其轴线延长线上与中垂线上距中心 $r$ 处的电势与电场强度大小，并比较两者场强大小之比。
+\begin{answer}
+轴线上 $V=\frac{p}{4\pi\varepsilon_0 r^2}$、$E_{\parallel}=\frac{2p}{4\pi\varepsilon_0 r^3}$；中垂线上 $V=0$、$E_{\perp}=\frac{p}{4\pi\varepsilon_0 r^3}$；比值 $E_{\parallel}:E_{\perp}=2:1$。
+\end{answer}
+\begin{solution}
+由远场电势公式 $V(r,\theta)=\frac{p\cos\theta}{4\pi\varepsilon_0 r^2}$：
+\begin{itemize}
+  \item 在轴线延长线（$\theta=0$）上，$V=\frac{p}{4\pi\varepsilon_0 r^2}$，沿径向求负导数得 $E_{\parallel}=-\frac{\partial V}{\partial r}=\frac{2p}{4\pi\varepsilon_0 r^3}$；
+  \item 在中垂线（$\theta=\pi/2$）上，$V=0$，沿切向（$\theta$ 方向）求负梯度 $E_\theta=-\frac{1}{r}\frac{\partial V}{\partial\theta}\big|_{\theta=\pi/2}=\frac{p}{4\pi\varepsilon_0 r^3}$。
+\end{itemize}
+因此同距离处 $E_{\parallel}:E_{\perp}=2:1$。
+\end{solution}
+\end{exercise}

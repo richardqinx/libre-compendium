@@ -12,6 +12,8 @@
 \chapter{电磁感应与麦克斯韦方程组}
 \label{ch:electromagnetic-induction}
 
+当电场与磁场随时间变化时，两者不再彼此独立，而是通过法拉第电磁感应与麦克斯韦位移电流紧密耦合。本章依次建立法拉第电磁感应定律、动生与感生电动势、自感互感与磁场能量、$RL$/$RC$ 暂态电路、麦克斯韦方程组的积分与微分形式，并最终导出平面电磁波与坡印廷能流矢量，为后续光学部分奠定电磁理论基础。
+
 \section{电动势与法拉第电磁感应定律}
 
 \begin{definition}[电动势]\label{def:emf}
@@ -215,16 +217,50 @@
 \]
 \end{definition}
 
-\begin{definition}[磁场能量与自感]\label{def:inductor-energy}
-自感为 $L$ 的线圈中通电流 $I$ 时，磁场储能为
+\begin{example}[title={长直螺线管的自感系数与双螺线管互感系数}]\label{eg:solenoid-self-mutual}
+(1) 长直螺线管长为 $l$、截面积为 $S$、单位长度匝数为 $n$，内部充满相对磁导率为 $\mu_r$ 的均匀磁介质（忽略边缘效应），求自感系数 $L$；
+(2) 若在该螺线管外紧密同轴绕制另一单位长度匝数为 $n_2$ 的次级线圈，求两线圈的互感系数 $M$。
+\begin{solution}
+(1) 螺线管通电流 $I$ 时内部磁场 $B=\mu_0\mu_r nI$，总匝数 $N=nl$，故自感磁通链数 $\Psi=NBS=\mu_0\mu_r n^2 Sl I$，从而
 \[
-  W_m=\frac12LI^2.
+  L=\frac{\Psi}{I}=\mu_0\mu_r n^2 V\qquad(V=Sl\text{ 为螺线管体积}).
 \]
-这与电容器电场储能 $W_e=\frac12CU^2$ 对应：电容器把能量储存在电场中，电感线圈把能量储存在磁场中。
-\end{definition}
+(2) 线圈 1 通电流 $I_1$ 时，穿过次级线圈（总匝数 $N_2=n_2 l$）的互感磁通链数为 $\Psi_{21}=N_2 B_1 S=\mu_0\mu_r n_1 n_2 Sl I_1$，故互感系数 $M=\mu_0\mu_r n_1 n_2 V=\sqrt{L_1L_2}$（无漏磁完全耦合情形）。
+\end{solution}
+\end{example}
 
-\begin{attention}[自感与互感的学习定位]
-自感与互感是法拉第定律在含有多个电流回路的系统中的直接应用。本节介绍定义、负号所表达的楞次定律含义、$\mathcal E_L=-L\dd I/\dd t$、$\mathcal E_2=-M\dd I_1/\dd t$ 和 $W_m=\frac12LI^2$，并说明这些量与电路响应和场能之间的关系。
+\begin{theorem}[自感磁场储能与磁场能量密度]\label{thm:magnetic-energy}
+自感为 $L$ 的线圈电流由 $0$ 增至 $I$ 时，储存的磁场能量为
+\begin{equation}
+  W_m=\frac{1}{2}LI^2.
+  \label{eq:inductor-energy}
+\end{equation}
+从场的观点，能量分布在磁场空间中，线性磁介质中的\textbf{磁场能量密度}为
+\begin{equation}
+  w_m=\frac{1}{2}\bm B\cdot\bm H=\frac{B^2}{2\mu_0\mu_r}\qquad\left(\text{真空中 }w_m=\frac{B^2}{2\mu_0}\right).
+  \label{eq:magnetic-energy-density}
+\end{equation}
+\end{theorem}
+\begin{proof}
+在含电源 $\mathcal E$、电阻 $R$ 与自感 $L$ 的串联回路中，任一时刻满足电路方程 $\mathcal E+\mathcal E_L=IR$，即 $\mathcal E=IR+L\frac{\dd I}{\dd t}$。两边同乘 $I\dd t$ 得能量平衡关系：
+\[
+  \mathcal E I\dd t=I^2 R\dd t+LI\dd I.
+\]
+左端为电源输出的微元能量，右端第一项为电阻焦耳热，第二项即为克服自感电动势所做的功并转化为磁场储能 $\dd W_m=LI\dd I$。从 $0$ 积至 $I$ 得 $W_m=\int_0^I LI\dd I=\frac{1}{2}LI^2$。
+
+将长直螺线管的 $L=\mu_0\mu_r n^2 V$ 与 $B=\mu_0\mu_r nI$（$H=nI$）代入上式：
+\[
+  W_m=\frac{1}{2}(\mu_0\mu_r n^2 V)I^2=\frac{1}{2}\left(\frac{B^2}{\mu_0\mu_r}\right)V=\frac{1}{2}BH\cdot V.
+\]
+除以体积 $V$ 即得磁场能量密度\eqref{eq:magnetic-energy-density}，该公式对一般非均匀磁场逐点成立。
+\end{proof}
+
+\begin{attention}[$RL$ 与 $RC$ 回路的暂态过程]
+将自感 $L$ 与电阻 $R$ 串联接入恒定电动势 $\mathcal E$ 的电源，微分方程 $L\frac{\dd I}{\dd t}+IR=\mathcal E$（初值 $I(0)=0$）的解为指数增长规律：
+\[
+  I(t)=\frac{\mathcal E}{R}\left(1-\e^{-t/\tau_L}\right),\qquad \tau_L:=\frac{L}{R}.
+\]
+同理，断电短接后电流按 $I(t)=I_0\e^{-t/\tau_L}$ 衰减。类似地，电容 $C$ 与电阻 $R$ 串联充放电的特征时间常数为 $\tau_C=RC$（充电 $q(t)=C\mathcal E(1-\e^{-t/(RC)})$，放电 $q(t)=q_0\e^{-t/(RC)}$）。时间常数 $\tau$ 刻画了电路建立或撤除电磁场储能的响应快慢。
 \end{attention}
 
 \section{位移电流与麦克斯韦方程组积分形式}
@@ -321,6 +357,66 @@
 麦克斯韦方程组预言变化电场和变化磁场可以相互激发并脱离电荷、电流传播，形成电磁波；光的电磁本性也由此得到解释。散度、旋度和微分形式提供了场论语言：散度对应通量源密度，旋度对应环流面密度。本讲义先从积分形式建立整体图景，再以微分形式补充散度、旋度和局域场方程之间的关系。
 \end{attention}
 
+
+\begin{theorem}[真空中麦克斯韦方程组的微分形式]\label{thm:maxwell-differential}
+对真空中麦克斯韦方程组的四个积分方程分别应用高斯散度定理（$\oint_S\bm F\cdot\dd\bm S=\int_V(\nabla\cdot\bm F)\dd V$）与斯托克斯定理（$\oint_L\bm F\cdot\dd\bm l=\int_S(\nabla\times\bm F)\cdot\dd\bm S$），立即得到逐点成立的\textbf{微分形式}（$\rho$ 为电荷体密度，$\bm j$ 为传导电流体密度）：
+\begin{equation}
+  \begin{aligned}
+    \nabla\cdot\bm E&=\frac{\rho}{\varepsilon_0}, &\qquad \nabla\times\bm E&=-\frac{\partial\bm B}{\partial t},\\
+    \nabla\cdot\bm B&=0, &\qquad \nabla\times\bm B&=\mu_0\bm j+\mu_0\varepsilon_0\frac{\partial\bm E}{\partial t}.
+  \end{aligned}
+  \label{eq:maxwell-diff}
+\end{equation}
+\end{theorem}
+
+\section{平面电磁波与坡印廷矢量}
+\label{sec:em-waves-poynting}
+
+在无自由电荷（$\rho=0$）与无传导电流（$\bm j=\bm 0$）的真空区域中，对\eqref{eq:maxwell-diff}中的法拉第方程两边再取旋度，利用矢量恒等式 $\nabla\times(\nabla\times\bm E)=\nabla(\nabla\cdot\bm E)-\nabla^2\bm E$ 及 $\nabla\cdot\bm E=0$，结合全电流方程 $\nabla\times\bm B=\mu_0\varepsilon_0\frac{\partial\bm E}{\partial t}$ 消去 $\bm B$，即得电场的\textbf{三维波动方程}（对 $\bm B$ 同理）：
+\begin{equation}
+  \nabla^2\bm E=\mu_0\varepsilon_0\frac{\partial^2\bm E}{\partial t^2},\qquad
+  \nabla^2\bm B=\mu_0\varepsilon_0\frac{\partial^2\bm B}{\partial t^2}.
+  \label{eq:em-wave-eq}
+\end{equation}
+对照波动方程标准形式可知，电磁波在真空中的传播速度完全由电磁学基本常量决定：
+\begin{equation}
+  c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}\approx 2.998\times 10^8\,\mathrm{m/s},
+  \label{eq:speed-of-light}
+\end{equation}
+与实验测得的真空光速完全吻合，由此确立了“光是一种电磁波”的伟大论断。
+
+\begin{theorem}[真空平面简谐电磁波的基本性质]\label{thm:plane-em-wave}
+沿 $+x$ 方向传播的单色平面电磁波 $\bm E=\bm E_0\cos(kx-\omega t)$、$\bm B=\bm B_0\cos(kx-\omega t)$（$\omega/k=c$）满足以下四条核心性质（见图~\ref{fig:em-plane-wave}）：
+\begin{enumerate}
+  \item \textbf{横波性}：$\bm E$ 与 $\bm B$ 均垂直于传播方向 $\bm k$，且彼此相互垂直（$\bm E\perp\bm B\perp\bm k$）；
+  \item \textbf{右螺旋关系}：$\bm E\times\bm B$ 的方向恒指向传播方向 $\bm k$；
+  \item \textbf{同相与振幅关系}：$\bm E$ 与 $\bm B$ 在任意时空点完全同相，且瞬时大小满足
+  \begin{equation}
+    E=cB;
+    \label{eq:e-equals-cb}
+  \end{equation}
+  \item \textbf{能量均分}：任意时刻电场能量密度与磁场能量密度严格相等，
+  \[
+    w_e=\frac{1}{2}\varepsilon_0 E^2=\frac{1}{2}\varepsilon_0(cB)^2=\frac{B^2}{2\mu_0}=w_m,\qquad
+    w=w_e+w_m=\varepsilon_0 E^2=\frac{B^2}{\mu_0}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\lcfigure[caption={沿 $+x$ 方向传播的平面简谐电磁波示意图：$\bm E$、$\bm B$ 与传播方向 $\bm k$ 两两垂直且满足右手螺旋关系，$\bm E$ 与 $\bm B$ 处处同相且 $E=cB$。},label={fig:em-plane-wave}]{em-plane-wave}
+
+\begin{definition}[坡印廷矢量（电磁能流密度）]\label{def:poynting-vector}
+电磁波在传播过程中携带能量。单位时间内垂直穿过单位面积的电磁能量（能流密度矢量）由\textbf{坡印廷（Poynting）矢量}给出：
+\begin{equation}
+  \bm S=\frac{1}{\mu_0}\bm E\times\bm B=\bm E\times\bm H\qquad(\text{单位：}\mathrm{W/m}^2).
+  \label{eq:poynting-vector}
+\end{equation}
+对真空平面简谐电磁波，其大小 $S=\frac{EB}{\mu_0}=\frac{E^2}{\mu_0 c}=\varepsilon_0 c E^2=cw$，一个周期内的平均能流密度（\textbf{光强或辐射强度}）为
+\[
+  I=\overline{S}=\frac{E_0 B_0}{2\mu_0}=\frac{E_0^2}{2\mu_0 c}=\frac{1}{2}\varepsilon_0 c E_0^2.
+\]
+\end{definition}
+
 \section{电磁学方法归纳与常见误区}
 
 \begin{method}[电磁学题目的入口判断]
@@ -343,3 +439,11 @@
   \item 将位移电流理解为真空中电荷跨越电容器极板间隙。
 \end{enumerate}
 \end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{电磁感应}：法拉第定律 $\mathcal E=-\dd\Phi_B/\dd t$；动生电动势源于洛伦兹力非静电力，感生电动势源于变化磁场激发的涡旋感生电场 $\oint\bm E_i\cdot\dd\bm l=-\dd\Phi_B/\dd t$。
+  \item \textbf{自感、磁场能量与暂态}：$W_m=\frac{1}{2}LI^2$，$w_m=\frac{1}{2}\bm B\cdot\bm H=\frac{B^2}{2\mu_0\mu_r}$；$RL$ 与 $RC$ 暂态时间常数分别为 $\tau_L=L/R$ 与 $\tau_C=RC$。
+  \item \textbf{麦克斯韦方程组与电磁波}：位移电流补全安培环路定理，四个方程统一积分与微分形式，预言真空平面横电磁波 $c=1/\sqrt{\varepsilon_0\mu_0}$、$E=cB$ 与坡印廷能流 $\bm S=\frac{1}{\mu_0}\bm E\times\bm B$。
+\end{itemize}
+\end{summary}

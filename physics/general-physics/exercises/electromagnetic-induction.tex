@@ -149,3 +149,67 @@ $\mathcal E=Blv$，$I=Blv/R$。棒受磁阻力
 \]
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=basic]
+一空气芯长直螺线管长 $l=0.50\,\mathrm{m}$、横截面积 $S=4.0\times 10^{-4}\,\mathrm{m}^2$、总匝数 $N=1000$。求其自感系数 $L$；当通有电流 $I=2.0\,\mathrm{A}$ 时，求管内磁场储能 $W_m$ 与磁场能量密度 $w_m$。
+\begin{answer}
+$L\approx 1.01\,\mathrm{mH}$，$W_m\approx 2.01\times 10^{-3}\,\mathrm{J}$，$w_m\approx 10.1\,\mathrm{J/m}^3$。
+\end{answer}
+\begin{solution}
+单位长度匝数 $n=N/l=2000\,\mathrm{m}^{-1}$，体积 $V=Sl=2.0\times 10^{-4}\,\mathrm{m}^3$。自感系数为
+\[
+  L=\mu_0 n^2 V=4\pi\times 10^{-7}\times(2000)^2\times 2.0\times 10^{-4}\approx 1.01\times 10^{-3}\,\mathrm{H}=1.01\,\mathrm{mH}.
+\]
+通电流 $I=2.0\,\mathrm{A}$ 时，磁场储能 $W_m=\frac{1}{2}LI^2\approx\frac{1}{2}\times 1.01\times 10^{-3}\times 4\approx 2.01\times 10^{-3}\,\mathrm{J}$，能量密度 $w_m=W_m/V\approx 10.1\,\mathrm{J/m}^3$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一电感 $L=0.20\,\mathrm{H}$、电阻 $R=10\,\Omega$ 的线圈在 $t=0$ 时刻接入电动势 $\mathcal E=12\,\mathrm{V}$ 的理想直流电源。求时间常数 $\tau_L$、稳态电流 $I_\infty$，以及电流增长到稳态值 $90\%$ 所需的时间 $t$。
+\begin{answer}
+$\tau_L=0.020\,\mathrm{s}$，$I_\infty=1.2\,\mathrm{A}$，$t\approx 0.046\,\mathrm{s}$。
+\end{answer}
+\begin{solution}
+时间常数 $\tau_L=L/R=0.20/10=0.020\,\mathrm{s}$，稳态电流 $I_\infty=\mathcal E/R=12/10=1.2\,\mathrm{A}$。由 $I(t)=I_\infty(1-\e^{-t/\tau_L})=0.90 I_\infty$ 得 $\e^{-t/\tau_L}=0.10$，故
+\[
+  t=\tau_L\ln 10\approx 0.020\times 2.303\approx 0.046\,\mathrm{s}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+写出真空中麦克斯韦方程组的微分形式，并说明每个方程的散度或旋度所对应的局域物理意义。
+\begin{answer}
+$\nabla\cdot\bm E=\rho/\varepsilon_0$（电荷是电场散度源），$\nabla\cdot\bm B=0$（无磁单极子），$\nabla\times\bm E=-\partial\bm B/\partial t$（变化磁场激发涡旋电场），$\nabla\times\bm B=\mu_0\bm j+\mu_0\varepsilon_0\partial\bm E/\partial t$（传导电流与位移电流共同激发涡旋磁场）。
+\end{answer}
+\begin{solution}
+真空中麦克斯韦方程组微分形式为：
+\[
+  \nabla\cdot\bm E=\frac{\rho}{\varepsilon_0},\qquad
+  \nabla\cdot\bm B=0,\qquad
+  \nabla\times\bm E=-\frac{\partial\bm B}{\partial t},\qquad
+  \nabla\times\bm B=\mu_0\bm j+\mu_0\varepsilon_0\frac{\partial\bm E}{\partial t}.
+\]
+前两式分别表明电荷是电场的源、磁场是无源场（磁感线处处闭合）；后两式分别表明变化的磁场产生涡旋感生电场、传导电流和变化的电场（位移电流）共同产生涡旋磁场。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+地球大气层外太阳辐射的平均能流密度（太阳常数）约为 $I=\overline{S}=1.36\times 10^3\,\mathrm{W/m}^2$。将太阳光近似视为真空中的平面简谐电磁波，估算其电场振幅 $E_0$、磁场振幅 $B_0$ 及平均电磁能量密度 $\overline{w}$。
+\begin{answer}
+$E_0\approx 1.01\times 10^3\,\mathrm{V/m}$，$B_0\approx 3.38\times 10^{-6}\,\mathrm{T}$，$\overline{w}\approx 4.54\times 10^{-6}\,\mathrm{J/m}^3$。
+\end{answer}
+\begin{solution}
+由平均坡印廷能流密度公式 $I=\frac{1}{2}\varepsilon_0 c E_0^2$ 得电场振幅
+\[
+  E_0=\sqrt{\frac{2I}{\varepsilon_0 c}}
+  =\sqrt{\frac{2\times 1.36\times 10^3}{8.854\times 10^{-12}\times 2.998\times 10^8}}
+  \approx 1.01\times 10^3\,\mathrm{V/m}.
+\]
+由 $E_0=cB_0$ 得磁场振幅
+\[
+  B_0=\frac{E_0}{c}\approx\frac{1.01\times 10^3}{2.998\times 10^8}\approx 3.38\times 10^{-6}\,\mathrm{T}.
+\]
+平均电磁能量密度为 $\overline{w}=I/c\approx\frac{1.36\times 10^3}{2.998\times 10^8}\approx 4.54\times 10^{-6}\,\mathrm{J/m}^3$。
+\end{solution}
+\end{exercise}

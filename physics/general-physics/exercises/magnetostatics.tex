@@ -152,3 +152,47 @@ $N$ 匝载流线圈面积为 $S$，电流为 $I$，置于匀强磁场中，线�
 形式对应，均表示单位体积场能。
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=basic]
+一段铜导线（电阻率 $\rho=1.7\times 10^{-8}\,\Omega\cdot\mathrm{m}$）的截面积为 $S=2.0\,\mathrm{mm}^2$，通有稳恒电流 $I=10\,\mathrm{A}$。利用欧姆定律与焦耳定律微分形式，求导线内的电流密度 $j$、电场强度 $E$ 与单位体积热功率 $p_V$。
+\begin{answer}
+$j=5.0\times 10^6\,\mathrm{A/m}^2$，$E=8.5\times 10^{-2}\,\mathrm{V/m}$，$p_V=4.25\times 10^5\,\mathrm{W/m}^3$。
+\end{answer}
+\begin{solution}
+电流密度 $j=I/S=10/(2.0\times 10^{-6})=5.0\times 10^6\,\mathrm{A/m}^2$。由欧姆定律微分形式 $E=\rho j$ 得
+\[
+  E=1.7\times 10^{-8}\times 5.0\times 10^6=8.5\times 10^{-2}\,\mathrm{V/m}.
+\]
+单位体积焦耳热功率为 $p_V=jE=5.0\times 10^6\times 8.5\times 10^{-2}=4.25\times 10^5\,\mathrm{W/m}^3$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+简述顺磁质、抗磁质与铁磁质在相对磁导率 $\mu_r$ 及微观磁化机制上的主要区别，并说明居里温度的物理意义。
+\begin{answer}
+顺磁质 $\mu_r>1$（略大于 1，分子固有磁矩趋向顺外场排列）；抗磁质 $\mu_r<1$（略小于 1，感应附加磁矩反抗外场）；铁磁质 $\mu_r\gg 1$（存在自发磁化磁畴与磁滞回线）；高于居里温度时铁磁质磁畴瓦解转为顺磁质。
+\end{answer}
+\begin{solution}
+按磁化响应特征：顺磁质分子具有固有磁矩，外场使其部分沿外场取向，$\mu_r=1+\chi_m$ 略大于 $1$；抗磁质分子无固有磁矩，外场诱发附加反向磁矩，$\mu_r$ 略小于 $1$；铁磁质内部存在自发磁化的磁畴，外场下磁畴壁移动与转向产生极强磁化（$\mu_r\gg 1$）并伴随非线性磁滞回线。居里温度 $T_C$ 是铁磁质发生相变的临界温度，当 $T>T_C$ 时热运动破坏磁畴自发取向，铁磁质转变为顺磁质。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一螺绕环总匝数 $N=500$，平均半径 $R=10\,\mathrm{cm}$，通电流 $I=2.0\,\mathrm{A}$，环内充满相对磁导率 $\mu_r=400$ 的均匀线性磁介质。求环内平均圆周上的磁场强度 $H$、磁感应强度 $B$ 与磁化强度 $M$。
+\begin{answer}
+$H\approx 1.59\times 10^3\,\mathrm{A/m}$，$B\approx 0.80\,\mathrm{T}$，$M\approx 6.35\times 10^5\,\mathrm{A/m}$。
+\end{answer}
+\begin{solution}
+平均周长 $l=2\pi R=0.2\pi\,\mathrm{m}$。由有介质安培环路定理得
+\[
+  H=\frac{NI}{2\pi R}=\frac{500\times 2.0}{0.2\pi}\approx 1.59\times 10^3\,\mathrm{A/m}.
+\]
+进而得
+\[
+  B=\mu_0\mu_r H=4\pi\times 10^{-7}\times 400\times\frac{1000}{0.2\pi}=0.80\,\mathrm{T},
+\]
+\[
+  M=(\mu_r-1)H=399\times 1.59\times 10^3\approx 6.35\times 10^5\,\mathrm{A/m}.
+\]
+\end{solution}
+\end{exercise}

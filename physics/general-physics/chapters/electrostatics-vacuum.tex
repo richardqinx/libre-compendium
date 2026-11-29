@@ -12,6 +12,8 @@
 \chapter{真空中的静电场}
 \label{ch:electrostatics-vacuum}
 
+本章从静止点电荷之间的库仑相互作用出发，建立电场强度与叠加原理，继而以高斯定理与静电场环路定理分别刻画静电场的“有源性”与“保守性”，导出电势与梯度关系，并讨论电偶极子在外电场中的力学与能量特征。
+
 \section{电荷、库仑定律与电场强度}
 
 \begin{theorem}[库仑定律]\label{thm:coulomb-law}
@@ -335,6 +337,19 @@ $q_1$ 与 $q_2$ 异号相吸，$q_2$ 受到的力指向 $q_1$，即沿 $-x$ 方�
 \]
 负号说明电场方向指向电势降低最快的方向。等势面与电场线处处正交，等势面密集处电势变化快，场强较大。
 
+
+\begin{theorem}[电场强度与电势的梯度关系]\label{thm:field-potential-gradient}
+在直角坐标系中，静电场强等于电势的负梯度：
+\begin{equation}
+  \bm E=-\nabla V=-\left(\frac{\partial V}{\partial x}\bm i+\frac{\partial V}{\partial y}\bm j+\frac{\partial V}{\partial z}\bm k\right).
+  \label{eq:e-neg-grad-v}
+\end{equation}
+由此立见：静电场强方向处处垂直于等势面，且指向电势降低最快的方向；等势面越密集之处，电场强度越大。
+\end{theorem}
+\begin{proof}
+对任意微元位移 $\dd\bm l=(\dd x,\dd y,\dd z)$，一方面由电势差定义有 $\dd V=-\bm E\cdot\dd\bm l=-(E_x\dd x+E_y\dd y+E_z\dd z)$；另一方面由多元函数全微分公式有 $\dd V=\frac{\partial V}{\partial x}\dd x+\frac{\partial V}{\partial y}\dd y+\frac{\partial V}{\partial z}\dd z$。比较两式系数即得 $E_x=-\frac{\partial V}{\partial x}$、$E_y=-\frac{\partial V}{\partial y}$、$E_z=-\frac{\partial V}{\partial z}$，即\eqref{eq:e-neg-grad-v}。当 $\dd\bm l$ 沿等势面切向时 $\dd V=0\implies\bm E\cdot\dd\bm l=0$，故电场线处处正交于等势面。
+\end{proof}
+
 \begin{example}[title={由电势求点电荷场强}]\label{eg:potential-to-field}
 点电荷电势为 $V(r)=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}$。求场强。
 \begin{solution}
@@ -456,3 +471,20 @@ $q_1$ 与 $q_2$ 异号相吸，$q_2$ 受到的力指向 $q_1$，即沿 $-x$ 方�
 若从 $\theta=\pi$ 转到 $\theta=0$，势能降低，电场力做正功；若外力缓慢反向转动，则外力需做正功。
 \end{solution}
 \end{example}
+
+\begin{attention}[电偶极子的远场电势与电场]
+在距电偶极子中心 $r\gg l$ 的远场点（位矢 $\bm r$ 与 $\bm p$ 夹角为 $\theta$），正负点电荷到场点的距离近似为 $r_\pm\approx r\mp\frac{l}{2}\cos\theta$，由电势叠加得远场电势：
+\[
+  V(\bm r)=\frac{q}{4\pi\varepsilon_0}\left(\frac{1}{r_+}-\frac{1}{r_-}\right)
+  \approx\frac{ql\cos\theta}{4\pi\varepsilon_0 r^2}=\frac{\bm p\cdot\bm r}{4\pi\varepsilon_0 r^3}.
+\]
+沿轴线（$\theta=0$）与中垂线（$\theta=\pi/2$）对 $V$ 取负梯度，分别得到远场场强 $\bm E_{\parallel}=\dfrac{2\bm p}{4\pi\varepsilon_0 r^3}$ 与 $\bm E_{\perp}=-\dfrac{\bm p}{4\pi\varepsilon_0 r^3}$，均按 $1/r^3$ 衰减，快于单点电荷的 $1/r^2$。
+\end{attention}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{静电学两条基本定理}：高斯定理 $\oint_S\bm E\cdot\dd\bm S=q_{\mathrm{in}}/\varepsilon_0$（反映有源性）与环路定理 $\oint_L\bm E\cdot\dd\bm l=0$（反映保守性）。
+  \item \textbf{场强与电势互求}：$V_a-V_b=\int_a^b\bm E\cdot\dd\bm l$，$\bm E=-\nabla V$；高对称分布用高斯定理，一般分布用库仑积分或先求电势再求梯度。
+  \item \textbf{电偶极子}：远场按 $1/r^3$ 衰减；在匀强外场中受力矩 $\bm M=\bm p\times\bm E$，势能 $W=-\bm p\cdot\bm E$。
+\end{itemize}
+\end{summary}
