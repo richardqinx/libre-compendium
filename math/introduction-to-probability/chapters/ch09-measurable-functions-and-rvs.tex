@@ -1,0 +1,362 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{可测函数与随机变量}
+\label{ch:measurable-functions-and-rvs}
+
+第八章建立了可测空间 $(S,\mathcal{F})$ 与概率空间 $(S,\mathcal{F},P)$ 的公理化地基。接下来，要在一般测度空间上严格定义“随机变量”与“勒贝格积分”，就需要研究保持可测结构的函数——\textbf{可测函数}。本章先在扩展实数线上建立可测函数的等价判别与运算、极限封闭性，再证明连接可测函数与积分构造的核心桥梁——\textbf{简单函数逼近定理}；随后回到概率论语境，以“信息分辨率”阐释由随机变量生成的 $\sigma$-代数与\textbf{杜布—邓肯（Doob--Dynkin）引理}，最后统一分布测度、分位函数构造与 $\sigma$-代数独立性。
+
+\section{扩展实数线与可测函数}
+\label{sec:app-measurability}
+
+在测度论与积分理论中，非负函数列的上确界或积分值常可能取到 $+\infty$。为了在取极限时不必反复讨论“是否有限”，引入\textbf{扩展实数线} $\overline{\R}=\R\cup\set{-\infty,+\infty}=[-\infty,+\infty]$，并规定其序关系与算术约定：
+\begin{itemize}
+  \item 对一切 $x\in\R$，规定 $-\infty<x<+\infty$；
+  \item 对一切 $x\in\R$，$x\pm\infty=\pm\infty$；若 $x>0$ 则 $x\cdot(\pm\infty)=\pm\infty$，若 $x<0$ 则 $x\cdot(\pm\infty)=\mp\infty$；
+  \item \textbf{测度论专属约定}：$0\cdot(+\infty)=0\cdot(-\infty)=0$（这保证在零测集上取值为 $+\infty$ 的函数对积分贡献为 $0$）；
+  \item 表达式 $(+\infty)+(-\infty)$ 与 $(-\infty)+(+\infty)$ 始终\textbf{无定义}，推演中须加以规避。
+\end{itemize}
+在 $\overline{\R}$ 上，定义其博雷尔 $\sigma$-代数为 $\mathcal{B}(\overline{\R})=\set{B\cup E : B\in\mathcal{B}(\R),\; E\subset\set{-\infty,+\infty}}$，它恰好由全体形如 $[-\infty,x]\,(x\in\R)$ 的区间生成。
+
+为什么可测函数要通过\textbf{原像}（而非像）来定义？因为对任意映射 $f:S\to T$，原像运算无条件保持集合的全部布尔运算与任意并交：
+\begin{equation}
+  f^{-1}(\overline{B})=\overline{f^{-1}(B)},\qquad
+  f^{-1}\!\left(\bigcup_{\alpha}B_{\alpha}\right)=\bigcup_{\alpha}f^{-1}(B_{\alpha}),\qquad
+  f^{-1}\!\left(\bigcap_{\alpha}B_{\alpha}\right)=\bigcap_{\alpha}f^{-1}(B_{\alpha}),
+  \label{eq:preimage-preservation}
+\end{equation}
+而像集一般不保持交集与补集。原像的这一完美性质使 $\sigma$-代数能够顺畅地“拉回”到定义域上。
+
+\begin{definition}[可测函数与随机变量的严格定义]
+\label{def:measurable-rv}
+设 $(S,\mathcal{F})$ 为可测空间。
+\begin{enumerate}
+  \item 称扩展实值映射 $f:S\to\overline{\R}$ 为\textbf{$\mathcal{F}$-可测函数}（简称\textbf{可测函数}），若对任意 $B\in\mathcal{B}(\overline{\R})$ 均有 $f^{-1}(B)=\set{e\in S:f(e)\in B}\in\mathcal{F}$；
+  \item 在概率空间 $(S,\mathcal{F},P)$ 上，称取有限实值的 $\mathcal{F}$-可测函数 $X:S\to\R$（即对一切 $B\in\mathcal{B}(\R)$ 有 $X^{-1}(B)\in\mathcal{F}$）为\textbf{随机变量}。特别地，当 $(S,\mathcal{F})=(\R,\mathcal{B}(\R))$ 时，称可测函数 $g:\R\to\R$ 为\textbf{博雷尔（Borel）可测函数}；当 $(S,\mathcal{F})=(\R,\mathcal{M})$ 时，称为\textbf{勒贝格可测函数}。
+\end{enumerate}
+\end{definition}
+
+实际检验时无需对所有复杂的博雷尔集逐一验证，只需验证一族单侧半无穷区间即可。以下简记 $\set{f\le x}:=\set{e\in S:f(e)\le x}$，其余不等式记号同理。
+
+\begin{proposition}[可测性的等价判别准则]
+\label{prop:measurability-criterion}
+设 $(S,\mathcal{F})$ 为可测空间，映射 $f:S\to\overline{\R}$ 为 $\mathcal{F}$-可测函数，当且仅当以下四个条件之一对任意实数 $x\in\R$ 成立：
+\begin{enumerate}
+  \item $\set{f\le x}\in\mathcal{F}$；
+  \item $\set{f<x}\in\mathcal{F}$；
+  \item $\set{f\ge x}\in\mathcal{F}$；
+  \item $\set{f>x}\in\mathcal{F}$。
+\end{enumerate}
+特别地，实值映射 $X:S\to\R$ 为随机变量当且仅当对一切 $x\in\R$ 有 $\set{X\le x}\in\mathcal{F}$。
+\end{proposition}
+\begin{proof}
+先证四个条件彼此等价：由补集关系 $\set{f>x}=\overline{\set{f\le x}}$ 与 $\set{f\ge x}=\overline{\set{f<x}}$，知 $(1)\iff(4)$ 且 $(2)\iff(3)$；又由可列并交
+\[
+  \set{f<x}=\bigcup_{n=1}^{\infty}\set[\Big]{f\le x-\frac{1}{n}},\qquad
+  \set{f\le x}=\bigcap_{n=1}^{\infty}\set[\Big]{f<x+\frac{1}{n}},
+\]
+知 $(1)\iff(2)$。
+
+显然可测性蕴含 (1)（因 $[-\infty,x]\in\mathcal{B}(\overline{\R})$）。反之若 (1) 成立，考察集合族
+\[
+  \mathcal{G}=\set{B\subset\overline{\R}: f^{-1}(B)\in\mathcal{F}}.
+\]
+由原像保运算公式\eqref{eq:preimage-preservation}及 $\mathcal{F}$ 为 $\sigma$-代数，立知 $\mathcal{G}$ 是 $\overline{\R}$ 上的 $\sigma$-代数。由 (1) 知 $\set{[-\infty,x]:x\in\R}\subset\mathcal{G}$，从而 $\set{-\infty}=\bigcap_{n=1}^{\infty}[-\infty,-n]\in\mathcal{G}$，$\set{+\infty}=\overline{\bigcup_{n=1}^{\infty}[-\infty,n]}\in\mathcal{G}$；再结合\cref{prop:borel-generators}知对一切 $B\in\mathcal{B}(\R)$ 均有 $B\in\mathcal{G}$，故 $\mathcal{B}(\overline{\R})\subset\mathcal{G}$，即 $f$ 可测。对实值随机变量 $X:S\to\R$，将 $\overline{\R}$ 替换为 $\R$ 完全相同。
+\end{proof}
+
+\begin{proposition}[复合函数的可测性]
+\label{prop:measurable-composition}
+若 $X$ 是 $(S,\mathcal{F},P)$ 上的随机变量，$g:\R\to\R$ 为连续函数（更一般地，博雷尔可测函数），则复合映射 $Y=g(X)$ 仍是随机变量。
+\end{proposition}
+\begin{proof}
+若 $g$ 连续，则任意开区间 $(a,b)$ 的原像 $g^{-1}((a,b))$ 为 $\R$ 中的开集，而 $\R$ 中任一开集均可表为至多可列个互不相交开区间之并，故属于 $\mathcal{B}(\R)$。与\cref{prop:measurability-criterion}同理，集合族 $\set{B\subset\R:g^{-1}(B)\in\mathcal{B}(\R)}$ 是包含全体开区间的 $\sigma$-代数，从而包含 $\mathcal{B}(\R)$，即连续函数必博雷尔可测。于是对任意 $B\in\mathcal{B}(\R)$，$Y^{-1}(B)=X^{-1}\bigl(g^{-1}(B)\bigr)\in\mathcal{F}$，故 $Y=g(X)$ 为随机变量。
+\end{proof}
+
+\begin{proposition}[可测函数的代数与极限运算封闭性]
+\label{prop:measurable-closure}
+设 $f,g:S\to\R$ 为实值 $\mathcal{F}$-可测函数，$c\in\R$ 为常数，且 $\set{f_n}_{n=1}^{\infty}$ 为扩展实值 $\mathcal{F}$-可测函数列，则：
+\begin{enumerate}
+  \item $cf$、$f\pm g$、$fg$、$f/g$（当 $g(e)\ne 0$ 对一切 $e\in S$ 成立）以及 $f^+=\max\set{f,0}$、$f^-=\max\set{-f,0}$、$\abs{f}=f^++f^-$ 均为 $\mathcal{F}$-可测函数；
+  \item $\sup_{n\ge 1}f_n$、$\inf_{n\ge 1}f_n$、$\limsup_{n\to\infty}f_n$、$\liminf_{n\to\infty}f_n$ 均为 $\mathcal{F}$-可测函数；特别地，若逐点极限 $f(e)=\lim_{n\to\infty}f_n(e)$ 处处存在，则 $f$ 也是 $\mathcal{F}$-可测函数。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $cf$、$f^2$、$\abs{f}$、$f^+=\max\set{f,0}$、$f^-=\max\set{-f,0}$ 皆可表为连续函数与 $f$ 的复合，由\cref{prop:measurable-composition}立得可测。
+
+对加法 $f+g$：任取 $x\in\R$，利用有理数集 $\Q$ 在 $\R$ 中的稠密性，有
+\[
+  f(e)+g(e)<x \iff f(e)<x-g(e) \iff \exists\,q\in\Q\text{ 使 }f(e)<q<x-g(e),
+\]
+于是
+\[
+  \set{f+g<x}=\bigcup_{q\in\Q}\Bigl(\set{f<q}\cap\set{g<x-q}\Bigr)\in\mathcal{F},
+\]
+因 $\Q$ 可列且右端每一项均属于 $\mathcal{F}$，由\cref{prop:measurability-criterion}(2)知 $f+g$ 可测。从而 $f-g=f+(-g)$ 可测；进而由极化恒等式 $fg=\frac{1}{4}\bigl[(f+g)^2-(f-g)^2\bigr]$ 知 $fg$ 可测。当 $g$ 处处非零时，对 $x>0$ 有 $\set{1/g<x}=\set{g<0}\cup\set{g>1/x}\in\mathcal{F}$（$x\le 0$ 类似），故 $1/g$ 可测，从而 $f/g=f\cdot(1/g)$ 可测。
+
+(2) 对任意实数 $x\in\R$，由上下确界定义立得
+\[
+  \set[\Big]{\sup_{n\ge 1}f_n\le x}=\bigcap_{n=1}^{\infty}\set{f_n\le x}\in\mathcal{F},\qquad
+  \set[\Big]{\inf_{n\ge 1}f_n\ge x}=\bigcap_{n=1}^{\infty}\set{f_n\ge x}\in\mathcal{F},
+\]
+故 $\sup_{n\ge 1}f_n$ 与 $\inf_{n\ge 1}f_n$ 均可测。进而
+\[
+  \limsup_{n\to\infty}f_n=\inf_{m\ge 1}\left(\sup_{n\ge m}f_n\right),\qquad
+  \liminf_{n\to\infty}f_n=\sup_{m\ge 1}\left(\inf_{n\ge m}f_n\right)
+\]
+皆由可测函数经可列上下确界得到，因而均可测。若 $\lim_{n\to\infty}f_n$ 存在，则它等于 $\limsup_{n\to\infty}f_n$，故必然可测。
+\end{proof}
+
+对比第 8.1 节中黎曼可积函数在逐点极限下不封闭的困境，\cref{prop:measurable-closure}(2)表明\textbf{可测函数类在逐点极限下完全封闭}，这正是勒贝格积分能够拥有强大极限定理的根源。
+
+\begin{example}[title={示性函数与单调函数的可测性}]
+\label{eg:indicator-monotone-measurable}
+(1) 设 $(S,\mathcal{F})$ 为可测空间，$A\subset S$，证明示性函数 $\mathbf{1}_A$ 是 $\mathcal{F}$-可测的当且仅当 $A\in\mathcal{F}$；
+(2) 证明 $\R$ 上任意单调不减函数 $h:\R\to\R$（不必连续）都是博雷尔可测函数。
+\begin{solution}
+(1) 对任意 $x\in\R$，水平集 $\set{\mathbf{1}_A\le x}$ 按 $x$ 的范围仅取三个值：当 $x<0$ 时为 $\varnothing$，当 $0\le x<1$ 时为 $\overline{A}$，当 $x\ge 1$ 时为 $S$。因此对一切 $x\in\R$ 有 $\set{\mathbf{1}_A\le x}\in\mathcal{F}$ 当且仅当 $\overline{A}\in\mathcal{F}$，即 $A\in\mathcal{F}$。
+
+(2) 任取 $x\in\R$，记 $E_x=\set{t\in\R:h(t)\le x}$。若 $E_x=\varnothing$ 或 $E_x=\R$，显然属于 $\mathcal{B}(\R)$。否则因 $h$ 单调不减，若 $t_2\in E_x$ 且 $t_1<t_2$，则 $h(t_1)\le h(t_2)\le x$，故 $t_1\in E_x$。令 $c=\sup E_x\in\R$，则 $E_x$ 必为 $(-\infty,c)$ 或 $(-\infty,c]$ 之一（取决于 $h(c)\le x$ 是否成立），两者皆属于 $\mathcal{B}(\R)$。由\cref{prop:measurability-criterion}即知 $h$ 博雷尔可测。
+\end{solution}
+\end{example}
+
+\section{简单函数逼近定理}
+\label{sec:simple-function-approx}
+
+为了在第 10 章自底向上构造勒贝格积分，我们先把一类最简单的可测函数——只取有限个值的\textbf{简单函数}——作为积木块，再证明任何非负可测函数都能被简单函数列从下方单调逼近。
+
+\begin{definition}[简单函数及其标准表示]
+\label{def:simple-function}
+设 $(S,\mathcal{F})$ 为可测空间。若实值 $\mathcal{F}$-可测函数 $\varphi:S\to\R$ 仅取有限个不同的值 $a_1,a_2,\ldots,a_k\in\R$，则称 $\varphi$ 为\textbf{简单函数}。令 $A_i=\set{e\in S:\varphi(e)=a_i}\in\mathcal{F}\,(i=1,\ldots,k)$，则 $A_1,\ldots,A_k$ 构成 $S$ 的两两互不相容可测划分，且 $\varphi$ 具有唯一的\textbf{标准表示}：
+\begin{equation}
+  \varphi(e)=\sum_{i=1}^{k}a_i\mathbf{1}_{A_i}(e).
+  \label{eq:simple-canonical}
+\end{equation}
+\end{definition}
+
+注意：若仅要求 $A_1,\ldots,A_m\in\mathcal{F}$ 而未要求 $a_i$ 互异或 $A_i$ 互斥，任意有限线性组合 $\sum_{i=1}^{m}c_i\mathbf{1}_{A_i}$ 显然也只取有限个值，故也是简单函数，但表示方式不唯一。
+
+\begin{theorem}[非负可测函数的简单函数逼近定理]
+\label{thm:simple-approx}
+设 $f:S\to[0,+\infty]$ 是 $(S,\mathcal{F})$ 上的非负可测函数，则存在非负简单函数列 $\set{\varphi_n}_{n=1}^{\infty}$ 满足：
+\begin{enumerate}
+  \item $0\le\varphi_1(e)\le\varphi_2(e)\le\cdots\le f(e)$ 对一切 $e\in S$ 成立；
+  \item 对一切 $e\in S$ 均有 $\lim_{n\to\infty}\varphi_n(e)=f(e)$；
+  \item 若 $f$ 有界（存在 $M<+\infty$ 使 $0\le f(e)\le M$），则 $\varphi_n$ 在 $S$ 上\textbf{一致收敛}于 $f$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+对每个正整数 $n$，将值域区间 $[0,n)$ 按步长 $2^{-n}$ 等分为 $n2^n$ 个左闭右开子区间 $\bigl[\frac{k}{2^n},\frac{k+1}{2^n}\bigr)\,(k=0,1,\ldots,n2^n-1)$，将 $[n,+\infty]$ 作为顶部截断区间，构造
+\begin{equation}
+  \varphi_n(e)=\sum_{k=0}^{n2^n-1}\frac{k}{2^n}\mathbf{1}_{A_{n,k}}(e)+n\mathbf{1}_{B_n}(e),
+  \label{eq:dyadic-simple}
+\end{equation}
+其中 $A_{n,k}=\set[\big]{\frac{k}{2^n}\le f<\frac{k+1}{2^n}}\in\mathcal{F}$，$B_n=\set{f\ge n}\in\mathcal{F}$。显然每个 $\varphi_n$ 仅取有限个非负值且为 $\mathcal{F}$-可测简单函数，且在 $A_{n,k}$ 上 $\varphi_n=\frac{k}{2^n}\le f$、在 $B_n$ 上 $\varphi_n=n\le f$，故 $0\le\varphi_n\le f$。
+
+验证单调性 $\varphi_n(e)\le\varphi_{n+1}(e)$：
+\begin{itemize}
+  \item 若 $e\in A_{n,k}$，即 $\frac{2k}{2^{n+1}}\le f(e)<\frac{2k+2}{2^{n+1}}$，则 $f(e)$ 必落入子区间 $\bigl[\frac{2k}{2^{n+1}},\frac{2k+1}{2^{n+1}}\bigr)$ 或 $\bigl[\frac{2k+1}{2^{n+1}},\frac{2k+2}{2^{n+1}}\bigr)$ 之一，于是 $\varphi_{n+1}(e)$ 等于 $\frac{2k}{2^{n+1}}=\frac{k}{2^n}=\varphi_n(e)$ 或 $\frac{2k+1}{2^{n+1}}>\varphi_n(e)$；
+  \item 若 $e\in B_n$，即 $f(e)\ge n$，则当 $n\le f(e)<n+1$ 时 $\varphi_{n+1}(e)\ge\frac{n2^{n+1}}{2^{n+1}}=n=\varphi_n(e)$，当 $f(e)\ge n+1$ 时 $\varphi_{n+1}(e)=n+1>n=\varphi_n(e)$。
+\end{itemize}
+综上，对一切 $e\in S$ 恒有 $\varphi_n(e)\le\varphi_{n+1}(e)$。
+
+验证逐点收敛与一致收敛：若 $f(e)<+\infty$，对一切满足 $n>f(e)$ 的正整数 $n$，$e$ 必落入某个 $A_{n,k}$，从而 $0\le f(e)-\varphi_n(e)<\frac{1}{2^n}\to 0$；若 $f(e)=+\infty$，则对一切 $n$ 有 $\varphi_n(e)=n\to+\infty=f(e)$。特别地，当 $0\le f\le M$ 时，只要 $n>M$ 就有 $\sup_{e\in S}\abs{f(e)-\varphi_n(e)}\le 2^{-n}\to 0$，即一致收敛。
+\end{proof}
+
+\lcfigure[caption={非负可测函数的二进简单函数逼近示意图（$n=2$，值域步长 $2^{-2}=\frac{1}{4}$）。与黎曼积分在定义域上竖向分割不同，构造\eqref{eq:dyadic-simple}在值域上横向切分，使 $\varphi_n$ 从下方单调递增逼近 $f$。},label=fig:simple-approx]{ch09-simple-approx}
+
+\begin{corollary}[一般可测函数的简单函数逼近]
+\label{cor:general-simple-approx}
+对任意扩展实值可测函数 $f:S\to\overline{\R}$，存在简单函数列 $\set{\varphi_n}_{n=1}^{\infty}$ 使得 $\lim_{n\to\infty}\varphi_n(e)=f(e)$ 且 $\abs{\varphi_n(e)}\le\abs{f(e)}$ 对一切 $e\in S$ 成立。
+\end{corollary}
+\begin{proof}
+将 $f$ 分解为正部与负部之差 $f=f^+-f^-$，其中 $f^+=\max\set{f,0}$、$f^-=\max\set{-f,0}$ 均为非负可测函数且 $f^+f^-=0$。由\cref{thm:simple-approx}分别取非负简单函数列 $\varphi_n^+\uparrow f^+$ 与 $\varphi_n^-\uparrow f^-$，令 $\varphi_n=\varphi_n^+-\varphi_n^-$。因在 $f\ge 0$ 处有 $\varphi_n^-=0$、在 $f<0$ 处有 $\varphi_n^+=0$，故 $\varphi_n\to f^+-f^-=f$ 且 $\abs{\varphi_n}=\varphi_n^++\varphi_n^-\le f^++f^-=\abs{f}$。
+\end{proof}
+
+\section{随机变量生成的 \texorpdfstring{$\sigma$}{σ}-代数与杜布—邓肯引理}
+\label{sec:generated-sigma-doob-dynkin}
+
+在概率论中，$\sigma$-代数不仅是“哪些集合能算概率”的技术前提，更是刻画\textbf{信息量（分辨率）}的精确语言。给定一个随机变量 $X$，如果我们只观测到 $X$ 的取值，究竟能判断哪些事件是否发生？
+
+\begin{definition}[由随机变量生成的 $\sigma$-代数]
+\label{def:rv-generated-sigma}
+设 $X:S\to\R$ 是概率空间 $(S,\mathcal{F},P)$ 上的随机变量，称集合族
+\begin{equation}
+  \sigma(X)=X^{-1}\bigl(\mathcal{B}(\R)\bigr)=\set{X^{-1}(B) : B\in\mathcal{B}(\R)}
+  \label{eq:sigma-X}
+\end{equation}
+为\textbf{由 $X$ 生成的 $\sigma$-代数}（也记作 $\mathcal{F}_X$）。类似地，对一族随机变量 $\set{X_i}_{i\in I}$，定义其生成的 $\sigma$-代数为 $\sigma(X_i:i\in I)=\sigma\!\left(\bigcup_{i\in I}\sigma(X_i)\right)$。
+\end{definition}
+
+由原像保运算公式\eqref{eq:preimage-preservation}立知，$\sigma(X)$ 确实是 $\mathcal{F}$ 的一个子 $\sigma$-代数，而且是\textbf{使 $X$ 成为可测函数的最小 $\sigma$-代数}。$\sigma(X)$ 的大小直接反映了观测 $X$ 所带来的信息分辨率：
+\begin{itemize}
+  \item 若 $X\equiv c$ 为常数，则 $X^{-1}(B)$ 非 $\varnothing$ 即 $S$，故 $\sigma(X)=\set{\varnothing,S}$（不提供任何信息）；
+  \item 若 $X$ 仅取 $k$ 个不同值 $a_1,\ldots,a_k$，则 $S$ 被划分为 $k$ 个互斥事件 $A_i=\set{X=a_i}$，$\sigma(X)$ 恰由这 $k$ 块的全部并集组成，共 $2^k$ 个事件；
+  \item $X$ 取值越精细、越少发生“不同样本点映射到同一数值”的合并，$\sigma(X)$ 就越大。
+\end{itemize}
+
+\begin{example}[title={两期市场价格树上观测终值与观测路径的信息差异}]
+\label{eg:tree-sigma-resolution}
+续\cref{eg:binomial-tree-sigma}，设样本空间为两期涨跌路径 $S=\set{\mathrm{uu},\mathrm{ud},\mathrm{du},\mathrm{dd}}$。设某资产初始价格 $S_0\equiv 100$，每期上涨时价格乘以 $1.2$，下跌时乘以 $0.9$。分别写出 $t=1,2$ 时刻价格随机变量 $S_1,S_2$ 的取值表，以及 $\sigma(S_0)$、$\sigma(S_1)$、$\sigma(S_2)$ 与 $\sigma(S_1,S_2)$。
+\begin{solution}
+四条路径上的价格取值如下：
+\[
+\begin{array}{c|cccc}
+  \text{路径 }e & \mathrm{uu} & \mathrm{ud} & \mathrm{du} & \mathrm{dd} \\\hline
+  S_0(e) & 100 & 100 & 100 & 100 \\
+  S_1(e) & 120 & 120 & 90 & 90 \\
+  S_2(e) & 144 & 108 & 108 & 81
+\end{array}
+\]
+由此立得各生成 $\sigma$-代数：
+\begin{itemize}
+  \item $\sigma(S_0)=\set{\varnothing,S}$（共 $2$ 个事件）；
+  \item $S_1$ 将 $S$ 划分为 $\set{\mathrm{uu},\mathrm{ud}}$ 与 $\set{\mathrm{du},\mathrm{dd}}$，故 $\sigma(S_1)$ 含 $2^2=4$ 个事件；
+  \item $S_2$ 在 $\mathrm{ud}$ 与 $\mathrm{du}$ 上取值同为 $108$，因此仅观测终值 $S_2$ 无法分辨“先涨后跌”与“先跌后涨”，其划分仅有 $3$ 块 $\set{\mathrm{uu}},\set{\mathrm{ud},\mathrm{du}},\set{\mathrm{dd}}$，故 $\sigma(S_2)$ 含 $2^3=8$ 个事件；
+  \item 同时观测 $(S_1,S_2)$ 则可唯一还原每条路径，故 $\sigma(S_1,S_2)=2^S$（含 $2^4=16$ 个事件）。
+\end{itemize}
+可见 $\sigma(S_2)\subsetneq\sigma(S_1,S_2)$，这从测度论上精确解释了为什么路径依赖型衍生品（如回望期权）的收益不是 $\sigma(S_2)$-可测的，而必须是 $\sigma(S_1,S_2)$-可测的。
+\end{solution}
+\end{example}
+
+如果另一个随机变量 $Y$ 是 $\sigma(X)$-可测的，直觉上这意味着“只要知道了 $X$ 的取值，就完全决定了 $Y$ 的取值”，即 $Y$ 应当是 $X$ 的某个确定性函数 $g(X)$。下面这条经典引理将这一直觉严格化。
+
+\begin{theorem}[杜布—邓肯（Doob--Dynkin）引理]
+\label{thm:doob-dynkin}
+设 $X,Y:S\to\R$ 是两个实值映射，则 $Y$ 是 $\sigma(X)$-可测函数，当且仅当存在博雷尔可测函数 $g:\R\to\R$ 使得 $Y=g(X)$（即对一切 $e\in S$ 有 $Y(e)=g(X(e))$）。
+\end{theorem}
+\begin{proof}
+充分性已由\cref{prop:measurable-composition}给出（因 $X$ 是 $\sigma(X)$-可测的，故 $g(X)$ 必 $\sigma(X)$-可测）。
+
+下证必要性，采用测度论标准的“示性函数 $\to$ 简单函数 $\to$ 一般可测函数”三步法：
+
+\emph{第一步（示性函数）}：设 $Y=\mathbf{1}_A$ 且 $A\in\sigma(X)$。按\eqref{eq:sigma-X}的定义，存在 $B\in\mathcal{B}(\R)$ 使 $A=X^{-1}(B)$。令 $g=\mathbf{1}_B$，由\cref{eg:indicator-monotone-measurable}(1)知 $g$ 博雷尔可测，且对一切 $e\in S$ 有 $g(X(e))=\mathbf{1}_B(X(e))=\mathbf{1}_{X^{-1}(B)}(e)=\mathbf{1}_A(e)=Y(e)$。
+
+\emph{第二步（简单函数）}：设 $Y=\sum_{i=1}^{k}a_i\mathbf{1}_{A_i}$ 为 $\sigma(X)$-可测简单函数（$A_i\in\sigma(X)$）。对每个 $i$ 取 $B_i\in\mathcal{B}(\R)$ 使 $A_i=X^{-1}(B_i)$，令 $g=\sum_{i=1}^{k}a_i\mathbf{1}_{B_i}$，则 $g$ 博雷尔可测且 $Y=g(X)$。
+
+\emph{第三步（一般 $\sigma(X)$-可测函数）}：由\cref{cor:general-simple-approx}，存在 $\sigma(X)$-可测简单函数列 $\set{\varphi_n}_{n=1}^{\infty}$ 逐点收敛于 $Y$。由第二步，对每个 $n$ 存在博雷尔可测函数 $g_n:\R\to\R$ 使 $\varphi_n=g_n(X)$。记极限收敛点集为
+\[
+  C=\set[\Big]{x\in\R : \lim_{n\to\infty}g_n(x)\text{ 存在且有限}}
+  =\set[\Big]{x\in\R : -\infty<\liminf_{n\to\infty}g_n(x)=\limsup_{n\to\infty}g_n(x)<+\infty}.
+\]
+由\cref{prop:measurable-closure}(2)知 $\liminf g_n$ 与 $\limsup g_n$ 均博雷尔可测，故 $C\in\mathcal{B}(\R)$。定义函数
+\[
+  g(x)=
+  \begin{cases}
+    \lim_{n\to\infty}g_n(x), & x\in C,\\
+    0, & x\notin C.
+  \end{cases}
+\]
+因 $g=\mathbf{1}_C\cdot\limsup_{n\to\infty}g_n$，故 $g:\R\to\R$ 博雷尔可测。对任意 $e\in S$，因 $g_n(X(e))=\varphi_n(e)\to Y(e)\in\R$，必有 $X(e)\in C$，从而 $g(X(e))=\lim_{n\to\infty}g_n(X(e))=Y(e)$。证毕。
+\end{proof}
+
+\section{分布测度、分位函数构造与 \texorpdfstring{$\sigma$}{σ}-代数独立性}
+\label{sec:pushforward-quantile-indep}
+
+有了可测性定义，我们就可以把第一部分中离散型“分布律”与连续型“概率密度”统一到一个测度概念之下。
+
+\begin{definition}[随机变量的分布测度]
+\label{def:distribution-measure}
+设 $X$ 是概率空间 $(S,\mathcal{F},P)$ 上的随机变量。在可测空间 $(\R,\mathcal{B}(\R))$ 上定义集函数
+\begin{equation}
+  P_X(B)=P\bigl(X^{-1}(B)\bigr)=P(X\in B),\qquad B\in\mathcal{B}(\R),
+  \label{eq:pushforward-measure}
+\end{equation}
+称 $P_X$ 为 $X$ 的\textbf{分布测度}（或 $P$ 在映射 $X$ 下的\textbf{推进测度}）。
+\end{definition}
+
+由原像保运算公式\eqref{eq:preimage-preservation}立知 $P_X(\varnothing)=0$、$P_X(\R)=P(S)=1$ 且对两两互不相容的博雷尔集列满足可列可加性，因此 $(\R,\mathcal{B}(\R),P_X)$ 是一个概率空间。其分布函数 $F_X(x)=P(X\le x)=P_X((-\infty,x])$ 满足 $P_X((a,b])=F_X(b)-F_X(a)$；对照\cref{thm:lebesgue-stieltjes}(2)立知：\textbf{$P_X$ 恰好就是由分布函数 $F_X$ 唯一确定的勒贝格—斯蒂尔杰斯概率测度 $\mu_{F_X}$}。
+
+除了在 $(\R,\mathcal{B}(\R))$ 上直接构造 $\mu_F$ 之外，还可以借助单位区间上的勒贝格概率空间 $\bigl((0,1),\mathcal{B}(0,1),\lambda\bigr)$（其中 $\lambda((a,b))=b-a$），用广义逆函数显式构造出具有任意给定分布函数 $F$ 的随机变量——这正是第一部分\cref{thm:cdf-properties}后留下的\textbf{分布函数充分性}，也是计算机用均匀随机数生成任意分布样本（逆变换采样）的理论依据。
+
+\begin{theorem}[分布函数的充分性（分位函数构造）]
+\label{thm:cdf-sufficiency}
+设实函数 $F:\R\to[0,1]$ 满足单调不减、右连续，且 $\lim_{x\to-\infty}F(x)=0$、$\lim_{x\to+\infty}F(x)=1$。在概率空间 $\bigl((0,1),\mathcal{B}(0,1),\lambda\bigr)$ 上定义广义逆函数（分位函数）
+\begin{equation}
+  X(\omega)=\inf\set{x\in\R: F(x)\ge\omega},\qquad \omega\in(0,1).
+  \label{eq:quantile-construction}
+\end{equation}
+则 $X$ 是该概率空间上的随机变量，且其分布函数恰好等于 $F(x)$。
+\end{theorem}
+\begin{proof}
+对任意 $\omega\in(0,1)$，因 $F(-\infty)=0<\omega<1=F(+\infty)$，集合 $A_\omega=\set{x\in\R: F(x)\ge\omega}$ 非空且有下界，故 $X(\omega)\in\R$ 良定义。
+
+我们证明对任意 $x\in\R$ 与 $\omega\in(0,1)$，等价关系
+\begin{equation}
+  X(\omega)\le x \iff \omega\le F(x)
+  \label{eq:quantile-equiv}
+\end{equation}
+成立：
+\begin{itemize}
+  \item 若 $\omega\le F(x)$，则 $x\in A_\omega$，由下确界定义立得 $X(\omega)\le x$；
+  \item 反之，若 $X(\omega)\le x$，则对任意正整数 $n$ 均有 $X(\omega)<x+\frac{1}{n}$，由下确界性质存在 $x_n\in A_\omega$ 使 $x_n<x+\frac{1}{n}$，再由 $F$ 单调不减得 $\omega\le F(x_n)\le F\bigl(x+\frac{1}{n}\bigr)$；令 $n\to\infty$，由 $F$ 右连续即得 $\omega\le F(x+0)=F(x)$。
+\end{itemize}
+由\eqref{eq:quantile-equiv}，对任意 $x\in\R$ 有
+\[
+  \set{\omega\in(0,1): X(\omega)\le x}=\set{\omega\in(0,1): \omega\le F(x)}=(0,1)\cap(-\infty,F(x)]\in\mathcal{B}(0,1),
+\]
+由\cref{prop:measurability-criterion}这既证明了 $X$ 是可测随机变量，又直接给出其分布函数：
+\[
+  P(X\le x)=\lambda\bigl((0,1)\cap(-\infty,F(x)]\bigr)=F(x).
+\]
+\end{proof}
+
+最后，我们将第三章中随机变量独立性的初等定义与第八章的 $\sigma$-代数独立性彻底贯通。
+
+\begin{definition}[随机变量列的独立性]
+\label{def:rv-independence-sigma}
+设 $X_1,X_2,\ldots$ 是概率空间 $(S,\mathcal{F},P)$ 上的随机变量列。称 $X_1,X_2,\ldots$ \textbf{相互独立}，若它们生成的 $\sigma$-代数 $\sigma(X_1),\sigma(X_2),\ldots$ 按\cref{def:sigma-independence-tail}(1)相互独立，即对任意有限个互异指标 $i_1,\ldots,i_k$ 及任意博雷尔集 $B_1,\ldots,B_k\in\mathcal{B}(\R)$，均有
+\begin{equation}
+  P(X_{i_1}\in B_1,\ldots,X_{i_k}\in B_k)=\prod_{j=1}^{k}P(X_{i_j}\in B_j).
+  \label{eq:rv-indep-borel}
+\end{equation}
+\end{definition}
+
+借助邓肯 $\pi$-$\lambda$ 定理，可以立即证明该现代定义与第三章中“联合分布函数等于边缘分布函数之积”的初等定义完全等价，并顺手推出独立随机变量的博雷尔函数与分组独立性。
+
+\begin{proposition}[独立性的等价判别与函数保持性]
+\label{prop:indep-equivalence-and-functions}
+设 $X_1,\ldots,X_n$ 是 $(S,\mathcal{F},P)$ 上的随机变量：
+\begin{enumerate}
+  \item $X_1,\ldots,X_n$ 相互独立，当且仅当对任意实数 $x_1,\ldots,x_n\in\R$ 均有
+  \[
+    P(X_1\le x_1,\ldots,X_n\le x_n)=\prod_{i=1}^{n}P(X_i\le x_i);
+  \]
+  \item 若 $X_1,\ldots,X_n$ 相互独立，$g_1,\ldots,g_n:\R\to\R$ 为博雷尔可测函数，则 $g_1(X_1),\ldots,g_n(X_n)$ 相互独立；
+  \item \textbf{分组独立性}：若 $X_1,\ldots,X_n$ 相互独立且 $1\le m<n$，则 $\sigma(X_1,\ldots,X_m)$ 与 $\sigma(X_{m+1},\ldots,X_n)$ 相互独立；特别地，对任意博雷尔可测函数 $u:\R^m\to\R$ 与 $v:\R^{n-m}\to\R$，$u(X_1,\ldots,X_m)$ 与 $v(X_{m+1},\ldots,X_n)$ 相互独立。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 必要性显然（取 $B_i=(-\infty,x_i]$）。下证充分性（以 $n=2$ 为例，一般 $n$ 逐变量递推完全相同）：记 $\mathcal{P}_i=\set{\set{X_i\le x}:x\in\R}\,(i=1,2)$，因 $\set{X_i\le x}\cap\set{X_i\le y}=\set{X_i\le\min(x,y)}$，故 $\mathcal{P}_1,\mathcal{P}_2$ 均为 $\pi$-系，且由\cref{prop:borel-generators}知 $\sigma(\mathcal{P}_i)=\sigma(X_i)$。由题设，对任意 $A\in\mathcal{P}_1$ 与 $B\in\mathcal{P}_2$ 有 $P(A\cap B)=P(A)P(B)$。固定 $A\in\mathcal{P}_1$，集合族 $\mathcal{L}_A=\set{B\in\mathcal{F}:P(A\cap B)=P(A)P(B)}$ 是包含 $\mathcal{P}_2$ 的 $\lambda$-系，由\cref{thm:pi-lambda}得 $\sigma(X_2)\subset\mathcal{L}_A$；再固定任意 $B\in\sigma(X_2)$，同理对 $\mathcal{L}_B=\set{A\in\mathcal{F}:P(A\cap B)=P(A)P(B)}$ 应用\cref{thm:pi-lambda}得 $\sigma(X_1)\subset\mathcal{L}_B$，即 $\sigma(X_1)$ 与 $\sigma(X_2)$ 独立。
+
+(2) 对每个 $i$，因 $g_i$ 博雷尔可测，对任意 $B\in\mathcal{B}(\R)$ 有 $\bigl(g_i(X_i)\bigr)^{-1}(B)=X_i^{-1}(g_i^{-1}(B))\in\sigma(X_i)$，即 $\sigma(g_i(X_i))\subset\sigma(X_i)$。子 $\sigma$-代数的独立性立知 $g_1(X_1),\ldots,g_n(X_n)$ 相互独立。
+
+(3) 令 $\mathcal{P}=\set{A_1\cap\cdots\cap A_m : A_i\in\sigma(X_i)}$ 与 $\mathcal{Q}=\set{A_{m+1}\cap\cdots\cap A_n : A_j\in\sigma(X_j)}$。两者均为 $\pi$-系，分别生成 $\sigma(X_1,\ldots,X_m)$ 与 $\sigma(X_{m+1},\ldots,X_n)$，且对任意 $E\in\mathcal{P}$ 与 $F\in\mathcal{Q}$ 由独立性有 $P(E\cap F)=P(E)P(F)$。与 (1) 完全相同，连续两次应用\cref{thm:pi-lambda}即得 $\sigma(X_1,\ldots,X_m)$ 与 $\sigma(X_{m+1},\ldots,X_n)$ 独立。最后因 $u(X_1,\ldots,X_m)$ 是 $\sigma(X_1,\ldots,X_m)$-可测的、$v(X_{m+1},\ldots,X_n)$ 是 $\sigma(X_{m+1},\ldots,X_n)$-可测的，两者必相互独立。
+\end{proof}
+
+\begin{method}[可测性证明的三类常用套路]
+\begin{enumerate}
+  \item \textbf{拉回生成系法}：要证 $f$ 可测，只需验证一族生成 $\mathcal{B}(\R)$ 的简单区间（如 $(-\infty,x]$ 或 $(x,+\infty)$）的原像属于 $\mathcal{F}$。
+  \item \textbf{有理数稠密拆解法}：处理涉及两个函数的严格不等式（如 $\set{f+g<x}$、$\set{f<g}$）时，在不等号中间插入有理数 $q\in\Q$，即可把不可列情形拆成可列并。
+  \item \textbf{标准机器（三步逼近法）}：证明对一般可测函数成立的结构定理（如杜布—邓肯引理、下一章的测度变换公式）时，按“示性函数 $\to$ 简单函数 $\to$ 简单函数逼近取极限”三步推进。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[可测函数与随机变量中的常见误区]
+\begin{itemize}
+  \item \textbf{误以为“连续”才是可测}：单调函数、分段连续函数、甚至处处不连续的狄利克雷函数 $\mathbf{1}_{\Q}$ 都是博雷尔可测函数；连续性远强于可测性。
+  \item \textbf{忽略 $\infty-\infty$ 未定义}：在扩展实数线上讨论 $f+g$ 时，必须先保证不会在同一点同时出现 $+\infty$ 与 $-\infty$（或在零测集外有限）。
+  \item \textbf{混淆 $\sigma(S_2)$ 与 $\sigma(S_1,S_2)$}：多个随机变量联合生成的 $\sigma$-代数往往严格大于单个变量生成的 $\sigma$-代数；仅知终值未必能还原历史路径（见\cref{eg:tree-sigma-resolution}）。
+\end{itemize}
+\end{pitfall}
+
+\begin{summary}[第九章核心脉络]
+本章在可测空间上建立了函数与随机变量的严格理论：在扩展实数线上定义可测函数，证明其关于代数运算、博雷尔复合以及逐点极限完全封闭；通过值域二进切分证明了简单函数逼近定理；从信息分辨率视角引入 $\sigma(X)$ 并证毕杜布—邓肯引理；最后将分布测度 $P_X$、分位函数构造与 $\sigma$-代数独立性统一闭合，为下一章勒贝格积分与数学期望的严格构造扫清了全部障碍。
+\end{summary}

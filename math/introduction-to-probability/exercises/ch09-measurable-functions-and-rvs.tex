@@ -1,0 +1,176 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{可测函数与随机变量}
+
+\begin{exercise}[title={可测性的集合检验},level=basic,points=6,tags={可测函数,原像}]
+设 $S=\set{1,2,3,4}$，$\mathcal{F}=\set{\varnothing,\set{1,2},\set{3,4},S}$。判断下列实值函数 $f,g:S\to\R$ 是否为 $\mathcal{F}$-可测函数：
+(1) $f(1)=f(2)=0,\,f(3)=f(4)=5$；
+(2) $g(1)=0,\,g(2)=1,\,g(3)=g(4)=5$。
+\begin{answer}
+(1) 是 $\mathcal{F}$-可测函数；(2) 不是 $\mathcal{F}$-可测函数。
+\end{answer}
+\begin{solution}
+(1) $f$ 仅取 $0$ 与 $5$ 两值，对任意 $x\in\R$，水平集 $\set{f\le x}$ 只能是 $\varnothing$、$\set{1,2}$ 或 $S$，全部属于 $\mathcal{F}$，故 $f$ 是 $\mathcal{F}$-可测函数。
+
+(2) 取 $x=0$，水平集 $\set{g\le 0}=\set{1}\notin\mathcal{F}$，故 $g$ 不是 $\mathcal{F}$-可测函数（$g$ 试图区分 $\mathcal{F}$ 无法分辨的样本点 $1$ 与 $2$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={两可测函数比较事件的可测性},level=basic,points=6,tags={可测函数,有理数稠密性}]
+设 $f,g:S\to\R$ 是可测空间 $(S,\mathcal{F})$ 上的两个实值 $\mathcal{F}$-可测函数。证明集合 $\set{f<g}$、$\set{f\le g}$ 与 $\set{f=g}$ 均属于 $\mathcal{F}$。
+\begin{answer}
+利用有理数稠密性将 $\set{f<g}$ 写为可列并，其余两集由补集与交集立得。
+\end{answer}
+\begin{solution}
+由有理数在 $\R$ 中的稠密性，$f(e)<g(e)$ 当且仅当存在 $q\in\Q$ 使得 $f(e)<q<g(e)$，于是
+\[
+  \set{f<g}=\bigcup_{q\in\Q}\bigl(\set{f<q}\cap\set{g>q}\bigr)\in\mathcal{F}.
+\]
+对调 $f,g$ 得 $\set{g<f}\in\mathcal{F}$，从而 $\set{f\le g}=\overline{\set{g<f}}\in\mathcal{F}$，以及 $\set{f=g}=\set{f\le g}\cap\set{g\le f}\in\mathcal{F}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={左连续函数的博雷尔可测性},level=basic,points=6,tags={博雷尔可测,单侧连续}]
+证明 $\R$ 上任意左连续函数 $f:\R\to\R$（即对一切 $x\in\R$ 有 $\lim_{t\to x^-}f(t)=f(x)$）都是博雷尔可测函数。
+\begin{answer}
+用离散网格上的阶梯函数列 $f_n(x)=f\bigl(\frac{\lceil 2^n x\rceil-1}{2^n}\bigr)$ 从左侧逐点逼近 $f$。
+\end{answer}
+\begin{solution}
+对每个正整数 $n$，将 $\R$ 划分为左开右闭区间 $I_{n,k}=\bigl(\frac{k-1}{2^n},\frac{k}{2^n}\bigr]\,(k\in\Z)$，定义函数
+\[
+  f_n(x)=\sum_{k\in\Z}f\!\left(\frac{k-1}{2^n}\right)\mathbf{1}_{I_{n,k}}(x).
+\]
+每个 $f_n$ 在可列个互斥博雷尔区间上取常值，故对任意 $c\in\R$，$\set{f_n\le c}$ 为若干 $I_{n,k}$ 之并，必属 $\mathcal{B}(\R)$，即 $f_n$ 博雷尔可测。对任意 $x\in\R$，若 $x\in I_{n,k}$，记 $t_n=\frac{k-1}{2^n}$，则 $x-2^{-n}\le t_n<x$，故 $t_n\to x^-$。由 $f$ 左连续得 $\lim_{n\to\infty}f_n(x)=\lim_{n\to\infty}f(t_n)=f(x)$。由可测函数列逐点极限封闭性，知 $f$ 为博雷尔可测函数。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={简单函数逼近的显式构造},level=basic,points=6,tags={简单函数,二进逼近}]
+在 $[0,2]$ 上考虑 $f(x)=x^2$，写出二进简单函数逼近公式中 $n=1$ 时的 $\varphi_1(x)$ 的显式分段表达式，并求 $\sup_{x\in[0,2]}\abs{f(x)-\varphi_1(x)}$。
+\begin{answer}
+$\varphi_1(x)=0\,(0\le x<\frac{\sqrt{2}}{2})$，$\frac{1}{2}\,(\frac{\sqrt{2}}{2}\le x<1)$，$1\,(1\le x\le 2)$；最大误差为 $3$（在 $x=2$ 处取到）。
+\end{answer}
+\begin{solution}
+当 $n=1$ 时，截断上界为 $1$，步长为 $2^{-1}=\frac{1}{2}$，区间划分为 $[0,\frac{1}{2})$、$[\frac{1}{2},1)$ 与 $[1,+\infty]$：
+\begin{itemize}
+  \item $0\le x^2<\frac{1}{2}\iff 0\le x<\frac{\sqrt{2}}{2}$，此时 $\varphi_1(x)=0$；
+  \item $\frac{1}{2}\le x^2<1\iff \frac{\sqrt{2}}{2}\le x<1$，此时 $\varphi_1(x)=\frac{1}{2}$；
+  \item $x^2\ge 1\iff 1\le x\le 2$，此时 $\varphi_1(x)=1$。
+\end{itemize}
+在 $[0,1)$ 上误差不超过 $\frac{1}{2}$，而在 $[1,2]$ 上 $f(x)-\varphi_1(x)=x^2-1$，于 $x=2$ 处取得最大误差 $4-1=3$（当 $n>4$ 后误差才一致不超过 $2^{-n}$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={两期路径上最大值与终值的 $\sigma$-代数比较},level=standard,points=8,tags={生成sigma-代数,信息分辨率}]
+在两期价格树样本空间 $S=\set{\mathrm{uu},\mathrm{ud},\mathrm{du},\mathrm{dd}}$ 上，设初始价格 $S_0=100$，每期涨 $20\%$ 或跌 $10\%$（同正文例题），令 $M_2=\max\set{S_0,S_1,S_2}$ 表示两期内的历史最高价。
+(1) 写出 $M_2$ 在四条路径上的取值及 $\sigma(M_2)$ 的事件个数；
+(2) 比较 $\sigma(M_2)$、$\sigma(S_2)$ 与 $\sigma(S_1,S_2)$ 之间的包含关系，并判断 $M_2$ 能否表为 $S_2$ 的博雷尔函数。
+\begin{answer}
+(1) $M_2=(144,120,108,100)$，$\abs{\sigma(M_2)}=16$；(2) $\sigma(S_2)\subsetneq\sigma(M_2)=\sigma(S_1,S_2)=2^S$，$M_2$ 不能表为 $S_2$ 的函数。
+\end{answer}
+\begin{solution}
+(1) 逐路径计算历史最高价：
+\begin{itemize}
+  \item $e=\mathrm{uu}$：价格序列 $(100,120,144)$，$M_2(\mathrm{uu})=144$；
+  \item $e=\mathrm{ud}$：价格序列 $(100,120,108)$，$M_2(\mathrm{ud})=120$；
+  \item $e=\mathrm{du}$：价格序列 $(100,90,108)$，$M_2(\mathrm{du})=108$；
+  \item $e=\mathrm{dd}$：价格序列 $(100,90,81)$，$M_2(\mathrm{dd})=100$。
+\end{itemize}
+四条路径上 $M_2$ 取值互不相同，故 $\sigma(M_2)=2^S$，共含 $2^4=16$ 个事件。
+
+(2) 显然 $\sigma(S_2)\subsetneq\sigma(M_2)=\sigma(S_1,S_2)$。因 $S_2(\mathrm{ud})=S_2(\mathrm{du})=108$ 而 $M_2(\mathrm{ud})=120\ne 108=M_2(\mathrm{du})$，不存在任何函数 $g$ 使 $M_2=g(S_2)$（这与杜布—邓肯引理中 $M_2$ 不是 $\sigma(S_2)$-可测的结论完全一致）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={可微函数导数的博雷尔可测性},level=standard,points=8,tags={可测函数,逐点极限}]
+设 $f:\R\to\R$ 处处可导（但不必连续可导），证明其导函数 $f':\R\to\R$ 必为博雷尔可测函数。
+\begin{answer}
+将 $f'(x)$ 表为连续差商函数列 $g_n(x)=n[f(x+1/n)-f(x)]$ 的逐点极限。
+\end{answer}
+\begin{solution}
+对每个正整数 $n$，定义差商函数
+\[
+  g_n(x)=n\left[f\!\left(x+\frac{1}{n}\right)-f(x)\right],\qquad x\in\R.
+\]
+因 $f$ 处处可导必处处连续，故每个 $g_n$ 都是连续函数，从而博雷尔可测。对任意 $x\in\R$，由导数定义有 $\lim_{n\to\infty}g_n(x)=f'(x)$。根据可测函数列逐点极限的封闭性，知 $f'$ 是博雷尔可测函数。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={离散分布的分位函数显式计算},level=standard,points=8,tags={分位函数,逆变换采样}]
+设离散型随机变量取值为 $0,1,2$，对应概率分别为 $0.2,\,0.5,\,0.3$，分布函数为 $F(x)$。
+(1) 写出分位函数 $X(\omega)=\inf\set{x\in\R:F(x)\ge\omega}$ 在 $\omega\in(0,1)$ 上的显式表达式；
+(2) 直接验证 $X$ 在 $((0,1),\mathcal{B}(0,1),\lambda)$ 上的分布律恰为 $(0.2,0.5,0.3)$。
+\begin{answer}
+(1) $X(\omega)=0\,(0<\omega\le 0.2)$，$1\,(0.2<\omega\le 0.7)$，$2\,(0.7<\omega<1)$；(2) 验证见解答。
+\end{answer}
+\begin{solution}
+(1) 分布函数 $F(x)$ 在 $x<0$ 时为 $0$，$0\le x<1$ 时为 $0.2$，$1\le x<2$ 时为 $0.7$，$x\ge 2$ 时为 $1$。因此：
+\begin{itemize}
+  \item 当 $0<\omega\le 0.2$ 时，$\set{x:F(x)\ge\omega}=[0,+\infty)$，下确界 $X(\omega)=0$；
+  \item 当 $0.2<\omega\le 0.7$ 时，$\set{x:F(x)\ge\omega}=[1,+\infty)$，下确界 $X(\omega)=1$；
+  \item 当 $0.7<\omega<1$ 时，$\set{x:F(x)\ge\omega}=[2,+\infty)$，下确界 $X(\omega)=2$。
+\end{itemize}
+
+(2) 在勒贝格概率空间 $((0,1),\mathcal{B}(0,1),\lambda)$ 上：
+\[
+  P(X=0)=\lambda((0,0.2])=0.2,\quad
+  P(X=1)=\lambda((0.2,0.7])=0.5,\quad
+  P(X=2)=\lambda((0.7,1))=0.3,
+\]
+与给定分布律完全一致。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={与自身独立的随机变量必几乎必然为常数},level=standard,points=8,tags={独立性,0-1律}]
+设 $X$ 是概率空间 $(S,\mathcal{F},P)$ 上的随机变量，且 $X$ 与自身相互独立（即 $\sigma(X)$ 与 $\sigma(X)$ 独立）。证明存在常数 $c\in\R$ 使得 $P(X=c)=1$。
+\begin{answer}
+证明分布函数 $F_X(x)$ 只能取 $0$ 或 $1$，令 $c=\inf\set{x\in\R:F_X(x)=1}$ 即可。
+\end{answer}
+\begin{solution}
+对任意 $x\in\R$，因 $\set{X\le x}\in\sigma(X)$ 与自身独立，有
+\[
+  F_X(x)=P(X\le x)=P(X\le x,\,X\le x)=\bigl[F_X(x)\bigr]^2,
+\]
+故对一切 $x\in\R$ 均有 $F_X(x)\in\set{0,1}$。由 $F_X$ 单调不减、$F_X(-\infty)=0$ 与 $F_X(+\infty)=1$，集合 $A=\set{x\in\R:F_X(x)=1}$ 非空且有下界，令 $c=\inf A\in\R$。由右连续性得 $F_X(c)=1$，而对一切 $x<c$ 有 $F_X(x)=0$，故 $F_X(c-0)=0$，从而 $P(X=c)=F_X(c)-F_X(c-0)=1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={完备测度空间上几乎处处相等保持可测性},level=advanced,points=10,tags={完备性,几乎处处相等}]
+设 $(S,\mathcal{F},P)$ 为完备概率空间，$X:S\to\R$ 为随机变量，$Y:S\to\R$ 满足 $P(\set{e\in S:X(e)\ne Y(e)})=0$（即 $X=Y\text{ a.s.}$）。证明 $Y$ 也是 $\mathcal{F}$-可测随机变量；并举例说明若 $(S,\mathcal{F},P)$ 不完备，则结论可能失效。
+\begin{answer}
+利用对称差落入零测集内结合完备性证明；反例可取 $(\R,\mathcal{B}(\R),m)$ 上与 $0$ 几乎处处相等的非博雷尔零测集示性函数。
+\end{answer}
+\begin{solution}
+记零测集 $N=\set{e\in S:X(e)\ne Y(e)}\in\mathcal{F}$，则 $P(N)=0$。对任意 $x\in\R$，
+\[
+  \set{Y\le x}=\bigl(\set{X\le x}\setminus N\bigr)\cup\bigl(\set{Y\le x}\cap N\bigr).
+\]
+右端第一项属于 $\mathcal{F}$，第二项是零测集 $N$ 的子集；由完备性知 $\set{Y\le x}\cap N\in\mathcal{F}$，从而 $\set{Y\le x}\in\mathcal{F}$，故 $Y$ 为 $\mathcal{F}$-可测随机变量。
+
+反例：在非完备概率空间 $\bigl([0,1],\mathcal{B}([0,1]),m\bigr)$ 上，取康托尔三分集 $C$ 中的一个非博雷尔子集 $E\subset C$（存在性见第八章），令 $X\equiv 0$、$Y=\mathbf{1}_E$。因 $\set{X\ne Y}=E\subset C$ 且 $m(C)=0$，但在 $\mathcal{B}([0,1])$ 中 $Y^{-1}(\set{1})=E\notin\mathcal{B}([0,1])$，故 $Y$ 不是博雷尔可测的。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={独立随机变量列极限函数的可测性与退化性},level=advanced,points=10,tags={可测函数,0-1律}]
+设 $X_1,X_2,\ldots$ 是相互独立的随机变量列，证明 $\limsup_{n\to\infty}X_n$ 几乎必然等于某个扩展实常数 $c\in[-\infty,+\infty]$。
+\begin{answer}
+验证对任意 $x\in\R$，事件 $\set{\limsup_{n\to\infty}X_n\le x}$ 属于尾 $\sigma$-代数，再应用柯尔莫哥洛夫 $0$--$1$ 律。
+\end{answer}
+\begin{solution}
+记 $Y=\limsup_{n\to\infty}X_n$，由可测函数列极限封闭性知 $Y:S\to\overline{\R}$ 可测。对任意 $m\ge 1$，因改变前 $m-1$ 项不影响数列上极限，恒有 $Y=\limsup_{n\to\infty}X_n=\inf_{k\ge m}\sup_{n\ge k}X_n$，故对任意 $x\in\R$，事件 $\set{Y\le x}$ 属于 $\sigma(X_m,X_{m+1},\ldots)$。由于 $m$ 任意，$\set{Y\le x}$ 属于尾 $\sigma$-代数 $\mathcal{T}$。
+
+由柯尔莫哥洛夫 $0$--$1$ 律，对一切 $x\in\R$ 有 $P(Y\le x)\in\set{0,1}$。令 $c=\inf\set{x\in\R:P(Y\le x)=1}$（约定空集下确界为 $+\infty$，全实轴下确界为 $-\infty$）：
+\begin{itemize}
+  \item 若 $c=+\infty$，则对一切 $n\in\N^+$ 有 $P(Y\le n)=0$，从而 $P(Y<+\infty)=\lim_{n\to\infty}P(Y\le n)=0$，即 $P(Y=+\infty)=1$；
+  \item 若 $c=-\infty$，则对一切 $n\in\N^+$ 有 $P(Y\le -n)=1$，由上连续性得 $P(Y=-\infty)=1$；
+  \item 若 $c\in\R$，由右连续性得 $P(Y\le c)=1$ 且对一切 $k\ge 1$ 有 $P(Y\le c-1/k)=0$，从而 $P(Y=c)=1$。
+\end{itemize}
+\end{solution}
+\end{exercise}
