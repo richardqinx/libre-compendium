@@ -18,7 +18,7 @@
 % along with libre-compendium.  If not, see <https://www.gnu.org/licenses/>.
 
 \NeedsTeXFormat{LaTeX2e}[2022-11-01]
-\ProvidesPackage{lc-page}[2026/11/13 v0.1.0 页面与页眉页脚]
+\ProvidesPackage{lc-page}[2026/11/29 v0.2.0 页面、页眉页脚与分部样式]
 \RequirePackage{geometry}
 \RequirePackage{fancyhdr}
 \RequirePackage{enumitem}
@@ -39,4 +39,33 @@
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% 分部（\part）可选导言与样式钩子（具体视觉由 lc-style-* 覆写）
+\tl_new:N \g__lc_part_intro_tl
+\NewDocumentCommand{\lcpartintro}{+m}{\tl_gset:Nn \g__lc_part_intro_tl {#1}}
+\cs_new_protected:Npn \__lc_part_intro_book:n #1
+  {\par\vspace{1.2em}{\normalfont\normalsize\color{lc-ink!85}#1\par}}
+\cs_new_protected:Npn \__lc_part_intro_art:n #1
+  {\par\vspace{0.25em}{\normalfont\small\color{lc-ink!85}#1\par}\vspace{0.6em}}
+\cs_new_protected:Npn \__lc_part_intro_emit_book:
+  {
+    \tl_if_empty:NF \g__lc_part_intro_tl
+      {
+        \exp_args:NV \__lc_part_intro_book:n \g__lc_part_intro_tl
+        \tl_gclear:N \g__lc_part_intro_tl
+      }
+  }
+\cs_new_protected:Npn \__lc_part_intro_emit_art:
+  {
+    \tl_if_empty:NF \g__lc_part_intro_tl
+      {
+        \exp_args:NV \__lc_part_intro_art:n \g__lc_part_intro_tl
+        \tl_gclear:N \g__lc_part_intro_tl
+      }
+  }
+\cs_new_protected:Npn \__lc_part_setup: {}
+\cs_if_exist:NF \HCode
+  {
+    \AddToHook{begindocument/before}{\__lc_part_setup:}
+  }
 \ExplSyntaxOff

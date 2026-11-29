@@ -18,7 +18,7 @@
 % along with libre-compendium.  If not, see <https://www.gnu.org/licenses/>.
 
 \NeedsTeXFormat{LaTeX2e}[2022-11-01]
-\ProvidesPackage{lc-style-classic}[2026/11/13 v0.1.0 经典视觉风格]
+\ProvidesPackage{lc-style-classic}[2026/11/29 v0.2.0 经典视觉风格]
 \RequirePackage{amsthm}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{most}
@@ -26,4 +26,48 @@
 \cs_set_protected:Npn\__lc_box_begin:nn#1#2{\__lc_plain_begin:n{#2}}
 \cs_set_protected:Npn\__lc_box_end:{\__lc_plain_end:}
 \cs_set_protected:Npn\__lc_response:nn#1#2{\__lc_plain_begin:n{\use:c{lc@name@#1}}#2\__lc_plain_end:}
+\cs_set_protected:Npn\__lc_part_intro_book:n#1{
+ \par\vspace{1.6em}
+ \begin{minipage}{0.78\textwidth}
+  \normalfont\normalsize\color{lc-ink!85}\linespread{1.35}\selectfont #1
+ \end{minipage}\par
+}
+\cs_set_protected:Npn\__lc_part_intro_art:n#1{
+ \par\vspace{0.35em}
+ \begin{minipage}{0.88\textwidth}
+  \normalfont\small\color{lc-ink!85}#1
+ \end{minipage}\par\vspace{0.6em}
+}
+\cs_set_protected:Npn\__lc_part_setup:{
+ \cs_if_exist:NT\part{
+  \cs_if_exist:NTF\chapter{
+   \ctexset{
+    part={
+     name={第,部分},
+     number=\chinese{part},
+     pagestyle=empty,
+     format=\vspace*{-0.10\textheight}\centering,
+     nameformat=\sffamily\large\color{lc-note},
+     aftername=\par\vspace{0.65em}{\color{lc-ink!35}\rule{4.5cm}{0.6pt}}\par\vspace{0.75em},
+     titleformat=\bfseries\Huge\color{lc-ink},
+     aftertitle=\par\__lc_part_intro_emit_book:,
+    }
+   }
+  }{
+   \ctexset{
+    part={
+     name={第,部分},
+     number=\chinese{part},
+     beforeskip=1.6em,
+     afterskip=0.85em,
+     format=\centering{\color{lc-ink!30}\rule{\linewidth}{0.4pt}}\par\vspace{0.55em},
+     nameformat=\sffamily\normalsize\color{lc-note},
+     aftername=\hspace{0.5em}\textperiodcentered\hspace{0.5em},
+     titleformat=\bfseries\Large\color{lc-ink},
+     aftertitle=\par\vspace{0.55em}{\color{lc-ink!30}\rule{\linewidth}{0.4pt}}\par\__lc_part_intro_emit_art:\nopagebreak,
+    }
+   }
+  }
+ }
+}
 \ExplSyntaxOff

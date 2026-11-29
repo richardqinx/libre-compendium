@@ -187,6 +187,19 @@ div.abstract {
   text-decoration: underline;
 }
 
+.parttoc,
+.partToc {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-weight: 700;
+  color: var(--lc-def);
+}
+
+.parttoc a,
+.partToc a {
+  color: var(--lc-def);
+}
+
 .chaptertoc,
 .chapterToc {
   display: inline-block;
@@ -275,6 +288,22 @@ div.abstract {
     border-bottom: 1px solid var(--lc-rule);
   }
 
+  .tableofcontents .parttoc,
+  .tableofcontents .partToc {
+    display: block;
+    margin-top: 0.75rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--lc-rule);
+    font-size: 0.88rem;
+  }
+
+  .tableofcontents .parttoc:first-child,
+  .tableofcontents .partToc:first-child {
+    margin-top: 0.1rem;
+    padding-top: 0;
+    border-top: none;
+  }
+
   .tableofcontents .chaptertoc,
   .tableofcontents .chapterToc {
     margin-top: 0.45rem;
@@ -294,6 +323,7 @@ div.abstract {
 
 /* Scroll margin for anchor jumps */
 h1, h2, h3, h4,
+.partHead, .likepartHead,
 .chapterHead, .likechapterHead,
 .sectionHead, .likesectionHead, .likesectionhead,
 .subsectionHead, .likesubsectionHead,
@@ -303,6 +333,7 @@ h1, h2, h3, h4,
 
 /* Headings */
 h1, h2, h3, h4,
+.partHead, .likepartHead,
 .chapterHead, .likechapterHead,
 .sectionHead, .likesectionHead, .likesectionhead,
 .subsectionHead, .likesubsectionHead,
@@ -311,6 +342,31 @@ h1, h2, h3, h4,
   font-weight: 700;
   color: var(--lc-ink);
   line-height: 1.35;
+}
+
+.partHead, .likepartHead {
+  margin: 3.2rem 0 1.4rem;
+  padding: 1rem 1.35rem;
+  font-size: 1.8rem;
+  background: var(--lc-subtle);
+  border-left: 4px solid var(--lc-def);
+  border-radius: 0 5px 5px 0;
+}
+
+.lc-part-intro {
+  margin: -0.6rem 0 1.8rem;
+  padding: 0.75rem 1.35rem;
+  font-size: 0.96rem;
+  color: var(--lc-muted);
+  border-left: 2px solid var(--lc-rule);
+}
+
+.lc-part-intro > :first-child {
+  margin-top: 0;
+}
+
+.lc-part-intro > :last-child {
+  margin-bottom: 0;
 }
 
 .chapterHead, .likechapterHead {
