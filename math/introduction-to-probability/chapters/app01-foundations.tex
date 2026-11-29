@@ -12,7 +12,7 @@
 \chapter{概率论的测度基础与极限理论证明}
 \label{app:foundations}
 
-正文前五章以初等集合与微积分语言建立了本科概率论的核心体系，并将三类需要进一步分析工具的理论问题留作本附录展开：其一，不可列样本空间上的事件域（$\sigma$-代数）与概率空间构造，以及分布函数充分性的显式证明；其二，随机变量的 Borel 可测性与运算封闭性；其三，特征函数工具及辛钦弱大数定律、林德伯格—莱维中心极限定理的严格证明。
+正文前五章以初等集合与微积分语言建立了本科概率论的核心体系，并将四类需要进一步分析工具的理论问题留作本附录展开：其一，不可列样本空间上的事件域（$\sigma$-代数）与概率空间构造，以及分布函数充分性的显式证明；其二，随机变量的 Borel 可测性与运算封闭性；其三，特征函数工具及辛钦弱大数定律、林德伯格—莱维与李雅普诺夫中心极限定理的严格证明；其四，几乎必然收敛与柯尔莫哥洛夫强大数定律的完整证明。
 
 \section{\texorpdfstring{$\sigma$}{σ}-代数、Borel 集与概率空间}
 \label{sec:app-sigma-algebra}
@@ -385,4 +385,209 @@
 \end{aligned}
 \]
 由莱维连续性定理（\cref{thm:levy-continuity}），对一切 $x\in\R$ 均有 $\lim_{n\to\infty}P(Z_n\le x)=\Phi(x)$。
+\end{proof}
+
+\section{几乎必然收敛与柯尔莫哥洛夫强大数定律}
+\label{sec:app-slln}
+
+第五章在依概率收敛意义下建立了弱大数定律，并在注记中提及了更强的\textbf{柯尔莫哥洛夫强大数定律}。本节通过 Borel--Cantelli 第一引理、柯尔莫哥洛夫极大值不等式、克罗内克引理与截断法，一步不漏地完成独立不同分布及独立同分布强大数定律的完整证明。
+
+\subsection{几乎必然收敛与基本引理}
+
+\begin{definition}[几乎必然收敛]
+\label{def:as-convergence}
+设 $Y,Y_1,Y_2,\ldots$ 是同一概率空间 $(S,\mathcal{F},P)$ 上的随机变量。若事件 $\set{e\in S:\lim_{n\to\infty}Y_n(e)=Y(e)}$ 的概率为 $1$，即
+\[
+  P\!\left(\lim_{n\to\infty}Y_n=Y\right)=1,
+\]
+则称序列 $\set{Y_n}$ \textbf{几乎必然收敛}（或以概率 $1$ 收敛）于 $Y$，记作 $Y_n\xrightarrow{\text{a.s.}} Y$。
+\end{definition}
+
+按极限定义，$\set{\lim_{n\to\infty}Y_n=Y}=\bigcap_{m=1}^{\infty}\bigcup_{N=1}^{\infty}\bigcap_{n=N}^{\infty}\set{\abs{Y_n-Y}<\frac{1}{m}}$；取补集并利用概率测度的下连续性（单调递减事件列极限），可得几乎必然收敛的等价判别准则：
+\[
+  Y_n\xrightarrow{\text{a.s.}} Y
+  \iff \forall\,\varepsilon>0,\quad \lim_{N\to\infty}P\!\left(\sup_{n\ge N}\abs{Y_n-Y}\ge\varepsilon\right)=0.
+\]
+由此立知 $P(\abs{Y_N-Y}\ge\varepsilon)\le P\bigl(\sup_{n\ge N}\abs{Y_n-Y}\ge\varepsilon\bigr)\to 0$，即\textbf{几乎必然收敛必蕴含依概率收敛}。
+
+\begin{lemma}[Borel--Cantelli 第一引理]
+\label{lem:borel-cantelli-1}
+设 $A_1,A_2,\ldots\in\mathcal{F}$ 是一列事件。若 $\sum_{n=1}^{\infty}P(A_n)<+\infty$，则这列事件无穷多次发生的概率为零：
+\[
+  P\!\left(\limsup_{n\to\infty}A_n\right)
+  =P\!\left(\bigcap_{N=1}^{\infty}\bigcup_{n=N}^{\infty}A_n\right)=0.
+\]
+\end{lemma}
+\begin{proof}
+记 $B_N=\bigcup_{n=N}^{\infty}A_n$，则 $B_1\supset B_2\supset\cdots$。由概率测度的连续性与可列次可加性，
+\[
+  P\!\left(\bigcap_{N=1}^{\infty}B_N\right)
+  =\lim_{N\to\infty}P(B_N)
+  \le\lim_{N\to\infty}\sum_{n=N}^{\infty}P(A_n)=0,
+\]
+因收敛正项级数的余项趋于零。
+\end{proof}
+
+\begin{lemma}[柯尔莫哥洛夫极大值不等式]
+\label{lem:kolmogorov-maximal}
+设 $X_1,X_2,\ldots,X_n$ 相互独立，且 $E(X_k)=0$、$D(X_k)=\sigma_k^2<+\infty\,(k=1,\ldots,n)$。记部分和 $S_k=\sum_{j=1}^{k}X_j$，则对任意 $\varepsilon>0$ 有
+\begin{equation}
+  P\!\left(\max_{1\le k\le n}\abs{S_k}\ge\varepsilon\right)
+  \le\frac{1}{\varepsilon^2}\sum_{k=1}^{n}\sigma_k^2.
+  \label{eq:kolmogorov-maximal}
+\end{equation}
+\end{lemma}
+\begin{proof}
+构造“首次越界”事件列：$A_1=\set{\abs{S_1}\ge\varepsilon}$，对 $2\le k\le n$ 令
+\[
+  A_k=\set{\max_{1\le j<k}\abs{S_j}<\varepsilon,\;\abs{S_k}\ge\varepsilon}.
+\]
+显然 $A_1,\ldots,A_n$ 两两互不相容，且 $A=\set{\max_{1\le k\le n}\abs{S_k}\ge\varepsilon}=\bigcup_{k=1}^{n}A_k$。记 $I_{A_k}$ 为 $A_k$ 的指示变量，则 $I_A=\sum_{k=1}^{n}I_{A_k}$。将 $S_n$ 拆写为 $S_k+(S_n-S_k)$，得
+\[
+\begin{aligned}
+  E(S_n^2)\ge E(S_n^2 I_A)
+  &=\sum_{k=1}^{n}E\bigl[\bigl(S_k+(S_n-S_k)\bigr)^2 I_{A_k}\bigr]\\
+  &=\sum_{k=1}^{n}\Bigl[E(S_k^2 I_{A_k})+2E\bigl(S_k I_{A_k}(S_n-S_k)\bigr)+E\bigl((S_n-S_k)^2 I_{A_k}\bigr)\Bigr].
+\end{aligned}
+\]
+关键一步：$S_k I_{A_k}$ 仅是 $(X_1,\ldots,X_k)$ 的函数，而 $S_n-S_k=\sum_{j=k+1}^{n}X_j$ 仅是 $(X_{k+1},\ldots,X_n)$ 的函数，故两者相互独立；又 $E(S_n-S_k)=0$，所以交叉项
+\[
+  E\bigl(S_k I_{A_k}(S_n-S_k)\bigr)=E(S_k I_{A_k})\,E(S_n-S_k)=0.
+\]
+同时 $(S_n-S_k)^2 I_{A_k}\ge 0$，且在事件 $A_k$ 上恒有 $S_k^2\ge\varepsilon^2$，因此
+\[
+  \sum_{k=1}^{n}\sigma_k^2=E(S_n^2)\ge\sum_{k=1}^{n}E(S_k^2 I_{A_k})\ge\sum_{k=1}^{n}\varepsilon^2 P(A_k)=\varepsilon^2 P(A),
+\]
+两边同除以 $\varepsilon^2$ 即得\eqref{eq:kolmogorov-maximal}。
+\end{proof}
+
+\begin{lemma}[柯尔莫哥洛夫级数收敛定理]
+\label{lem:kolmogorov-series}
+设 $X_1,X_2,\ldots$ 相互独立，满足 $E(X_k)=0$ 且 $\sum_{k=1}^{\infty}D(X_k)<+\infty$，则级数 $\sum_{k=1}^{\infty}X_k$ 几乎必然收敛。
+\end{lemma}
+\begin{proof}
+记 $S_m=\sum_{k=1}^{m}X_k$。对任意 $\varepsilon>0$ 与正整数 $m$，由概率下连续性与柯尔莫哥洛夫极大值不等式（\cref{lem:kolmogorov-maximal}），
+\[
+\begin{aligned}
+  P\!\left(\sup_{r\ge 1}\abs{S_{m+r}-S_m}\ge\varepsilon\right)
+  &=\lim_{N\to\infty}P\!\left(\max_{1\le r\le N}\abs{S_{m+r}-S_m}\ge\varepsilon\right)\\
+  &\le\lim_{N\to\infty}\frac{1}{\varepsilon^2}\sum_{k=m+1}^{m+N}D(X_k)
+  =\frac{1}{\varepsilon^2}\sum_{k=m+1}^{\infty}D(X_k).
+\end{aligned}
+\]
+令 $B_m(\varepsilon)=\set{\sup_{r\ge 1}\abs{S_{m+r}-S_m}\ge\varepsilon}$，则 $B_1(\varepsilon)\supset B_2(\varepsilon)\supset\cdots$，由级数余项趋于零得
+\[
+  P\!\left(\bigcap_{m=1}^{\infty}B_m(\varepsilon)\right)=\lim_{m\to\infty}P\bigl(B_m(\varepsilon)\bigr)=0.
+\]
+取 $\varepsilon=1/j\,(j=1,2,\ldots)$ 并对 $j$ 取可列并，知以概率 $1$ 成立 $\lim_{m\to\infty}\sup_{r\ge 1}\abs{S_{m+r}-S_m}=0$；由实数柯西收敛准则，级数 $\sum_{k=1}^{\infty}X_k$ 几乎必然收敛。
+\end{proof}
+
+\begin{lemma}[克罗内克（Kronecker）引理]
+\label{lem:kronecker}
+设正数列 $0<b_1\le b_2\le\cdots$ 满足 $\lim_{n\to\infty}b_n=+\infty$。若实级数 $\sum_{k=1}^{\infty}\dfrac{x_k}{b_k}$ 收敛，则
+\[
+  \lim_{n\to\infty}\frac{1}{b_n}\sum_{k=1}^{n}x_k=0.
+\]
+\end{lemma}
+\begin{proof}
+记部分和 $s_0=0$，$s_k=\sum_{j=1}^{k}\frac{x_j}{b_j}\,(k\ge 1)$，设其极限为 $s$。则 $x_k=b_k(s_k-s_{k-1})$，作阿贝尔分部求和：
+\[
+  \frac{1}{b_n}\sum_{k=1}^{n}x_k
+  =\frac{1}{b_n}\sum_{k=1}^{n}b_k(s_k-s_{k-1})
+  =s_n-\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)s_k.
+\]
+利用恒等式 $\sum_{k=1}^{n-1}(b_{k+1}-b_k)=b_n-b_1$，上式改写为
+\[
+  \frac{1}{b_n}\sum_{k=1}^{n}x_k
+  =(s_n-s)+\frac{b_1}{b_n}s-\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)(s_k-s).
+\]
+任给 $\varepsilon>0$，取正整数 $N$ 使对一切 $k\ge N$ 有 $\abs{s_k-s}<\varepsilon$。当 $n>N$ 时，因 $b_{k+1}-b_k\ge 0$，
+\[
+  \left|\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)(s_k-s)\right|
+  \le\frac{1}{b_n}\sum_{k=1}^{N-1}(b_{k+1}-b_k)\abs{s_k-s}
+   +\frac{\varepsilon}{b_n}\sum_{k=N}^{n-1}(b_{k+1}-b_k)
+  \le\frac{C_N}{b_n}+\varepsilon,
+\]
+其中常数 $C_N=\sum_{k=1}^{N-1}(b_{k+1}-b_k)\abs{s_k-s}$ 与 $n$ 无关。令 $n\to\infty$，由 $s_n\to s$ 及 $b_n\to+\infty$ 得 $\limsup_{n\to\infty}\left|\frac{1}{b_n}\sum_{k=1}^{n}x_k\right|\le\varepsilon$；由 $\varepsilon$ 的任意性立得极限为 $0$。
+\end{proof}
+
+\subsection{柯尔莫哥洛夫强大数定律的证明}
+
+将\cref{lem:kolmogorov-series}与\cref{lem:kronecker}直接结合，先得到不同分布情形下的柯尔莫哥洛夫强大数定律。
+
+\begin{theorem}[柯尔莫哥洛夫不同分布强大数定律]
+\label{thm:kolmogorov-slln-non-iid}
+设 $X_1,X_2,\ldots$ 相互独立，具有有限期望 $E(X_k)=\mu_k$ 与方差 $D(X_k)=\sigma_k^2$。若
+\begin{equation}
+  \sum_{k=1}^{\infty}\frac{\sigma_k^2}{k^2}<+\infty,
+  \label{eq:kolmogorov-var-cond}
+\end{equation}
+则 $\dfrac{1}{n}\sum_{k=1}^{n}(X_k-\mu_k)\xrightarrow{\text{a.s.}} 0$。
+\end{theorem}
+\begin{proof}
+令 $\xi_k=\dfrac{X_k-\mu_k}{k}$，则 $\set{\xi_k}$ 相互独立，$E(\xi_k)=0$，且 $\sum_{k=1}^{\infty}D(\xi_k)=\sum_{k=1}^{\infty}\frac{\sigma_k^2}{k^2}<+\infty$。由\cref{lem:kolmogorov-series}知级数 $\sum_{k=1}^{\infty}\frac{X_k-\mu_k}{k}$ 几乎必然收敛；在每个使该级数收敛的样本点上应用克罗内克引理（\cref{lem:kronecker}，取 $b_k=k$），立得 $\frac{1}{n}\sum_{k=1}^{n}(X_k-\mu_k)\xrightarrow{\text{a.s.}} 0$。
+\end{proof}
+
+当 $X_1,X_2,\ldots$ 独立同分布时，利用\textbf{截断法}可完全去掉二阶矩条件，只需一阶矩存在即可成立强大数定律。
+
+\begin{theorem}[柯尔莫哥洛夫独立同分布强大数定律]
+\label{thm:kolmogorov-slln}
+设随机变量序列 $X_1,X_2,\ldots$ 相互独立、服从同一分布，且 $E\abs{X_1}<+\infty$，记 $\mu=E(X_1)$。则
+\begin{equation}
+  \frac{1}{n}\sum_{k=1}^{n}X_k\xrightarrow{\text{a.s.}}\mu.
+  \label{eq:kolmogorov-slln}
+\end{equation}
+\end{theorem}
+\begin{proof}
+对每个 $k\ge 1$，引入截断随机变量 $Y_k=X_k I_{\set{\abs{X_k}\le k}}$（即 $\abs{X_k}\le k$ 时取 $X_k$，否则取 $0$）。则 $Y_1,Y_2,\ldots$ 相互独立。
+
+\textbf{第一步：证明几乎必然只有有限个 $k$ 使 $X_k\ne Y_k$。} 由同分布性及求和换序，
+\[
+\begin{aligned}
+  \sum_{k=1}^{\infty}P(X_k\ne Y_k)
+  &=\sum_{k=1}^{\infty}P(\abs{X_1}>k)
+   =\sum_{k=1}^{\infty}\sum_{m=k}^{\infty}P(m<\abs{X_1}\le m+1)\\
+  &=\sum_{m=1}^{\infty}m\,P(m<\abs{X_1}\le m+1)
+   \le E\abs{X_1}<+\infty.
+\end{aligned}
+\]
+由 Borel--Cantelli 第一引理（\cref{lem:borel-cantelli-1}），事件 $\set{X_k\ne Y_k\text{ 无穷多次发生}}$ 的概率为 $0$。因此以概率 $1$ 存在（依赖样本点的）正整数 $N_0$，使对一切 $k>N_0$ 均有 $X_k=Y_k$，从而
+\[
+  \frac{1}{n}\sum_{k=1}^{n}(X_k-Y_k)\xrightarrow{\text{a.s.}} 0.
+\]
+
+\textbf{第二步：证明截断序列满足方差级数条件\eqref{eq:kolmogorov-var-cond}。} 记 $p_m=P(m-1<\abs{X_1}\le m)\,(m=1,2,\ldots)$。则
+\[
+\begin{aligned}
+  \sum_{k=1}^{\infty}\frac{D(Y_k)}{k^2}
+  &\le\sum_{k=1}^{\infty}\frac{E(Y_k^2)}{k^2}
+   =\sum_{k=1}^{\infty}\frac{1}{k^2}\sum_{m=1}^{k}E\!\left[X_1^2 I_{\set{m-1<\abs{X_1}\le m}}\right]\\
+  &\le\sum_{k=1}^{\infty}\frac{1}{k^2}\sum_{m=1}^{k}m^2 p_m
+   =\sum_{m=1}^{\infty}m^2 p_m\sum_{k=m}^{\infty}\frac{1}{k^2}.
+\end{aligned}
+\]
+估计尾级数 $\sum_{k=m}^{\infty}\frac{1}{k^2}$：当 $m=1$ 时，$\sum_{k=1}^{\infty}\frac{1}{k^2}=\frac{\pi^2}{6}<2=\frac{2}{1}$；当 $m\ge 2$ 时，$\sum_{k=m}^{\infty}\frac{1}{k^2}<\sum_{k=m}^{\infty}\frac{1}{k(k-1)}=\frac{1}{m-1}\le\frac{2}{m}$。故对一切正整数 $m\ge 1$ 统一有 $\sum_{k=m}^{\infty}\frac{1}{k^2}\le\frac{2}{m}$。代回上式并利用 $m=(m-1)+1$，得
+\[
+  \sum_{k=1}^{\infty}\frac{D(Y_k)}{k^2}
+  \le 2\sum_{m=1}^{\infty}m\,p_m
+  =2\sum_{m=1}^{\infty}(m-1)P(m-1<\abs{X_1}\le m)+2\sum_{m=1}^{\infty}p_m
+  \le 2\bigl(E\abs{X_1}+1\bigr)<+\infty.
+\]
+
+\textbf{第三步：合成结论。} 由第二步与\cref{thm:kolmogorov-slln-non-iid}，立得
+\[
+  \frac{1}{n}\sum_{k=1}^{n}\bigl(Y_k-E(Y_k)\bigr)\xrightarrow{\text{a.s.}} 0.
+\]
+又因 $\abs{X_1 I_{\set{\abs{X_1}\le k}}}\le\abs{X_1}$ 且 $E\abs{X_1}<+\infty$，由控制收敛定理知
+\[
+  \lim_{k\to\infty}E(Y_k)=\lim_{k\to\infty}E\bigl[X_1 I_{\set{\abs{X_1}\le k}}\bigr]=E(X_1)=\mu,
+\]
+再由切萨罗（Cesàro）均值定理得 $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}E(Y_k)=\mu$。将三部分相加即得
+\[
+  \frac{1}{n}\sum_{k=1}^{n}X_k
+  =\frac{1}{n}\sum_{k=1}^{n}(X_k-Y_k)
+  +\frac{1}{n}\sum_{k=1}^{n}\bigl(Y_k-E(Y_k)\bigr)
+  +\frac{1}{n}\sum_{k=1}^{n}E(Y_k)
+  \xrightarrow{\text{a.s.}} 0+0+\mu=\mu.
+\]
 \end{proof}
