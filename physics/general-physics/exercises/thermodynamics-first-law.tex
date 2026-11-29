@@ -141,3 +141,43 @@ $\eta=1-r^{-(\gamma-1)}$；当 $\gamma=1.4,\,r=9$ 时 $\eta\approx 58.5\%$。
 代入 $\gamma=1.4$、$r=9$，得 $\eta=1-9^{-0.4}\approx 1-0.415=58.5\%$。
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=standard]
+$1.0\,\mathrm{mol}$ 常温刚性双原子理想气体（$C_{V,m}=\frac{5}{2}R$）经历多方过程 $pV^2=\text{常量}$，温度升高 $\Delta T=100\,\mathrm{K}$。求该过程的摩尔热容 $C_n$、吸收的热量 $Q$、内能增量 $\Delta U$ 与对外做的功 $W$。
+\begin{answer}
+$C_n=\frac{3}{2}R$，$Q\approx 1.25\times 10^3\,\mathrm{J}$，$\Delta U\approx 2.08\times 10^3\,\mathrm{J}$，$W\approx -8.31\times 10^2\,\mathrm{J}$。
+\end{answer}
+\begin{solution}
+此处多方指数 $n=2$，由多方摩尔热容公式得
+\[
+  C_n=C_{V,m}+\frac{R}{1-n}=\frac{5}{2}R+\frac{R}{1-2}=\frac{3}{2}R.
+\]
+于是：
+\[
+  Q=\nu C_n\Delta T=1.0\times\frac{3}{2}\times 8.314\times 100\approx 1.25\times 10^3\,\mathrm{J},
+\]
+\[
+  \Delta U=\nu C_{V,m}\Delta T=1.0\times\frac{5}{2}\times 8.314\times 100\approx 2.08\times 10^3\,\mathrm{J},
+\]
+\[
+  W=Q-\Delta U=\nu\frac{R}{1-n}\Delta T=-1.0\times 8.314\times 100\approx -8.31\times 10^2\,\mathrm{J}
+\]
+（外界对气体压缩做功，同时气体吸热升温）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+$1\,\mathrm{mol}$ 范德瓦耳斯气体满足状态方程 $\left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT$。设气体在恒定温度 $T$ 下经准静态等温膨胀，摩尔体积由 $V_1$ 增至 $V_2$，求气体对外做的功 $W$，并验证当 $a\to 0,\,b\to 0$ 时退化为理想气体等温做功公式。
+\begin{answer}
+$W=RT\ln\dfrac{V_2-b}{V_1-b}+a\left(\dfrac{1}{V_2}-\dfrac{1}{V_1}\right)$。
+\end{answer}
+\begin{solution}
+由范德瓦耳斯方程解出压强 $p=\frac{RT}{V_m-b}-\frac{a}{V_m^2}$，代入准静态体积功积分：
+\[
+  W=\int_{V_1}^{V_2}\left(\frac{RT}{V_m-b}-\frac{a}{V_m^2}\right)\dd V_m
+  =\left[RT\ln(V_m-b)+\frac{a}{V_m}\right]_{V_1}^{V_2}
+  =RT\ln\frac{V_2-b}{V_1-b}+a\left(\frac{1}{V_2}-\frac{1}{V_1}\right).
+\]
+当 $a=0,\,b=0$ 时上式退化为 $W=RT\ln(V_2/V_1)$，与理想气体结果一致。
+\end{solution}
+\end{exercise}

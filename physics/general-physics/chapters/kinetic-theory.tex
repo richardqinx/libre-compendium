@@ -12,10 +12,25 @@
 \chapter{气体动理论}
 \label{ch:kinetic-theory}
 
-热学研究与温度、热传递及大量微观粒子热运动相关的宏观规律。研究热现象有两条相辅相成的途径：一是以实验定律为出发点、不预设微观结构的热力学方法；二是从物质的分子结构出发、通过统计平均将微观运动与宏观参量联系起来的气体动理论（统计物理方法）。本章沿着“建立模型—统计平均—推导宏观量—阐明微观本质”的主线，从理想气体的微观假设出发，依次推导压强公式、温度的微观意义、麦克斯韦速度与速率分布律，以及分子平均碰撞频率与平均自由程。
+热学研究与温度、热传递及大量微观粒子热运动相关的宏观规律。研究热现象有两条相辅相成的途径：一是以实验定律为出发点、不预设微观结构的热力学方法；二是从物质的分子结构出发、通过统计平均将微观运动与宏观参量联系起来的气体动理论（统计物理方法）。本章先以热力学第零定律与理想气体温标确立温度的宏观定义，再沿着“建立模型—统计平均—推导宏观量—阐明微观本质”的主线，系统推导理想气体压强公式、温度的微观意义、麦克斯韦速度与速率分布律、玻尔兹曼分布律与等温大气压强公式，以及分子平均碰撞频率、平均自由程与三大宏观输运现象。
 
-\section{分子动理论与理想气体微观模型}
+\section{热力学第零定律、温标与理想气体微观模型}
 \label{sec:kinetic-model}
+
+\begin{theorem}[热力学第零定律与温度概念]\label{thm:zeroth-law}
+若热力学系统 $A$ 与 $C$ 处于热平衡，且系统 $B$ 也与 $C$ 处于热平衡，则 $A$ 与 $B$ 彼此必然处于热平衡。
+\end{theorem}
+
+热平衡的传递性表明，所有彼此处于热平衡的系统必共享一个相同的宏观状态函数，称为\textbf{温度}；而用来测量该状态函数的参考系统 $C$ 即为温度计。取稀薄气体在定容下的压强作为测温属性，以水的三相点温度规定为 $T_{\mathrm{tr}}=273.16\,\mathrm{K}$，在气体压强趋于零的极限下定义\textbf{理想气体温标}：
+\[
+  T=273.16\lim_{p_{\mathrm{tr}}\to 0}\frac{p}{p_{\mathrm{tr}}}\quad(\text{单位：}\mathrm{K}).
+\]
+宏观上，严格遵守玻意耳定律、查理定律与盖-吕萨克定律的气体称为\textbf{理想气体}，其状态方程可写为
+\begin{equation}
+  pV=\nu RT=NkT\qquad\text{或}\qquad p=nkT,
+  \label{eq:ideal-gas-eos}
+\end{equation}
+其中 $\nu$ 为物质的量，$N$ 为总分子数，$n=N/V$ 为分子数密度，$R=8.314\,\mathrm{J/(mol\cdot K)}$ 为普适气体常量，$k=R/N_A\approx 1.381\times 10^{-23}\,\mathrm{J/K}$ 为玻尔兹曼常量。
 
 \begin{definition}[分子动理论的三条基本出发点]\label{def:kmt-postulates}
 经典分子动理论建立在以下三个实验事实与基本认识之上：
@@ -25,13 +40,6 @@
   \item 分子之间存在随间距 $r$ 变化的相互作用力（分子力）：存在平衡距离 $r_0\sim 10^{-10}\,\mathrm{m}$，当 $r<r_0$ 时主要表现为斥力，当 $r>r_0$ 时主要表现为引力，而当 $r\gtrsim 10^{-9}\,\mathrm{m}$ 时分子力迅速衰减至可忽略。
 \end{enumerate}
 \end{definition}
-
-宏观上，严格遵守玻意耳定律、查理定律与盖-吕萨克定律的气体称为\textbf{理想气体}，其状态方程可写为
-\begin{equation}
-  pV=\nu RT=NkT\qquad\text{或}\qquad p=nkT,
-  \label{eq:ideal-gas-eos}
-\end{equation}
-其中 $\nu$ 为物质的量，$N$ 为总分子数，$n=N/V$ 为分子数密度，$R=8.314\,\mathrm{J/(mol\cdot K)}$ 为普适气体常量，$k=R/N_A\approx 1.381\times 10^{-23}\,\mathrm{J/K}$ 为玻尔兹曼常量。
 
 \begin{definition}[理想气体的微观模型与统计假设]\label{def:ideal-gas-micro}
 理想气体在微观上被抽象为无规则运动的弹性质点集合，满足三条力学假设与两条统计假设：
@@ -62,9 +70,9 @@
 \end{equation}
 \end{theorem}
 \begin{proof}
-取容器壁上垂直于 $x$ 轴的微小面元 $\dd S$（外法线沿 $+x$ 方向）。将分子按速度分组，设第 $i$ 组分子的速度为 $\bm v_i=(v_{ix},v_{iy},v_{iz})$，数密度为 $n_i$（满足 $\sum_i n_i=n$）。
+取容器壁上垂直于 $x$ 轴的微小面元 $\dd S$（外法线沿 $+x$ 方向），考察时间间隔 $\dd t$：要求 $\dd t$ 足够短以忽略斜柱体内分子间二次碰撞对入射通量的改变，同时又足够长以包含宏观大量碰撞事件，使统计平均有意义。将分子按速度分组，设第 $i$ 组分子的速度为 $\bm v_i=(v_{ix},v_{iy},v_{iz})$，数密度为 $n_i$（满足 $\sum_i n_i=n$）。
 
-单个速度满足 $v_{ix}>0$ 的第 $i$ 组分子与 $\dd S$ 发生完全弹性碰撞后，$y,z$ 分量不变，$x$ 分量反向为 $-v_{ix}$，由动量定理知它给予器壁的冲量大小为 $I_i=2mv_{ix}$。在极短时间 $\dd t$ 内，能够撞击到 $\dd S$ 的第 $i$ 组分子恰好位于底面积为 $\dd S$、高为 $v_{ix}\dd t$ 的斜柱体内，分子数为 $n_i v_{ix}\dd t\,\dd S$，它们传递的总冲量为 $2mv_{ix}^2 n_i\dd t\,\dd S$。
+单个速度满足 $v_{ix}>0$ 的第 $i$ 组分子与 $\dd S$ 发生完全弹性碰撞后，$y,z$ 分量不变，$x$ 分量反向为 $-v_{ix}$，由动量定理知它给予器壁的冲量大小为 $I_i=2mv_{ix}$。在时间 $\dd t$ 内，能够撞击到 $\dd S$ 的第 $i$ 组分子恰好位于底面积为 $\dd S$、高为 $v_{ix}\dd t$ 的斜柱体内，分子数为 $n_i v_{ix}\dd t\,\dd S$，它们传递的总冲量为 $2mv_{ix}^2 n_i\dd t\,\dd S$。
 
 对所有 $v_{ix}>0$ 的速度组求和。由各向同性假设，速度分量 $+v_{ix}$ 与 $-v_{ix}$ 的分子数密度相等，故对 $v_{ix}>0$ 的求和恰好等于对全部速度组求和的一半：
 \[
@@ -122,8 +130,8 @@
 \end{solution}
 \end{example}
 
-\section{麦克斯韦速度与速率分布律}
-\label{sec:maxwell-distribution}
+\section{麦克斯韦分布律与玻尔兹曼分布律}
+\label{sec:maxwell-boltzmann-distribution}
 
 压强与温度只刻画了分子动能的平均值，而单个分子的速率在 $0$ 到 $+\infty$ 之间连续变化。为描述各速率区间的分子占比，引入\textbf{速率分布函数} $f(v)$：
 \[
@@ -172,20 +180,20 @@
 最后，在三维速度空间中，速率位于 $[v,v+\dd v]$ 内的速度矢量构成半径为 $v$、厚度为 $\dd v$ 的薄球壳，其体积为 $4\pi v^2\dd v$。由于 $f_v$ 在球壳上取常值，故 $f(v)\dd v=f_v(v)\cdot 4\pi v^2\dd v$，立即得到麦克斯韦速率分布律\eqref{eq:maxwell-speed}。
 \end{proof}
 
-基于\eqref{eq:maxwell-speed}可求得描述气体热运动的三种特征速率（记摩尔质量 $M=mN_A$）：
+基于\eqref{eq:maxwell-speed}可推导出描述气体热运动的三种特征速率（记摩尔质量 $M=mN_A$）：
 \begin{enumerate}
-  \item \textbf{最概然速率 $v_p$}（由 $\frac{\dd f}{\dd v}=0$ 解得，对应分布曲线峰值）：
+  \item \textbf{最概然速率 $v_p$}：令 $\frac{\dd f}{\dd v}=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}\left(2v-\frac{mv^3}{kT}\right)\e^{-mv^2/(2kT)}=0$，解得非零极值点
   \[
     v_p=\sqrt{\frac{2kT}{m}}=\sqrt{\frac{2RT}{M}}\approx 1.414\sqrt{\frac{RT}{M}},\qquad
     f(v_p)=\frac{4}{\e\sqrt{\pi}}\frac{1}{v_p};
   \]
-  \item \textbf{算术平均速率 $\overline{v}$}：
+  \item \textbf{算术平均速率 $\overline{v}$}：作无量纲换元 $x=v/v_p$，则 $f(v)\dd v=\frac{4}{\sqrt{\pi}}x^2\e^{-x^2}\dd x$，由 $\int_0^\infty x^3\e^{-x^2}\dd x=\frac{1}{2}$ 得
   \[
-    \overline{v}=\int_0^\infty vf(v)\dd v=\sqrt{\frac{8kT}{\pi m}}=\sqrt{\frac{8RT}{\pi M}}\approx 1.596\sqrt{\frac{RT}{M}};
+    \overline{v}=\int_0^\infty vf(v)\dd v=\frac{4}{\sqrt{\pi}}v_p\int_0^\infty x^3\e^{-x^2}\dd x=\frac{2}{\sqrt{\pi}}v_p=\sqrt{\frac{8kT}{\pi m}}=\sqrt{\frac{8RT}{\pi M}}\approx 1.596\sqrt{\frac{RT}{M}};
   \]
-  \item \textbf{方均根速率 $v_{\mathrm{rms}}$}（直接关联平均平动动能 $\overline{\varepsilon}_t=\frac{1}{2}mv_{\mathrm{rms}}^2$）：
+  \item \textbf{方均根速率 $v_{\mathrm{rms}}$}：同理利用 $\int_0^\infty x^4\e^{-x^2}\dd x=\frac{3\sqrt{\pi}}{8}$ 得 $\overline{v^2}=\frac{3}{2}v_p^2=\frac{3kT}{m}$，开方即得
   \[
-    v_{\mathrm{rms}}=\sqrt{\overline{v^2}}=\sqrt{\int_0^\infty v^2f(v)\dd v}=\sqrt{\frac{3kT}{m}}=\sqrt{\frac{3RT}{M}}\approx 1.732\sqrt{\frac{RT}{M}}.
+    v_{\mathrm{rms}}=\sqrt{\overline{v^2}}=\sqrt{\frac{3kT}{m}}=\sqrt{\frac{3RT}{M}}\approx 1.732\sqrt{\frac{RT}{M}}.
   \]
 \end{enumerate}
 三者恒满足大小次序 $v_p<\overline{v}<v_{\mathrm{rms}}$。当分子质量不变而温度升高时，$v_p$ 增大、曲线峰值右移且因总面积恒为 $1$ 而变得更平缓；当温度不变而分子质量增大时，曲线峰值左移且更尖锐（见图~\ref{fig:maxwell-speed}）。
@@ -209,7 +217,35 @@
 \end{solution}
 \end{example}
 
-\section{分子平均碰撞频率与平均自由程}
+若理想气体处于保守外力场（如重力场）中，分子空间分布不再均匀。玻尔兹曼将麦克斯韦分布推广至含外势能 $E_p(\bm r)$ 的情形。
+
+\begin{theorem}[玻尔兹曼分布律与等温大气压强公式]\label{thm:boltzmann-barometric}
+在温度为 $T$ 的保守外力场中，处于平衡态的理想气体在势能为 $E_p(\bm r)$ 处的分子数密度满足\textbf{玻尔兹曼（Boltzmann）分布律}：
+\begin{equation}
+  n(\bm r)=n_0\exp\!\left(-\frac{E_p(\bm r)}{kT}\right),
+  \label{eq:boltzmann-dist}
+\end{equation}
+其中 $n_0$ 为零势能点处的分子数密度。特别地，在匀强重力场（$E_p=mgz$）中，等温理想大气的压强随高度 $z$ 按指数衰减（\textbf{等温气压公式}）：
+\begin{equation}
+  p(z)=p_0\exp\!\left(-\frac{mgz}{kT}\right)=p_0\exp\!\left(-\frac{Mgz}{RT}\right).
+  \label{eq:barometric-formula}
+\end{equation}
+\end{theorem}
+\begin{proof}
+取高度 $z$ 处底面积为 $S$、厚度为 $\dd z$ 的水平薄气层。力学平衡要求上下表面压强差平衡该层气体重力：
+\[
+  p(z+\dd z)S-p(z)S=-n(z)mgS\dd z\implies \dd p=-nmg\dd z.
+\]
+将等温理想气体状态方程 $p=nkT$（即 $n=p/(kT)$）代入，分离变量得
+\[
+  \frac{\dd p}{p}=-\frac{mg}{kT}\dd z.
+\]
+从地面 $z=0$（压强 $p_0$）积分至高度 $z$，立即得到 $p(z)=p_0\e^{-mgz/(kT)}=p_0\e^{-Mgz/(RT)}$；两边再除以 $kT$ 即得 $n(z)=n_0\e^{-mgz/(kT)}$，其势能形式即为\eqref{eq:boltzmann-dist}。
+\end{proof}
+
+结合\eqref{eq:maxwell-velocity}与\eqref{eq:boltzmann-dist}，粒子在相空间微元 $\dd^3\bm r\,\dd^3\bm v$ 内的数密度正比于玻尔兹曼因子 $\exp\bigl(-(\frac{1}{2}mv^2+E_p(\bm r))/(kT)\bigr)$，称为\textbf{麦克斯韦—玻尔兹曼分布律}。
+
+\section{分子平均碰撞频率、平均自由程与输运现象}
 \label{sec:mean-free-path}
 
 要分析扩散、热传导与黏滞等输运现象，必须放弃质点假设而考虑分子的有效直径 $d$（刚球模型）。
@@ -218,7 +254,15 @@
 一个气体分子在单位时间内与其他分子发生碰撞的平均次数称为\textbf{平均碰撞频率} $\overline{z}$；分子在相邻两次碰撞之间自由飞行的平均路程称为\textbf{平均自由程} $\overline{\lambda}$。两者满足基本关系 $\overline{\lambda}=\overline{v}/\overline{z}$。
 \end{definition}
 
-当两刚球分子的球心距离小于 $d$ 时发生碰撞，故有效碰撞截面积为 $\sigma=\pi d^2$。由麦克斯韦分布可严格证明，分子间的平均相对速率为 $\overline{u}=\sqrt{2}\overline{v}$。一个分子在单位时间内扫过的有效碰撞柱体积为 $\sigma\overline{u}=\sqrt{2}\pi d^2\overline{v}$，其中包含的分子数即为其平均碰撞频率：
+当两刚球分子的球心距离小于 $d$ 时发生碰撞，故有效碰撞截面积为 $\sigma=\pi d^2$。考察任意两个独立分子的速度 $\bm v_1,\bm v_2$，其相对速度 $\bm u=\bm v_1-\bm v_2$ 的各直角分量 $u_i=v_{1i}-v_{2i}\,(i=x,y,z)$ 仍是相互独立的正态随机变量，均值为 $0$、方差翻倍：
+\[
+  \overline{u_i^2}=\overline{v_{1i}^2}+\overline{v_{2i}^2}=\frac{2kT}{m}=\frac{kT}{m^*}\qquad\left(m^*:=\frac{m}{2}\text{ 为约化质量}\right).
+\]
+因此相对速度 $\bm u$ 服从质量为 $m^*=m/2$ 的麦克斯韦分布，代入平均速率公式立即得到平均相对速率：
+\[
+  \overline{u}=\sqrt{\frac{8kT}{\pi(m/2)}}=\sqrt{2}\sqrt{\frac{8kT}{\pi m}}=\sqrt{2}\overline{v}.
+\]
+一个分子在单位时间内扫过的有效碰撞柱体积为 $\sigma\overline{u}=\sqrt{2}\pi d^2\overline{v}$，其中包含的分子数即为其平均碰撞频率：
 \begin{equation}
   \overline{z}=\sqrt{2}\pi d^2 n\overline{v}.
   \label{eq:collision-freq}
@@ -229,6 +273,16 @@
   \label{eq:mean-free-path}
 \end{equation}
 可见，在温度不变时，平均自由程与压强成反比。标准状态下空气分子的平均自由程约为 $7\times 10^{-8}\,\mathrm{m}$；若将压强抽低至 $10^{-7}\,\mathrm{atm}$ 的高真空状态，平均自由程可达约 $0.7\,\mathrm{m}$，已超过一般实验器皿的尺寸。
+
+\begin{attention}[气体内的三大宏观输运现象]
+当气体处于轻微非平衡态（存在宏观流速梯度、温度梯度或浓度梯度）时，分子的无规则热运动通过碰撞把动量、热能或质量从高处输运到低处，分别表现为\textbf{黏滞}、\textbf{热传导}与\textbf{扩散}。初等气体动理论给出三大宏观经验定律与微观输运系数的对应关系（$\rho=nm$ 为气体密度，$c_V$ 为定容比热容）：
+\begin{itemize}
+  \item \textbf{牛顿内摩擦定律（动量输运）}：$f=-\eta\frac{\dd u}{\dd z}S$，黏滞系数 $\eta=\frac{1}{3}\rho\overline{v}\overline{\lambda}$；
+  \item \textbf{傅里叶热传导定律（能量输运）}：$\frac{\dd Q}{\dd t}=-\kappa\frac{\dd T}{\dd z}S$，热导率 $\kappa=\frac{1}{3}\rho c_V\overline{v}\overline{\lambda}=\eta c_V$；
+  \item \textbf{菲克扩散定律（质量输运）}：$\frac{\dd M}{\dd t}=-D\frac{\dd\rho}{\dd z}S$，扩散系数 $D=\frac{1}{3}\overline{v}\overline{\lambda}$。
+\end{itemize}
+一个令人惊讶的经典推论是：因 $\rho\propto p$ 而 $\overline{\lambda}\propto 1/p$，乘积 $\rho\overline{\lambda}$ 与压强无关，因此在中等压强范围内，\textbf{气体的黏滞系数 $\eta$ 与热导率 $\kappa$ 几乎不随压强变化}，仅随 $\sqrt{T}$ 增大（仅当极低气压使 $\overline{\lambda}$ 接近容器尺寸时，该规律才失效，真空保温瓶正是利用这一超高真空区大幅降低热传导）。
+\end{attention}
 
 \begin{method}[气体动理论题目的关键区分]
 \begin{enumerate}
@@ -248,8 +302,8 @@
 
 \begin{summary}
 \begin{itemize}
-  \item \textbf{宏观与微观桥梁}：理想气体压强 $p=\frac{1}{3}nm\overline{v^2}=\frac{2}{3}n\overline{\varepsilon}_t$，温度 $\overline{\varepsilon}_t=\frac{3}{2}kT$。
-  \item \textbf{麦克斯韦分布}：$f(v)=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}v^2\e^{-mv^2/(2kT)}$，三种特征速率满足 $v_p:\overline{v}:v_{\mathrm{rms}}=\sqrt{2}:\sqrt{8/\pi}:\sqrt{3}$。
-  \item \textbf{碰撞与自由程}：$\overline{z}=\sqrt{2}\pi d^2 n\overline{v}$，$\overline{\lambda}=\frac{1}{\sqrt{2}\pi d^2 n}=\frac{kT}{\sqrt{2}\pi d^2 p}$。
+  \item \textbf{第零定律与宏观微观桥梁}：热平衡传递性确立温度概念；理想气体压强 $p=\frac{1}{3}nm\overline{v^2}=\frac{2}{3}n\overline{\varepsilon}_t$，温度 $\overline{\varepsilon}_t=\frac{3}{2}kT$。
+  \item \textbf{麦克斯韦—玻尔兹曼分布}：$f(v)=4\pi\left(\frac{m}{2\pi kT}\right)^{3/2}v^2\e^{-mv^2/(2kT)}$，$v_p:\overline{v}:v_{\mathrm{rms}}=\sqrt{2}:\sqrt{8/\pi}:\sqrt{3}$；外场分布 $n(\bm r)=n_0\e^{-E_p/(kT)}$，等温气压公式 $p(z)=p_0\e^{-Mgz/(RT)}$。
+  \item \textbf{碰撞与输运}：$\overline{u}=\sqrt{2}\overline{v}$，$\overline{z}=\sqrt{2}\pi d^2 n\overline{v}$，$\overline{\lambda}=\frac{kT}{\sqrt{2}\pi d^2 p}$；输运系数 $\eta=\frac{1}{3}\rho\overline{v}\overline{\lambda}$、$\kappa=\eta c_V$、$D=\frac{1}{3}\overline{v}\overline{\lambda}$。
 \end{itemize}
 \end{summary}

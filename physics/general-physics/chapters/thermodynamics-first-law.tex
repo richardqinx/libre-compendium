@@ -12,7 +12,7 @@
 \chapter{热力学第一定律}
 \label{ch:thermodynamics-first-law}
 
-如果说气体动理论是从微观分子出发自下而上地搭建热学大厦，那么热力学则是从能量守恒与实验事实出发、自上而下地把握宏观状态演化的普遍规律。本章首先厘清功、热量与内能的物理本质，建立热力学第一定律与准静态过程框架，继而结合能量均分定理阐明理想气体的热容与焓，系统分析等体、等压、等温与绝热四大典型过程，并以卡诺循环与奥托循环收束热机与制冷机的能量转化规律。
+如果说气体动理论是从微观分子出发自下而上地搭建热学大厦，那么热力学则是从能量守恒与实验事实出发、自上而下地把握宏观状态演化的普遍规律。本章首先厘清功、热量与内能的物理本质，建立热力学第一定律与准静态过程框架，继而结合能量均分定理阐明理想气体的热容与焓，系统分析等体、等压、等温、绝热与多方过程及实际气体的范德瓦耳斯方程，并以卡诺循环与奥托循环收束热机与制冷机的能量转化规律。
 
 \section{热的本质、功、热量与内能}
 \label{sec:work-heat-internal-energy}
@@ -106,13 +106,19 @@
   \label{eq:equipartition-summary}
 \end{equation}
 \end{theorem}
-常温下常见理想气体的典型取值为：单原子分子（如 $\mathrm{He},\mathrm{Ar}$）$i=3$，$C_{V,m}=\frac{3}{2}R$，$\gamma=\frac{5}{3}$；刚性双原子分子（如常温 $\mathrm{N}_2,\mathrm{O}_2$）$i=5$，$C_{V,m}=\frac{5}{2}R$，$\gamma=\frac{7}{5}=1.4$；非刚性双原子分子（高温下振动激发）$i=7$，$C_{V,m}=\frac{7}{2}R$，$\gamma=\frac{9}{7}$。
+常温下常见理想气体的典型取值为：
+\begin{itemize}
+  \item \textbf{单原子分子}（如 $\mathrm{He},\mathrm{Ar}$）：$t=3,r=0,s=0\implies i=3$，$C_{V,m}=\frac{3}{2}R$，$\gamma=\frac{5}{3}$；
+  \item \textbf{刚性双原子或线性分子}（如常温 $\mathrm{N}_2,\mathrm{O}_2$）：$t=3,r=2,s=0\implies i=5$，$C_{V,m}=\frac{5}{2}R$，$\gamma=\frac{7}{5}=1.4$；
+  \item \textbf{刚性非线性多原子分子}（如常温 $\mathrm{H_2O},\mathrm{CH_4}$）：$t=3,r=3,s=0\implies i=6$，$C_{V,m}=3R$，$\gamma=\frac{4}{3}$；
+  \item \textbf{非刚性双原子分子}（高温振动激发）：$t=3,r=2,s=1\implies i=7$，$C_{V,m}=\frac{7}{2}R$，$\gamma=\frac{9}{7}$。
+\end{itemize}
 
 \begin{attention}[经典理论的局限：自由度冻结]
 实验测得双原子气体（如 $\mathrm{H}_2$）的 $C_{V,m}$ 随温度呈阶梯式上升，而非经典均分定理预言的常数。量子力学指出，转动与振动能级是分立的：极低温时热运动能量 $kT$ 不足以激发转动能级，转动自由度被“冻结”，$C_{V,m}\approx\frac{3}{2}R$；常温下转动激发而振动仍被冻结，$C_{V,m}\approx\frac{5}{2}R$；仅在数千开尔文高温下振动自由度才充分激发，$C_{V,m}\to\frac{7}{2}R$。
 \end{attention}
 
-\section{理想气体的等值过程与绝热过程}
+\section{理想气体的等值、绝热与多方过程及实际气体}
 \label{sec:typical-processes}
 
 对 $\nu\,\mathrm{mol}$ 理想气体的准静态过程，热力学第一定律写为 $\delta Q=\nu C_{V,m}\dd T+p\dd V$。据此可直接导出四种典型过程的能量关系（设 $C_{V,m}$ 为常量）：
@@ -139,6 +145,13 @@
 \]
 积分即得 $\ln p+\gamma\ln V=\text{常量}$，即 $pV^\gamma=\text{常量}$。结合 $pV=\nu RT$ 消去 $p$ 或 $V$ 即得其余两式。
 \end{proof}
+
+更一般地，凡摩尔热容 $C_n$ 为常量的准静态过程称为\textbf{多方过程}，其过程方程统一写为
+\begin{equation}
+  pV^n=\text{常量},\qquad C_n=C_{V,m}+\frac{R}{1-n}\quad(n\neq 1).
+  \label{eq:polytropic}
+\end{equation}
+推导与绝热方程完全平行：由 $\nu C_n\dd T=\nu C_{V,m}\dd T+p\dd V$ 与 $pV^n=\text{常量}$ 联立消去 $p$，因 $TV^{n-1}=\text{常量}$ 得 $\frac{\dd V}{V}=-\frac{\dd T}{(n-1)T}$，代入 $p\dd V=\nu RT\frac{\dd V}{V}=\frac{\nu R}{1-n}\dd T$ 即得\eqref{eq:polytropic}。令多方指数 $n=0,1,\gamma,\infty$ 分别收回等压、等温、绝热与等体四种特例。
 
 在 $p$-$V$ 图上，过同一点 $(V_1,p_1)$ 的等温线与绝热线斜率分别为
 \[
@@ -173,6 +186,14 @@ $\nu=0.42\,\mathrm{mol}$ 双原子理想气体（$\gamma=1.4$，$C_{V,m}=2.5R$�
 校验整周循环：净吸热 $Q_{\mathrm{net}}=Q_{12}+Q_{31}\approx 2.6\times 10^2\,\mathrm{J}$，净做功 $W_{\mathrm{net}}=W_{23}+W_{31}\approx 2.6\times 10^2\,\mathrm{J}$，吻合能量守恒。
 \end{solution}
 \end{example}
+
+\begin{attention}[实际气体与范德瓦耳斯方程]
+在高压或低温下，分子自身体积与分子间引力均不可忽略，实际气体显著偏离 $pV=\nu RT$。1873 年，范德瓦耳斯（Johannes Diderik van der Waals）对理想气体状态方程作出两项经典修正：用 $V_m-b$ 扣除 $1\,\mathrm{mol}$ 分子自身占据的排斥体积，用内压强 $a/V_m^2$ 补偿器壁附近分子受内部引力导致的压强降低，得到\textbf{范德瓦耳斯方程}：
+\[
+  \left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT\qquad\text{（对 }\nu\,\mathrm{mol}\text{ 气体：}\left(p+\frac{\nu^2 a}{V^2}\right)(V-\nu b)=\nu RT\text{）}.
+\]
+由于实际气体分子间存在势能，其内能不仅依赖温度还依赖体积；当高压实际气体经多孔塞绝热节流膨胀（\textbf{焦耳—汤姆孙效应}，等焓过程 $H_1=H_2$）时，在低于转换温度的区间内温度会显著下降，这正是工业气体液化与深冷技术的基础。
+\end{attention}
 
 \section{循环过程、卡诺循环与奥托循环}
 \label{sec:cycles-carnot}
@@ -218,7 +239,7 @@ $\nu=0.42\,\mathrm{mol}$ 双原子理想气体（$\gamma=1.4$，$C_{V,m}=2.5R$�
 
 \begin{method}[第一定律与循环效率计算步骤]
 \begin{enumerate}
-  \item 先根据理想气体状态方程与过程方程（等值/绝热）标出各关键节点的 $(p,V,T)$；
+  \item 先根据理想气体状态方程与过程方程（等值/绝热/多方）标出各关键节点的 $(p,V,T)$；
   \item 对每一分段分别计算 $\Delta U=\nu C_{V,m}\Delta T$、$W=\int p\dd V$ 与 $Q=\Delta U+W$；
   \item 计算循环效率时，将\textbf{所有吸热段（$Q_i>0$）求和}作为 $Q_1$，将所有放热段绝对值求和作为 $Q_2$，再用 $\eta=W_{\mathrm{net}}/Q_1=1-Q_2/Q_1$ 校验。
 \end{enumerate}
@@ -228,14 +249,14 @@ $\nu=0.42\,\mathrm{mol}$ 双原子理想气体（$\gamma=1.4$，$C_{V,m}=2.5R$�
 \begin{enumerate}
   \item \textbf{把自由膨胀当成准静态过程}：理想气体向真空自由膨胀虽然 $Q=0$ 且初末态 $T_1=T_2$，但中间态极度非平衡，既不能套用 $pV^\gamma=\text{常量}$，也不能用 $\int p\dd V$ 计算做功（实际 $W=0$）；
   \item \textbf{循环效率分母误用净热量 $Q_{\mathrm{net}}$}：效率定义中的分母 $Q_1$ 是循环中从外界\textbf{吸收}的总热量，而不是净热量 $Q_1-Q_2$；
-  \item \textbf{遗漏自由度对 $C_{V,m}$ 与 $\gamma$ 的影响}：审题时务必分清单原子（$i=3$）与常温双原子（$i=5$）气体。
+  \item \textbf{遗漏自由度对 $C_{V,m}$ 与 $\gamma$ 的影响}：审题时务必分清单原子（$i=3$）、常温刚性双原子（$i=5$）与刚性非线性多原子（$i=6$）气体。
 \end{enumerate}
 \end{pitfall}
 
 \begin{summary}
 \begin{itemize}
   \item \textbf{热力学第一定律}：$Q=\Delta U+W$，$\delta Q=\dd U+\delta W$；内能 $U$ 与焓 $H=U+pV$ 是状态函数，功与热量是过程量。
-  \item \textbf{理想气体热容与过程}：$C_{p,m}-C_{V,m}=R$，$C_{V,m}=\frac{i}{2}R$；准静态绝热过程满足 $pV^\gamma=\text{常量}$，且绝热线比等温线陡峭。
+  \item \textbf{理想气体热容与过程}：$C_{p,m}-C_{V,m}=R$，$C_{V,m}=\frac{i}{2}R$；准静态绝热过程满足 $pV^\gamma=\text{常量}$，多方过程 $pV^n=\text{常量}$ 对应 $C_n=C_{V,m}+\frac{R}{1-n}$；实际气体满足范德瓦耳斯方程 $(p+\frac{a}{V_m^2})(V_m-b)=RT$。
   \item \textbf{循环效率}：卡诺热机效率 $\eta_c=1-T_2/T_1$，卡诺制冷系数 $e_c=T_2/(T_1-T_2)$，奥托循环效率 $\eta=1-r^{-(\gamma-1)}$。
 \end{itemize}
 \end{summary}

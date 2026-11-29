@@ -143,3 +143,35 @@ $\overline{\lambda}\approx 6.7\times 10^{-8}\,\mathrm{m}$，$\overline{z}\approx
 于是 $\overline{v^2}=\frac{4}{\sqrt{\pi}}v_p^2\cdot\frac{3\sqrt{\pi}}{8}=\frac{3}{2}v_p^2=\frac{3kT}{m}$，开方即得 $v_{\mathrm{rms}}=\sqrt{\frac{3kT}{m}}$。
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=standard]
+设大气为温度恒定 $T=280\,\mathrm{K}$ 的等温理想气体，空气平均摩尔质量 $M=29\times 10^{-3}\,\mathrm{kg/mol}$，海平面气压 $p_0=1.00\,\mathrm{atm}$，取 $g=9.8\,\mathrm{m/s}^2$。利用等温大气压强公式估算海拔 $z=5500\,\mathrm{m}$ 处的大气压与海平面气压之比。
+\begin{answer}
+$p(z)/p_0\approx 0.51$（约半个标准大气压）。
+\end{answer}
+\begin{solution}
+代入等温气压公式 $p(z)=p_0\exp\!\left(-\frac{Mgz}{RT}\right)$：
+\[
+  \frac{Mgz}{RT}=\frac{29\times 10^{-3}\times 9.8\times 5500}{8.314\times 280}\approx 0.671,
+\]
+故 $p(z)/p_0=\e^{-0.671}\approx 0.51$，约降为海平面气压的一半。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+在初等气体动理论中，黏滞系数为 $\eta=\frac{1}{3}\rho\overline{v}\overline{\lambda}$，热导率为 $\kappa=\eta c_V$。
+(1) 证明在中等压强范围内（$\overline{\lambda}$ 远小于容器线度），固定温度下理想气体的黏滞系数 $\eta$ 与压强 $p$ 无关，且满足 $\eta\propto\sqrt{T}$；
+(2) 解释为什么真空保温瓶抽成高真空后仍能显著降低导热，与上述“热导率与压强无关”的结论是否矛盾。
+\begin{answer}
+(1) $\rho=nm$ 与 $\overline{\lambda}=(\sqrt{2}\pi d^2 n)^{-1}$ 相乘消去 $n$，得 $\eta=\frac{m\overline{v}}{3\sqrt{2}\pi d^2}\propto\sqrt{T}$；(2) 高真空时 $\overline{\lambda}$ 超过夹层宽度，分子直接往返两壁，原输运公式的碰撞局域假设失效，故不矛盾。
+\end{answer}
+\begin{solution}
+(1) 将 $\rho=nm$ 与 $\overline{\lambda}=\frac{1}{\sqrt{2}\pi d^2 n}$ 代入 $\eta=\frac{1}{3}\rho\overline{v}\overline{\lambda}$，分子数密度 $n$ 恰好消去：
+\[
+  \eta=\frac{m\overline{v}}{3\sqrt{2}\pi d^2}=\frac{1}{3\sqrt{2}\pi d^2}\sqrt{\frac{8mkT}{\pi}}.
+\]
+可见 $\eta$ 与压强 $p$ 无关，仅正比于 $\sqrt{T}$。
+
+(2) 上述推导前提是 $\overline{\lambda}$ 远小于容器特征尺寸（分子在穿过温差层前经历大量碰撞）。真空保温瓶夹层抽至极低气压后，$\overline{\lambda}$ 远大于夹层厚度，分子几乎不发生相互碰撞而直接飞越夹层，传热速率正比于分子数密度 $n$（即正比于压强 $p$），因此抽真空能大幅绝热，两者并不矛盾。
+\end{solution}
+\end{exercise}

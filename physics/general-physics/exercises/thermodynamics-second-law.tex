@@ -127,3 +127,32 @@ $\Delta S=\frac{4}{3}\,\mathrm{J/K}\approx 1.33\,\mathrm{J/K}$，$E_d=400\,\math
 最小放热量为 $Q_{\mathrm{mol}}=RT\ln 2\approx 1.73\times 10^3\,\mathrm{J}$。这恰好等于将 $1\,\mathrm{mol}$ 理想气体在温度 $T$ 下可逆等温压缩至一半体积时外界所做的最小功 $W'=RT\ln 2$，深刻体现了信息擦除与热力学熵减之间的定量等价性。
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=standard]
+一台可逆卡诺热机工作在未知高温热源 $T_1$ 与水的三相点（$T_{\mathrm{tr}}=273.16\,\mathrm{K}$）之间。若每循环从高温热源吸热 $Q_1=800\,\mathrm{J}$ 并对外输出净功 $W=300\,\mathrm{J}$，利用热力学温标的定义求高温热源的温度 $T_1$。
+\begin{answer}
+$T_1\approx 437.1\,\mathrm{K}$。
+\end{answer}
+\begin{solution}
+向低温热源（三相点）放出的热量为 $Q_2=Q_1-W=800-300=500\,\mathrm{J}$。由热力学温标定义 $T_1/T_{\mathrm{tr}}=Q_1/Q_2$ 得
+\[
+  T_1=T_{\mathrm{tr}}\cdot\frac{Q_1}{Q_2}=273.16\times\frac{800}{500}\approx 437.1\,\mathrm{K}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+一个总容积为 $V$ 的平衡容器内有 $N$ 个理想气体分子，考察其中体积占总容积 $10\%$（$p=0.1$）的子区域。
+(1) 写出该子区域内分子数 $n$ 的平均值 $\overline{n}$ 与相对涨落 $\Delta n/\overline{n}$；
+(2) 分别计算当 $N=10^4$ 与 $N=10^{22}$ 时该子区域的相对涨落大小。
+\begin{answer}
+(1) $\overline{n}=0.1N$，$\frac{\Delta n}{\overline{n}}=\frac{3}{\sqrt{N}}$；(2) 分别为 $3.0\%$ 与 $3.0\times 10^{-11}$。
+\end{answer}
+\begin{solution}
+(1) 子区域内分子数 $n\sim B(N,p)$（$p=0.1$），均值 $\overline{n}=Np=0.1N$，标准差 $\Delta n=\sqrt{Np(1-p)}=\sqrt{0.09N}=0.3\sqrt{N}$，故相对涨落为
+\[
+  \frac{\Delta n}{\overline{n}}=\frac{0.3\sqrt{N}}{0.1N}=\frac{3}{\sqrt{N}}.
+\]
+(2) 当 $N=10^4$ 时，$\frac{\Delta n}{\overline{n}}=\frac{3}{100}=3.0\%$；当 $N=10^{22}$ 时，$\frac{\Delta n}{\overline{n}}=\frac{3}{10^{11}}=3.0\times 10^{-11}$，宏观上完全无法察觉。
+\end{solution}
+\end{exercise}
