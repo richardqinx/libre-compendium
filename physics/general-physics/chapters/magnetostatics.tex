@@ -1,0 +1,439 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{稳恒电流与磁场}
+\label{ch:magnetostatics}
+
+\section{奥斯特实验与磁场来源}
+
+\begin{definition}[奥斯特实验的物理结论]\label{def:oersted-experiment}
+通电直导线附近的小磁针会发生偏转，说明电流能在周围空间产生磁场。电流方向改变时，小磁针偏转方向随之反向，表明磁场方向与电流方向有关。
+\end{definition}
+
+奥斯特实验把电现象和磁现象联系起来：静止电荷产生静电场，定向运动的电荷即电流产生磁场。长直电流周围的磁感应线为绕导线的同心圆，方向由右手螺旋定则确定。这个实验建立了“磁场由电流或运动电荷产生”的基本物理图像，也为毕奥--萨伐尔定律和安培环路定理提供了实验入口。
+
+\section{电流与电流密度}
+
+\begin{definition}[电流与体电流密度]\label{def:current-density}
+穿过给定有向截面的电荷量对时间的变化率称为电流：
+\[
+  I=\frac{\dd q}{\dd t}.
+\]
+约定正电荷运动方向为电流正方向。若电流在导体截面上分布不均匀，则用体电流密度矢量 $\bm J$ 描述单位面积上的局部电流。取过该点、法线为 $\bm n$ 的小面积 $\Delta S$，电流密度沿该法线的分量严格定义为
+\[
+  \bm J\cdot\bm n
+  =\lim_{\Delta S\to0}\frac{\Delta I}{\Delta S}.
+\]
+因此，对有向面积元 $\dd\bm S=\bm n\dd S$，有
+\[
+  \dd I=\bm J\cdot\dd\bm S,
+  \qquad
+  I=\int_S\bm J\cdot\dd\bm S.
+\]
+$\bm J$ 的方向为正电荷在该点运动的方向，单位为 $\mathrm{A/m^2}$。若截面上 $\bm J$ 均匀，且 $\bm J\parallel\bm n$，则 $I=JS$，即 $J=I/S$；只有在这一条件下才能把总电流除以截面积作为电流密度。
+\end{definition}
+
+设单位体积内有 $n$ 个同类载流子，每个载流子电荷量为 $q$，平均漂移速度为 $\bm v_d$。在时间 $\dd t$ 内，穿过垂直于漂移方向、面积为 $S$ 的截面的载流子总电荷为 $nqSv_d\dd t$，因此
+\[
+  \bm J=nq\bm v_d,
+  \qquad
+  I=n|q|v_dS\quad\text{（取大小）}.
+\]
+对金属中的电子，$q=-e$，故电子漂移方向与约定电流方向相反；这一符号关系是判断霍尔电压极性的基础。稳恒电流时任意体积元内不发生电荷积累，满足连续性方程 $\nabla\cdot\bm J=0$。在没有支路的稳态导线中，这意味着各横截面的总电流相同，但不意味着各处 $J$ 必相同：截面积变化时，漂移速度和电流密度可随之变化。
+
+\begin{definition}[面电流密度]\label{def:surface-current-density}
+当电流集中在很薄的表面层内时，定义面电流密度 $\bm K$ 为垂直于电流方向的单位宽度所通过的电流，单位为 $\mathrm{A/m}$。若宽度为 $b$ 的薄带上 $\bm K$ 均匀，则 $I=Kb$。无限大电流面和螺线管的等效电流面常用 $\bm K$ 描述。
+\end{definition}
+
+\begin{example}[title={由非均匀电流密度求总电流}]\label{eg:current-density-integral}
+半径为 $R$ 的圆柱导体中，电流密度沿轴线正方向分布为
+\[
+  \bm J(r)=J_0\left(1-\frac{r^2}{R^2}\right)\bm e_z
+  \qquad(0\le r\le R).
+\]
+求通过导体横截面的总电流，并说明为何不能取 $I=J_0\pi R^2$。
+\begin{solution}
+电流密度随半径变化，故必须按横截面上的局部通量积分。取半径为 $r$、宽度为 $\dd r$ 的环形面积元，$\dd S=2\pi r\dd r$，且 $\bm J$ 与截面法线同向，因而
+\[
+  I=\int_S\bm J\cdot\dd\bm S
+  =\int_0^R J_0\left(1-\frac{r^2}{R^2}\right)2\pi r\dd r
+  =\frac{\pi R^2J_0}{2}.
+\]
+$J_0$ 是轴线上电流密度的最大值，不是截面平均电流密度；本题的平均电流密度为 $\overline J=I/(\pi R^2)=J_0/2$。只有 $\bm J$ 在截面上均匀时，才可直接写 $I=JS$。
+\end{solution}
+\end{example}
+
+\section{磁感应强度、洛伦兹力与磁通量}
+
+\begin{definition}[磁感应强度]\label{def:magnetic-induction-definition}
+在某点放入电荷量为 $q$ 的测试电荷，使其以速度 $\bm v$ 通过该点。扣除电场力后，磁场力的大小满足
+\[
+  F_B=|q|vB\sin\theta=|q|v_\perp B,
+\]
+其中 $\theta$ 是 $\bm v$ 与 $\bm B$ 的夹角，$v_\perp=v\sin\theta$ 是速度垂直于磁场的分量。于是，当测试电荷以给定速率垂直通过该点时，磁感应强度的大小定义为磁场力与 $|q|v$ 的比值：
+\[
+  B=\frac{F_{B,\max}}{|q|v}\qquad(\bm v\perp\bm B).
+\]
+磁感应强度 $\bm B$ 是矢量；其方向规定为小磁针北极在该点静止时所指的方向，也即磁感应线在该点的切线方向。对正测试电荷，$\bm F_B$ 的方向由右手定则确定为 $\bm v\times\bm B$；对负电荷则相反。SI 单位为特斯拉：
+\[
+  1\ \mathrm T=1\ \frac{\mathrm N}{\mathrm A\cdot\mathrm m}
+  =1\ \frac{\mathrm N}{\mathrm C\cdot\mathrm{m}\,\mathrm{s}^{-1}}.
+\]
+\end{definition}
+
+磁场力只由速度的垂直分量决定。因此，静止电荷在磁场中不受磁场力，并不表示该处 $\bm B=0$；带电粒子沿磁感应线运动时同样有 $F_B=0$。单次受力实验只能测出垂直于 $\bm v$ 的磁场分量，完整的 $\bm B$ 需改变测试运动方向，或借助磁针确定其方向。
+
+\begin{theorem}[洛伦兹力]\label{thm:lorentz-force}
+电荷 $q$ 以速度 $\bm v$ 在电场和磁场中运动时，所受总电磁力为
+\[
+  \bm F=q\bm E+q\bm v\times\bm B.
+\]
+其中 $q\bm E$ 是电场力，$\bm F_B=q\bm v\times\bm B$ 是磁场力。磁场力垂直于 $\bm v$ 与 $\bm B$ 所构成的平面。
+\end{theorem}
+
+\textbf{磁场力不做功的推导}
+
+仅有磁场时，磁场力的瞬时功率为
+\[
+  P_B=\bm F_B\cdot\bm v
+  =q(\bm v\times\bm B)\cdot\bm v=0.
+\]
+由动能定理 $\dd(\frac12mv^2)/\dd t=P_B$，粒子的动能和速率保持不变。故磁场力只能改变速度方向或运动轨迹，不能单独使粒子加速或减速。
+
+匀强磁场中，若 $\bm v\perp\bm B$，带电粒子作匀速圆周运动：
+\[
+  R=\frac{mv}{|q|B},\qquad T=\frac{2\pi m}{|q|B}.
+\]
+若速度含平行于磁场的分量，平行分量保持不变，轨迹为螺旋线。
+
+\begin{example}[title={带电粒子在匀强磁场中的螺旋运动}]\label{eg:helical-motion}
+质量为 $m$、电荷量为 $q$ 的粒子以速度 $\bm v$ 进入匀强磁场 $\bm B$。设 $v_\perp$ 为垂直于磁场的分量，$v_\parallel$ 为平行于磁场的分量。求轨迹参数。
+\begin{solution}
+洛伦兹力 $q\bm v\times\bm B$ 永远垂直于速度，因此不改变速率。平行分量不受磁场力影响，保持匀速直线运动；垂直分量提供向心力：
+\[
+  |q|v_\perp B=\frac{m v_\perp^2}{R}.
+\]
+故
+\[
+  R=\frac{m v_\perp}{|q|B},\qquad
+  \omega=\frac{|q|B}{m},\qquad
+  T=\frac{2\pi m}{|q|B}.
+\]
+螺距为一个周期内沿磁场方向前进的距离：
+\[
+  h=v_\parallel T=\frac{2\pi m v_\parallel}{|q|B}.
+\]
+电荷正负只改变旋转方向，不改变 $R,T,h$ 的大小。
+\end{solution}
+\end{example}
+
+\begin{example}[title={速度选择器}]\label{eg:velocity-selector}
+互相垂直的匀强电场 $\bm E$ 与匀强磁场 $\bm B$ 中，一束带电粒子速度 $\bm v$ 同时垂直于 $\bm E$ 和 $\bm B$。求粒子不偏转的速度条件。
+\begin{solution}
+粒子不偏转要求电场力与磁场力大小相等、方向相反：
+\[
+  |q|E=|q|vB.
+\]
+因此
+\[
+  v=\frac{E}{B}.
+\]
+该条件与粒子电荷量、质量无关，但方向条件不能省略：只有当 $\bm E$ 与 $\bm v\times\bm B$ 方向相反时，才可能不偏转。
+\end{solution}
+\end{example}
+
+\begin{definition}[磁通量与磁场高斯定理]\label{def:magnetic-flux}
+磁通量定义为
+\[
+  \Phi_B=\int_S\bm B\cdot\dd\bm S.
+\]
+由于尚未发现磁单极子，磁感应线闭合成环，任意闭合曲面的磁通量为零：
+\[
+  \oint_S\bm B\cdot\dd\bm S=0.
+\]
+\end{definition}
+
+\section{毕奥--萨伐尔定律}
+
+\begin{theorem}[毕奥--萨伐尔定律]\label{thm:biot-savart}
+稳恒电流元 $I\dd\bm l$ 在场点产生的磁感应强度为
+\[
+  \dd\bm B=\frac{\mu_0}{4\pi}\frac{I\dd\bm l\times\bm e_r}{r^2}.
+\]
+方向由右手螺旋关系确定，大小为
+\[
+  \dd B=\frac{\mu_0}{4\pi}\frac{I\dd l\sin\theta}{r^2}.
+\]
+\end{theorem}
+
+\begin{method}[磁场计算定律的选择]
+毕奥--萨伐尔定律适合求有限导线、圆环轴线、局部电流元等缺少整体环路对称的问题；安培环路定理适合无限长直导线、长直螺线管、螺绕环、无限大电流面等高度对称问题。判断入口不是公式熟悉程度，而是能否找到使 $\oint\bm B\cdot\dd\bm l$ 简化的闭合路径。
+\end{method}
+
+\begin{example}[title={圆电流轴线上的磁场}]\label{eg:loop-B}
+半径为 $R$ 的圆形线圈通电流 $I$，求轴线上距圆心 $x$ 处的磁感应强度。
+\begin{solution}
+圆环上各电流元到轴线上场点距离相同，横向分量因对称性抵消，只保留轴向分量。由毕奥--萨伐尔定律积分得
+\[
+  B_x=\frac{\mu_0 I R^2}{2(R^2+x^2)^{3/2}}.
+\]
+圆心处 $x=0$，有 $B=\mu_0 I/(2R)$，方向由右手螺旋定则确定。
+\end{solution}
+\end{example}
+
+\begin{definition}[磁矩]\label{def:magnetic-moment}
+圆电流或小线圈的磁学性质可用磁矩描述。单匝面积为 $S$、电流为 $I$ 的平面线圈磁矩为
+\[
+  \bm m=IS\bm e_n,
+\]
+其中 $\bm e_n$ 与电流绕向满足右手定则。若线圈有 $N$ 匝，
+\[
+  \bm m=NIS\bm e_n.
+\]
+\end{definition}
+
+磁矩是磁偶极子的核心量，与电偶极矩类似。圆电流轴线上远处的磁场可用磁矩描述；外磁场中线圈的取向也由磁矩决定。
+
+\begin{theorem}[载流线圈在匀强磁场中的力矩]\label{thm:loop-torque}
+磁矩为 $\bm m$ 的载流线圈处在匀强磁场 $\bm B$ 中，所受合力为零，所受力矩为
+\[
+  \bm M=\bm m\times\bm B.
+\]
+其势能为
+\[
+  W=-\bm m\cdot\bm B=-mB\cos\theta.
+\]
+\end{theorem}
+
+磁力矩总是使磁矩转向磁场方向。$\bm m$ 与 $\bm B$ 平行时势能最低，为稳定平衡；反平行时势能最高，为不稳定平衡。这个结论与电偶极子在电场中的力矩和势能完全类比。
+
+\begin{example}[title={矩形载流线圈的磁力矩}]\label{eg:rect-loop-torque}
+面积为 $S$ 的 $N$ 匝矩形线圈通电流 $I$，置于匀强磁场 $B$ 中。线圈法线与 $\bm B$ 夹角为 $\theta$。求磁力矩大小。
+\begin{solution}
+线圈磁矩大小为
+\[
+  m=NIS.
+\]
+磁力矩大小为
+\[
+  M=mB\sin\theta=NISB\sin\theta.
+\]
+若 $\theta=0$，线圈平面垂直于磁场，磁矩已与磁场平行，力矩为零且处于稳定平衡；若 $\theta=\pi/2$，力矩最大。
+\end{solution}
+\end{example}
+
+\begin{example}[title={有限长直载流导线的磁场}]\label{eg:finite-wire-B}
+长直导线的一段通电流 $I$，场点 $P$ 到导线的垂直距离为 $a$。从垂足看导线两端的张角分别为 $\theta_1,\theta_2$。求 $P$ 点磁感应强度。
+\begin{solution}
+取导线沿 $x$ 轴，场点到导线垂足距离为 $a$。电流元 $I\dd x$ 到场点距离 $r=\sqrt{x^2+a^2}$，且 $\sin\alpha=a/r$。毕奥--萨伐尔定律给出
+\[
+  \dd B=\frac{\mu_0}{4\pi}\frac{I\dd x\sin\alpha}{r^2}
+  =\frac{\mu_0 I}{4\pi}\frac{a\,\dd x}{(x^2+a^2)^{3/2}}.
+\]
+积分得
+\[
+  B=\frac{\mu_0 I}{4\pi a}(\sin\theta_1+\sin\theta_2),
+\]
+方向垂直于导线和场点所在平面，由右手定则确定。若导线无限长，$\theta_1=\theta_2=90^\circ$，得到 $B=\mu_0 I/(2\pi a)$。
+\end{solution}
+\end{example}
+
+\begin{example}[title={宽金属薄板可视为电流线叠加}]\label{eg:current-sheet-biot}
+无限长薄板宽度为 $b$，总电流 $I$ 沿板长方向均匀分布。求位于薄板中垂线上、距板面距离 $a$ 的点的磁场大小。
+\begin{solution}
+把薄板分解为许多无限长电流线。每条线电流为
+\[
+  \dd I=\frac{I}{b}\dd x.
+\]
+距场点横向位置为 $x$ 的电流线到场点距离为 $\sqrt{x^2+a^2}$，其磁场大小为 $\mu_0\dd I/(2\pi\sqrt{x^2+a^2})$。对称电流线的垂直分量抵消，只保留沿板宽方向的合分量：
+\[
+  \dd B=\frac{\mu_0\dd I}{2\pi\sqrt{x^2+a^2}}\frac{a}{\sqrt{x^2+a^2}}
+  =\frac{\mu_0 I}{2\pi b}\frac{a\,\dd x}{x^2+a^2}.
+\]
+积分 $x\in[-b/2,b/2]$ 得
+\[
+  B=\frac{\mu_0 I}{\pi b}\arctan\frac{b}{2a}.
+\]
+当 $b\to 0$ 时近似为长直导线场；当 $b\to\infty$ 且面电流密度 $K=I/b$ 固定时，趋于 $B=\mu_0 K/2$。
+\end{solution}
+\end{example}
+
+\section{安培环路定理及应用}
+
+\begin{theorem}[安培环路定理]\label{thm:ampere-law}
+真空中稳恒电流产生的磁场满足
+\[
+  \oint_L \bm B\cdot\dd\bm l=\mu_0 I_{\mathrm{in}},
+\]
+其中 $I_{\mathrm{in}}$ 是穿过有向环路所围任一曲面的传导电流代数和。环路绕向确定后，电流正负由右手定则判断。
+\end{theorem}
+
+安培环路定理的左端是环路上总磁场的环流，环路内外所有电流都对 $\bm B$ 有贡献；右端只统计穿过环路所围曲面的电流。这一点与高斯定理中“所有电荷产生场，只有内部净电荷决定闭合通量”的结构相似。
+
+\lcfigure[caption={长直电流周围磁感应线为同心圆。选同心圆为安培环路时，$\bm B$ 与 $\dd\bm l$ 处处同向且大小相同。},label={fig:ampere-loop}]{ampere-loop}
+
+\begin{example}[title={无限长直导线磁场}]\label{eg:long-wire-B}
+无限长直导线通电流 $I$，求距导线 $r$ 处磁感应强度。
+\begin{solution}
+由柱对称性，磁感应线是以导线为轴的同心圆，$B$ 只与 $r$ 有关。取半径为 $r$ 的同心圆为安培环路：
+\[
+  \oint_L \bm B\cdot\dd\bm l=B(2\pi r)=\mu_0 I.
+\]
+故
+\[
+  B=\frac{\mu_0 I}{2\pi r}.
+\]
+方向由右手螺旋定则确定。
+\end{solution}
+\end{example}
+
+\begin{example}[title={无限长载流圆柱导体的磁场}]\label{eg:current-cylinder-B}
+半径为 $R$ 的无限长圆柱导体通稳恒电流 $I$，电流在截面上均匀分布。求距轴线 $r$ 处磁感应强度。
+\begin{solution}
+电流密度为 $J=I/(\pi R^2)$。磁场具有柱对称性，磁感应线为同心圆。取半径 $r$ 的同心圆为安培环路。
+当 $r<R$ 时，包围电流为
+\[
+  I_{\mathrm{in}}=J\pi r^2=I\frac{r^2}{R^2}.
+\]
+由安培环路定理
+\[
+  B(2\pi r)=\mu_0 I\frac{r^2}{R^2},
+  \qquad
+  B=\frac{\mu_0 I r}{2\pi R^2}.
+\]
+当 $r\ge R$ 时，包围全部电流 $I$，故
+\[
+  B=\frac{\mu_0 I}{2\pi r}.
+\]
+导体内部磁场随 $r$ 线性增大，外部按 $1/r$ 衰减。
+\end{solution}
+\end{example}
+
+\begin{example}[title={长直螺线管内磁场}]\label{eg:solenoid-B}
+长直密绕螺线管单位长度匝数为 $n$，通电流 $I$。求管内磁场。
+\begin{solution}
+理想长直螺线管内部磁场近似均匀并沿轴向，外部磁场可忽略。取矩形安培环路，一条长边长为 $l$ 位于管内并平行于轴线，另一条长边位于管外。短边与磁场垂直，不贡献环流；外部长边磁场近似为零。于是
+\[
+  \oint\bm B\cdot\dd\bm l=Bl.
+\]
+矩形面穿过的匝数为 $nl$，总包围电流为 $n l I$，故
+\[
+  B=\mu_0 nI.
+\]
+方向由右手螺旋定则确定：四指沿电流绕向，拇指指向管内磁场方向。
+\end{solution}
+\end{example}
+
+\begin{example}[title={螺绕环的磁场}]\label{eg:toroid-B}
+螺绕环总匝数为 $N$，通电流 $I$，内外半径为 $R_1,R_2$。求距中心 $r$ 处磁场。
+\begin{solution}
+螺绕环具有绕中心轴的环向对称性。取半径为 $r$ 的圆形安培环路。若 $R_1<r<R_2$，环路穿过 $N$ 匝电流：
+\[
+  B(2\pi r)=\mu_0 NI,\qquad
+  B=\frac{\mu_0 NI}{2\pi r}.
+\]
+若 $r<R_1$ 或 $r>R_2$，理想情况下安培环路所围净电流为零，且由对称性取 $B\approx0$。螺绕环与长直螺线管的差别在于其磁场大小随 $r$ 变化，不是严格均匀场。
+\end{solution}
+\end{example}
+
+\begin{example}[title={无限大均匀面电流的磁场}]\label{eg:surface-current-B}
+无限大薄导体板上有均匀面电流密度 $\bm K$。求板两侧磁场大小。
+\begin{solution}
+面电流方向设为 $x$ 方向，板法线为 $z$ 方向。由对称性，磁场平行于板面且垂直于电流方向，两侧大小相等、方向相反。取跨过电流面的矩形安培环路，长边长为 $l$，平行于磁场方向。两条长边贡献同号环流，总环流为
+\[
+  2Bl.
+\]
+环路所围电流为 $Kl$，故
+\[
+  2Bl=\mu_0Kl,\qquad
+  B=\frac{\mu_0K}{2}.
+\]
+方向由右手定则或边界关系判断。
+\end{solution}
+\end{example}
+
+\begin{pitfall}[磁场环流不为零不表示磁通量不为零]
+磁场是无源有旋场。无源对应 $\oint_S\bm B\cdot\dd\bm S=0$，表示磁感应线无头无尾；有旋对应 $\oint_L\bm B\cdot\dd\bm l$ 可不为零，表示电流周围磁感应线环绕电流。通量和环流使用的积分对象不同，不能互相替代。
+\end{pitfall}
+
+\section{安培力}
+
+\begin{definition}[安培力]\label{def:ampere-force}
+磁场对电流元的作用力为
+\[
+  \dd\bm F=I\dd\bm l\times\bm B.
+\]
+有限导线受力由积分得到：
+\[
+  \bm F=\int I\dd\bm l\times\bm B.
+\]
+若直导线长为 $L$，处于匀强磁场中且与磁场夹角为 $\theta$，则 $F=ILB\sin\theta$。
+\end{definition}
+
+安培力的本质是运动电荷所受洛伦兹力的宏观合力。两根平行长直电流同向相吸、反向相斥，可由一根导线产生的磁场和另一根导线上的安培力判断。
+
+\begin{example}[title={平行长直电流间的作用力}]\label{eg:parallel-current-force}
+两根相距 $d$ 的无限长平行直导线分别通电流 $I_1,I_2$。求单位长度相互作用力。
+\begin{solution}
+导线 1 在导线 2 处产生的磁场为
+\[
+  B_1=\frac{\mu_0 I_1}{2\pi d}.
+\]
+导线 2 上长度 $l$ 的电流元在该磁场中受力
+\[
+  F=I_2 l B_1.
+\]
+故单位长度受力为
+\[
+  \frac{F}{l}=\frac{\mu_0 I_1I_2}{2\pi d}.
+\]
+同向电流相吸，反向电流相斥。判断方向时不要只看公式大小，必须结合右手定则和安培力方向。
+\end{solution}
+\end{example}
+
+\begin{example}[title={霍尔效应的基本公式}]\label{eg:hall-effect}
+厚度为 $d$ 的导体薄片通电流 $I$，载流子数密度为 $n$，载流子电荷量为 $q$。磁场 $B$ 垂直于电流方向和薄片表面。求霍尔电压大小。
+\begin{solution}
+载流子漂移速度为 $v_d$，电流满足
+\[
+  I=n|q|v_d A,
+\]
+其中 $A$ 是垂直电流方向的截面积。载流子受磁场力偏转并在横向建立霍尔电场 $E_H$，平衡时
+\[
+  |q|E_H=|q|v_dB,\qquad E_H=v_dB.
+\]
+若霍尔电压跨越厚度 $d$，则
+\[
+  U_H=E_Hd=v_dBd.
+\]
+在常见几何中可化为
+\[
+  U_H=\frac{IB}{n|q|\,t},
+\]
+其中 $t$ 是沿磁场方向的样品厚度。霍尔电压极性可判断载流子正负，这是霍尔效应的实验价值。
+\end{solution}
+\end{example}
+
+\begin{method}[霍尔效应的极性判断]
+判断霍尔电压极性时先按电流方向确定正载流子的等效漂移方向，再由 $q\bm v\times\bm B$ 判断正载流子受力方向。若实际载流子为电子，电子受力方向与正载流子相反，但电子堆积的一侧带负电。霍尔电压的正负由横向电场达到平衡时的电荷分离决定。根据霍尔电压极性判断载流子正负，正是建立在这个步骤之上。
+\end{method}
+
+\begin{attention}[霍尔效应的应用性结论]
+霍尔效应可用于测量磁场、判断半导体载流子类型、制作位置和转速传感器。若题目以选择题形式出现，常用三点：横向电势差来自洛伦兹力导致的电荷分离；稳定时电场力与磁场力平衡；霍尔电压与磁场、电流成正比，与载流子数密度和样品厚度成反比。
+\end{attention}
+
+\begin{definition}[磁场能量密度]\label{def:magnetic-energy-density}
+从场的观点，磁场也携带能量。真空中磁场能量密度为
+\[
+  w_m=\frac{B^2}{2\mu_0}.
+\]
+与电场能量密度 $w_e=\frac12\varepsilon_0E^2$ 类似，磁能量密度刻画单位体积磁场储能。
+\end{definition}

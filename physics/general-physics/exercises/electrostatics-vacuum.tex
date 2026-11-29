@@ -1,0 +1,123 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+两个点电荷 $+q$ 与 $-q$ 相距 $2a$，求二者相互作用力大小，并求连线中点处电场方向和大小。
+\begin{solution}
+两电荷间库仑力大小为
+\[
+  F=\frac{1}{4\pi\varepsilon_0}\frac{q^2}{(2a)^2}
+  =\frac{1}{4\pi\varepsilon_0}\frac{q^2}{4a^2},
+\]
+方向沿两电荷连线，异号电荷相互吸引。中点到两电荷距离均为 $a$。正电荷在中点的场指向负电荷，负电荷在中点的场也指向负电荷，故
+\[
+  E=2\frac{1}{4\pi\varepsilon_0}\frac{q}{a^2},
+\]
+方向由 $+q$ 指向 $-q$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+半径为 $R$ 的均匀带电圆环总电荷为 $q$，求圆心处电势和场强。
+\begin{solution}
+圆心到各电荷元距离均为 $R$，电势标量叠加：
+\[
+  V=\frac{1}{4\pi\varepsilon_0}\frac{q}{R}.
+\]
+场强矢量因对称性完全抵消，$E=0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+无限长均匀带电直线线电荷密度为 $\lambda$，用高斯定理求距直线 $r$ 处电场。
+\begin{solution}
+取半径 $r$、长度 $L$ 的同轴圆柱面，侧面通量为 $E2\pi rL$，包围电荷为 $\lambda L$，得
+\[
+  E=\frac{\lambda}{2\pi\varepsilon_0r}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+无限大带电平面面电荷密度为 $\sigma$，求两侧电场，并写出两块等量异号无限大平行板间的电场。
+\begin{solution}
+单个无限大平面两侧场强为 $E=\sigma/(2\varepsilon_0)$。两块等量异号平行板之间场强叠加为
+\[
+  E=\frac{\sigma}{\varepsilon_0},
+\]
+方向由正板指向负板；板外两侧抵消为零。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+半径为 $R$ 的均匀带电球面总电荷为 $q$，求 $E(r)$ 与 $V(r)$。
+\begin{solution}
+球面内 $E=0$，球面外
+\[
+  E=\frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}.
+\]
+取无穷远为零势点，
+\[
+  V(r)=\frac{1}{4\pi\varepsilon_0}\frac{q}{R}\quad(r<R),\qquad
+  V(r)=\frac{1}{4\pi\varepsilon_0}\frac{q}{r}\quad(r\ge R).
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+长为 $2a$ 的均匀带电细棒总电荷为 $Q$，求其中垂线上距中心 $b$ 处电场。
+\begin{solution}
+线密度 $\lambda=Q/(2a)$。由正文有限棒公式
+\[
+  E=\frac{1}{4\pi\varepsilon_0}\frac{2\lambda a}{b\sqrt{a^2+b^2}}
+  =\frac{1}{4\pi\varepsilon_0}\frac{Q}{b\sqrt{a^2+b^2}}.
+\]
+方向沿中垂线，正电荷时背离细棒。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+半径为 $R$ 的均匀带电圆盘面电荷密度为 $\sigma$，求轴线上距圆心 $x$ 处场强。
+\begin{solution}
+分解为圆环积分：
+\[
+  E_x=\frac{\sigma}{2\varepsilon_0}\left(1-\frac{x}{\sqrt{x^2+R^2}}\right)
+  \quad (x>0).
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+半径为 $R$ 的均匀带电实心球体总电荷为 $q$，求 $E(r)$，并说明 $r=R$ 处连续性。
+\begin{solution}
+体电荷密度 $\rho=3q/(4\pi R^3)$。由高斯定理
+\[
+  E=\frac{1}{4\pi\varepsilon_0}\frac{qr}{R^3}\quad(r<R),\qquad
+  E=\frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\quad(r\ge R).
+\]
+在 $r=R$ 两式均为 $q/(4\pi\varepsilon_0R^2)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+电偶极矩为 $\bm p$ 的电偶极子处在匀强电场 $\bm E$ 中，求力矩和势能，并判断稳定平衡取向。
+\begin{solution}
+电偶极子所受力矩
+\[
+  \bm M=\bm p\times\bm E,\qquad M=pE\sin\theta.
+\]
+势能为
+\[
+  W=-\bm p\cdot\bm E=-pE\cos\theta.
+\]
+$\bm p$ 与 $\bm E$ 平行时势能最小，为稳定平衡；反平行时势能最大，为不稳定平衡。
+\end{solution}
+\end{exercise}

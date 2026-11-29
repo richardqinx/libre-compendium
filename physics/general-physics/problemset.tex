@@ -8,7 +8,7 @@
 %   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
-\ProvidesFile{problemset.tex}[2026/11/15 v0.2.0 普通物理学分层习题集]
+\ProvidesFile{problemset.tex}[2026/11/29 v0.3.0 普通物理学分层习题集]
 \documentclass[
   profile=practice,
   style=boxed,
@@ -26,12 +26,28 @@
 \begin{document}
 \maketitle
 \tableofcontents
-\section{电磁学}
-\lcinputexercises{exercises/chapter01-electromagnetism}
+
+\part{电磁学}
+\section{真空中的静电场}
+\lcinputexercises{exercises/electrostatics-vacuum}
+\section{静电场中的导体与电介质}
+\lcinputexercises{exercises/conductors-and-dielectrics}
+\section{稳恒电流与磁场}
+\lcinputexercises{exercises/magnetostatics}
+\section{电磁感应与麦克斯韦方程组}
+\lcinputexercises{exercises/electromagnetic-induction}
+
+\part{振动与波动}
 \section{机械振动}
-\lcinputexercises{exercises/chapter02-mechanical-vibration}
+\lcinputexercises{exercises/mechanical-vibration}
 \section{机械波}
-\lcinputexercises{exercises/chapter03-mechanical-wave}
-\section{光学}
-\lcinputexercises{exercises/chapter04-optics}
+\lcinputexercises{exercises/mechanical-wave}
+
+\part{光学}
+\section{光的干涉}
+\lcinputexercises{exercises/optical-interference}
+\section{光的衍射}
+\lcinputexercises{exercises/optical-diffraction}
+\section{光的偏振}
+\lcinputexercises{exercises/optical-polarization}
 \end{document}

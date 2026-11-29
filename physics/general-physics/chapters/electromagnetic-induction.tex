@@ -1,0 +1,345 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{电磁感应与麦克斯韦方程组}
+\label{ch:electromagnetic-induction}
+
+\section{电动势与法拉第电磁感应定律}
+
+\begin{definition}[电动势]\label{def:emf}
+电源或非静电力沿闭合回路移动单位正电荷所做的功称为电动势：
+\[
+  \mathcal E=\oint_L \bm E_k\cdot\dd\bm l.
+\]
+这里 $\bm E_k$ 表示维持电荷逆静电力方向运动的非静电场强。
+\end{definition}
+
+\begin{theorem}[法拉第电磁感应定律]\label{thm:faraday-law}
+闭合回路中的感应电动势为
+\[
+  \mathcal E=-\frac{\dd\Phi_B}{\dd t}.
+\]
+若线圈有 $N$ 匝，则 $\mathcal E=-N\dfrac{\dd\Phi_B}{\dd t}$。负号表示楞次定律：感应电流的磁效应总是阻碍引起磁通量变化的原因。
+\end{theorem}
+
+\begin{method}[楞次定律判向]
+判定感应电流方向可按三步进行：先确定原磁通量方向和增减；再确定感应磁场应阻碍这种变化，即“增反减同”；最后用右手螺旋定则由感应磁场方向反推出电流方向。阻碍的是磁通量变化，不是阻止运动本身；若外力维持运动，外力做功转化为电能和焦耳热。
+\end{method}
+
+\begin{attention}[磁通量的符号约定]
+法拉第定律中的负号必须与回路绕向和曲面法线一起理解。先规定回路正向，再由右手定则确定曲面正法线，磁通量 $\Phi_B=\int_S\bm B\cdot\dd\bm S$ 可能为正也可能为负。若只求感应电动势大小，可用 $|\mathcal E|=|\dd\Phi_B/\dd t|$；若要求电流方向，必须保留正负号或另用楞次定律判向。
+\end{attention}
+
+\begin{example}[title={矩形线圈在匀强磁场中转动}]\label{eg:rotating-coil-emf}
+面积为 $S$、匝数为 $N$ 的线圈在匀强磁场 $B$ 中绕垂直于磁场的轴匀速转动，角速度为 $\omega$。设线圈法线与磁场夹角为 $\theta=\omega t+\theta_0$，求感应电动势。
+\begin{solution}
+磁通量为
+\[
+  \Phi_B=NBS\cos\theta=NBS\cos(\omega t+\theta_0).
+\]
+由法拉第定律
+\[
+  \mathcal E=-\frac{\dd\Phi_B}{\dd t}
+  =NBS\omega\sin(\omega t+\theta_0).
+\]
+感应电动势最大值为 $\mathcal E_m=NBS\omega$。线圈平面与磁场平行时，磁通量为零但变化率最大，电动势最大；线圈平面与磁场垂直时，磁通量最大但瞬时变化率为零。
+\end{solution}
+\end{example}
+
+\section{动生电动势与感生电动势}
+
+\begin{definition}[动生电动势]\label{def:motional-emf}
+导体在稳恒磁场中运动时，导体内自由电荷受洛伦兹力 $q\bm v\times\bm B$ 作用而分离，形成动生电动势：
+\[
+  \mathcal E_i=\int_L(\bm v\times\bm B)\cdot\dd\bm l.
+\]
+\end{definition}
+
+\lcfigure[caption={金属棒向右运动、磁场垂直纸面向里时，$\bm v\times\bm B$ 沿棒向上，正电荷向上端聚集，动生电动势方向由下端指向上端。},label={fig:motional-emf}]{motional-emf}
+
+\begin{example}[title={滑动导体棒的动生电动势}]\label{eg:sliding-rod}
+长为 $l$ 的导体棒在垂直纸面向里的匀强磁场 $B$ 中以速度 $v$ 向右匀速运动，导体棒与速度方向垂直。求棒两端动生电动势。
+\begin{solution}
+棒上各点速度相同，$\bm v\times\bm B$ 沿棒向上。取积分方向由下端到上端，则
+\[
+  \mathcal E_i=\int_0^l vB\,\dd l=Bvl.
+\]
+上端为正极，下端为负极。若导体棒接入闭合回路，感应电流方向还可用楞次定律核对：运动使回路面积增大、向里磁通量增大，感应电流应产生向外磁场。
+\end{solution}
+\end{example}
+
+\begin{example}[title={滑动导体棒回路的电流、阻力和功率}]\label{eg:sliding-rod-circuit}
+两根平行光滑导轨相距 $l$，左端接电阻 $R$，导体棒在匀强磁场 $B$ 中以速度 $v$ 向右匀速滑动，磁场垂直导轨平面向里。忽略导轨和棒电阻。求感应电流、棒受磁阻力和外力功率。
+\begin{solution}
+动生电动势大小为
+\[
+  \mathcal E=Blv.
+\]
+回路电流为
+\[
+  I=\frac{\mathcal E}{R}=\frac{Blv}{R}.
+\]
+棒向右运动使向里磁通量增大，感应电流应产生向外磁场，因此回路电流为逆时针方向。导体棒中电流向上，磁场向里，由 $\bm F=I\bm l\times\bm B$ 得棒受安培力向左，大小
+\[
+  F=BIl=\frac{B^2l^2v}{R}.
+\]
+为维持匀速，外力向右且大小相等。外力功率
+\[
+  P_{\mathrm{ext}}=Fv=\frac{B^2l^2v^2}{R}.
+\]
+电阻消耗功率
+\[
+  P_R=I^2R=\frac{B^2l^2v^2}{R}.
+\]
+两者相等，说明机械功转化为电能并最终变为焦耳热。
+\end{solution}
+\end{example}
+
+\begin{example}[title={长直导线旁径向金属棒的动生电动势}]\label{eg:rod-near-wire-emf}
+无限长直导线通稳恒电流 $I$。一根长度为 $l$ 的金属棒与长直导线垂直，并沿导线的径向放置；棒的近端距导线 $a$，远端距导线 $a+l$。金属棒以速度 $v$ 平行于长直导线运动。求棒两端动生电动势大小。
+\begin{solution}
+长直导线在距导线 $r$ 处的磁场为
+\[
+  B(r)=\frac{\mu_0 I}{2\pi r}.
+\]
+棒上各点速度均与磁场垂直，且 $\bm v\times\bm B$ 沿棒的径向方向。取沿棒从近端到远端为积分方向，则
+\[
+  \mathcal E=\int_a^{a+l} vB(r)\,\dd r
+  =\int_a^{a+l} v\frac{\mu_0 I}{2\pi r}\,\dd r
+  =\frac{\mu_0 Iv}{2\pi}\ln\frac{a+l}{a}.
+\]
+若题目要求极性，应根据电流方向先判定 $\bm B$ 方向，再用 $\bm v\times\bm B$ 判断正电荷受力方向。
+\end{solution}
+\end{example}
+
+\begin{definition}[感生电场]\label{def:induced-electric-field}
+变化磁场在周围空间激发非保守电场，称为感生电场或涡旋电场。其环流满足
+\[
+  \oint_L \bm E_{\mathrm{ind}}\cdot\dd\bm l
+  =-\frac{\dd}{\dd t}\int_S\bm B\cdot\dd\bm S
+  =-\int_S\frac{\partial \bm B}{\partial t}\cdot\dd\bm S.
+\]
+\end{definition}
+
+感生电场不同于静电场：静电场由电荷产生，环流为零，电场线不闭合；感生电场由变化磁场产生，环流一般不为零，电场线可闭合。若题目中导体不动而磁场随时间变化，感应电动势的来源应判为感生电场。
+
+\begin{example}[title={均匀变化磁场中的感生电场}]\label{eg:induced-E-cylinder}
+半径为 $R$ 的长圆柱区域内存在均匀磁场 $\bm B(t)$，方向沿轴线，且 $\dd B/\dd t>0$。求距轴线 $r$ 处感生电场大小。
+\begin{solution}
+由对称性，感生电场线为同心圆，大小只与 $r$ 有关。取半径为 $r$ 的圆形回路，回路方向按右手定则与磁场正方向关联。
+
+当 $r<R$ 时，磁通量为 $\Phi_B=B\pi r^2$，故
+\[
+  E_{\mathrm{ind}}(2\pi r)=-\frac{\dd}{\dd t}(B\pi r^2),
+  \qquad
+  E_{\mathrm{ind}}=-\frac{r}{2}\frac{\dd B}{\dd t}.
+\]
+大小为
+\[
+  |E_{\mathrm{ind}}|=\frac{r}{2}\left|\frac{\dd B}{\dd t}\right|.
+\]
+当 $r>R$ 时，只有半径 $R$ 内有磁场，磁通量为 $\Phi_B=B\pi R^2$，故
+\[
+  E_{\mathrm{ind}}(2\pi r)=-\pi R^2\frac{\dd B}{\dd t},
+  \qquad
+  |E_{\mathrm{ind}}|=\frac{R^2}{2r}\left|\frac{\dd B}{\dd t}\right|.
+\]
+若 $\dd B/\dd t>0$，感生电场方向应产生反向磁通量，故相对于磁场正方向为顺时针。
+\end{solution}
+\end{example}
+
+\begin{method}[动生与感生同时存在时的处理]
+一般情况下，回路中总电动势可写为
+\[
+  \mathcal E=\oint_L(\bm v\times\bm B+\bm E_{\mathrm{ind}})\cdot\dd\bm l.
+\]
+导体运动导致边界扫过磁感线，对应动生项；磁场随时间变化导致空间出现涡旋电场，对应感生项。若用 $-\dd\Phi_B/\dd t$ 直接求总电动势，必须确保磁通量变化同时包含边界运动和磁场变化；若分开求动生与感生项，二者符号必须使用同一回路正向。
+\end{method}
+
+\section{涡电流、趋肤效应与电磁阻尼}
+
+\begin{definition}[涡电流]\label{def:eddy-current}
+大块导体处在变化磁场中，或在磁场中运动时，导体内部会出现闭合感应电流。这些电流在导体内部呈涡旋状，称为涡电流或傅科电流。
+\end{definition}
+
+涡电流不是额外的新定律，而是法拉第电磁感应定律在连续导体中的表现。导体虽然没有接入外部闭合回路，但内部任意小闭合路径都可看作回路；只要穿过这些路径的磁通量变化，就会出现感应电动势和感应电流。良导体电阻小，涡电流可能很强，因而产生明显热效应。
+
+\begin{attention}[涡电流的作用]
+涡电流有两类典型作用。其热效应可用于高频感应炉、电磁炉等感应加热；在变压器铁芯中则会造成能量损耗，通常用相互绝缘的薄硅钢片叠合来减小涡流回路面积。其安培力效应可产生电磁阻尼或电磁驱动，方向仍由楞次定律判断，即总是阻碍引起涡流的相对运动或磁通量变化。
+\end{attention}
+
+\begin{definition}[趋肤效应]\label{def:skin-effect}
+交流电频率较高时，导体内部由变化磁场引起的涡流会使电流主要集中在导体表面附近，导体内部电流密度减小，这种现象称为趋肤效应。
+\end{definition}
+
+趋肤效应使导体有效导电截面积减小，交流电阻增大。频率越高，趋肤效应越明显；其强弱还取决于导体材料和几何尺寸。这里用“由高频变化电流产生的涡流导致电流向表层集中”的物理图像解释这一现象。
+
+\begin{example}[title={电磁阻尼方向判断}]\label{eg:magnetic-damping}
+一块金属片进入垂直纸面的匀强磁场区域。说明金属片受到的磁阻力方向。
+\begin{solution}
+金属片进入磁场区域时，片内许多闭合路径所包围的磁通量从零增大。由楞次定律，涡电流产生的磁场应阻碍该磁通量增加；涡电流在外磁场中受到安培力，其合力表现为阻碍金属片进入磁场区域的力。因此磁阻力方向与金属片运动方向相反。若金属片离开磁场区域，磁通量减小，涡电流方向反向，但安培力仍阻碍离开，仍表现为阻尼。
+\end{solution}
+\end{example}
+
+\section{自感与互感}
+
+\begin{definition}[自感]\label{def:self-inductance}
+一个回路中的电流变化会使穿过自身的磁通链数发生变化，从而在本回路中产生感应电动势。若磁通链数与电流成正比，
+\[
+  \Psi=LI,
+\]
+比例系数 $L$ 称为自感系数，单位为亨利（H）。自感电动势为
+\[
+  \mathcal E_L=-L\frac{\dd I}{\dd t}.
+\]
+\end{definition}
+
+自感电动势的方向总是阻碍本回路电流的变化。电流增大时，自感电动势阻碍增大；电流减小时，自感电动势阻碍减小。它不是阻碍电流本身，而是阻碍电流的变化。
+
+\begin{definition}[互感]\label{def:mutual-inductance}
+两个相邻回路中，一个回路电流变化会改变穿过另一个回路的磁通链数，并在另一个回路中产生感应电动势。若回路 1 的电流 $I_1$ 在回路 2 中产生的磁通链数为
+\[
+  \Psi_{21}=M I_1,
+\]
+则 $M$ 称为互感系数。回路 2 中的互感电动势为
+\[
+  \mathcal E_2=-M\frac{\dd I_1}{\dd t}.
+\]
+\end{definition}
+
+\begin{definition}[磁场能量与自感]\label{def:inductor-energy}
+自感为 $L$ 的线圈中通电流 $I$ 时，磁场储能为
+\[
+  W_m=\frac12LI^2.
+\]
+这与电容器电场储能 $W_e=\frac12CU^2$ 对应：电容器把能量储存在电场中，电感线圈把能量储存在磁场中。
+\end{definition}
+
+\begin{attention}[自感与互感的学习定位]
+自感与互感是法拉第定律在含有多个电流回路的系统中的直接应用。本节介绍定义、负号所表达的楞次定律含义、$\mathcal E_L=-L\dd I/\dd t$、$\mathcal E_2=-M\dd I_1/\dd t$ 和 $W_m=\frac12LI^2$，并说明这些量与电路响应和场能之间的关系。
+\end{attention}
+
+\section{位移电流与麦克斯韦方程组积分形式}
+
+\begin{definition}[位移电流]\label{def:displacement-current}
+非稳恒电场通过曲面 $S$ 的位移电流定义为
+\[
+  I_d=\varepsilon_0\frac{\dd\Phi_E}{\dd t}
+  =\varepsilon_0\frac{\dd}{\dd t}\int_S\bm E\cdot\dd\bm S.
+\]
+位移电流本质是变化电场的磁效应，不是带电粒子的定向迁移；它没有通常传导电流的焦耳热效应。
+\end{definition}
+
+\begin{theorem}[全电流安培环路定理]\label{thm:ampere-maxwell-law}
+任取有向闭合曲线 $L$ 及以其为边界的有向曲面 $S$，真空中磁场满足
+\[
+  \oint_L\bm B\cdot\dd\bm l
+  =\mu_0\left(I_{\mathrm{c,in}}+I_{\mathrm{d,in}}\right)
+  =\mu_0 I_{\mathrm{c,in}}
+  +\mu_0\varepsilon_0\frac{\dd\Phi_E}{\dd t}.
+\]
+其中 $I_{\mathrm{c,in}}=\int_S\bm J\cdot\dd\bm S$ 是穿过曲面的传导电流，$I_{\mathrm{d,in}}=\varepsilon_0\dd\Phi_E/\dd t$ 是位移电流。曲线绕向与曲面法线由右手定则关联；电流和电通量均按该法线取代数值。
+\end{theorem}
+
+当电场不随时间变化时，$\dd\Phi_E/\dd t=0$，全电流安培环路定理退化为稳恒电流的安培环路定理。它不是在原式右端任意“添加一项”，而是保证同一环路的磁场环流不依赖于所选跨界曲面。
+
+\textbf{充电电容器中曲面一致性的说明}
+
+令同一安培环路的一张曲面 $S_1$ 穿过导线，另一张曲面 $S_2$ 张在两极板之间。$S_1$ 上有传导电流 $I_{\mathrm{c,in}}=I$，而 $S_2$ 上 $I_{\mathrm{c,in}}=0$。对平行板电容器，$\Phi_E=q/\varepsilon_0$，故
+\[
+  I_{\mathrm{d,in}}=\varepsilon_0\frac{\dd\Phi_E}{\dd t}
+  =\frac{\dd q}{\dd t}=I.
+\]
+于是两张曲面上的全电流都为 $I$，从而给出相同的 $\oint_L\bm B\cdot\dd\bm l$。这也是位移电流项必须出现的直接原因。
+
+\begin{example}[title={充电平行板电容器中的位移电流}]\label{eg:charging-capacitor}
+平行板电容器极板面积为 $S$，忽略边缘效应。充电过程中导线电流为 $I$，极板间电场为 $E(t)$。证明极板间位移电流等于导线电流。
+\begin{solution}
+极板上电荷量 $q$ 与极板间电场满足
+\[
+  E=\frac{q}{\varepsilon_0 S}.
+\]
+电通量为
+\[
+  \Phi_E=ES=\frac{q}{\varepsilon_0}.
+\]
+位移电流为
+\[
+  I_d=\varepsilon_0\frac{\dd\Phi_E}{\dd t}
+  =\varepsilon_0\frac{\dd}{\dd t}\left(\frac{q}{\varepsilon_0}\right)
+  =\frac{\dd q}{\dd t}=I.
+\]
+因此全电流在电路中连续：导线中是传导电流，极板间是位移电流。位移电流产生磁场，但不表示电荷穿过极板间真空。
+\end{solution}
+\end{example}
+
+\begin{example}[title={由位移电流求极板间磁场}]\label{eg:displacement-current-B}
+半径为 $R$ 的圆形平行板电容器正在充电，极板间电场均匀增加，导线电流为 $I$。求极板间距中心 $r<R$ 处的磁感应强度。
+\begin{solution}
+取半径为 $r$ 的圆形安培环路，磁场沿环向且大小相同。极板间位移电流密度均匀，总位移电流为 $I$，半径 $r$ 内包围的位移电流为
+\[
+  I_{d,\mathrm{in}}=I\frac{\pi r^2}{\pi R^2}=I\frac{r^2}{R^2}.
+\]
+全电流安培环路定理给出
+\[
+  B(2\pi r)=\mu_0 I\frac{r^2}{R^2},
+  \qquad
+  B=\frac{\mu_0 I r}{2\pi R^2}.
+\]
+这个结果与载流圆柱内部磁场形式相同，反映位移电流和传导电流具有相同磁效应。
+\end{solution}
+\end{example}
+
+\begin{theorem}[真空中麦克斯韦方程组的积分形式]\label{thm:maxwell-integral}
+\[
+\begin{aligned}
+  \oint_S \bm E\cdot\dd\bm S &= \frac{q_{\mathrm{in}}}{\varepsilon_0},\\
+  \oint_S \bm B\cdot\dd\bm S &=0,\\
+  \oint_L \bm E\cdot\dd\bm l &=-\frac{\dd}{\dd t}\int_S \bm B\cdot\dd\bm S,\\
+  \oint_L \bm B\cdot\dd\bm l &=\mu_0 I_{\mathrm{c,in}}+\mu_0\varepsilon_0\frac{\dd}{\dd t}\int_S\bm E\cdot\dd\bm S.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{attention}[四个方程的物理意义]
+第一式说明电荷是电场的源；第二式说明不存在孤立磁荷，磁感应线闭合；第三式说明变化磁场激发涡旋电场；第四式说明传导电流和变化电场都能激发磁场。学习中应能写出积分形式并解释每一项含义，尤其是位移电流项 $\mu_0\varepsilon_0\,\dd\Phi_E/\dd t$。
+\end{attention}
+
+\begin{method}[麦克斯韦方程组的记忆结构]
+四个积分方程可按“通量看源，环流看旋”整理。电场通量不为零，对应电荷源；磁场通量恒为零，对应无磁单极子。电场环流由变化磁场决定，对应感生电场；磁场环流由传导电流和变化电场共同决定，对应全电流安培环路定理。静电场和稳恒磁场只是麦克斯韦方程组在时间不变情形下的特例。
+\end{method}
+
+\begin{attention}[麦克斯韦方程组的进一步意义]
+麦克斯韦方程组预言变化电场和变化磁场可以相互激发并脱离电荷、电流传播，形成电磁波；光的电磁本性也由此得到解释。散度、旋度和微分形式提供了场论语言：散度对应通量源密度，旋度对应环流面密度。本讲义先从积分形式建立整体图景，再以微分形式补充散度、旋度和局域场方程之间的关系。
+\end{attention}
+
+\section{电磁学方法归纳与常见误区}
+
+\begin{method}[电磁学题目的入口判断]
+\begin{enumerate}
+  \item 求电荷产生的静电场：先看是否能用高斯定理；若缺少对称性，用库仑积分。
+  \item 求电势：点电荷系优先标量叠加；已知场强且路径简单时用 $V_a-V_b=\int_a^b\bm E\cdot\dd\bm l$。
+  \item 含导体静电平衡：先写 $E_{\mathrm{in}}=0$、等势和电荷守恒，再选导体内部高斯面。
+  \item 求稳恒磁场：高度对称用安培环路；有限电流分布用毕奥--萨伐尔。
+  \item 判断感应电流方向：先判磁通量变化，再用楞次定律；计算大小用 $\mathcal E=-\dd\Phi_B/\dd t$ 或 $\int(\bm v\times\bm B)\cdot\dd\bm l$。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见错误]
+\begin{enumerate}
+  \item 把高斯面内电荷误认为唯一产生高斯面上 $\bm E$ 的电荷。
+  \item 用高斯定理处理缺少对称性的电场分布，并直接写出 $EA=q/\varepsilon_0$。
+  \item 混淆电势差符号：$V_a-V_b=\int_a^b\bm E\cdot\dd\bm l$。
+  \item 把磁场高斯定理误写为 $\oint_S\bm B\cdot\dd\bm S=\mu_0 I$。
+  \item 判断感应电流方向时只看运动方向，未先判断磁通量的方向和增减。
+  \item 将位移电流理解为真空中电荷跨越电容器极板间隙。
+\end{enumerate}
+\end{pitfall}

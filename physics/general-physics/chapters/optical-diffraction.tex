@@ -1,0 +1,172 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{光的衍射}
+\label{ch:optical-diffraction}
+
+\section{光的衍射}
+
+\begin{definition}[衍射]\label{def:diffraction}
+光在传播过程中遇到孔、缝或障碍物边缘时偏离直线传播，并在屏上形成强弱分布的现象称为衍射。衍射本质上是同一波阵面上无穷多个子波的相干叠加。
+\end{definition}
+
+衍射是否明显取决于障碍物线度和波长之比。孔径越小、波长越长，衍射越显著。
+
+\begin{definition}[菲涅耳衍射与夫琅禾费衍射]\label{def:fresnel-fraunhofer}
+\begin{itemize}
+  \item 菲涅耳衍射：光源或观察屏到障碍物距离有限，入射或出射波面不能近似为平面，属于近场衍射。
+  \item 夫琅禾费衍射：光源和观察屏相当于在无限远，入射和观察方向可用平行光处理，属于远场衍射。实验中常用透镜把光源和屏等效放到焦平面实现。
+\end{itemize}
+\end{definition}
+
+\begin{attention}[惠更斯--菲涅耳原理]
+波阵面上每一点都可看作相干子波源，空间某点的光振动由所有子波在该点的相干叠加决定。惠更斯原理给出波面传播方向，菲涅耳补入相干叠加，才能解释衍射强弱分布。
+\end{attention}
+
+\section{夫琅禾费单缝衍射}
+
+设单缝宽度为 $a$，单色平行光垂直入射，观察方向与缝面法线夹角为 $\theta$。来自缝上下边缘的光程差为
+\[
+  \Delta=a\sin\theta.
+\]
+
+\lcfigure[caption={夫琅禾费单缝衍射。缝宽 $a$ 决定边缘光线的最大光程差 $a\sin\theta$。},label={fig:single-slit-diffraction}]{single-slit-diffraction}
+
+\subsection*{暗纹条件的半波带推导}
+
+若
+\[
+  a\sin\theta=m\lambda,\qquad m=1,2,3,\ldots,
+\]
+可把缝宽分成 $2m$ 个半波带。相邻半波带到观察点的光程差为 $\lambda/2$，振动相消，因此该方向形成暗纹。于是单缝暗纹条件为
+\[
+  a\sin\theta=\pm m\lambda,\qquad m=1,2,3,\ldots
+\]
+中央方向 $\theta=0$ 时所有子波同相叠加，形成中央明纹。
+
+严格振幅矢量或积分法给出光强分布
+\[
+  I=I_0\left(\frac{\sin\alpha}{\alpha}\right)^2,\qquad
+  \alpha=\frac{\pi a\sin\theta}{\lambda}.
+\]
+暗纹由 $\sin\alpha=0$ 且 $\alpha\ne0$ 得到，仍为 $a\sin\theta=m\lambda$。
+
+\subsection*{中央明纹宽度}
+
+中央明纹两侧第一暗纹满足
+\[
+  a\sin\theta_1=\lambda.
+\]
+小角度下
+\[
+  \theta_1\simeq\frac{\lambda}{a}.
+\]
+因此中央明纹角宽度
+\[
+  \Delta\theta_0\simeq\frac{2\lambda}{a}.
+\]
+若用焦距 $f$ 的透镜把图样成在焦平面上，则中央明纹线宽
+\[
+  \Delta x_0\simeq\frac{2f\lambda}{a}.
+\]
+其他明纹宽度约为
+\[
+  \Delta x\simeq\frac{f\lambda}{a}.
+\]
+所以中央明纹约为其他明纹宽度的两倍。
+
+单缝衍射图样有三个必须会描述的特征：
+\begin{enumerate}
+  \item 明暗条纹关于中央明纹对称；
+  \item 中央明纹最亮且宽度最大，约为其他明纹宽度的两倍；
+  \item 级次越高，明纹光强越弱。
+\end{enumerate}
+由
+\[
+  \theta_1\simeq\frac{\lambda}{a}
+\]
+可知，缝越窄、波长越长，中央明纹越宽，衍射越明显；当 $a\gg\lambda$ 时，各级衍射条纹挤到中央附近，几何光学近似才重新成立。
+
+\subsection*{实际双缝条纹的衍射包络}
+
+理想双缝干涉只考虑两个点状相干光源，得到等间距、强度近似相同的干涉条纹。实际双缝的每一条缝都有有限宽度 $a$，每条缝自身会发生单缝衍射，因此实际图样是“双缝干涉条纹被单缝衍射包络调制”：
+\[
+  \text{亮纹位置主要由缝距 }d\text{ 决定，整体强弱包络主要由缝宽 }a\text{ 决定。}
+\]
+这正是干涉和衍射“总是同时存在”的典型例子。
+
+\begin{pitfall}[单缝衍射的暗纹条件]
+单缝衍射中最常用的公式是暗纹条件
+\[
+  a\sin\theta=m\lambda.
+\]
+明纹位置不是简单的 $a\sin\theta=(m+1/2)\lambda$ 精确式；半波带法只给近似判断。若题目没有特别要求，通常只用暗纹位置和中央明纹宽度。
+\end{pitfall}
+
+\section{圆孔衍射与光学仪器分辨率}
+
+圆孔夫琅禾费衍射的中央亮斑称为艾里斑。设圆孔或透镜口径为 $D$，第一暗环角半径为
+\[
+  \theta_1\simeq1.22\frac{\lambda}{D}.
+\]
+若透镜焦距为 $f$，焦平面上艾里斑半径为
+\[
+  r\simeq f\theta_1=1.22\frac{f\lambda}{D}.
+\]
+
+\begin{definition}[瑞利判据]\label{def:rayleigh-criterion}
+两个点光源的衍射像恰能分辨的标准是：一个艾里斑中心落在另一个艾里斑第一暗环上。最小分辨角为
+\[
+  \theta_0=1.22\frac{\lambda}{D}.
+\]
+分辨本领常用其倒数表示：
+\[
+  R=\frac1{\theta_0}=\frac{D}{1.22\lambda}.
+\]
+\end{definition}
+
+提高光学仪器分辨率的方法：
+\begin{enumerate}
+  \item 增大口径 $D$；
+  \item 减小波长 $\lambda$；
+  \item 对显微镜，还要考虑介质折射率和数值孔径，使用油浸物镜可提高分辨率。
+\end{enumerate}
+
+\begin{example}[title={望远镜口径}]\label{eg:telescope-resolution}
+两颗星对望远镜张角为 $4.84\times10^{-6}\,\mathrm{rad}$，光波波长为 $550\,\mathrm{nm}$。问望远镜物镜口径至少多大才能分辨。
+
+\begin{solution}
+恰能分辨时
+\[
+  \theta_0=1.22\frac{\lambda}{D}.
+\]
+因此
+\[
+  D=\frac{1.22\lambda}{\theta_0}
+  =\frac{1.22\times550\times10^{-9}}{4.84\times10^{-6}}
+  \approx0.14\,\mathrm{m}.
+\]
+\end{solution}
+\end{example}
+
+\section{干涉与衍射的联系和区别}
+
+干涉和衍射本质上都是相干叠加，都要处理相位差和光程差。区别在于：
+\[
+\begin{array}{c|c|c}
+ & \text{干涉} & \text{衍射}\\
+\hline
+\text{典型模型} & \text{有限束相干光叠加} & \text{同一波阵面无穷多子波叠加}\\
+\text{条纹特点} & \text{理想双缝条纹等间距、强度较均匀} & \text{中央明纹最强最宽，旁瓣迅速变弱}\\
+\text{数学处理} & \text{有限项相干求和} & \text{积分或半波带叠加}\\
+\text{实际关系} & \text{实际双缝也受单缝衍射包络调制} & \text{可看成更精细的干涉}
+\end{array}
+\]

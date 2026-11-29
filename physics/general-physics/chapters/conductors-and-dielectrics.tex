@@ -1,0 +1,199 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{静电场中的导体与电介质}
+\label{ch:conductors-and-dielectrics}
+
+\section{导体的静电平衡}
+
+\begin{theorem}[导体静电平衡条件]\label{thm:conductor-equilibrium}
+导体达到静电平衡时：
+\begin{enumerate}
+  \item 导体内部场强处处为零；
+  \item 导体为等势体，表面为等势面；
+  \item 净电荷只分布在导体表面；
+  \item 导体外紧邻表面处场强垂直于表面，且 $E=\sigma/\varepsilon_0$。
+\end{enumerate}
+\end{theorem}
+
+\textbf{静电平衡条件的推导}\quad 静电平衡指导体内自由电荷已经停止宏观定向运动，电荷分布和电场分布不再随时间变化。导体中有可移动的自由电荷，若材料内部某处仍有 $\bm E\ne0$，自由电荷将受电场力
+\[
+  \bm F=q\bm E
+\]
+而继续定向移动；移动产生的电荷重新分布又会改变电场，直到内部电场被抵消。因此平衡时必须有
+\[
+  \bm E_{\mathrm{in}}=0.
+\]
+
+由静电场环路定理，导体内部任意两点 $a,b$ 的电势差为
+\[
+  V_a-V_b=\int_a^b\bm E\cdot\dd\bm l=0.
+\]
+故导体内部各点等势。电势在导体表面连续，故导体表面也是等势面。再取表面上一条微小切向位移 $\dd\bm l_t$，因为两端都在同一等势面上，
+\[
+  \dd V=-\bm E\cdot\dd\bm l_t=0.
+\]
+这要求切向分量 $E_t=0$；否则表面自由电荷仍会沿表面移动。于是表面外侧的电场只能沿表面法线：
+\[
+  \bm E_{\mathrm{out}}=E_n\bm n.
+\]
+
+表面场强与面电荷密度的关系由跨越导体表面的薄柱形高斯面给出。令柱面的一个底面位于导体内部，另一个底面位于表面外紧邻处，底面积为 $\Delta S$、高度趋于零。柱侧面通量在极限中趋于零，内底面处 $\bm E_{\mathrm{in}}=0$，外底面通量为 $E_n\Delta S$；包围电荷为 $\sigma\Delta S$。高斯定理给出
+\[
+  E_n\Delta S=\frac{\sigma\Delta S}{\varepsilon_0},
+  \qquad
+  E_n=\frac{\sigma}{\varepsilon_0}.
+\]
+这里 $\sigma$ 为带符号的面电荷密度，法线取由导体指向外部的方向；因此 $\sigma>0$ 时外侧场指向外，$\sigma<0$ 时指向导体。
+
+最后，在导体材料内部任取一个完全位于导体内的闭合高斯面。其上 $\bm E=0$，故通量为零，从而包围净电荷为零。把该高斯面逐渐贴近导体外表面可知：静电平衡时导体体内没有净余电荷，导体所带的净电荷只能分布在表面。若导体带空腔，腔内电荷会诱导内表面电荷，使取在导体材料中的高斯面所包围净电荷仍为零。
+
+\begin{method}[含导体静电题的基本方程]
+导体题通常同时使用三类条件：导体内部 $E=0$，导体为等势体，电荷守恒。若有空腔和接地，还要区分内表面、外表面和大地之间的电荷交换。高斯面应优先取在导体材料内部，因为此处 $E=0$ 可直接推出包围净电荷为零。
+\end{method}
+
+\begin{example}[title={中心点电荷与中性导体球壳}]\label{eg:shell-charge}
+点电荷 $q$ 放在中性导体球壳中心，球壳内半径为 $R_1$，外半径为 $R_2$。求内外表面电荷量。
+\begin{solution}
+在导体材料内部取同心球形高斯面。由于导体内部 $E=0$，该高斯面的通量为零，包围净电荷也为零。高斯面包围中心点电荷 $q$ 和内表面感应电荷 $q_{\mathrm{in}}'$，故
+\[
+  q+q_{\mathrm{in}}'=0,\qquad q_{\mathrm{in}}'=-q.
+\]
+球壳整体中性，所以外表面电荷为
+\[
+  q_{\mathrm{out}}'=q.
+\]
+若球壳接地，外表面电荷可与大地交换，需重新由等势条件判断。
+\end{solution}
+\end{example}
+
+\begin{example}[title={接地导体球壳中心有点电荷}]\label{eg:grounded-shell}
+点电荷 $q$ 放在导体球壳中心，球壳内半径 $R_1$、外半径 $R_2$，球壳接地。求内外表面电荷和壳外电场。
+\begin{solution}
+在导体材料内部取高斯面，仍有 $E=0$，故包围净电荷为零：
+\[
+  q+q_{\mathrm{in}}'=0,\qquad q_{\mathrm{in}}'=-q.
+\]
+接地表示导体与大地相连，导体电势被固定为零，并可与大地交换电荷。中心点电荷和内表面感应电荷在壳外产生的总电场为零；若外表面仍有净电荷 $Q_{\mathrm{out}}$，壳外将出现等效点电荷场并使导体相对无穷远产生非零电势。为满足接地条件，外表面电荷为
+\[
+  q_{\mathrm{out}}'=0.
+\]
+因此壳外电场为零。接地后的导体壳实现内外双向屏蔽：腔内点电荷不影响壳外区域，外部场也不进入腔内。
+\end{solution}
+\end{example}
+
+\begin{example}[title={带电导体球的表面电荷密度与表面场强}]\label{eg:conducting-sphere}
+孤立导体球半径为 $R$，总电荷为 $Q$。求表面电荷密度、球内外场强和电势。
+\begin{solution}
+孤立导体球具有球对称性，电荷均匀分布在外表面：
+\[
+  \sigma=\frac{Q}{4\pi R^2}.
+\]
+导体内部场强为零。外部由高斯定理得
+\[
+  E(r)=\frac{1}{4\pi\varepsilon_0}\frac{Q}{r^2},\qquad r>R.
+\]
+表面外侧场强为
+\[
+  E(R^+)=\frac{1}{4\pi\varepsilon_0}\frac{Q}{R^2}=\frac{\sigma}{\varepsilon_0},
+\]
+与一般导体表面关系一致。取无穷远为零势点，
+\[
+  V(r)=\frac{1}{4\pi\varepsilon_0}\frac{Q}{r},\quad r\ge R;\qquad
+  V(r)=\frac{1}{4\pi\varepsilon_0}\frac{Q}{R},\quad r<R.
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[title={无限大带电平面旁放置中性导体平板}]\label{eg:conducting-slab}
+无限大均匀带电平面面电荷密度为 $\sigma_0$，其一侧平行放置一块中性无限大导体平板。设导体靠近平面的一面感应电荷密度为 $\sigma_1$，远离平面的一面为 $\sigma_2$，求 $\sigma_1,\sigma_2$。
+\begin{solution}
+中性导体给出电荷守恒条件
+\[
+  \sigma_1+\sigma_2=0.
+\]
+无限大带电平面在任一点产生的场强大小为 $\sigma/(2\varepsilon_0)$，方向由该面指向外侧。取导体内部一点，静电平衡要求总场强为零。按垂直于平面的同一方向取正，在导体内部有
+\[
+  \frac{\sigma_0}{2\varepsilon_0}+\frac{\sigma_1}{2\varepsilon_0}
+  -\frac{\sigma_2}{2\varepsilon_0}=0.
+\]
+结合 $\sigma_2=-\sigma_1$，得
+\[
+  \sigma_1=-\frac{\sigma_0}{2},\qquad
+  \sigma_2=\frac{\sigma_0}{2}.
+\]
+这类题的核心不是套公式，而是同时写出导体内部 $E=0$ 和导体总电荷守恒。
+\end{solution}
+\end{example}
+
+\begin{attention}[静电屏蔽的物理解释]
+闭合导体壳在静电平衡时能屏蔽外部电场对腔内的影响。若壳内有电荷而导体壳不接地，腔内电荷会在外表面诱导等量净电荷，壳外仍有电场；若导体壳接地，外表面净电荷可流入大地，腔内电荷不再影响壳外区域。判断屏蔽方向时，应先问“电荷能否通过接地交换”，再问“哪一侧电势被固定”。
+\end{attention}
+
+\section{电容器、静电能与电介质极化}
+
+\begin{definition}[电容和平行板电容器]\label{def:capacitance}
+孤立导体或导体组储存电荷的能力用电容描述。两导体构成电容器时，
+\[
+  C=\frac{Q}{U},
+\]
+其中 $Q$ 为一极板电荷量大小，$U$ 为两极板电势差。忽略边缘效应的真空平行板电容器满足
+\[
+  C=\varepsilon_0\frac{S}{d}.
+\]
+\end{definition}
+
+平行板电容器的推导来自两块等量异号无限大带电平面的叠加。板间场强
+\[
+  E=\frac{\sigma}{\varepsilon_0}=\frac{Q}{\varepsilon_0S},
+\]
+电势差 $U=Ed=Qd/(\varepsilon_0S)$，故 $C=Q/U=\varepsilon_0S/d$。
+
+\begin{definition}[静电能与电场能量密度]\label{def:electrostatic-energy}
+点电荷系的静电能可写为
+\[
+  W=\frac12\sum_i q_iV_i,
+\]
+其中 $V_i$ 是除 $q_i$ 之外其他电荷在 $q_i$ 处产生的电势。连续带电体对应
+\[
+  W=\frac12\int V\,\dd q.
+\]
+从场的观点，静电能储存在电场中，真空中电场能量密度为
+\[
+  w_e=\frac12\varepsilon_0E^2.
+\]
+\end{definition}
+
+\begin{example}[title={平行板电容器的储能}]\label{eg:parallel-plate-energy}
+真空平行板电容器电容为 $C$，带电量为 $Q$，两板电压为 $U$。求储能，并用能量密度验证。
+\begin{solution}
+充电过程中，电压从 $0$ 逐渐增至 $U$，电容器储能为
+\[
+  W=\int_0^Q \frac{q}{C}\dd q=\frac{Q^2}{2C}.
+\]
+利用 $Q=CU$，还可写为
+\[
+  W=\frac12QU=\frac12CU^2.
+\]
+对平行板电容器，板间 $E=U/d$，体积为 $Sd$，由能量密度得
+\[
+  W=w_eSd=\frac12\varepsilon_0E^2Sd
+  =\frac12\varepsilon_0\frac{U^2}{d^2}Sd
+  =\frac12\frac{\varepsilon_0S}{d}U^2
+  =\frac12CU^2.
+\]
+这说明电容器储能可等价看作储存在板间电场中。
+\end{solution}
+\end{example}
+
+\begin{attention}[电介质极化]
+电介质是缺少自由移动电荷的绝缘介质。外电场作用下，无极分子可发生位移极化，即正负电荷中心产生微小相对位移；有极分子可发生取向极化，即固有电偶极矩趋向沿外电场排列。极化会改变介质内部实际电场和电容器电容，这也是介质影响电场与电容器性质的基本机制。
+\end{attention}

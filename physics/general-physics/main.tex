@@ -8,7 +8,7 @@
 %   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
-\ProvidesFile{main.tex}[2026/11/15 v0.2.0 普通物理学讲义]
+\ProvidesFile{main.tex}[2026/11/29 v0.3.0 普通物理学讲义]
 \documentclass[
   scope=course,
   profile=standard,
@@ -26,8 +26,22 @@
 \maketitle
 \setcounter{tocdepth}{2}
 \tableofcontents
-\input{chapters/chapter01-electromagnetism}
-\input{chapters/chapter02-mechanical-vibration}
-\input{chapters/chapter03-mechanical-wave}
-\input{chapters/chapter04-optics}
+
+\lcpartintro{本部分沿“静电场—导体与电介质—稳恒磁场—时变电磁场”主线展开，从库仑定律、高斯定理与电势出发，过渡到导体静电平衡、电容器与静电能，继而建立毕奥—萨伐尔定律、安培环路定理与电磁感应规律，最终在麦克斯韦方程组积分形式下实现电磁统一。}
+\part{电磁学}
+\input{chapters/electrostatics-vacuum}
+\input{chapters/conductors-and-dielectrics}
+\input{chapters/magnetostatics}
+\input{chapters/electromagnetic-induction}
+
+\lcpartintro{本部分以简谐振动为出发点，建立旋转矢量、振动能量、同向合成以及阻尼与受迫共振模型，进而将局域振动推广为空间传播的机械波，系统讨论平面简谐波的波函数、波动方程、叠加干涉、驻波与多普勒效应。}
+\part{振动与波动}
+\input{chapters/mechanical-vibration}
+\input{chapters/mechanical-wave}
+
+\lcpartintro{本部分承接波动理论，围绕光波的相干叠加与横波特性，依次展开光的干涉（杨氏双缝、薄膜干涉与半波损失）、光的衍射（夫琅禾费单缝衍射、圆孔衍射与光学仪器分辨率）以及光的偏振（马吕斯定律、布儒斯特定律与双折射）。}
+\part{光学}
+\input{chapters/optical-interference}
+\input{chapters/optical-diffraction}
+\input{chapters/optical-polarization}
 \end{document}
