@@ -34,7 +34,14 @@
 \AtBeginDocument{
   \cs_if_exist:NT \part
     {
-      \AddToHook{cmd/part/after}{\__lc_html_part_intro_emit:}
+      \NewCommandCopy{\__lc_orig_part:}{\part}
+      \RenewDocumentCommand{\part}{s o m}
+        {
+          \IfBooleanTF{#1}
+            {\__lc_orig_part:*{#3}}
+            {\IfValueTF{#2}{\__lc_orig_part:[#2]{#3}}{\__lc_orig_part:{#3}}}
+          \__lc_html_part_intro_emit:
+        }
     }
 }
 \ExplSyntaxOff

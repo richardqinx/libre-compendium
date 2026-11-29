@@ -56,6 +56,14 @@
   \normalfont\small\color{lc-ink!85}#1
  \end{minipage}\par\vspace{0.7em}
 }
+\cs_new_protected:Npn\__lc_part_box_book:n#1{
+ \begin{tcolorbox}[lc-part-book]#1\end{tcolorbox}
+ \__lc_part_intro_emit_book:
+}
+\cs_new_protected:Npn\__lc_part_box_art:n#1{
+ \begin{tcolorbox}[lc-part-art]#1\end{tcolorbox}
+ \__lc_part_intro_emit_art:\nopagebreak
+}
 \cs_set_protected:Npn\__lc_part_setup:{
  \cs_if_exist:NT\part{
   \cs_if_exist:NTF\chapter{
@@ -64,11 +72,11 @@
      name={第,部分},
      number=\chinese{part},
      pagestyle=empty,
-     format=\vspace*{-0.10\textheight}\raggedright\begin{tcolorbox}[lc-part-book],
+     format=\vspace*{-0.10\textheight}\raggedright\__lc_part_box_book:n,
      nameformat=\sffamily\bfseries\large\color{lc-def},
      aftername=\par\vspace{0.55em},
      titleformat=\sffamily\bfseries\Huge\color{lc-ink},
-     aftertitle=\end{tcolorbox}\__lc_part_intro_emit_book:,
+     aftertitle={},
     }
    }
   }{
@@ -78,11 +86,11 @@
      number=\chinese{part},
      beforeskip=0pt,
      afterskip=0pt,
-     format=\raggedright\begin{tcolorbox}[lc-part-art],
+     format=\raggedright\__lc_part_box_art:n,
      nameformat=\sffamily\bfseries\normalsize\color{lc-def},
      aftername=\hspace{0.55em}{\color{lc-note}\textperiodcentered}\hspace{0.55em},
      titleformat=\sffamily\bfseries\Large\color{lc-ink},
-     aftertitle=\end{tcolorbox}\__lc_part_intro_emit_art:\nopagebreak,
+     aftertitle={},
     }
    }
   }
