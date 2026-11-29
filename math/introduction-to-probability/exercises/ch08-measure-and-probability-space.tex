@@ -1,0 +1,181 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{测度空间与概率空间}
+
+\begin{exercise}[title={有理数集与开区间的零测性辨析},level=basic,points=6,tags={零测集,外测度}]
+(1) 证明集合 $E=\set{x\in\R : x^2\in\Q}$ 是实轴上的零测集；
+(2) 证明任意非空开区间 $(a,b)\,(a<b)$ 都不是零测集。
+\begin{answer}
+(1) $E$ 为可列集，故为零测集；(2) 由 $m^*((a,b))=b-a>0$ 知其非零测集。
+\end{answer}
+\begin{solution}
+(1) 对每个有理数 $q\in\Q$，方程 $x^2=q$ 至多有 $2$ 个实根，故 $E=\bigcup_{q\in\Q}\set{x\in\R:x^2=q}$ 是可列个有限集之并，仍为可列集。由零测集对可列并封闭及单点集为零测集，知 $E$ 为零测集。
+
+(2) 若 $(a,b)$ 为零测集，则 $m^*((a,b))=0$，但由外测度与区间长度的相容性有 $m^*((a,b))=b-a>0$，矛盾。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={有限划分生成的 $\sigma$-代数与三期价格树},level=basic,points=8,tags={sigma-代数,信息划分}]
+设非空样本空间 $S$ 被 $k$ 个两两互不相容的非空子集 $B_1,\ldots,B_k$ 划分（$S=\bigcup_{i=1}^{k}B_i$）。
+(1) 证明由 $\mathcal{C}=\set{B_1,\ldots,B_k}$ 生成的 $\sigma$-代数 $\sigma(\mathcal{C})$ 恰好由 $\varnothing$ 及 $B_1,\ldots,B_k$ 的一切可能并集组成，共有 $2^k$ 个元素；
+(2) 某股票在 $t=0,1,2,3$ 时刻演化的三期二叉树模型中，每期涨跌记为 $\mathrm{u}$ 或 $\mathrm{d}$（共 $8$ 条路径）。若时刻 $t=1$ 与 $t=2$ 分别观测到前 $1$ 期与前 $2$ 期涨跌，求 $\mathcal{F}_1$ 与 $\mathcal{F}_2$ 所含事件的个数。
+\begin{answer}
+(1) 证明见解答；(2) $\abs{\mathcal{F}_1}=4$，$\abs{\mathcal{F}_2}=16$。
+\end{answer}
+\begin{solution}
+(1) 记 $\mathcal{G}=\set{\bigcup_{i\in I}B_i : I\subset\set{1,\ldots,k}}$（约定 $I=\varnothing$ 时为空集）。显然 $\mathcal{G}$ 包含 $S$（取全集 $I$），对补集封闭（$\overline{\bigcup_{i\in I}B_i}=\bigcup_{i\notin I}B_i$），且因 $\mathcal{G}$ 有限，对可列并封闭等价于对有限并封闭，显然成立。故 $\mathcal{G}$ 是包含 $\mathcal{C}$ 的 $\sigma$-代数；反之任何包含 $\mathcal{C}$ 的 $\sigma$-代数必包含 $\mathcal{G}$ 中所有有限并，故 $\sigma(\mathcal{C})=\mathcal{G}$，元素个数等于 $\set{1,\ldots,k}$ 的子集数 $2^k$。
+
+(2) 时刻 $t=1$ 按第 $1$ 期涨跌将 $8$ 条路径划分为 $2$ 块（各含 $4$ 条路径），由 (1) 知 $\abs{\mathcal{F}_1}=2^2=4$；时刻 $t=2$ 按前两期结果 $\mathrm{uu},\mathrm{ud},\mathrm{du},\mathrm{dd}$ 划分为 $4$ 块（各含 $2$ 条路径），故 $\abs{\mathcal{F}_2}=2^4=16$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={博雷尔 $\sigma$-代数的有理端点生成系},level=basic,points=6,tags={博雷尔集,生成系}]
+记 $\mathcal{Q}=\set{(p,q):p,q\in\Q,\;p<q}$ 为全体有理端点开区间之族，证明 $\sigma(\mathcal{Q})=\mathcal{B}(\R)$。
+\begin{answer}
+利用有理数在 $\R$ 中的稠密性将任意开区间表示为有理端点开区间的可列并。
+\end{answer}
+\begin{solution}
+因每个有理端点开区间都是开区间，显然 $\mathcal{Q}\subset\mathcal{O}\subset\mathcal{B}(\R)$，故 $\sigma(\mathcal{Q})\subset\mathcal{B}(\R)$。反之，对任意实数 $a<b$，由有理数稠密性，存在递减有理数列 $p_n\downarrow a$ 与递增有理数列 $q_n\uparrow b$ 满足 $p_n<q_n$，于是 $(a,b)=\bigcup_{n=1}^{\infty}(p_n,q_n)\in\sigma(\mathcal{Q})$，从而 $\mathcal{O}\subset\sigma(\mathcal{Q})$，得 $\mathcal{B}(\R)\subset\sigma(\mathcal{Q})$。两相包含即证 $\sigma(\mathcal{Q})=\mathcal{B}(\R)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={无限测度下上连续性的反例},level=basic,points=6,tags={测度性质,上连续性}]
+在计数测度空间 $(\N^+,2^{\N^+},\mu)$（对任意 $A\subset\N^+$，$\mu(A)$ 为 $A$ 的元素个数，无限集测度为 $+\infty$）上，构造单调递减集合列 $A_1\supset A_2\supset\cdots$ 使得 $\lim_{n\to\infty}\mu(A_n)\ne\mu\bigl(\bigcap_{n=1}^{\infty}A_n\bigr)$，并说明这与测度上连续性定理为何不矛盾。
+\begin{answer}
+取 $A_n=\set{n,n+1,\ldots}$，则 $\mu(A_n)=+\infty$ 但 $\mu(\bigcap A_n)=0$。
+\end{answer}
+\begin{solution}
+令 $A_n=\set{n,n+1,n+2,\ldots}\,(n\ge 1)$，则 $A_1\supset A_2\supset\cdots$ 且 $\bigcap_{n=1}^{\infty}A_n=\varnothing$。然而对一切 $n$ 均有 $\mu(A_n)=+\infty$，故 $\lim_{n\to\infty}\mu(A_n)=+\infty\ne 0=\mu(\varnothing)$。这与上连续性不矛盾，因为上连续性要求存在某个 $k$ 使 $\mu(A_k)<+\infty$，此处对所有 $k$ 该条件均不满足。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={胖康托尔集（正测度无处稠密闭集）},level=standard,points=8,tags={康托尔集,勒贝格测度}]
+仿照康托尔三分集的构造，从 $[0,1]$ 出发，第 $n$ 步（$n=1,2,\ldots$）从当前保留的每个闭区间中央各挖去一个长度为 $4^{-n}$ 的开区间，记第 $n$ 步剩余的闭区间之并为 $K_n$，令 $K=\bigcap_{n=1}^{\infty}K_n$。
+(1) 计算 $K$ 的勒贝格测度 $m(K)$；
+(2) 证明 $K$ 不包含任何非空开区间。
+\begin{answer}
+(1) $m(K)=\frac{1}{2}$；(2) 证明见解答。
+\end{answer}
+\begin{solution}
+(1) 第 $n$ 步共挖去 $2^{n-1}$ 个互不相交、长为 $4^{-n}$ 的开区间，所挖总长度为 $2^{n-1}\cdot 4^{-n}=2^{-n-1}$。全部被挖去开区间之并 $U=[0,1]\setminus K$ 的勒贝格测度为
+\[
+  m(U)=\sum_{n=1}^{\infty}\frac{1}{2^{n+1}}=\frac{1}{2}.
+\]
+因 $K=[0,1]\setminus U$ 且 $m([0,1])=1$，由测度可加性得 $m(K)=1-\frac{1}{2}=\frac{1}{2}>0$。
+
+(2) 第 $n$ 步后 $K_n$ 由 $2^n$ 个等长闭区间构成，每个闭区间的长度为 $\frac{m(K_n)}{2^n}=\frac{1}{2^n}\bigl(\frac{1}{2}+\frac{1}{2^{n+1}}\bigr)<\frac{1}{2^n}$。若 $K$ 包含非空开区间 $(a,b)$，则对一切 $n$ 均有 $(a,b)\subset K_n$，从而 $b-a\le\frac{1}{2^n}$，令 $n\to\infty$ 得 $b\le a$，矛盾。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={勒贝格—斯蒂尔杰斯测度的显式计算},level=standard,points=8,tags={勒贝格-斯蒂尔杰斯测度,分布函数}]
+设混合型分布函数为
+\[
+  F(x)=
+  \begin{cases}
+    0, & x<0,\\
+    \dfrac{1}{4}+\dfrac{x}{4}, & 0\le x<2,\\
+    1, & x\ge 2.
+  \end{cases}
+\]
+记 $\mu_F$ 为对应的勒贝格—斯蒂尔杰斯测度，计算 $\mu_F(\set{0})$、$\mu_F(\set{2})$、$\mu_F([0,1))$、$\mu_F((0,2))$ 以及 $\mu_F([0,2]\setminus\Q)$。
+\begin{answer}
+$\frac{1}{4}$；$\frac{1}{4}$；$\frac{1}{2}$；$\frac{1}{2}$；$\frac{1}{2}$。
+\end{answer}
+\begin{solution}
+由勒贝格—斯蒂尔杰斯测度的性质：
+\begin{itemize}
+  \item $\mu_F(\set{0})=F(0)-F(0-0)=\frac{1}{4}-0=\frac{1}{4}$；
+  \item $\mu_F(\set{2})=F(2)-F(2-0)=1-\frac{3}{4}=\frac{1}{4}$；
+  \item $\mu_F([0,1))=\mu_F(\set{0})+\mu_F((0,1))=\frac{1}{4}+[F(1-0)-F(0)]=\frac{1}{4}+(\frac{1}{2}-\frac{1}{4})=\frac{1}{2}$；
+  \item $\mu_F((0,2))=F(2-0)-F(0)=\frac{3}{4}-\frac{1}{4}=\frac{1}{2}$；
+  \item 在 $(0,2)$ 上 $F$ 线性增长，故 $\mu_F$ 在 $(0,2)$ 上等于 $\frac{1}{4}m$，因此对可列集 $\Q\cap(0,2)$ 有 $\mu_F(\Q\cap(0,2))=0$。又 $0,2\in\Q$，故 $[0,2]\setminus\Q=(0,2)\setminus\Q$，从而 $\mu_F([0,2]\setminus\Q)=\mu_F((0,2))-0=\frac{1}{2}$。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={测度空间完备化的严格验证},level=standard,points=8,tags={完备化,概率空间}]
+设 $(S,\mathcal{F},P)$ 为概率空间，记 $\mathcal{N}=\set{E\subset S:\exists N\in\mathcal{F}\text{ 使 }E\subset N\text{ 且 }P(N)=0}$，$\overline{\mathcal{F}}=\set{A\cup E:A\in\mathcal{F},\,E\in\mathcal{N}}$。证明：
+(1) $\overline{\mathcal{F}}$ 是 $S$ 上的 $\sigma$-代数；
+(2) 定义 $\overline{P}(A\cup E)=P(A)$ 良定义（不依赖分解方式），且 $(S,\overline{\mathcal{F}},\overline{P})$ 是完备概率空间。
+\begin{answer}
+证明见解答。
+\end{answer}
+\begin{solution}
+(1) 显然 $S=S\cup\varnothing\in\overline{\mathcal{F}}$。若 $B=A\cup E\in\overline{\mathcal{F}}$（$E\subset N\in\mathcal{F},\,P(N)=0$），则 $\overline{B}=\overline{A}\cap\overline{E}=(\overline{A}\cap\overline{N})\cup(\overline{A}\cap(N\setminus E))$，其中 $\overline{A}\cap\overline{N}\in\mathcal{F}$ 而 $\overline{A}\cap(N\setminus E)\subset N$ 属于 $\mathcal{N}$，故 $\overline{B}\in\overline{\mathcal{F}}$。对可列并，若 $B_n=A_n\cup E_n$（$E_n\subset N_n,\,P(N_n)=0$），则 $\bigcup B_n=(\bigcup A_n)\cup(\bigcup E_n)$，其中 $\bigcup A_n\in\mathcal{F}$ 且 $\bigcup E_n\subset\bigcup N_n$（后者属于 $\mathcal{F}$ 且测度为 $0$），故 $\overline{\mathcal{F}}$ 为 $\sigma$-代数。
+
+(2) 若 $A_1\cup E_1=A_2\cup E_2$（$E_i\subset N_i,\,P(N_i)=0$），则 $A_1\subset A_2\cup N_2$，由单调性与次可加性得 $P(A_1)\le P(A_2)+P(N_2)=P(A_2)$，对称地 $P(A_2)\le P(A_1)$，故 $\overline{P}$ 良定义。对互斥列 $B_n=A_n\cup E_n$，各 $A_n$ 亦两两互斥，故 $\overline{P}(\bigcup B_n)=P(\bigcup A_n)=\sum P(A_n)=\sum\overline{P}(B_n)$，且 $\overline{P}(S)=1$。最后若 $B=A\cup E\in\overline{\mathcal{F}}$ 满足 $\overline{P}(B)=0$，则 $P(A)=0$，从而 $B\subset A\cup N\in\mathcal{F}$ 且 $P(A\cup N)=0$，因此 $B$ 的任意子集均属于 $\mathcal{N}\subset\overline{\mathcal{F}}$，完备性得证。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={博雷尔—坎泰利引理与指数尾事件},level=standard,points=8,tags={博雷尔-坎泰利引理,上极限}]
+设随机变量序列 $X_1,X_2,\ldots$ 相互独立，且均服从参数为 $\theta=1$ 的指数分布 $\operatorname{Exp}(1)$（即 $P(X_n>x)=\e^{-x},\,x>0$）。证明以概率 $1$ 成立
+\[
+  \limsup_{n\to\infty}\frac{X_n}{\ln n}=1.
+\]
+\begin{answer}
+对任意 $\varepsilon>0$，分别对事件 $\set{X_n>(1+\varepsilon)\ln n}$ 与 $\set{X_n>(1-\varepsilon)\ln n}$ 应用第一、第二博雷尔—坎泰利引理。
+\end{answer}
+\begin{solution}
+任取 $\varepsilon>0$。考虑事件 $A_n=\set{X_n>(1+\varepsilon)\ln n}\,(n\ge 2)$，其概率为
+\[
+  P(A_n)=\exp\bigl(-(1+\varepsilon)\ln n\bigr)=\frac{1}{n^{1+\varepsilon}}.
+\]
+因 $\sum_{n=2}^{\infty}n^{-(1+\varepsilon)}<+\infty$，由第一博雷尔—坎泰利引理得 $P(A_n\ \text{i.o.})=0$，即以概率 $1$ 有 $\limsup_{n\to\infty}\frac{X_n}{\ln n}\le 1+\varepsilon$。
+
+另一方面，考虑 $B_n=\set{X_n>(1-\varepsilon)\ln n}\,(n\ge 2)$，各 $B_n$ 相互独立且 $P(B_n)=n^{-(1-\varepsilon)}$。因 $\sum_{n=2}^{\infty}n^{-(1-\varepsilon)}=+\infty$，由第二博雷尔—坎泰利引理得 $P(B_n\ \text{i.o.})=1$，即以概率 $1$ 有 $\limsup_{n\to\infty}\frac{X_n}{\ln n}\ge 1-\varepsilon$。
+
+取 $\varepsilon=1/k\,(k=1,2,\ldots)$ 并对可列个概率为 $1$ 的事件取交，即得 $P\bigl(\limsup_{n\to\infty}\frac{X_n}{\ln n}=1\bigr)=1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={卡拉西奥多里准则的有限外测度等价形式},level=advanced,points=10,tags={卡拉西奥多里扩张,勒贝格测度}]
+设 $A\subset\R$ 满足 $m^*(A)<+\infty$。证明下列三条等价：
+(1) $A$ 是勒贝格可测集（$A\in\mathcal{M}$）；
+(2) 对任意 $\varepsilon>0$，存在开集 $G\supset A$ 使得 $m^*(G\setminus A)<\varepsilon$；
+(3) 存在 $G_\delta$ 集（可列个开集之交）$H\supset A$ 使得 $m^*(H\setminus A)=0$。
+\begin{answer}
+按 $(1)\implies(2)\implies(3)\implies(1)$ 循环证明，详见解答。
+\end{answer}
+\begin{solution}
+$(1)\implies(2)$：因 $m^*(A)<+\infty$，对任意 $\varepsilon>0$，由外测度定义存在开区间列 $\set{I_k}$ 覆盖 $A$ 且 $\sum\ell(I_k)<m^*(A)+\varepsilon$。令 $G=\bigcup_{k=1}^{\infty}I_k$，则 $G$ 为开集（从而 $G\in\mathcal{B}(\R)\subset\mathcal{M}$），且 $A\subset G$。由可测集减法性质，$m^*(G\setminus A)=m(G)-m(A)\le\sum\ell(I_k)-m(A)<\varepsilon$。
+
+$(2)\implies(3)$：对每个 $n\ge 1$ 取开集 $G_n\supset A$ 使 $m^*(G_n\setminus A)<\frac{1}{n}$，令 $H=\bigcap_{n=1}^{\infty}G_n$。则 $H$ 为 $G_\delta$ 集且 $A\subset H$，对一切 $n$ 有 $m^*(H\setminus A)\le m^*(G_n\setminus A)<\frac{1}{n}$，故 $m^*(H\setminus A)=0$。
+
+$(3)\implies(1)$：因 $H$ 为 $G_\delta$ 集，有 $H\in\mathcal{B}(\R)\subset\mathcal{M}$；又 $N=H\setminus A$ 满足 $m^*(N)=0$，由卡拉西奥多里测度的完备性知 $N\in\mathcal{M}$。于是 $A=H\setminus N\in\mathcal{M}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={柯尔莫哥洛夫 0--1 律与独立随机级数的收敛性},level=advanced,points=10,tags={0-1律,尾事件}]
+设 $X_1,X_2,\ldots$ 是相互独立的随机变量列，记 $\mathcal{G}_k=\sigma\bigl(\set{\set{X_k\le x}:x\in\R}\bigr)$，且 $\mathcal{G}_1,\mathcal{G}_2,\ldots$ 相互独立。证明下列三个事件均属于尾 $\sigma$-代数 $\mathcal{T}$，从而其概率只能为 $0$ 或 $1$：
+(1) $A=\set{\lim_{n\to\infty}X_n\text{ 存在且有限}}$；
+(2) $B=\set{\sum_{k=1}^{\infty}X_k\text{ 收敛}}$；
+(3) $C=\set{\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}X_k=0}$。
+\begin{answer}
+验证改变前任意有限项 $X_1,\ldots,X_{m-1}$ 不影响各事件是否发生，再用柯尔莫哥洛夫 $0$--$1$ 律。
+\end{answer}
+\begin{solution}
+记 $\mathcal{T}_m=\sigma\bigl(\bigcup_{k=m}^{\infty}\mathcal{G}_k\bigr)$。
+(1) 对任意正整数 $m$，数列 $\set{X_n}_{n\ge 1}$ 存在有限极限当且仅当尾列 $\set{X_n}_{n\ge m}$ 满足柯西准则，即
+\[
+  A=\bigcap_{r=1}^{\infty}\bigcup_{N=m}^{\infty}\bigcap_{p,q\ge N}\set[\Big]{\abs{X_p-X_q}<\frac{1}{r}}\in\mathcal{T}_m.
+\]
+因 $m$ 任意，故 $A\in\bigcap_{m=1}^{\infty}\mathcal{T}_m=\mathcal{T}$。
+
+(2) 级数 $\sum_{k=1}^{\infty}X_k$ 收敛当且仅当对任意 $m\ge 1$，尾级数 $\sum_{k=m}^{\infty}X_k$ 收敛（即其部分和满足柯西准则），该事件完全由 $X_m,X_{m+1},\ldots$ 决定，故 $B\in\mathcal{T}_m$ 对一切 $m$ 成立，从而 $B\in\mathcal{T}$。
+
+(3) 对任意固定 $m\ge 1$，因 $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{m-1}X_k=0$ 恒成立，有
+\[
+  \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}X_k=0
+  \iff \lim_{n\to\infty}\frac{1}{n}\sum_{k=m}^{n}X_k=0.
+\]
+右端事件仅依赖于 $X_m,X_{m+1},\ldots$，属于 $\mathcal{T}_m$，故 $C\in\mathcal{T}$。由柯尔莫哥洛夫 $0$--$1$ 律，三者概率必为 $0$ 或 $1$。
+\end{solution}
+\end{exercise}

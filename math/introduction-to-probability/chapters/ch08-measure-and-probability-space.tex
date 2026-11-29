@@ -1,0 +1,535 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{测度空间与概率空间}
+\label{ch:measure-and-probability-space}
+
+第一部分用初等集合与微积分语言建立了经典概率论的核心框架，但仍有若干根本问题悬而未决：不可列样本空间上究竟哪些子集能够合法地赋予概率？给定任意单调右连续的分布函数，是否存在与之唯一对应的概率测度？对于无穷多次重复试验中的极限事件，如何严格刻画其发生概率？本章从黎曼积分的局限出发，引入零测集、$\sigma$-代数、外测度与卡拉西奥多里扩张，建立勒贝格测度、勒贝格—斯蒂尔杰斯测度与一般概率空间的公理化基础，并以博雷尔—坎泰利引理和柯尔莫哥洛夫 $0$--$1$ 律收束。
+
+\section{黎曼积分的局限与零测集}
+\label{sec:riemann-limits-null-sets}
+
+在初等微积分中，\textbf{黎曼（Riemann）积分}通过将定义域区间 $[a,b]$ 分割为有限个小区间、在每个小区间上用矩形面积逼近曲边梯形来定义积分。这一构造对连续函数及仅有有限个间断点的有界函数极为有效，但在概率论与现代分析中却面临两个根本障碍：
+
+\begin{enumerate}
+  \item \textbf{无法处理高度震荡的指示函数}：考虑 $[0,1]$ 上有理数集的指示函数（\textbf{狄利克雷（Dirichlet）函数}）
+  \[
+    \mathbf{1}_{\Q\cap[0,1]}(x)=
+    \begin{cases}
+      1, & x\in\Q\cap[0,1],\\
+      0, & x\in[0,1]\setminus\Q.
+    \end{cases}
+  \]
+  由于有理数与无理数在 $[0,1]$ 中均稠密，对任意分割，每个小区间上的上确界恒为 $1$、下确界恒为 $0$，于是上达布和恒为 $1$、下达布和恒为 $0$，该函数不是黎曼可积的。然而从概率直觉看，在 $[0,1]$ 上均匀随机取一点落入可列集 $\Q\cap[0,1]$ 的概率应当为 $0$，其“面积”理应为 $0$。
+  \item \textbf{在逐点极限下不封闭}：将 $\Q\cap[0,1]$ 排成序列 $\set{q_1,q_2,\ldots}$，令 $f_n(x)=\mathbf{1}_{\set{q_1,\ldots,q_n}}(x)$。每个 $f_n$ 仅有 $n$ 个间断点，因此都是黎曼可积的且 $\int_0^1 f_n(x)\dd x=0$；但随着 $n\to\infty$，单调递增序列 $f_n(x)\uparrow\mathbf{1}_{\Q\cap[0,1]}(x)$ 的逐点极限却丧失了黎曼可积性。这表明黎曼积分缺乏完备的极限交换定理，而概率论中的期望运算与极限定理恰恰高度依赖“极限与积分交换”。
+\end{enumerate}
+
+突破上述局限的关键在于精确刻画“可忽略的小集合”，即\textbf{零测集}。以下对实轴 $\R$ 上的任意有界区间 $I$（无论开、闭或半开半闭），记其长度为 $\ell(I)=b-a$（其中 $a\le b$ 为端点）。
+
+\begin{definition}[零测集]
+\label{def:null-set}
+设 $E\subset\R$。若对任意 $\varepsilon>0$，都存在至多可列个开区间 $\set{I_k}_{k=1}^{\infty}$ 使得
+\[
+  E\subset\bigcup_{k=1}^{\infty}I_k \qquad\text{且}\qquad \sum_{k=1}^{\infty}\ell(I_k)<\varepsilon,
+\]
+则称 $E$ 为实轴上的\textbf{勒贝格（Lebesgue）零测集}（简称\textbf{零测集}）。
+\end{definition}
+
+\begin{proposition}[零测集的基本性质]
+\label{prop:null-set-properties}
+\begin{enumerate}
+  \item 若 $E$ 为零测集且 $A\subset E$，则 $A$ 也为零测集；
+  \item 若 $E_1,E_2,\ldots$ 为可列个零测集，则其并集 $E=\bigcup_{n=1}^{\infty}E_n$ 也是零测集；
+  \item 任意单点集、有限集及可列集（如 $\Q$）都是零测集。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 覆盖 $E$ 的开区间族自动覆盖 $A$，结论显然。
+
+(2) 任取 $\varepsilon>0$。对每个正整数 $n$，因 $E_n$ 为零测集，存在开区间列 $\set{I_{n,k}}_{k=1}^{\infty}$ 使得 $E_n\subset\bigcup_{k=1}^{\infty}I_{n,k}$ 且 $\sum_{k=1}^{\infty}\ell(I_{n,k})<\frac{\varepsilon}{2^n}$。集合族 $\set{I_{n,k}}_{n,k\ge 1}$ 是可列个开区间，其并集覆盖 $E=\bigcup_{n=1}^{\infty}E_n$，且总长度满足
+\[
+  \sum_{n=1}^{\infty}\sum_{k=1}^{\infty}\ell(I_{n,k})<\sum_{n=1}^{\infty}\frac{\varepsilon}{2^n}=\varepsilon,
+\]
+故 $E$ 为零测集（此技巧称为“$\varepsilon/2^n$ 分配法”）。
+
+(3) 单点集 $\set{x}$ 可被开区间 $(x-\varepsilon/3,x+\varepsilon/3)$ 覆盖（长度 $2\varepsilon/3<\varepsilon$），故为零测集；任意有限集或可列集皆为至多可列个单点集的并，由 (2) 即得为零测集。
+\end{proof}
+
+需要特别警惕的是：“零测集”并不等价于“可列集”。下面这个经典构造展示了存在\textbf{不可列}的零测集。
+
+\begin{example}[title={康托尔（Cantor）三分集}]
+\label{eg:cantor-set}
+令 $C_0=[0,1]$。第 $1$ 步挖去 $C_0$ 中间三分之一的开区间 $(\frac{1}{3},\frac{2}{3})$，剩余两个闭区间之并 $C_1=[0,\frac{1}{3}]\cup[\frac{2}{3},1]$；第 $2$ 步分别挖去 $C_1$ 中每个闭区间中间三分之一的开区间，得 $4$ 个闭区间之并 $C_2$。如此递归进行：第 $n$ 步后 $C_n$ 由 $2^n$ 个互不相交、长度均为 $3^{-n}$ 的闭区间组成，且满足 $C_0\supset C_1\supset C_2\supset\cdots$。定义\textbf{康托尔（Cantor）三分集}为
+\[
+  C=\bigcap_{n=0}^{\infty}C_n.
+\]
+证明：(1) $C$ 是零测集；(2) $C$ 不可列（与 $[0,1]$ 等势）。
+\begin{solution}
+(1) 任取 $\varepsilon>0$。对任意 $n\ge 1$，$C\subset C_n$，而 $C_n$ 是 $2^n$ 个长为 $3^{-n}$ 的闭区间之并。将每个闭区间向两端各略微扩张 $\frac{\varepsilon}{2^{n+2}}$ 成为开区间，则所得 $2^n$ 个开区间覆盖 $C$，总长度为
+\[
+  2^n\left(3^{-n}+\frac{\varepsilon}{2^{n+1}}\right)=\left(\frac{2}{3}\right)^n+\frac{\varepsilon}{2}.
+\]
+因 $\lim_{n\to\infty}(2/3)^n=0$，取足够大的 $n$ 使 $(2/3)^n<\varepsilon/2$，即得总长度小于 $\varepsilon$ 的有限开区间覆盖，故 $C$ 为零测集。
+
+(2) 将 $[0,1]$ 中的实数写成三进制小数 $x=\sum_{k=1}^{\infty}a_k 3^{-k}\,(a_k\in\set{0,1,2})$（对端点如 $1/3=0.1_3=0.0\overline{2}_3$，约定采用不含数字 $1$ 的表示）。每一步挖去中间三分之一恰好对应排除该位数字为 $1$ 的点，故
+\[
+  C=\set[\Big]{\sum_{k=1}^{\infty}\frac{a_k}{3^k} : a_k\in\set{0,2}\text{ 对一切 }k\ge 1}.
+\]
+定义映射 $\psi:C\to[0,1]$ 为 $\psi\bigl(\sum_{k=1}^{\infty}a_k 3^{-k}\bigr)=\sum_{k=1}^{\infty}(a_k/2)\,2^{-k}$。对 $[0,1]$ 中任意实数，其二进制小数展开 $\sum_{k=1}^{\infty}b_k 2^{-k}\,(b_k\in\set{0,1})$ 皆对应 $C$ 中的点 $\sum_{k=1}^{\infty}(2b_k)3^{-k}$，故 $\psi$ 为满射。由于 $[0,1]$ 不可列，从而 $C$ 亦不可列。
+\end{solution}
+\end{example}
+
+\lcfigure[caption={康托尔（Cantor）三分集的前四步构造 $C_0,C_1,C_2,C_3$。第 $n$ 步保留 $2^n$ 个长为 $3^{-n}$ 的闭区间，总长度 $(2/3)^n\to 0$，但交集 $C=\bigcap_{n=0}^{\infty}C_n$ 仍与 $[0,1]$ 等势。},label=fig:cantor-set]{ch08-cantor-set}
+
+\begin{remark}[黎曼可积性的勒贝格刻画]
+在实分析中可以证明：有界函数 $f:[a,b]\to\R$ 黎曼可积的充要条件是其不连续点集为零测集。可见零测集不仅刻画了黎曼积分的精确边界，也是后续“几乎处处（a.e.）”与“几乎必然（a.s.）”概念的共同基石。
+\end{remark}
+
+\section{\texorpdfstring{$\sigma$}{σ}-代数、博雷尔集与 \texorpdfstring{$\pi$-$\lambda$}{π-λ} 定理}
+\label{sec:app-sigma-algebra}
+
+当样本空间 $S$ 有限或可列时，可以毫无障碍地把 $S$ 的全体子集构成的幂集 $2^S$ 都当作事件并赋予概率。然而当 $S$ 不可列时（例如 $S=[0,1)$ 上的均匀随机取点），试图对 $S$ 的\textbf{一切}子集同时赋予满足可列可加性与平移不变性的概率会导致逻辑矛盾。
+
+简述其经典反例（\textbf{维塔利（Vitali）不可测集}）：在 $[0,1)$ 上定义等价关系 $x\sim y\iff x-y\in\Q$，由选择公理从每个等价类中各取一个代表元组成集合 $V\subset[0,1)$。将 $V$ 按所有有理数 $r\in\Q\cap[0,1)$ 作模 $1$ 平移，得可列个互不相容的集合 $V_r=(V+r)\bmod 1$，且它们的并恰为 $[0,1)$。若 $V$ 可赋概率 $P(V)=c$ 且 $P$ 平移不变，则每个 $P(V_r)=c$，由可列可加性得 $1=P([0,1))=\sum_{r}c$：若 $c=0$ 则右端为 $0\ne 1$，若 $c>0$ 则右端为 $+\infty\ne 1$，矛盾。
+
+因此，在一般公理化概率论与测度论中，可测集合（事件）并非任意子集，而是限定在满足封闭性公理的子集族——$\sigma$-代数之内。
+
+\begin{definition}[$\sigma$-代数与可测空间]
+\label{def:sigma-algebra}
+设 $S$ 为非空集合，$\mathcal{F}$ 是由 $S$ 的若干子集构成的集合族（$\mathcal{F}\subset 2^S$）。若 $\mathcal{F}$ 满足以下三条公理：
+\begin{enumerate}
+  \item $S\in\mathcal{F}$；
+  \item \textbf{对补集封闭}：若 $A\in\mathcal{F}$，则 $\overline{A}=S\setminus A\in\mathcal{F}$；
+  \item \textbf{对可列并封闭}：若 $A_1,A_2,\ldots\in\mathcal{F}$，则 $\bigcup_{n=1}^{\infty}A_n\in\mathcal{F}$，
+\end{enumerate}
+则称 $\mathcal{F}$ 为 $S$ 上的一个\textbf{$\sigma$-代数}（又称\textbf{$\sigma$-域}或\textbf{事件域}），二元组 $(S,\mathcal{F})$ 称为\textbf{可测空间}。
+\end{definition}
+
+\begin{proposition}[$\sigma$-代数的基本封闭性]
+\label{prop:sigma-algebra-closure}
+若 $\mathcal{F}$ 是 $S$ 上的 $\sigma$-代数，则：
+\begin{enumerate}
+  \item $\varnothing\in\mathcal{F}$；
+  \item 若 $A_1,\ldots,A_n\in\mathcal{F}$，则 $\bigcup_{k=1}^{n}A_k\in\mathcal{F}$；
+  \item 若 $A_1,A_2,\ldots\in\mathcal{F}$，则 $\bigcap_{n=1}^{\infty}A_n\in\mathcal{F}$（特别地，对有限交封闭）；
+  \item 若 $A,B\in\mathcal{F}$，则差集 $A\setminus B\in\mathcal{F}$ 与对称差 $A\triangle B\in\mathcal{F}$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 由公理 1 与 2，$\varnothing=\overline{S}\in\mathcal{F}$。
+(2) 令 $A_k=\varnothing\,(k>n)$，则 $\bigcup_{k=1}^{n}A_k=\bigcup_{k=1}^{\infty}A_k\in\mathcal{F}$。
+(3) 由德摩根律 $\bigcap_{n=1}^{\infty}A_n=\overline{\bigcup_{n=1}^{\infty}\overline{A_n}}$ 及公理 2、3 立得 $\bigcap_{n=1}^{\infty}A_n\in\mathcal{F}$。
+(4) $A\setminus B=A\cap\overline{B}\in\mathcal{F}$，$A\triangle B=(A\setminus B)\cup(B\setminus A)\in\mathcal{F}$。
+\end{proof}
+
+容易验证，任意多个 $\sigma$-代数的交集仍是 $\sigma$-代数。由此，对 $S$ 的任意子集族 $\mathcal{C}\subset 2^S$，将所有包含 $\mathcal{C}$ 的 $\sigma$-代数（至少包含幂集 $2^S$）取交，便得到包含 $\mathcal{C}$ 的\textbf{最小 $\sigma$-代数}，称为由 $\mathcal{C}$ 生成的 $\sigma$-代数，记作 $\sigma(\mathcal{C})$。若 $\mathcal{F}_0=\set{\varnothing,S}$，则称其为\textbf{平凡 $\sigma$-代数}。
+
+\begin{definition}[实轴上的博雷尔 $\sigma$-代数]
+\label{def:borel-sigma-algebra}
+在实数集 $\R$ 上，由全体开区间 $\mathcal{O}=\set{(a,b):a<b}$ 生成的 $\sigma$-代数称为 $\R$ 上的\textbf{博雷尔（Borel）$\sigma$-代数}，记为 $\mathcal{B}(\R)=\sigma(\mathcal{O})$，其中的集合称为\textbf{博雷尔集}（或 \textbf{Borel 集}）。
+\end{definition}
+
+\begin{proposition}[博雷尔 $\sigma$-代数的等价生成系]
+\label{prop:borel-generators}
+记 $\mathcal{C}_1=\set{(-\infty,x]:x\in\R}$，$\mathcal{C}_2=\set{(-\infty,x):x\in\R}$，$\mathcal{C}_3=\set{[a,b]:a\le b}$，$\mathcal{C}_4=\set{(a,b]:a<b}$，则
+\[
+  \sigma(\mathcal{C}_1)=\sigma(\mathcal{C}_2)=\sigma(\mathcal{C}_3)=\sigma(\mathcal{C}_4)=\mathcal{B}(\R).
+\]
+\end{proposition}
+\begin{proof}
+先证 $\sigma(\mathcal{C}_1)\subset\mathcal{B}(\R)$：对任意 $x\in\R$，
+\[
+  (-\infty,x]=\bigcap_{n=1}^{\infty}\bigcup_{m=1}^{\infty}\left(x-m,\,x+\frac{1}{n}\right)\in\mathcal{B}(\R),
+\]
+故 $\mathcal{C}_1\subset\mathcal{B}(\R)$，由最小性得 $\sigma(\mathcal{C}_1)\subset\mathcal{B}(\R)$。
+
+再证 $\mathcal{B}(\R)\subset\sigma(\mathcal{C}_1)$：对任意开区间 $(a,b)$，取正整数 $N$ 使 $a+\frac{2}{N}\le b$，则
+\[
+  (a,b)=\bigcup_{n=N}^{\infty}\left(a,\,b-\frac{1}{n}\right]
+  =\bigcup_{n=N}^{\infty}\left[\left(-\infty,b-\frac{1}{n}\right]\setminus(-\infty,a]\right]\in\sigma(\mathcal{C}_1),
+\]
+故 $\mathcal{O}\subset\sigma(\mathcal{C}_1)$，从而 $\mathcal{B}(\R)\subset\sigma(\mathcal{C}_1)$。两相包含即得 $\sigma(\mathcal{C}_1)=\mathcal{B}(\R)$。
+
+同理，由 $(-\infty,x)=\bigcup_{n=1}^{\infty}\bigl(-\infty,x-\frac{1}{n}\bigr]$ 与 $(-\infty,x]=\bigcap_{n=1}^{\infty}\bigl(-\infty,x+\frac{1}{n}\bigr)$ 得 $\sigma(\mathcal{C}_2)=\sigma(\mathcal{C}_1)$；由 $(a,b)=\bigcup_{n=N}^{\infty}\bigl[a+\frac{1}{n},b-\frac{1}{n}\bigr]$（其中 $a+\frac{2}{N}\le b$）与 $[a,b]=\bigcap_{n=1}^{\infty}\bigl(a-\frac{1}{n},b+\frac{1}{n}\bigr)$ 得 $\sigma(\mathcal{C}_3)=\mathcal{B}(\R)$；又 $(a,b]=(-\infty,b]\setminus(-\infty,a]\in\sigma(\mathcal{C}_1)$ 且 $(a,b)=\bigcup_{n=N}^{\infty}(a,b-\frac{1}{n}]\in\sigma(\mathcal{C}_4)$，故 $\sigma(\mathcal{C}_4)=\mathcal{B}(\R)$。
+\end{proof}
+
+由于 $\sigma(\mathcal{C})$ 通常无法显式写出全部元素，在概率论中证明某个性质对 $\sigma(\mathcal{C})$ 中的\textbf{一切}集合成立时，最常用的利器是下面这条结构性定理。
+
+\begin{definition}[$\pi$-系与 $\lambda$-系]
+\label{def:pi-lambda-system}
+设 $\mathcal{P},\mathcal{L}\subset 2^S$ 为 $S$ 的两个子集族：
+\begin{enumerate}
+  \item 若对任意 $A,B\in\mathcal{P}$ 都有 $A\cap B\in\mathcal{P}$，则称 $\mathcal{P}$ 为\textbf{$\pi$-系}（对有限交封闭）；
+  \item 若 $\mathcal{L}$ 满足：(i) $S\in\mathcal{L}$；(ii) 若 $A,B\in\mathcal{L}$ 且 $A\subset B$，则 $B\setminus A\in\mathcal{L}$；(iii) 若 $A_1\subset A_2\subset\cdots$ 均属于 $\mathcal{L}$，则 $\bigcup_{n=1}^{\infty}A_n\in\mathcal{L}$，则称 $\mathcal{L}$ 为\textbf{$\lambda$-系}（又称\textbf{邓肯（Dynkin）系}）。
+\end{enumerate}
+\end{definition}
+
+容易验证，一个集合族 $\mathcal{F}$ 既是 $\pi$-系又是 $\lambda$-系当且仅当它是 $\sigma$-代数：充分性显然；反之若 $\mathcal{F}$ 同时为 $\pi$-系与 $\lambda$-系，首先由 $S\in\mathcal{F}$ 与真差封闭得对补集封闭（$\overline{A}=S\setminus A\in\mathcal{F}$），再由 $\pi$-系的有限交封闭与德摩根律得对有限并封闭（$A\cup B=\overline{\overline{A}\cap\overline{B}}\in\mathcal{F}$）；于是对任意 $A_1,A_2,\ldots\in\mathcal{F}$，有限并 $B_n=\bigcup_{k=1}^{n}A_k$ 属于 $\mathcal{F}$ 且单调递增，由 $\lambda$-系的递增并封闭性即得 $\bigcup_{n=1}^{\infty}A_n=\bigcup_{n=1}^{\infty}B_n\in\mathcal{F}$。
+
+\begin{theorem}[邓肯（Dynkin）$\pi$-$\lambda$ 定理]
+\label{thm:pi-lambda}
+若 $\mathcal{P}$ 是 $S$ 上的 $\pi$-系，$\mathcal{L}$ 是 $S$ 上的 $\lambda$-系，且 $\mathcal{P}\subset\mathcal{L}$，则 $\sigma(\mathcal{P})\subset\mathcal{L}$。
+\end{theorem}
+\begin{proof}
+记 $\lambda(\mathcal{P})$ 为包含 $\mathcal{P}$ 的最小 $\lambda$-系（即所有包含 $\mathcal{P}$ 的 $\lambda$-系之交），显然 $\mathcal{P}\subset\lambda(\mathcal{P})\subset\mathcal{L}$。只需证明 $\lambda(\mathcal{P})$ 同时是 $\pi$-系，从而是包含 $\mathcal{P}$ 的 $\sigma$-代数，即得 $\sigma(\mathcal{P})\subset\lambda(\mathcal{P})\subset\mathcal{L}$。
+
+第一步：对任意 $A\in\lambda(\mathcal{P})$，定义
+\[
+  \mathcal{L}_A=\set{B\in\lambda(\mathcal{P}): A\cap B\in\lambda(\mathcal{P})}.
+\]
+验证 $\mathcal{L}_A$ 是 $\lambda$-系：(i) $A\cap S=A\in\lambda(\mathcal{P})$，故 $S\in\mathcal{L}_A$；(ii) 若 $B_1,B_2\in\mathcal{L}_A$ 且 $B_1\subset B_2$，则 $A\cap B_1\subset A\cap B_2$ 且 $A\cap(B_2\setminus B_1)=(A\cap B_2)\setminus(A\cap B_1)\in\lambda(\mathcal{P})$，故 $B_2\setminus B_1\in\mathcal{L}_A$；(iii) 若 $B_1\subset B_2\subset\cdots$ 属于 $\mathcal{L}_A$，则 $A\cap B_n$ 递增且属于 $\lambda(\mathcal{P})$，其并 $A\cap\bigl(\bigcup_{n=1}^{\infty}B_n\bigr)=\bigcup_{n=1}^{\infty}(A\cap B_n)\in\lambda(\mathcal{P})$，故 $\bigcup_{n=1}^{\infty}B_n\in\mathcal{L}_A$。
+
+第二步：当 $A\in\mathcal{P}$ 时，因 $\mathcal{P}$ 为 $\pi$-系，对任意 $B\in\mathcal{P}$ 有 $A\cap B\in\mathcal{P}\subset\lambda(\mathcal{P})$，即 $\mathcal{P}\subset\mathcal{L}_A$。由 $\lambda(\mathcal{P})$ 的最小性得 $\lambda(\mathcal{P})\subset\mathcal{L}_A$，这意味着：对一切 $A\in\mathcal{P}$ 与 $B\in\lambda(\mathcal{P})$，恒有 $A\cap B\in\lambda(\mathcal{P})$。
+
+第三步：反过来，任取 $B\in\lambda(\mathcal{P})$。由第二步的结果可知 $\mathcal{P}\subset\mathcal{L}_B$；因 $\mathcal{L}_B$ 也是 $\lambda$-系，再次由最小性得 $\lambda(\mathcal{P})\subset\mathcal{L}_B$。于是对任意 $A,B\in\lambda(\mathcal{P})$ 均有 $A\cap B\in\lambda(\mathcal{P})$，即 $\lambda(\mathcal{P})$ 是 $\pi$-系。证毕。
+\end{proof}
+
+\begin{corollary}[测度的唯一性判别准则]
+\label{cor:measure-uniqueness}
+设 $\mu_1,\mu_2$ 是可测空间 $(S,\mathcal{F})$ 上的两个有限测度（满足 $\mu_1(S)=\mu_2(S)<+\infty$），且 $\mathcal{F}=\sigma(\mathcal{P})$，其中 $\mathcal{P}$ 是 $\pi$-系。若对一切 $A\in\mathcal{P}$ 均有 $\mu_1(A)=\mu_2(A)$，则 $\mu_1=\mu_2$ 在整个 $\mathcal{F}$ 上成立。
+\end{corollary}
+\begin{proof}
+令 $\mathcal{L}=\set{A\in\mathcal{F}:\mu_1(A)=\mu_2(A)}$。因 $\mu_1(S)=\mu_2(S)<+\infty$，有 $S\in\mathcal{L}$；若 $A,B\in\mathcal{L}$ 且 $A\subset B$，由有限测度的减法性质得 $\mu_1(B\setminus A)=\mu_1(B)-\mu_1(A)=\mu_2(B)-\mu_2(A)=\mu_2(B\setminus A)$；若 $A_n\in\mathcal{L}$ 单调递增，由测度的下连续性得 $\mu_1\bigl(\bigcup A_n\bigr)=\lim\mu_1(A_n)=\lim\mu_2(A_n)=\mu_2\bigl(\bigcup A_n\bigr)$。故 $\mathcal{L}$ 是包含 $\mathcal{P}$ 的 $\lambda$-系，由\cref{thm:pi-lambda}即得 $\mathcal{F}=\sigma(\mathcal{P})\subset\mathcal{L}$。
+\end{proof}
+
+\begin{example}[title={两期离散市场价格树上的事件域演化}]
+\label{eg:binomial-tree-sigma}
+考虑一种风险资产在 $t=0,1,2$ 三个时刻的价格演化：每一期价格要么上涨（记为 $\mathrm{u}$），要么下跌（记为 $\mathrm{d}$），于是样本空间包含 $4$ 条路径：$S=\set{\mathrm{uu},\mathrm{ud},\mathrm{du},\mathrm{dd}}$。写出在时刻 $t=0,1,2$ 所能观测到的信息分别对应的 $\sigma$-代数 $\mathcal{F}_0,\mathcal{F}_1,\mathcal{F}_2$。
+\begin{solution}
+\begin{itemize}
+  \item 在 $t=0$ 时，未来涨跌尚一无所知，只能区分“必然事件”与“不可能事件”，对应平凡 $\sigma$-代数 $\mathcal{F}_0=\set{\varnothing,S}$；
+  \item 在 $t=1$ 时，第 $1$ 期涨跌已经揭晓，可以分辨“第 $1$ 期上涨” $U_1=\set{\mathrm{uu},\mathrm{ud}}$ 与“第 $1$ 期下跌” $D_1=\set{\mathrm{du},\mathrm{dd}}$，但无法区分第 $2$ 期结果，因此对应的事件域为 $\mathcal{F}_1=\sigma(\set{U_1})=\set{\varnothing,U_1,D_1,S}$；
+  \item 在 $t=2$ 时，完整路径已完全知晓，每个单点集均可分辨，故 $\mathcal{F}_2=2^S$（共 $2^4=16$ 个事件）。
+\end{itemize}
+显然 $\mathcal{F}_0\subset\mathcal{F}_1\subset\mathcal{F}_2$，这种随时间递增的 $\sigma$-代数族直观地刻画了信息分辨率的逐步细化，也正是第 15 章“信息流”概念的雏形。
+\end{solution}
+\end{example}
+
+\section{外测度、卡拉西奥多里扩张与勒贝格—斯蒂尔杰斯测度}
+\label{sec:outer-measure-lebesgue}
+
+有了可测空间 $(S,\mathcal{F})$ 后，我们可以在其上公理化地定义测度。
+
+\begin{definition}[测度与测度空间]
+\label{def:measure-space}
+设 $(S,\mathcal{F})$ 为可测空间。若映射 $\mu:\mathcal{F}\to[0,+\infty]$ 满足：
+\begin{enumerate}
+  \item $\mu(\varnothing)=0$；
+  \item \textbf{可列可加性}：对任意两两互不相容的集合列 $A_1,A_2,\ldots\in\mathcal{F}$，有
+  \[
+    \mu\!\left(\bigcup_{n=1}^{\infty}A_n\right)=\sum_{n=1}^{\infty}\mu(A_n),
+  \]
+\end{enumerate}
+则称 $\mu$ 为 $(S,\mathcal{F})$ 上的\textbf{测度}，三元组 $(S,\mathcal{F},\mu)$ 称为\textbf{测度空间}。若 $\mu(S)<+\infty$，称 $\mu$ 为\textbf{有限测度}；若存在 $S_1,S_2,\ldots\in\mathcal{F}$ 使得 $S=\bigcup_{n=1}^{\infty}S_n$ 且对每个 $n$ 有 $\mu(S_n)<+\infty$，则称 $\mu$ 为\textbf{$\sigma$-有限测度}。
+\end{definition}
+
+与\cref{thm:probability-continuity}类似，一般测度满足单调性（$A\subset B\implies \mu(A)\le\mu(B)$）、可列次可加性（$\mu(\bigcup A_n)\le\sum\mu(A_n)$）以及下连续性（$A_n\uparrow A\implies\mu(A_n)\uparrow\mu(A)$）；但对于\textbf{上连续性}（$A_n\downarrow A\implies\mu(A_n)\downarrow\mu(A)$），必须附加有限性条件\textbf{存在某个 $k$ 使 $\mu(A_k)<+\infty$}（否则反例 $A_n=[n,+\infty)$ 在勒贝格测度下满足 $m(A_n)=+\infty$ 对一切 $n$ 成立，而 $\bigcap_{n=1}^{\infty}A_n=\varnothing$ 测度为 $0$）。
+
+接下来我们具体构造 $\R$ 上的勒贝格测度，并进一步推广到一般的勒贝格—斯蒂尔杰斯测度。
+
+\begin{definition}[实轴上的勒贝格外测度]
+\label{def:lebesgue-outer-measure}
+对任意子集 $A\subset\R$，定义其\textbf{勒贝格（Lebesgue）外测度}为所有覆盖 $A$ 的可列开区间族总长度的下确界：
+\begin{equation}
+  m^*(A)=\inf\set[\Big]{\sum_{k=1}^{\infty}\ell(I_k) : A\subset\bigcup_{k=1}^{\infty}I_k,\; I_k\text{ 为开区间}}.
+  \label{eq:outer-measure-def}
+\end{equation}
+\end{definition}
+
+对比\cref{def:null-set}立知：$E\subset\R$ 为零测集当且仅当 $m^*(E)=0$。
+
+\begin{proposition}[外测度的基本性质]
+\label{prop:outer-measure-properties}
+勒贝格外测度 $m^*:2^{\R}\to[0,+\infty]$ 满足：
+\begin{enumerate}
+  \item 非负性与 $m^*(\varnothing)=0$；
+  \item \textbf{单调性}：若 $A\subset B$，则 $m^*(A)\le m^*(B)$；
+  \item \textbf{可列次可加性}：对任意集合列 $\set{A_n}_{n=1}^{\infty}$，有 $m^*\!\left(\bigcup_{n=1}^{\infty}A_n\right)\le\sum_{n=1}^{\infty}m^*(A_n)$；
+  \item \textbf{平移不变性}：对任意 $A\subset\R$ 与 $c\in\R$，记 $A+c=\set{x+c:x\in A}$，则 $m^*(A+c)=m^*(A)$；
+  \item \textbf{与区间长度相容}：对任意区间 $I\subset\R$，恒有 $m^*(I)=\ell(I)$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+性质 (1)、(2)、(4) 直接由定义立得；性质 (3) 的证明与\cref{prop:null-set-properties}(2)完全一致（若右端为 $+\infty$ 则平凡成立，否则对每个 $A_n$ 取总长不超过 $m^*(A_n)+\varepsilon/2^n$ 的开覆盖再合并）。
+
+重点证明 (5)：先考虑闭区间 $I=[a,b]$。对任意 $\varepsilon>0$，开区间 $(a-\varepsilon/2,b+\varepsilon/2)$ 覆盖 $[a,b]$，故 $m^*([a,b])\le b-a+\varepsilon$，令 $\varepsilon\to 0^+$ 得 $m^*([a,b])\le b-a$。反向不等式：任取覆盖 $[a,b]$ 的可列开区间族 $\set{I_k}_{k=1}^{\infty}$。由 $[a,b]$ 的紧性（海涅—博雷尔覆盖定理），存在有限子覆盖 $I_{k_1},\ldots,I_{k_N}$ 覆盖 $[a,b]$。从包含左端点 $a$ 的开区间 $(a_1,b_1)$ 出发，若 $b_1\le b$ 则必有另一开区间 $(a_2,b_2)$ 包含 $b_1$（即 $a_2<b_1<b_2$），如此继续至多 $N$ 步必能覆盖到 $b$（即 $b_r>b$），于是
+\[
+  \sum_{k=1}^{\infty}\ell(I_k)\ge\sum_{j=1}^{r}(b_j-a_j)
+  =b_r-a_1+\sum_{j=1}^{r-1}(b_j-a_{j+1})>b-a.
+\]
+对一切开覆盖取下确界即得 $m^*([a,b])\ge b-a$，故 $m^*([a,b])=b-a$。
+
+若 $I$ 为 $(a,b)$、$[a,b)$ 或 $(a,b]$，则对任意足够小的 $\delta>0$ 有 $[a+\delta,b-\delta]\subset I\subset[a,b]$，由单调性得 $b-a-2\delta\le m^*(I)\le b-a$，令 $\delta\to 0^+$ 即得 $m^*(I)=b-a$。若 $I$ 为无界区间，它包含任意长的有限闭区间，故 $m^*(I)=+\infty=\ell(I)$。
+\end{proof}
+
+由本节开头的维塔利反例可知，$m^*$ 在整个幂集 $2^{\R}$ 上不能保持可列可加性：外测度由于只从外部用开区间覆盖，两个互不相交但边界高度纠缠的集合 $A,B$ 可能共享同一批覆盖区间，导致严格次可加 $m^*(A\cup B)<m^*(A)+m^*(B)$。为此，\textbf{卡拉西奥多里（Carathéodory）}提出了一条极为巧妙的“切割检验”：要求集合 $A$ 的边界足够“利落”，以至于用 $A$ 和 $\overline{A}$ 去切分\textbf{任意}检验集 $E$ 时，两部分的外测度恰好无损相加、不产生任何边界纠缠误差。
+
+\begin{definition}[卡拉西奥多里可测集]
+\label{def:caratheodory-measurable}
+设 $\mu^*:2^S\to[0,+\infty]$ 是集合 $S$ 上的任意抽象外测度（即满足 $\mu^*(\varnothing)=0$、单调性与可列次可加性）。称子集 $A\subset S$ 为\textbf{$\mu^*$-可测集}，若对\textbf{任意}检验集 $E\subset S$ 均成立
+\begin{equation}
+  \mu^*(E)=\mu^*(E\cap A)+\mu^*(E\cap\overline{A}).
+  \label{eq:caratheodory-criterion}
+\end{equation}
+记全体 $\mu^*$-可测集构成的集合族为 $\mathcal{M}(\mu^*)$。
+\end{definition}
+
+由于外测度天然满足次可加性 $\mu^*(E)\le\mu^*(E\cap A)+\mu^*(E\cap\overline{A})$，检验\eqref{eq:caratheodory-criterion}时实际上只需验证反向不等式 $\mu^*(E)\ge\mu^*(E\cap A)+\mu^*(E\cap\overline{A})$（且仅需对 $\mu^*(E)<+\infty$ 的集合 $E$ 检验）。
+
+\begin{theorem}[卡拉西奥多里（Carathéodory）扩张定理]
+\label{thm:caratheodory}
+设 $\mu^*$ 是 $S$ 上的外测度，则 $\mathcal{M}(\mu^*)$ 是 $S$ 上的 $\sigma$-代数，且 $\mu^*$ 在 $\mathcal{M}(\mu^*)$ 上的限制 $\mu=\mu^*|_{\mathcal{M}(\mu^*)}$ 是一个完备测度（即所有满足 $\mu^*(N)=0$ 的集合 $N$ 及其子集均属于 $\mathcal{M}(\mu^*)$）。
+\end{theorem}
+\begin{proof}
+分四步验证：
+
+\emph{第一步（$\varnothing,S$ 与补集封闭性）}：显然 $\varnothing,S\in\mathcal{M}(\mu^*)$；又\eqref{eq:caratheodory-criterion}关于 $A$ 与 $\overline{A}$ 完全对称，故 $A\in\mathcal{M}(\mu^*)\implies\overline{A}\in\mathcal{M}(\mu^*)$。若 $\mu^*(N)=0$，则对任意 $E\subset S$ 有 $\mu^*(E\cap N)+\mu^*(E\cap\overline{N})\le 0+\mu^*(E)=\mu^*(E)$，故 $N\in\mathcal{M}(\mu^*)$，这同时证明了完备性。
+
+\emph{第二步（有限并封闭性与有限可加性）}：设 $A,B\in\mathcal{M}(\mu^*)$，任取 $E\subset S$。先以 $A$ 切分 $E$，再以 $B$ 切分 $E\cap\overline{A}$，得
+\[
+\begin{aligned}
+  \mu^*(E)&=\mu^*(E\cap A)+\mu^*(E\cap\overline{A})\\
+  &=\mu^*(E\cap A)+\mu^*(E\cap\overline{A}\cap B)+\mu^*(E\cap\overline{A}\cap\overline{B}).
+\end{aligned}
+\]
+注意到 $E\cap(A\cup B)=(E\cap A)\cup(E\cap\overline{A}\cap B)$ 及 $\overline{A}\cap\overline{B}=\overline{A\cup B}$，由次可加性得
+\[
+  \mu^*(E)\ge\mu^*\bigl(E\cap(A\cup B)\bigr)+\mu^*\bigl(E\cap\overline{A\cup B}\bigr),
+\]
+故 $A\cup B\in\mathcal{M}(\mu^*)$。特别地，若 $A\cap B=\varnothing$，在 $E\cap(A\cup B)$ 上应用 $A$ 的可测性立得
+\[
+  \mu^*\bigl(E\cap(A\cup B)\bigr)=\mu^*(E\cap A)+\mu^*(E\cap B).
+\]
+由数学归纳法，对任意有限个两两互不相容的 $A_1,\ldots,A_n\in\mathcal{M}(\mu^*)$ 与任意 $E\subset S$，均有 $\bigcup_{k=1}^{n}A_k\in\mathcal{M}(\mu^*)$ 且
+\begin{equation}
+  \mu^*\!\left(E\cap\bigcup_{k=1}^{n}A_k\right)=\sum_{k=1}^{n}\mu^*(E\cap A_k).
+  \label{eq:caratheodory-finite-add}
+\end{equation}
+
+\emph{第三步（可列并封闭性）}：设 $B_1,B_2,\ldots\in\mathcal{M}(\mu^*)$。通过互不相容化令 $A_1=B_1$、$A_n=B_n\setminus\bigcup_{k=1}^{n-1}B_k\,(n\ge 2)$，由前两步知各 $A_n\in\mathcal{M}(\mu^*)$ 两两互不相容且 $A:=\bigcup_{n=1}^{\infty}A_n=\bigcup_{n=1}^{\infty}B_n$。记 $U_n=\bigcup_{k=1}^{n}A_k\in\mathcal{M}(\mu^*)$，对任意 $E\subset S$，由 $U_n$ 的可测性、\eqref{eq:caratheodory-finite-add}与单调性（$\overline{A}\subset\overline{U_n}$）：
+\[
+  \mu^*(E)=\mu^*(E\cap U_n)+\mu^*(E\cap\overline{U_n})
+  \ge\sum_{k=1}^{n}\mu^*(E\cap A_k)+\mu^*(E\cap\overline{A}).
+\]
+令 $n\to\infty$ 并结合可列次可加性，得
+\begin{equation}
+  \mu^*(E)\ge\sum_{k=1}^{\infty}\mu^*(E\cap A_k)+\mu^*(E\cap\overline{A})
+  \ge\mu^*(E\cap A)+\mu^*(E\cap\overline{A})\ge\mu^*(E).
+  \label{eq:caratheodory-countable}
+\end{equation}
+故 $A\in\mathcal{M}(\mu^*)$，从而 $\mathcal{M}(\mu^*)$ 是 $\sigma$-代数。
+
+\emph{第四步（可列可加性）}：在\eqref{eq:caratheodory-countable}中取 $E=A$，因 $E\cap\overline{A}=\varnothing$ 且各不等号均取等，立得 $\mu^*(A)=\sum_{k=1}^{\infty}\mu^*(A_k)$。证毕。
+\end{proof}
+
+将\cref{thm:caratheodory}应用于实轴上的勒贝格外测度 $m^*$，记 $\mathcal{M}=\mathcal{M}(m^*)$、$m=m^*|_{\mathcal{M}}$，即得\textbf{勒贝格测度空间} $(\R,\mathcal{M},m)$。下面验证一切博雷尔集皆为勒贝格可测集。
+
+\begin{proposition}[博雷尔集皆为勒贝格可测]
+\label{prop:borel-in-lebesgue}
+$\mathcal{B}(\R)\subset\mathcal{M}$。
+\end{proposition}
+\begin{proof}
+由\cref{prop:borel-generators}，只需证明对任意 $a\in\R$，射线 $A=(-\infty,a]\in\mathcal{M}$。任取 $E\subset\R$（不妨设 $m^*(E)<+\infty$）及 $\varepsilon>0$，存在开区间覆盖 $\set{I_k}_{k=1}^{\infty}$ 使 $E\subset\bigcup_{k=1}^{\infty}I_k$ 且 $\sum_{k=1}^{\infty}\ell(I_k)<m^*(E)+\varepsilon$。将每个开区间分为 $I_k'=I_k\cap(-\infty,a]$ 与 $I_k''=I_k\cap(a,+\infty)$，二者仍是区间（或空集）且 $\ell(I_k)=\ell(I_k')+\ell(I_k'')$。由外测度的次可加性与\cref{prop:outer-measure-properties}(5)，
+\[
+  m^*(E\cap A)+m^*(E\cap\overline{A})
+  \le\sum_{k=1}^{\infty}m^*(I_k')+\sum_{k=1}^{\infty}m^*(I_k'')
+  =\sum_{k=1}^{\infty}\ell(I_k)<m^*(E)+\varepsilon.
+\]
+令 $\varepsilon\to 0^+$ 即得 $m^*(E\cap A)+m^*(E\cap\overline{A})\le m^*(E)$，故 $(-\infty,a]\in\mathcal{M}$。
+\end{proof}
+
+实际上有严格包含链 $\mathcal{B}(\R)\subsetneq\mathcal{M}\subsetneq 2^{\R}$：维塔利集说明 $\mathcal{M}\subsetneq 2^{\R}$；而康托尔集 $C$ 与 $[0,1]$ 等势，其子集有 $2^{\mathfrak{c}}$ 个且皆为零测集（因而全属 $\mathcal{M}$），但 $\mathcal{B}(\R)$ 由可列个有理端点开区间经超限可列运算生成，其势仅为连续统势 $\mathfrak{c}$，故必存在勒贝格可测但非博雷尔的集合。
+
+\begin{remark}[勒贝格测度的平移不变性、伸缩性与正则性]
+由外测度性质直接继承可知，勒贝格测度 $m$ 满足\textbf{平移不变性} $m(A+c)=m(A)$ 与\textbf{伸缩性} $m(cA)=\abs{c}\,m(A)$（$c\in\R,\,A\in\mathcal{M}$）；此外，对任意 $A\in\mathcal{M}$ 与 $\varepsilon>0$，均存在开集 $G\supset A$ 与闭集 $F\subset A$ 使 $m(G\setminus A)<\varepsilon$、$m(A\setminus F)<\varepsilon$（称为\textbf{正则性}，见本章习题）。
+\end{remark}
+
+将上述“区间长度 $\to$ 外测度 $\to$ 卡拉西奥多里扩张”框架中的普通长度 $b-a$ 替换为任意单调不减右连续函数的增量 $F(b)-F(a)$，便得到概率论中极为重要的\textbf{勒贝格—斯蒂尔杰斯（Lebesgue--Stieltjes）测度}。
+
+\begin{theorem}[勒贝格—斯蒂尔杰斯测度的存在与唯一性]
+\label{thm:lebesgue-stieltjes}
+设 $F:\R\to\R$ 单调不减且右连续。对任意子集 $A\subset\R$，以左开右闭区间 $(a_k,b_k]$ 的 $F$-增量定义外测度
+\begin{equation}
+  \mu_F^*(A)=\inf\set[\Big]{\sum_{k=1}^{\infty}\bigl[F(b_k)-F(a_k)\bigr] : A\subset\bigcup_{k=1}^{\infty}(a_k,b_k]}.
+  \label{eq:ls-outer-measure}
+\end{equation}
+则由卡拉西奥多里扩张得到的测度 $\mu_F=\mu_F^*|_{\mathcal{M}(\mu_F^*)}$ 满足：
+\begin{enumerate}
+  \item $\mathcal{B}(\R)\subset\mathcal{M}(\mu_F^*)$，且对一切 $a<b$ 均有 $\mu_F\bigl((a,b]\bigr)=F(b)-F(a)$；
+  \item 在 $\mathcal{B}(\R)$ 上满足 $\mu\bigl((a,b]\bigr)=F(b)-F(a)$ 的博雷尔测度唯一；
+  \item 特别地，对任意点 $x\in\R$，单点测度 $\mu_F(\set{x})=F(x)-F(x-0)$。当 $F$ 满足 $F(-\infty)=0$ 与 $F(+\infty)=1$ 时，$\mu_F$ 恰好是 $(\R,\mathcal{B}(\R))$ 上唯一以 $F$ 为分布函数的概率测度。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 验证 $\mu_F^*$ 为外测度与 $\mathcal{B}(\R)\subset\mathcal{M}(\mu_F^*)$ 的步骤与勒贝格情形完全平行：对任意 $c\in\R$，当 $a_k<c<b_k$ 时，$(a_k,b_k]\cap(-\infty,c]=(a_k,c]$ 且 $(a_k,b_k]\cap(c,+\infty)=(c,b_k]$，两者仍为左开右闭区间，且 $F$-增量之和 $[F(c)-F(a_k)]+[F(b_k)-F(c)]=F(b_k)-F(a_k)$ 保持不变。
+
+下面验证 $\mu_F((a,b])=F(b)-F(a)$：取单区间覆盖自身即得 $\mu_F^*((a,b])\le F(b)-F(a)$。反之，任取 $\varepsilon>0$ 及覆盖 $(a,b]$ 的区间列 $\set{(a_k,b_k]}$。因 $F$ 右连续，对每个 $k$ 可取 $\delta_k>0$ 使 $F(b_k+\delta_k)-F(b_k)<\varepsilon/2^k$；同时取 $\eta\in(0,b-a)$ 使 $F(a+\eta)-F(a)<\varepsilon$。此时非空紧集 $[a+\eta,b]\subset(a,b]$ 被开区间族 $\set{(a_k,b_k+\delta_k)}$ 覆盖，由紧性抽取有限子覆盖并按端点依次衔接叠加，得
+\[
+  F(b)-F(a+\eta)\le\sum_{k=1}^{\infty}\bigl[F(b_k+\delta_k)-F(a_k)\bigr]
+  <\sum_{k=1}^{\infty}\bigl[F(b_k)-F(a_k)\bigr]+\varepsilon.
+\]
+将 $F(a+\eta)-F(a)<\varepsilon$ 与上式相加得 $F(b)-F(a)<\sum_{k=1}^{\infty}[F(b_k)-F(a_k)]+2\varepsilon$。令 $\varepsilon\to 0^+$ 并对所有覆盖取下确界，即得 $\mu_F^*((a,b])\ge F(b)-F(a)$。
+
+(2) 若 $\mu$ 是另一满足 $\mu((a,b])=F(b)-F(a)$ 的博雷尔测度，对每个正整数 $n$ 将 $\mu$ 与 $\mu_F$ 限制在半开区间 $(-n,n]$ 上：两测度在 $(-n,n]$ 上均为有限测度（总测度均为 $F(n)-F(-n)$），且在生成 $\mathcal{B}((-n,n])$ 的 $\pi$-系 $\set{(a,b]:-n\le a<b\le n}$ 上一致。由\cref{cor:measure-uniqueness}知两者在 $\mathcal{B}((-n,n])$ 上相等；再对任意 $B\in\mathcal{B}(\R)$ 取 $B\cap(-n,n]\uparrow B$，由下连续性得 $\mu(B)=\mu_F(B)$。
+
+(3) 由 $\set{x}=\bigcap_{n=1}^{\infty}(x-\frac{1}{n},x]$ 及有限区间上的上连续性，立得 $\mu_F(\set{x})=\lim_{n\to\infty}[F(x)-F(x-\frac{1}{n})]=F(x)-F(x-0)$。当 $F(-\infty)=0$ 且 $F(+\infty)=1$ 时，$\mu_F((-\infty,x])=\lim_{n\to\infty}[F(x)-F(-n)]=F(x)$ 且 $\mu_F(\R)=1$。
+\end{proof}
+
+\begin{example}[title={带零点质量与指数尾部的勒贝格—斯蒂尔杰斯测度}]
+\label{eg:ls-measure-mixed}
+某服务窗口对半数顾客可零等待直接受理，对其余半数顾客的等待时间服从参数为 $1$ 的指数分布，相应的分布函数为
+\[
+  F(x)=
+  \begin{cases}
+    0, & x<0,\\
+    1-\dfrac{1}{2}\e^{-x}, & x\ge 0.
+  \end{cases}
+\]
+记 $\mu_F$ 为对应的勒贝格—斯蒂尔杰斯概率测度，求 $\mu_F(\set{0})$、$\mu_F((0,1])$、$\mu_F([0,1])$ 以及 $\mu_F(\Q)$。
+\begin{solution}
+在 $x=0$ 处 $F$ 存在跳跃，而在 $(0,+\infty)$ 上 $F$ 连续可导（$F'(x)=\frac{1}{2}\e^{-x}$）：
+\begin{itemize}
+  \item 单点测度：$\mu_F(\set{0})=F(0)-F(0-0)=\frac{1}{2}-0=\frac{1}{2}$；而对任意 $x\ne 0$，$F$ 在 $x$ 处连续，故 $\mu_F(\set{x})=0$。
+  \item 区间测度：$\mu_F((0,1])=F(1)-F(0)=\bigl(1-\frac{1}{2}\e^{-1}\bigr)-\frac{1}{2}=\frac{1}{2}(1-\e^{-1})$；加上端点 $0$ 后，$\mu_F([0,1])=\mu_F(\set{0})+\mu_F((0,1])=1-\frac{1}{2}\e^{-1}$。
+  \item 有理数集测度：由可列可加性，$\mu_F(\Q)=\sum_{q\in\Q}\mu_F(\set{q})=\mu_F(\set{0})+\sum_{q\in\Q\setminus\set{0}}0=\frac{1}{2}$。
+\end{itemize}
+这个例子清晰地展示了勒贝格—斯蒂尔杰斯测度如何把离散点质量（集中在 $\set{0}$）与连续密度（分布在 $(0,+\infty)$）统一到同一个测度框架之下。
+\end{solution}
+\end{example}
+
+\section{概率空间、完备化与 0--1 律}
+\label{sec:prob-space-zero-one}
+
+当一般测度空间 $(S,\mathcal{F},\mu)$ 满足总测度 $\mu(S)=1$ 时，就回到了概率论的公理化起点。
+
+\begin{definition}[概率空间与完备化]
+\label{def:prob-space}
+设 $(S,\mathcal{F})$ 为可测空间，若测度 $P:\mathcal{F}\to[0,1]$ 满足规范性 $P(S)=1$，则称 $P$ 为\textbf{概率测度}，三元组 $(S,\mathcal{F},P)$ 称为\textbf{概率空间}。若对任意 $N\in\mathcal{F}$ 满足 $P(N)=0$ 以及任意子集 $A\subset N$ 均有 $A\in\mathcal{F}$，则称 $(S,\mathcal{F},P)$ 为\textbf{完备概率空间}。
+\end{definition}
+
+对任意非完备概率空间 $(S,\mathcal{F},P)$，令 $\mathcal{N}=\set{E\subset S:\exists N\in\mathcal{F}\text{ 使 }E\subset N\text{ 且 }P(N)=0}$，记 $\overline{\mathcal{F}}=\set{A\cup E:A\in\mathcal{F},\,E\in\mathcal{N}}$ 并定义 $\overline{P}(A\cup E)=P(A)$，容易验证 $(S,\overline{\mathcal{F}},\overline{P})$ 是包含 $(S,\mathcal{F},P)$ 的最小完备概率空间，称为其\textbf{完备化}。例如，$(\R,\mathcal{M},m)$ 恰是 $(\R,\mathcal{B}(\R),m)$ 的完备化。
+
+在无穷次随机试验中，我们常关心某一事件列 $\set{A_n}_{n=1}^{\infty}$ 是否“无穷多次发生”或“从某一步起恒发生”。这对应于集合论中的上下极限。
+
+\begin{definition}[事件列的上极限与下极限]
+\label{def:event-limsup-liminf}
+设 $A_1,A_2,\ldots\in\mathcal{F}$ 为事件列，定义其\textbf{上极限}与\textbf{下极限}分别为
+\begin{equation}
+  \limsup_{n\to\infty}A_n=\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}A_n,\qquad
+  \liminf_{n\to\infty}A_n=\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}A_n.
+  \label{eq:event-limsup-liminf}
+\end{equation}
+\end{definition}
+
+按集合定义直接解读：
+\begin{itemize}
+  \item $\omega\in\limsup_{n\to\infty}A_n \iff$ 对任意 $m\ge 1$ 都存在 $n\ge m$ 使 $\omega\in A_n$，即“\textbf{$A_n$ 无穷多次发生}”，常简记为 $\set{A_n\ \text{i.o.}}$（infinitely often）；
+  \item $\omega\in\liminf_{n\to\infty}A_n \iff$ 存在 $m\ge 1$ 使对一切 $n\ge m$ 均有 $\omega\in A_n$，即“\textbf{$A_n$ 除有限项外恒发生}”。
+\end{itemize}
+显然 $\liminf_{n\to\infty}A_n\subset\limsup_{n\to\infty}A_n$，且两者由德摩根律互为对偶：$\overline{\limsup_{n\to\infty}A_n}=\liminf_{n\to\infty}\overline{A_n}$。
+
+下面这条引理是判定“无穷多次发生”概率的最重要工具，将在第 13 章柯尔莫哥洛夫强大数定律的证明中发挥关键作用。
+
+\begin{theorem}[博雷尔—坎泰利（Borel--Cantelli）引理]
+\label{thm:borel-cantelli}
+设 $A_1,A_2,\ldots\in\mathcal{F}$ 是概率空间 $(S,\mathcal{F},P)$ 上的事件列：
+\begin{enumerate}
+  \item \textbf{第一博雷尔—坎泰利引理}：若 $\sum_{n=1}^{\infty}P(A_n)<+\infty$（\textbf{不要求事件独立}），则
+  \[
+    P\bigl(\limsup_{n\to\infty}A_n\bigr)=0;
+  \]
+  \item \textbf{第二博雷尔—坎泰利引理}：若 $A_1,A_2,\ldots$ \textbf{相互独立}且 $\sum_{n=1}^{\infty}P(A_n)=+\infty$，则
+  \[
+    P\bigl(\limsup_{n\to\infty}A_n\bigr)=1.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 记 $B_m=\bigcup_{n=m}^{\infty}A_n$，则 $B_1\supset B_2\supset\cdots$ 且 $\bigcap_{m=1}^{\infty}B_m=\limsup_{n\to\infty}A_n$。由概率的上连续性与可列次可加性，
+\[
+  P\bigl(\limsup_{n\to\infty}A_n\bigr)=\lim_{m\to\infty}P(B_m)
+  \le\lim_{m\to\infty}\sum_{n=m}^{\infty}P(A_n)=0,
+\]
+因为收敛正项级数的余项趋于 $0$。
+
+(2) 只需证明对偶事件 $\overline{\limsup_{n\to\infty}A_n}=\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}\overline{A_n}$ 的概率为 $0$，而这只需证对每个固定的 $m\ge 1$ 有 $P\bigl(\bigcap_{n=m}^{\infty}\overline{A_n}\bigr)=0$。由上连续性、独立性以及初等不等式 $1-x\le\e^{-x}\,(x\in\R)$，对任意 $N\ge m$ 有
+\[
+  P\!\left(\bigcap_{n=m}^{N}\overline{A_n}\right)
+  =\prod_{n=m}^{N}\bigl(1-P(A_n)\bigr)
+  \le\prod_{n=m}^{N}\e^{-P(A_n)}
+  =\exp\!\left(-\sum_{n=m}^{N}P(A_n)\right).
+\]
+因 $\sum_{n=1}^{\infty}P(A_n)=+\infty$，令 $N\to\infty$ 右端趋于 $0$，故 $P\bigl(\bigcap_{n=m}^{\infty}\overline{A_n}\bigr)=0$。对 $m=1,2,\ldots$ 取可列并即得 $P\bigl(\overline{\limsup_{n\to\infty}A_n}\bigr)=0$，从而 $P\bigl(\limsup_{n\to\infty}A_n\bigr)=1$。
+\end{proof}
+
+\begin{example}[title={独立重复试验中连胜模式的无穷次出现}]
+\label{eg:bc-pattern}
+独立地进行无穷次抛硬币试验，第 $n$ 次出现正面的概率为 $p_n\in(0,1)$。
+(1) 若 $p_n=\frac{1}{n^2}$，求“出现无穷多次正面”的概率；
+(2) 若 $p_n=\frac{1}{n}$，求“出现无穷多次正面”的概率；
+(3) 若 $p_n=\frac{1}{2}$，证明以概率 $1$ 会无穷多次出现连续 $100$ 次正面。
+\begin{solution}
+记 $A_n$ 为“第 $n$ 次出现正面”。
+(1) 因 $\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}<+\infty$，由第一博雷尔—坎泰利引理得 $P(A_n\ \text{i.o.})=0$。
+(2) 各 $A_n$ 相互独立且调和级数 $\sum_{n=1}^{\infty}\frac{1}{n}=+\infty$，由第二博雷尔—坎泰利引理得 $P(A_n\ \text{i.o.})=1$。
+(3) 将试验按每 $100$ 次不重叠分组，记 $E_k$ 为第 $k$ 组（第 $100(k-1)+1$ 至 $100k$ 次）全为正面的事件。各 $E_k$ 相互独立且 $P(E_k)=2^{-100}$，故 $\sum_{k=1}^{\infty}P(E_k)=+\infty$。由第二博雷尔—坎泰利引理知 $P(E_k\ \text{i.o.})=1$，从而连续 $100$ 次正面以概率 $1$ 无穷多次出现。
+\end{solution}
+\end{example}
+
+第二博雷尔—坎泰利引理揭示了一个惊人现象：对于独立事件列，$\limsup A_n$ 的概率只能是 $0$ 或 $1$，绝不可能取到 $(0,1)$ 之间的中间值。事实上，对任意仅依赖于序列“尾部”的事件，这一 $0$--$1$ 二分性普遍成立。先将事件的独立性推广到 $\sigma$-代数族的独立性。
+
+\begin{definition}[$\sigma$-代数的独立性与尾 $\sigma$-代数]
+\label{def:sigma-independence-tail}
+设 $\mathcal{G}_1,\mathcal{G}_2,\ldots\subset\mathcal{F}$ 为概率空间 $(S,\mathcal{F},P)$ 上的子 $\sigma$-代数列。
+\begin{enumerate}
+  \item 称 $\mathcal{G}_1,\mathcal{G}_2,\ldots$ \textbf{相互独立}，若对任意有限个互异指标 $i_1,\ldots,i_k$ 及任意 $A_{i_j}\in\mathcal{G}_{i_j}\,(j=1,\ldots,k)$，均有 $P(A_{i_1}\cap\cdots\cap A_{i_k})=\prod_{j=1}^{k}P(A_{i_j})$；
+  \item 定义 $\mathcal{G}_1,\mathcal{G}_2,\ldots$ 的\textbf{尾 $\sigma$-代数}为
+  \begin{equation}
+    \mathcal{T}=\bigcap_{n=1}^{\infty}\sigma\!\left(\bigcup_{k=n}^{\infty}\mathcal{G}_k\right),
+    \label{eq:tail-sigma-algebra}
+  \end{equation}
+  $\mathcal{T}$ 中的事件称为\textbf{尾事件}（直观上，改变前任意有限项试验的结果都不影响尾事件是否发生）。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[柯尔莫哥洛夫（Kolmogorov）0--1 律]
+\label{thm:kolmogorov-zero-one}
+若子 $\sigma$-代数列 $\mathcal{G}_1,\mathcal{G}_2,\ldots$ 相互独立，则其尾 $\sigma$-代数 $\mathcal{T}$ 中任意事件 $A\in\mathcal{T}$ 都满足 $P(A)=0$ 或 $P(A)=1$。
+\end{theorem}
+\begin{proof}
+核心思路是证明任意 $A\in\mathcal{T}$ 都与自身独立，即 $P(A\cap A)=P(A)^2$，从而 $P(A)=P(A)^2\implies P(A)\in\set{0,1}$。
+
+对每个正整数 $n$，记 $\mathcal{H}_n=\sigma\bigl(\bigcup_{k=1}^{n}\mathcal{G}_k\bigr)$ 与 $\mathcal{T}_n=\sigma\bigl(\bigcup_{k=n+1}^{\infty}\mathcal{G}_k\bigr)$。记 $\mathcal{P}_n$ 为所有形如 $G_1\cap\cdots\cap G_n\,(G_j\in\mathcal{G}_j)$ 的交集之族，$\mathcal{Q}_n$ 为所有形如 $G_{i_1}\cap\cdots\cap G_{i_m}\,(n+1\le i_1<\cdots<i_m,\,G_{i_r}\in\mathcal{G}_{i_r})$ 的有限交之族。显然 $\mathcal{P}_n$ 与 $\mathcal{Q}_n$ 都是 $\pi$-系，分别生成 $\mathcal{H}_n$ 与 $\mathcal{T}_n$，且由独立性，对任意 $B\in\mathcal{P}_n$ 与 $C\in\mathcal{Q}_n$ 均有 $P(B\cap C)=P(B)P(C)$。
+
+固定 $B\in\mathcal{P}_n$，令 $\mathcal{L}_B=\set{C\in\mathcal{F}:P(B\cap C)=P(B)P(C)}$。验证 $\mathcal{L}_B$ 是包含 $\mathcal{Q}_n$ 的 $\lambda$-系：(i) $P(B\cap S)=P(B)=P(B)P(S)$，故 $S\in\mathcal{L}_B$；(ii) 若 $C_1,C_2\in\mathcal{L}_B$ 且 $C_1\subset C_2$，则 $P\bigl(B\cap(C_2\setminus C_1)\bigr)=P(B\cap C_2)-P(B\cap C_1)=P(B)[P(C_2)-P(C_1)]=P(B)P(C_2\setminus C_1)$，故 $C_2\setminus C_1\in\mathcal{L}_B$；(iii) 若 $C_m\in\mathcal{L}_B$ 单调递增，由概率下连续性得 $P\bigl(B\cap\bigcup C_m\bigr)=\lim P(B\cap C_m)=\lim P(B)P(C_m)=P(B)P\bigl(\bigcup C_m\bigr)$。由\cref{thm:pi-lambda}得 $\mathcal{T}_n=\sigma(\mathcal{Q}_n)\subset\mathcal{L}_B$。再固定任意 $C\in\mathcal{T}_n$，同理可证 $\mathcal{L}_C=\set{B\in\mathcal{F}:P(B\cap C)=P(B)P(C)}$ 是包含 $\mathcal{P}_n$ 的 $\lambda$-系，再次由\cref{thm:pi-lambda}得 $\mathcal{H}_n=\sigma(\mathcal{P}_n)\subset\mathcal{L}_C$。这就证明了 $\mathcal{H}_n$ 与 $\mathcal{T}_n$ 相互独立。
+
+因 $\mathcal{T}\subset\mathcal{T}_n$，故任意 $A\in\mathcal{T}$ 与每个 $\mathcal{H}_n$ 独立。注意到 $\mathcal{H}_1\subset\mathcal{H}_2\subset\cdots$ 单调递增，任意两个属于 $\mathcal{P}:=\bigcup_{n=1}^{\infty}\mathcal{H}_n$ 的事件必同属某个 $\mathcal{H}_N$，其交亦在 $\mathcal{H}_N\subset\mathcal{P}$ 中，故 $\mathcal{P}$ 是 $\pi$-系，且 $A$ 与 $\mathcal{P}$ 中每个事件独立。再次对 $\mathcal{L}_A=\set{B\in\mathcal{F}:P(A\cap B)=P(A)P(B)}$ 应用\cref{thm:pi-lambda}，得 $A$ 与 $\sigma(\mathcal{P})=\sigma\bigl(\bigcup_{k=1}^{\infty}\mathcal{G}_k\bigr)$ 独立。由于 $A\in\mathcal{T}\subset\sigma\bigl(\bigcup_{k=1}^{\infty}\mathcal{G}_k\bigr)$，取 $B=A$ 即得 $P(A)=P(A\cap A)=P(A)^2$，故 $P(A)=0$ 或 $1$。
+\end{proof}
+
+\begin{method}[测度论证明的三类基本策略]
+\begin{enumerate}
+  \item \textbf{$\varepsilon/2^n$ 分配法}：在证明可列并的零测性、外测度可列次可加性或逼近定理时，为第 $n$ 个对象分配容差 $\varepsilon/2^n$，求和后恰好控制总误差不超过 $\varepsilon$。
+  \item \textbf{$\pi$-$\lambda$ 扩张法}：要证明某性质对 $\sigma(\mathcal{P})$ 中全体集合成立（如测度唯一性、$\sigma$-代数独立性），先在简单的 $\pi$-系 $\mathcal{P}$ 上直接验证，再检验满足该性质的集合族构成 $\lambda$-系即可。
+  \item \textbf{互不相容化}：将任意可列并 $\bigcup_{n=1}^{\infty}B_n$ 改写为 $A_n=B_n\setminus\bigcup_{k=1}^{n-1}B_k$，从而把一般并集转化为可列可加性适用的互斥并。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[测度基础中的常见误区]
+\begin{itemize}
+  \item \textbf{混淆“零测集”与“可列集”}：康托尔三分集不可列但测度为 $0$；零测性刻画的是覆盖长度的极小性，而非集合的势。
+  \item \textbf{无条件使用测度的上连续性}：当 $A_n\downarrow A$ 时，$\mu(A_n)\to\mu(A)$ 仅在存在某个 $k$ 使 $\mu(A_k)<+\infty$ 时保证成立；在概率空间中因 $P(S)=1<+\infty$ 自动满足，但在无限测度空间（如 $(\R,\mathcal{M},m)$）中切不可省略此条件。
+  \item \textbf{误用第二博雷尔—坎泰利引理}：第一引理不需要独立性，但第二引理\textbf{必须}要求独立性（或弱化为两两独立）。若取 $A_n=A$（$0<P(A)<1$），虽有 $\sum P(A_n)=+\infty$，但 $P(\limsup A_n)=P(A)\notin\set{0,1}$。
+\end{itemize}
+\end{pitfall}
+
+\begin{summary}[第八章核心脉络]
+本章完成了概率论公理化体系的测度论重建：由黎曼积分的局限引出零测集与康托尔集；以维塔利反例说明事件域 $\sigma$-代数的必要性，并建立博雷尔 $\sigma$-代数与邓肯 $\pi$-$\lambda$ 定理；通过外测度与卡拉西奥多里扩张严格构造了勒贝格测度与勒贝格—斯蒂尔杰斯测度；最后回到概率空间，借助事件上下极限、博雷尔—坎泰利引理和柯尔莫哥洛夫 $0$--$1$ 律揭示了无穷试验尾部事件的确定性规律。
+\end{summary}
