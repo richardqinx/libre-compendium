@@ -1,0 +1,497 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{离散时间鞅论入门}
+\label{ch:discrete-martingales}
+
+在前一章建立起关于子 $\sigma$-代数的现代条件期望之后，我们终于具备了进入现代随机过程核心理论的钥匙。设想一场持续进行的公平博弈：在任意时刻 $n$，已知迄今为止的全部历史信息 $\mathcal{F}_n$，你在下一时刻的预期资产恰好等于当前资产，即 $\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=M_n$。这种“未来条件期望等于当下取值”的随机过程称为\textbf{鞅（martingale）}。由约瑟夫·杜布（Joseph L. Doob）系统奠基的鞅论，不仅把独立同分布随机和的大数定律、极大值不等式与随机游走击中问题统一在同一框架之下，而且成为现代随机分析、数理统计序贯推断与数理金融无套利定价的共同基石。本章作为全书的收官之章，将依次建立信息流与鞅的概念、停时与可选停时定理、杜布极大值不等式与鞅收敛定理，并最终展示杜布分解、分支过程与多期等价鞅测度定价等经典应用。
+
+\section{信息流、鞅的定义与经典实例}
+\label{sec:filtration-martingale-def}
+
+要严格刻画“信息随时间逐步积累且不遗忘”，需要引入一列单调递增的子 $\sigma$-代数。
+
+\begin{definition}[信息流、适应过程与可预测过程]
+\label{def:filtration-adapted}
+设 $(S,\mathcal{F},P)$ 为概率空间。
+\begin{enumerate}
+  \item 一列递增的子 $\sigma$-代数 $\set{\mathcal{F}_n}_{n\ge 0}$，即
+  \[
+    \mathcal{F}_0\subset\mathcal{F}_1\subset\mathcal{F}_2\subset\cdots\subset\mathcal{F},
+  \]
+  称为 $(S,\mathcal{F})$ 上的一个（离散时间）\textbf{信息流（filtration）}，记 $\mathcal{F}_\infty:=\sigma\Bigl(\bigcup_{n=0}^{\infty}\mathcal{F}_n\Bigr)\subset\mathcal{F}$。四元组 $(S,\mathcal{F},\set{\mathcal{F}_n}_{n\ge 0},P)$ 称为\textbf{带滤概率空间}。
+  \item 离散时间随机过程 $\set{X_n}_{n\ge 0}$ 若对每个 $n\ge 0$ 都满足 $X_n$ 是 $\mathcal{F}_n$-可测的，则称 $\set{X_n}$ 关于 $\set{\mathcal{F}_n}$ \textbf{适应（adapted）}。特别地，由过程自身生成的 $\mathcal{F}_n^X:=\sigma(X_0,X_1,\ldots,X_n)$ 称为 $\set{X_n}$ 的\textbf{自然信息流}。
+  \item 随机过程 $\set{H_n}_{n\ge 1}$ 若对每个 $n\ge 1$ 都满足 $H_n$ 是 $\mathcal{F}_{n-1}$-可测的，则称 $\set{H_n}$ 关于 $\set{\mathcal{F}_n}$ \textbf{可预测（predictable）}。直观上，可预测过程在第 $n$ 步的取值完全由第 $n-1$ 步结束时的历史信息决定，不能“偷看”第 $n$ 步的结果。
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[鞅、下鞅与上鞅]
+\label{def:martingale}
+设 $\set{M_n}_{n\ge 0}$ 是带滤概率空间 $(S,\mathcal{F},\set{\mathcal{F}_n}_{n\ge 0},P)$ 上的随机过程。若满足：
+\begin{enumerate}
+  \item \textbf{适应性}：对每个 $n\ge 0$，$M_n$ 是 $\mathcal{F}_n$-可测的；
+  \item \textbf{可积性}：对每个 $n\ge 0$，$\mathbb{E}\abs{M_n}<+\infty$（即 $M_n\in L^1(P)$）；
+  \item \textbf{鞅性}：对每个 $n\ge 0$，均有
+  \begin{equation}
+    \mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=M_n\quad\text{a.s.},
+    \label{eq:martingale-def}
+  \end{equation}
+\end{enumerate}
+则称 $\set{M_n}_{n\ge 0}$ 为关于 $\set{\mathcal{F}_n}$ 的\textbf{鞅（martingale）}。若将\eqref{eq:martingale-def}中的等号分别替换为
+\[
+  \mathbb{E}[M_{n+1}\mid\mathcal{F}_n]\ge M_n\text{ a.s.}\qquad\text{或}\qquad \mathbb{E}[M_{n+1}\mid\mathcal{F}_n]\le M_n\text{ a.s.},
+\]
+则相应地称为\textbf{下鞅（submartingale，趋势向上、有利博弈）}或\textbf{上鞅（supermartingale，趋势向下、不利博弈）}。
+\end{definition}
+
+\begin{remark}[多步鞅性与期望趋势]
+\label{rem:martingale-multistep}
+对任意 $0\le m<n$，反复应用条件期望的塔性（\cref{thm:cond-exp-properties}(6)）可得：
+\[
+  \mathbb{E}[M_n\mid\mathcal{F}_m]
+  =\mathbb{E}\bigl[\mathbb{E}[M_n\mid\mathcal{F}_{n-1}]\mid\mathcal{F}_m\bigr]
+  =\mathbb{E}[M_{n-1}\mid\mathcal{F}_m]
+  =\cdots=M_m\quad\text{a.s.}
+\]
+再取无条件期望即知：鞅的期望保持恒定 $\mathbb{E}(M_n)=\mathbb{E}(M_0)$；下鞅的期望单调不减 $\mathbb{E}(M_n)\ge\mathbb{E}(M_m)$；上鞅的期望单调不增 $\mathbb{E}(M_n)\le\mathbb{E}(M_m)$。此外，若 $\set{X_n}$ 是下鞅，则 $\set{-X_n}$ 是上鞅，反之亦然；同时为下鞅和上鞅的过程恰好是鞅。
+\end{remark}
+
+\begin{proposition}[凸变换生成下鞅]
+\label{prop:convex-submartingale}
+设 $\varphi:\R\to\R$ 为凸函数且 $\mathbb{E}\abs{\varphi(M_n)}<+\infty\,(\forall n\ge 0)$：
+\begin{enumerate}
+  \item 若 $\set{M_n}$ 是鞅，则 $\set{\varphi(M_n)}$ 是下鞅（特别地，$\set{\abs{M_n}}$、$\set{M_n^+}$ 均为下鞅；若 $M_n\in L^2$，则 $\set{M_n^2}$ 亦为下鞅）；
+  \item 若 $\set{X_n}$ 是下鞅且 $\varphi$ 单调不减，则 $\set{\varphi(X_n)}$ 是下鞅（特别地，对任意常数 $a\in\R$，$\set{(X_n-a)^+}$ 是非负下鞅）。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+由条件琴生不等式（\cref{thm:cond-exp-properties}(7)）：在情形 (1) 中，$\mathbb{E}[\varphi(M_{n+1})\mid\mathcal{F}_n]\ge\varphi\bigl(\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]\bigr)=\varphi(M_n)\text{ a.s.}$；在情形 (2) 中，由 $\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]\ge X_n\text{ a.s.}$ 及 $\varphi$ 的单调不减性得 $\mathbb{E}[\varphi(X_{n+1})\mid\mathcal{F}_n]\ge\varphi\bigl(\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]\bigr)\ge\varphi(X_n)\text{ a.s.}$。适应性与可积性均显然满足。
+\end{proof}
+
+\begin{example}[title={经典鞅的四大基本构造}]
+\label{eg:classic-martingales}
+以下四类过程均关于各自的（自然）信息流构成鞅：
+\begin{enumerate}
+  \item \textbf{零均值独立和（随机游走）}：设 $X_1,X_2,\ldots\in L^1(P)$ 相互独立且 $\mathbb{E}(X_k)=0$，令 $S_0=0$，$S_n=\sum_{k=1}^{n}X_k$，$\mathcal{F}_n=\sigma(X_1,\ldots,X_n)$（$\mathcal{F}_0=\set{\varnothing,S}$）。因 $X_{n+1}$ 与 $\mathcal{F}_n$ 独立，
+  \[
+    \mathbb{E}[S_{n+1}\mid\mathcal{F}_n]=S_n+\mathbb{E}[X_{n+1}\mid\mathcal{F}_n]=S_n+\mathbb{E}(X_{n+1})=S_n\quad\text{a.s.}
+  \]
+  \item \textbf{二次方差补偿鞅}：在上述设定中再设 $X_k\in L^2(P)$ 且 $D(X_k)=\sigma_k^2$，令 $M_n=S_n^2-\sum_{k=1}^{n}\sigma_k^2$。展开 $S_{n+1}^2=S_n^2+2S_n X_{n+1}+X_{n+1}^2$，由提已知因子与独立性消去得
+  \[
+    \mathbb{E}[M_{n+1}\mid\mathcal{F}_n]
+    =S_n^2+2S_n\mathbb{E}(X_{n+1})+\mathbb{E}(X_{n+1}^2)-\sum_{k=1}^{n+1}\sigma_k^2
+    =S_n^2-\sum_{k=1}^{n}\sigma_k^2=M_n\quad\text{a.s.}
+  \]
+  \item \textbf{乘积鞅（似然比鞅）}：设 $Y_1,Y_2,\ldots$ 相互独立、非负且 $\mathbb{E}(Y_k)=1$，令 $Z_0=1$，$Z_n=\prod_{k=1}^{n}Y_k$。因 $Z_n$ 为 $\mathcal{F}_n$-可测且 $Y_{n+1}$ 与 $\mathcal{F}_n$ 独立，
+  \[
+    \mathbb{E}[Z_{n+1}\mid\mathcal{F}_n]=Z_n\,\mathbb{E}[Y_{n+1}\mid\mathcal{F}_n]=Z_n\cdot 1=Z_n\quad\text{a.s.}
+  \]
+  特别地，对非对称简单随机游走（$P(X_k=1)=p$，$P(X_k=-1)=q=1-p$，$p\in(0,1)$），取 $Y_k=(q/p)^{X_k}$ 有 $\mathbb{E}(Y_k)=p(q/p)+q(p/q)=q+p=1$，故 $Z_n=(q/p)^{S_n}$ 是正鞅（称为\textbf{棣莫弗（De Moivre）鞅}）。
+  \item \textbf{杜布闭鞅（信息更新鞅）}：设 $X\in L^1(S,\mathcal{F},P)$，$\set{\mathcal{F}_n}_{n\ge 0}$ 为任意信息流，令 $M_n=\mathbb{E}[X\mid\mathcal{F}_n]$。由条件期望的收缩性 $\mathbb{E}\abs{M_n}\le\mathbb{E}\abs{X}<+\infty$ 及塔性，立得
+  \[
+    \mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=\mathbb{E}\bigl[\mathbb{E}[X\mid\mathcal{F}_{n+1}]\mid\mathcal{F}_n\bigr]=\mathbb{E}[X\mid\mathcal{F}_n]=M_n\quad\text{a.s.}
+  \]
+\end{enumerate}
+\end{example}
+
+\begin{example}[title={离散鞅变换与公平博弈不可战胜原理}]
+\label{eg:martingale-transform}
+设 $\set{M_n}_{n\ge 0}$ 是关于 $\set{\mathcal{F}_n}$ 的鞅（或上鞅），$\set{H_n}_{n\ge 1}$ 是关于 $\set{\mathcal{F}_n}$ 的可预测过程，代表第 $n$ 轮开局前依据历史信息 $\mathcal{F}_{n-1}$ 决定的下注额。定义\textbf{鞅变换（离散随机积分）}过程：
+\begin{equation}
+  (H\cdot M)_0:=0,\qquad (H\cdot M)_n:=\sum_{k=1}^{n}H_k(M_k-M_{k-1})\quad(n\ge 1).
+  \label{eq:martingale-transform}
+\end{equation}
+若对每个 $k\ge 1$ 有 $H_k(M_k-M_{k-1})\in L^1(P)$（例如 $H_k$ 有界），则：
+\begin{enumerate}
+  \item 若 $\set{M_n}$ 是鞅，则 $\set{(H\cdot M)_n}$ 仍是鞅，且 $\mathbb{E}[(H\cdot M)_n]=0$；
+  \item 若 $\set{M_n}$ 是上鞅且 $H_k\ge 0$（禁止做空），则 $\set{(H\cdot M)_n}$ 仍是上鞅，且 $\mathbb{E}[(H\cdot M)_n]\le 0$。
+\end{enumerate}
+\begin{solution}
+显然 $(H\cdot M)_n$ 是 $\mathcal{F}_n$-可测且可积的。由于 $H_{n+1}$ 是 $\mathcal{F}_n$-可测的，由提已知因子（\cref{thm:cond-exp-properties}(4)）得
+\[
+  \mathbb{E}\bigl[(H\cdot M)_{n+1}-(H\cdot M)_n\mid\mathcal{F}_n\bigr]
+  =\mathbb{E}\bigl[H_{n+1}(M_{n+1}-M_n)\mid\mathcal{F}_n\bigr]
+  =H_{n+1}\,\mathbb{E}[M_{n+1}-M_n\mid\mathcal{F}_n]\quad\text{a.s.}
+\]
+当 $\set{M_n}$ 为鞅时右端为 $0$，故 $\set{(H\cdot M)_n}$ 为鞅；当 $\set{M_n}$ 为上鞅且 $H_{n+1}\ge 0$ 时右端 $\le 0$，故 $\set{(H\cdot M)_n}$ 为上鞅。这表明：在有界策略与有限时间内，任何不偷看未来的下注策略都不可能把公平或不利博弈变成有利博弈。
+\end{solution}
+\end{example}
+
+\section{停时与杜布可选停时定理}
+\label{sec:stopping-time-ost}
+
+在现实决策中，参与者往往不是在固定的第 $N$ 步离场，而是在某个随机时刻（例如资产首次达到目标或跌破止损线时）停止。要保证“何时停止”不依赖未来信息，就需要严格定义\textbf{停时}。
+
+\begin{definition}[停时与停止过程]
+\label{def:stopping-time}
+设 $(S,\mathcal{F},\set{\mathcal{F}_n}_{n\ge 0},P)$ 为带滤概率空间。
+\begin{enumerate}
+  \item 取值于 $\N\cup\set{+\infty}$ 的随机变量 $\tau$ 若对每个 $n\in\N$ 都满足
+  \begin{equation}
+    \set{\tau\le n}\in\mathcal{F}_n,
+    \label{eq:stopping-time-def}
+  \end{equation}
+  则称 $\tau$ 为关于信息流 $\set{\mathcal{F}_n}$ 的\textbf{停时（stopping time）}。容易验证，\eqref{eq:stopping-time-def}等价于对一切 $n\in\N$ 有 $\set{\tau=n}\in\mathcal{F}_n$（因为 $\set{\tau=n}=\set{\tau\le n}\setminus\set{\tau\le n-1}$，反之 $\set{\tau\le n}=\bigcup_{k=0}^{n}\set{\tau=k}$）。
+  \item 给定适应过程 $\set{X_n}_{n\ge 0}$ 与博雷尔集 $B\in\mathcal{B}(\R)$，\textbf{首次击中时间} $\tau_B:=\inf\set{n\ge 0: X_n\in B}$（约定 $\inf\varnothing=+\infty$）必为停时，因为 $\set{\tau_B\le n}=\bigcup_{k=0}^{n}\set{X_k\in B}\in\mathcal{F}_n$。
+  \item 给定过程 $\set{M_n}_{n\ge 0}$ 与停时 $\tau$，记 $n\wedge\tau:=\min\set{n,\tau}$，称 $M_n^\tau:=M_{n\wedge\tau}$ 为 $\set{M_n}$ 在 $\tau$ 处的\textbf{停止过程}。当 $\tau<+\infty\text{ a.s.}$ 时，停时取值定义为 $M_\tau(\omega):=M_{\tau(\omega)}(\omega)$。
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[停时保持鞅性]
+\label{lem:stopped-martingale}
+设 $\tau$ 是关于 $\set{\mathcal{F}_n}$ 的停时。若 $\set{M_n}_{n\ge 0}$ 是鞅（分别地，下鞅、上鞅），则停止过程 $\set{M_{n\wedge\tau}}_{n\ge 0}$ 仍为关于 $\set{\mathcal{F}_n}$ 的鞅（分别地，下鞅、上鞅）。特别地，对任意 $n\ge 0$ 有
+\[
+  \mathbb{E}(M_{n\wedge\tau})=\mathbb{E}(M_0)\quad(\text{对下鞅为 }\ge\text{，对上鞅为 }\le).
+\]
+\end{lemma}
+\begin{proof}
+对每个 $k\ge 1$，定义指示变量 $H_k:=\mathbf{1}_{\set{\tau\ge k}}=1-\mathbf{1}_{\set{\tau\le k-1}}$。因 $\tau$ 是停时，有 $\set{\tau\le k-1}\in\mathcal{F}_{k-1}$，故 $H_k$ 是 $\mathcal{F}_{k-1}$-可测且满足 $0\le H_k\le 1$ 的有界可预测过程。直接逐点核对可得
+\[
+  M_{n\wedge\tau}-M_0
+  =\sum_{k=1}^{n\wedge\tau}(M_k-M_{k-1})
+  =\sum_{k=1}^{n}\mathbf{1}_{\set{\tau\ge k}}(M_k-M_{k-1})
+  =(H\cdot M)_n.
+\]
+由于 $H_k$ 有界非负，由\cref{eg:martingale-transform} 立知 $\set{(H\cdot M)_n}$ 保持鞅性（以及上鞅性；对下鞅取负号即得下鞅性），加上 $\mathcal{F}_0$-可测的可积初值 $M_0$ 仍保持相应性质。
+\end{proof}
+
+若停时 $\tau$ 几乎必然有限，能否在 $\mathbb{E}(M_{n\wedge\tau})=\mathbb{E}(M_0)$ 中直接令 $n\to\infty$ 推出 $\mathbb{E}(M_\tau)=\mathbb{E}(M_0)$？这本质上是交换极限与积分的问题，需要额外的控制或一致可积条件。
+
+\begin{theorem}[杜布可选停时定理（Doob's Optional Stopping Theorem）]
+\label{thm:doob-ost}
+设 $\set{M_n}_{n\ge 0}$ 是关于 $\set{\mathcal{F}_n}$ 的鞅，$\tau$ 为停时。若下列任一条件成立：
+\begin{enumerate}
+  \item \textbf{有界停时}：存在确定常数 $N\in\N$ 使 $\tau\le N\text{ a.s.}$；
+  \item \textbf{停止过程一致有界}：$\tau<+\infty\text{ a.s.}$，且存在常数 $K>0$ 使对一切 $n\ge 0$ 有 $\abs{M_{n\wedge\tau}}\le K\text{ a.s.}$；
+  \item \textbf{增量有界且停时期望有限}：$\mathbb{E}(\tau)<+\infty$，且存在常数 $C>0$ 使对一切 $n\ge 0$ 有 $\mathbb{E}\bigl[\abs{M_{n+1}-M_n}\mid\mathcal{F}_n\bigr]\le C\text{ a.s.}$（特别地，$\abs{M_{n+1}-M_n}\le C\text{ a.s.}$）；
+  \item \textbf{一致可积条件}：$\tau<+\infty\text{ a.s.}$，且停止过程族 $\set{M_{n\wedge\tau}}_{n\ge 0}$ 一致可积，
+\end{enumerate}
+则 $M_\tau\in L^1(P)$ 且
+\begin{equation}
+  \mathbb{E}(M_\tau)=\mathbb{E}(M_0).
+  \label{eq:doob-ost}
+\end{equation}
+更一般地，若 $\sigma\le\tau$ 为两个有界停时，且 $\set{X_n}$ 为下鞅（或上鞅），则 $\mathbb{E}(X_\sigma)\le\mathbb{E}(X_\tau)$（或 $\mathbb{E}(X_\sigma)\ge\mathbb{E}(X_\tau)$）。
+\end{theorem}
+\begin{proof}
+由\cref{lem:stopped-martingale}，对一切 $n\ge 0$ 均有 $\mathbb{E}(M_{n\wedge\tau})=\mathbb{E}(M_0)$。
+\begin{itemize}
+  \item 条件 (1)：直接取 $n=N$ 即得 $M_{N\wedge\tau}=M_\tau\text{ a.s.}$，故 $\mathbb{E}(M_\tau)=\mathbb{E}(M_0)$。对两个有界停时 $\sigma\le\tau\le N$ 与下鞅 $\set{X_n}$，注意到 $\set{X_{n\wedge\tau}}$ 是下鞅，取 $H_k=\mathbf{1}_{\set{\sigma<k\le\tau}}=\mathbf{1}_{\set{\tau\ge k}}-\mathbf{1}_{\set{\sigma\ge k}}\in\mathcal{F}_{k-1}$ 满足 $0\le H_k\le 1$，则 $X_\tau-X_\sigma=\sum_{k=1}^{N}H_k(X_k-X_{k-1})$ 的期望 $\ge 0$，即 $\mathbb{E}(X_\sigma)\le\mathbb{E}(X_\tau)$。
+  \item 条件 (2)：因 $\tau<+\infty\text{ a.s.}$，有 $M_{n\wedge\tau}\to M_\tau\text{ a.s.}$，由控制收敛定理（控制函数为常数 $K$）立即得 $\mathbb{E}(M_\tau)=\lim_{n\to\infty}\mathbb{E}(M_{n\wedge\tau})=\mathbb{E}(M_0)$。
+  \item 条件 (3)：由 $\mathbb{E}(\tau)<+\infty$ 知 $\tau<+\infty\text{ a.s.}$，且
+  \[
+    \abs{M_{n\wedge\tau}}\le\abs{M_0}+\sum_{k=1}^{\tau}\abs{M_k-M_{k-1}}=:Y.
+  \]
+  计算控制变量 $Y$ 的期望（借助单调收敛定理与 $\mathbf{1}_{\set{\tau\ge k}}\in\mathcal{F}_{k-1}$）：
+  \[
+    \mathbb{E}(Y)
+    =\mathbb{E}\abs{M_0}+\sum_{k=1}^{\infty}\mathbb{E}\bigl[\mathbf{1}_{\set{\tau\ge k}}\mathbb{E}[\abs{M_k-M_{k-1}}\mid\mathcal{F}_{k-1}]\bigr]
+    \le\mathbb{E}\abs{M_0}+C\sum_{k=1}^{\infty}P(\tau\ge k)
+    =\mathbb{E}\abs{M_0}+C\,\mathbb{E}(\tau)<+\infty.
+  \]
+  因此 $Y\in L^1(P)$，再次应用控制收敛定理得 $\mathbb{E}(M_\tau)=\mathbb{E}(M_0)$。
+  \item 条件 (4)：因 $M_{n\wedge\tau}\to M_\tau\text{ a.s.}$（从而依概率收敛）且 $\set{M_{n\wedge\tau}}$ 一致可积，由维塔利收敛定理（\cref{thm:vitali}）即得 $M_{n\wedge\tau}\xrightarrow{L^1}M_\tau$，故 $\mathbb{E}(M_\tau)=\lim_{n\to\infty}\mathbb{E}(M_{n\wedge\tau})=\mathbb{E}(M_0)$。
+\end{itemize}
+\end{proof}
+
+\begin{pitfall}[仅凭 $\tau<+\infty\text{ a.s.}$ 不能套用可选停时定理]
+\label{pit:ost-failure}
+设 $\set{S_n}_{n\ge 0}$ 为一维对称简单随机游走（$S_0=0$，$P(X_k=\pm 1)=\frac{1}{2}$），记首次到达 $1$ 的停时 $\tau=\inf\set{n\ge 1: S_n=1}$。可以证明 $P(\tau<+\infty)=1$，于是 $S_\tau\equiv 1\text{ a.s.}$，从而 $\mathbb{E}(S_\tau)=1\neq 0=\mathbb{E}(S_0)$！表面上似乎违背了公平博弈，实则因为 $\mathbb{E}(\tau)=+\infty$（且在到达 $+1$ 前可能向下跌入任意深的负值，使 $\set{S_{n\wedge\tau}}$ 不一致可积）。这正是“输了就加倍下注（翻倍策略）”在现实有限资金下必然破产的数学根源。
+\end{pitfall}
+
+\begin{example}[title={用可选停时定理秒解赌徒破产问题与平均局数}]
+\label{eg:gamblers-ruin}
+设 $\set{S_n}_{n\ge 0}$ 为对称简单随机游走，$S_0=0$。给定正整数 $a,b$，记双边界首达停时 $\tau=\inf\set{n\ge 0: S_n=-a\text{ 或 }S_n=b}$。求胜出概率 $P(S_\tau=b)$ 与平均局数 $\mathbb{E}(\tau)$。
+\begin{solution}
+\textbf{第一步：证明 $\mathbb{E}(\tau)<+\infty$（从而 $\tau<+\infty\text{ a.s.}$）。}令 $m=a+b$。无论当前位于 $(-a,b)$ 中何处，只要连续出现 $m$ 次 $+1$，游走必越过边界 $b$，该事件概率为 $2^{-m}$。将时间按长度 $m$ 分块，各块独立，故对每个 $k\ge 1$ 有 $P(\tau>km)\le (1-2^{-m})^k$。因此
+\[
+  \mathbb{E}(\tau)=\sum_{n=0}^{\infty}P(\tau>n)\le m\sum_{k=0}^{\infty}(1-2^{-m})^k=m\cdot 2^m<+\infty.
+\]
+
+\textbf{第二步：求 $P(S_\tau=b)$。}对鞅 $S_n$，停止过程满足一致有界性 $-a\le S_{n\wedge\tau}\le b$。由\cref{thm:doob-ost}(2) 得
+\[
+  0=\mathbb{E}(S_0)=\mathbb{E}(S_\tau)=b\,P(S_\tau=b)-a\,\bigl(1-P(S_\tau=b)\bigr),
+\]
+立得 $P(S_\tau=b)=\dfrac{a}{a+b}$，$P(S_\tau=-a)=\dfrac{b}{a+b}$。
+
+\textbf{第三步：求 $\mathbb{E}(\tau)$。}考虑二次补偿鞅 $M_n=S_n^2-n$（见\cref{eg:classic-martingales}(2)）。由\cref{lem:stopped-martingale}，对一切 $n\ge 0$ 有 $\mathbb{E}(S_{n\wedge\tau}^2)=\mathbb{E}(n\wedge\tau)$。令 $n\to\infty$：左端由有界控制 $S_{n\wedge\tau}^2\le\max\set{a^2,b^2}$ 与控制收敛定理趋于 $\mathbb{E}(S_\tau^2)$；右端由单调收敛定理（\cref{thm:mct}）趋于 $\mathbb{E}(\tau)$。于是
+\[
+  \mathbb{E}(\tau)=\mathbb{E}(S_\tau^2)=b^2\cdot\frac{a}{a+b}+(-a)^2\cdot\frac{b}{a+b}=ab.
+\]
+特别地，令 $b=1$ 并令 $a\to\infty$，就同时严格印证了\cref{pit:ost-failure} 中的两个结论：$P(\tau_1<+\infty)=\lim_{a\to\infty}\frac{a}{a+1}=1$，但 $\mathbb{E}(\tau_1)\ge\lim_{a\to\infty}a\cdot 1=+\infty$。
+\end{solution}
+\end{example}
+
+\section{杜布极大值不等式与鞅收敛定理}
+\label{sec:doob-ineq-convergence}
+
+第 13 章中我们曾借柯尔莫哥洛夫极大值不等式控制独立和的最大偏离。利用停时技巧，这一不等式可大幅推广为适用于一切下鞅的\textbf{杜布极大值不等式}，并进一步引出整个鞅论最璀璨的明珠——\textbf{杜布鞅收敛定理}。
+
+\begin{theorem}[杜布极大值不等式（Doob's Maximal Inequalities）]
+\label{thm:doob-maximal}
+设 $\set{X_n}_{n\ge 0}$ 为非负下鞅，记最大过程 $X_n^*:=\max_{0\le k\le n}X_k$。
+\begin{enumerate}
+  \item \textbf{弱型极大值不等式}：对任意 $\lambda>0$ 与 $n\in\N$，均有
+  \begin{equation}
+    \lambda\,P(X_n^*\ge\lambda)\le\mathbb{E}\bigl[X_n\mathbf{1}_{\set{X_n^*\ge\lambda}}\bigr]\le\mathbb{E}(X_n).
+    \label{eq:doob-maximal-weak}
+  \end{equation}
+  \item \textbf{$L^p$ 极大值不等式}：对任意 $p>1$，若 $X_n\in L^p(P)$，则
+  \begin{equation}
+    \norm{X_n^*}_p\le\frac{p}{p-1}\norm{X_n}_p.
+    \label{eq:doob-maximal-lp}
+  \end{equation}
+\end{enumerate}
+若 $\set{M_n}$ 为鞅，则由\cref{prop:convex-submartingale}，可令 $X_n=\abs{M_n}$ 直接套用上述两式（特别地，取 $X_n=S_n^2$ 即刻收回第 13 章\cref{lem:kolmogorov-maximal}）。
+\end{theorem}
+\begin{proof}
+(1) 记事件 $A:=\set{X_n^*\ge\lambda}$，定义有界停时 $\tau:=\min\set{k\le n: X_k\ge\lambda}$（若集合为空则令 $\tau=n$）。于是 $\tau\le n$，且在 $A$ 上有 $X_\tau\ge\lambda$，在 $\overline{A}$ 上有 $\tau=n$ 即 $X_\tau=X_n$。由\cref{thm:doob-ost} 对下鞅与有界停时 $\tau\le n$ 给出 $\mathbb{E}(X_\tau)\le\mathbb{E}(X_n)$，从而
+\[
+  \mathbb{E}(X_n)\ge\mathbb{E}\bigl[X_\tau\mathbf{1}_A\bigr]+\mathbb{E}\bigl[X_n\mathbf{1}_{\overline{A}}\bigr]
+  \ge\lambda\,P(A)+\mathbb{E}\bigl[X_n\mathbf{1}_{\overline{A}}\bigr],
+\]
+移项即得 $\lambda\,P(A)\le\mathbb{E}[X_n\mathbf{1}_A]\le\mathbb{E}(X_n)$。
+
+(2) 先对任意截断水平 $K>0$ 考虑 $Y:=X_n^*\wedge K\in L^p(P)$。利用尾积分公式（托内利定理，\cref{thm:fubini-tonelli}）与\eqref{eq:doob-maximal-weak}：
+\[
+\begin{aligned}
+  \mathbb{E}(Y^p)
+  &=\int_{0}^{K}p\lambda^{p-1}P(X_n^*\ge\lambda)\dd\lambda
+  \le\int_{0}^{K}p\lambda^{p-2}\mathbb{E}\bigl[X_n\mathbf{1}_{\set{X_n^*\ge\lambda}}\bigr]\dd\lambda\\
+  &=\mathbb{E}\!\left[X_n\int_{0}^{Y}p\lambda^{p-2}\dd\lambda\right]
+  =\frac{p}{p-1}\mathbb{E}\bigl[X_n Y^{p-1}\bigr].
+\end{aligned}
+\]
+记 $q=\frac{p}{p-1}$（满足 $\frac{1}{p}+\frac{1}{q}=1$），应用赫尔德不等式（\cref{thm:holder-minkowski}）：
+\[
+  \mathbb{E}(Y^p)\le\frac{p}{p-1}\norm{X_n}_p\bigl(\mathbb{E}[Y^{(p-1)q}]\bigr)^{1/q}
+  =\frac{p}{p-1}\norm{X_n}_p\bigl(\mathbb{E}[Y^p]\bigr)^{1-1/p}.
+\]
+若 $\mathbb{E}(Y^p)>0$，两边同除以 $(\mathbb{E}[Y^p])^{1-1/p}$ 得 $\norm{Y}_p\le\frac{p}{p-1}\norm{X_n}_p$（$\mathbb{E}(Y^p)=0$ 时显然成立）。最后令 $K\to+\infty$，由单调收敛定理即得\eqref{eq:doob-maximal-lp}。
+\end{proof}
+
+接下来，我们转向鞅论的核心问题：一列下鞅或鞅何时几乎必然收敛？实数列 $\set{x_n}$ 收敛等价于对任意有理区间 $[a,b]\,(a<b)$，数列不可能无限次从 $a$ 下方穿越到 $b$ 上方。杜布的天才洞见在于：用“低买高卖”的可预测交易策略直接控制穿越次数！
+
+\begin{definition}[上穿次数]
+\label{def:upcrossing}
+设 $\set{X_k}_{k\ge 0}$ 为实值适应过程，$a<b$。递归定义两列停时：$\tau_0:=0$，且对 $j\ge 1$，
+\[
+  \sigma_j:=\inf\set{k\ge\tau_{j-1}: X_k\le a},\qquad
+  \tau_j:=\inf\set{k>\sigma_j: X_k\ge b}.
+\]
+称随机变量 $U_n[a,b]:=\max\set{j\ge 0: \tau_j\le n}$ 为过程 $\set{X_k}$ 在时刻 $0$ 至 $n$ 之间对区间 $[a,b]$ 的\textbf{上穿次数（number of upcrossings）}，并记 $U_\infty[a,b]:=\lim_{n\to\infty}U_n[a,b]=\sup_{n\ge 0}U_n[a,b]$。
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/ch15-upcrossing}
+  \caption{杜布上穿引理示意图：每当过程跌至 $a$ 以下（$\sigma_j$）即建仓 $H_k=1$，升至 $b$ 以上（$\tau_j$）即平仓 $H_k=0$，每次完整上穿至少锁定 $(b-a)$ 的收益}
+  \label{fig:ch15-upcrossing}
+\end{figure}
+
+\begin{lemma}[杜布上穿引理（Doob's Upcrossing Lemma）]
+\label{lem:upcrossing}
+设 $\set{X_k}_{k\ge 0}$ 为下鞅，$a<b$。则对一切 $n\in\N$，均有
+\begin{equation}
+  (b-a)\,\mathbb{E}\bigl[U_n[a,b]\bigr]\le\mathbb{E}\bigl[(X_n-a)^+\bigr]-\mathbb{E}\bigl[(X_0-a)^+\bigr]\le\mathbb{E}\bigl[(X_n-a)^+\bigr].
+  \label{eq:doob-upcrossing}
+\end{equation}
+\end{lemma}
+\begin{proof}
+令 $Y_k:=(X_k-a)^+$。由\cref{prop:convex-submartingale}(2)，$\set{Y_k}$ 是非负下鞅，且 $\set{X_k}$ 上穿 $[a,b]$ 的次数与 $\set{Y_k}$ 上穿 $[0,b-a]$ 的次数完全相同。定义可预测过程 $\set{H_k}_{k\ge 1}$：
+\[
+  H_k:=\begin{cases}
+    1, & \text{若存在 }j\ge 1\text{ 使 }\sigma_j<k\le\tau_j\quad(\text{持仓阶段}),\\
+    0, & \text{否则}\quad(\text{空仓阶段}).
+  \end{cases}
+\]
+注意到 $\set{H_k=1}=\bigcup_{j=1}^{k}\bigl(\set{\sigma_j\le k-1}\setminus\set{\tau_j\le k-1}\bigr)\in\mathcal{F}_{k-1}$，故 $H_k$ 确为取值于 $\set{0,1}$ 的可预测过程。将总增量分解为持仓与空仓两部分：
+\[
+  Y_n-Y_0=\sum_{k=1}^{n}H_k(Y_k-Y_{k-1})+\sum_{k=1}^{n}(1-H_k)(Y_k-Y_{k-1}).
+\]
+逐点观察第一项（持仓收益）：如图~\ref{fig:ch15-upcrossing} 所示，每次完整上穿 $[\sigma_j,\tau_j]\,(\tau_j\le n)$ 贡献 $Y_{\tau_j}-Y_{\sigma_j}\ge (b-a)-0=b-a$；若时刻 $n$ 恰好处于某次未完成的持仓途中（$\sigma_{U_n+1}\le n<\tau_{U_n+1}$），则因 $Y_n\ge 0$ 而 $Y_{\sigma_{U_n+1}}=0$，末段增量 $Y_n-Y_{\sigma_{U_n+1}}\ge 0$。故总有
+\[
+  \sum_{k=1}^{n}H_k(Y_k-Y_{k-1})\ge (b-a)\,U_n[a,b].
+\]
+再对第二项（空仓增量）取期望：因 $1-H_k\ge 0$ 是 $\mathcal{F}_{k-1}$-可测的且 $\set{Y_k}$ 为下鞅，每步条件期望满足 $\mathbb{E}[(1-H_k)(Y_k-Y_{k-1})\mid\mathcal{F}_{k-1}]=(1-H_k)\mathbb{E}[Y_k-Y_{k-1}\mid\mathcal{F}_{k-1}]\ge 0$，从而 $\mathbb{E}\bigl[\sum_{k=1}^{n}(1-H_k)(Y_k-Y_{k-1})\bigr]\ge 0$。合并两项取期望即得
+\[
+  (b-a)\,\mathbb{E}\bigl[U_n[a,b]\bigr]\le\mathbb{E}(Y_n)-\mathbb{E}(Y_0)=\mathbb{E}\bigl[(X_n-a)^+\bigr]-\mathbb{E}\bigl[(X_0-a)^+\bigr].
+\]
+\end{proof}
+
+\begin{theorem}[杜布鞅收敛定理（Doob's Martingale Convergence Theorem）]
+\label{thm:doob-convergence}
+设 $\set{X_n}_{n\ge 0}$ 是满足 $L^1$ 上有界条件
+\[
+  \sup_{n\ge 0}\mathbb{E}\bigl[X_n^+\bigr]<+\infty
+\]
+的下鞅。则存在随机变量 $X_\infty\in L^1(S,\mathcal{F}_\infty,P)$，使得
+\begin{equation}
+  X_n\xrightarrow{\text{a.s.}}X_\infty\qquad(n\to\infty).
+  \label{eq:doob-mct}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\textbf{第一步：证明几乎必然收敛到广义实值极限 $X_\infty$。}对任意有理数对 $a<b$，利用 $(X_n-a)^+\le X_n^++\abs{a}$ 与\cref{lem:upcrossing} 得
+\[
+  \mathbb{E}\bigl[U_n[a,b]\bigr]\le\frac{\sup_{k\ge 0}\mathbb{E}[X_k^+]+\abs{a}}{b-a}<+\infty.
+\]
+因 $U_n[a,b]\uparrow U_\infty[a,b]$，由单调收敛定理得 $\mathbb{E}\bigl[U_\infty[a,b]\bigr]<+\infty$，从而 $P\bigl(U_\infty[a,b]=+\infty\bigr)=0$。注意到序列不收敛（即 $\liminf X_n<\limsup X_n$）必存在有理数 $a<b$ 使 $\liminf X_n<a<b<\limsup X_n$，此时 $U_\infty[a,b]=+\infty$。于是
+\[
+  \set{\liminf_{n\to\infty}X_n<\limsup_{n\to\infty}X_n}
+  =\bigcup_{\substack{a,b\in\Q\\ a<b}}\set{U_\infty[a,b]=+\infty}
+\]
+是可数个零测集的并，故概率为 $0$。这就证明了 $X_\infty:=\lim_{n\to\infty}X_n$ 在 $[-\infty,+\infty]$ 中几乎必然存在。
+
+\textbf{第二步：证明 $X_\infty\in L^1(P)$（从而几乎必然有限）。}因为 $\set{X_n}$ 为下鞅，有 $\mathbb{E}(X_n)\ge\mathbb{E}(X_0)$，故
+\[
+  \mathbb{E}\abs{X_n}=\mathbb{E}(X_n^+)+\mathbb{E}(X_n^-)=2\mathbb{E}(X_n^+)-\mathbb{E}(X_n)\le 2\mathbb{E}(X_n^+)-\mathbb{E}(X_0).
+\]
+对 $n$ 取上确界知 $\sup_{n\ge 0}\mathbb{E}\abs{X_n}\le 2\sup_{n\ge 0}\mathbb{E}(X_n^+)-\mathbb{E}(X_0)<+\infty$。应用法图引理得
+\[
+  \mathbb{E}\abs{X_\infty}=\mathbb{E}\!\left[\liminf_{n\to\infty}\abs{X_n}\right]\le\liminf_{n\to\infty}\mathbb{E}\abs{X_n}<+\infty,
+\]
+故 $X_\infty\in L^1(P)$，特别地 $P(\abs{X_\infty}<+\infty)=1$。
+\end{proof}
+
+\begin{corollary}[非负上鞅（与非负鞅）的几乎必然收敛]
+\label{cor:nonneg-supermartingale}
+任意非负上鞅 $\set{Y_n}_{n\ge 0}$（特别地，任意非负鞅）几乎必然收敛到一个非负可积随机变量 $Y_\infty\in L^1(P)$，且满足 $\mathbb{E}(Y_\infty)\le\mathbb{E}(Y_0)$。
+\end{corollary}
+\begin{proof}
+令 $X_n=-Y_n\le 0$，则 $\set{X_n}$ 是下鞅且 $X_n^+=0$，由\cref{thm:doob-convergence} 立得 $Y_n\to Y_\infty\text{ a.s.}$，再由法图引理得 $\mathbb{E}(Y_\infty)\le\liminf_{n\to\infty}\mathbb{E}(Y_n)\le\mathbb{E}(Y_0)$。
+\end{proof}
+
+需要特别警惕的是：\cref{thm:doob-convergence} 只保证几乎必然收敛，并不自动保证 $L^1$ 收敛（$\mathbb{E}(M_\infty)$ 可能严格小于 $\mathbb{E}(M_0)$）。何时能同时获得 $L^1$ 收敛并写成闭鞅？这恰好与第 12 章建立的\textbf{一致可积性}严丝合缝地对接起来。
+
+\begin{theorem}[一致可积鞅与 $L^p$ 鞅的收敛刻画]
+\label{thm:ui-martingale}
+设 $\set{M_n}_{n\ge 0}$ 为关于 $\set{\mathcal{F}_n}$ 的鞅。
+\begin{enumerate}
+  \item \textbf{一致可积鞅（$L^1$ 闭鞅定理）}：以下三条等价：
+  \begin{enumerate}
+    \item $\set{M_n}_{n\ge 0}$ 一致可积；
+    \item 存在 $M_\infty\in L^1(P)$ 使 $M_n\to M_\infty$ 几乎必然且在 $L^1$ 中收敛；
+    \item 存在 $X\in L^1(P)$ 使对一切 $n\ge 0$ 有 $M_n=\mathbb{E}[X\mid\mathcal{F}_n]\text{ a.s.}$（此时 $M_\infty=\mathbb{E}[X\mid\mathcal{F}_\infty]\text{ a.s.}$，称为\textbf{莱维向上定理（Lévy's Upward Theorem）}）。
+  \end{enumerate}
+  \item \textbf{$L^p$ 鞅收敛定理（$p>1$）}：若 $\sup_{n\ge 0}\mathbb{E}\abs{M_n}^p<+\infty$，则存在 $M_\infty\in L^p(P)$ 使 $M_n\to M_\infty$ 几乎必然且在 $L^p$ 中收敛，且 $M_n=\mathbb{E}[M_\infty\mid\mathcal{F}_n]\text{ a.s.}$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) (a) $\Rightarrow$ (b)：一致可积蕴含 $\sup_n\mathbb{E}\abs{M_n}<+\infty$，由\cref{thm:doob-convergence} 得 $M_n\to M_\infty\text{ a.s.}$，再由维塔利收敛定理（\cref{thm:vitali}）即得 $M_n\xrightarrow{L^1}M_\infty$。
+
+(b) $\Rightarrow$ (c)：取 $X=M_\infty$。对任意 $n\ge 0$ 与 $G\in\mathcal{F}_n$，对一切 $m\ge n$ 由鞅性有 $\int_G M_n\dd P=\int_G M_m\dd P$。令 $m\to\infty$，因 $\abs{\int_G(M_m-M_\infty)\dd P}\le\mathbb{E}\abs{M_m-M_\infty}\to 0$，得 $\int_G M_n\dd P=\int_G M_\infty\dd P$，由条件期望唯一性即得 $M_n=\mathbb{E}[M_\infty\mid\mathcal{F}_n]\text{ a.s.}$。
+
+(c) $\Rightarrow$ (a)：若 $M_n=\mathbb{E}[X\mid\mathcal{F}_n]$，由条件琴生不等式 $\abs{M_n}\le\mathbb{E}[\abs{X}\mid\mathcal{F}_n]$。对任意 $K>0$，因 $\set{\abs{M_n}>K}\in\mathcal{F}_n$，有
+\[
+  \int_{\set{\abs{M_n}>K}}\abs{M_n}\dd P
+  \le\int_{\set{\abs{M_n}>K}}\mathbb{E}[\abs{X}\mid\mathcal{F}_n]\dd P
+  =\int_{\set{\abs{M_n}>K}}\abs{X}\dd P.
+\]
+又由马尔可夫不等式 $P(\abs{M_n}>K)\le\frac{\mathbb{E}\abs{X}}{K}\to 0$（对 $n$ 一致），再由积分绝对连续性（\cref{prop:abs-cont-eps-delta}）即得 $\sup_n\int_{\set{\abs{M_n}>K}}\abs{M_n}\dd P\to 0$，故 $\set{M_n}$ 一致可积。最后，因对一切 $G\in\bigcup_{n=0}^{\infty}\mathcal{F}_n$ 有 $\int_G M_\infty\dd P=\lim_{n\to\infty}\int_G M_n\dd P=\int_G X\dd P$，由 $\pi$-$\lambda$ 定理推广至一切 $G\in\mathcal{F}_\infty$ 即得 $M_\infty=\mathbb{E}[X\mid\mathcal{F}_\infty]\text{ a.s.}$。
+
+(2) 当 $p>1$ 且 $C:=\sup_n\norm{M_n}_p<+\infty$ 时，由\cref{prop:ui-sufficient} 知 $\set{M_n}$ 一致可积，从而 $M_n\to M_\infty\text{ a.s.}$ 且 $M_n=\mathbb{E}[M_\infty\mid\mathcal{F}_n]$。再由杜布 $L^p$ 极大值不等式（\cref{thm:doob-maximal}(2)），对 $M^*:=\sup_{n\ge 0}\abs{M_n}$ 有 $\norm{M^*}_p=\lim_{n\to\infty}\norm{M_n^*}_p\le\frac{p}{p-1}C<+\infty$，故 $\abs{M_n-M_\infty}^p\le (2M^*)^p\in L^1(P)$，由控制收敛定理即得 $\mathbb{E}\abs{M_n-M_\infty}^p\to 0$。
+\end{proof}
+
+\section{应用：杜布分解、分支过程与等价鞅测度定价}
+\label{sec:martingale-applications}
+
+本节通过三个横跨纯数学与应用的经典模型，展示鞅论如何将条件期望、测度变换与极限定理融为一体。
+
+\begin{theorem}[杜布分解定理（Doob Decomposition）]
+\label{thm:doob-decomposition}
+设 $\set{X_n}_{n\ge 0}$ 是带滤概率空间上的适应可积过程。则存在几乎必然唯一的分解
+\begin{equation}
+  X_n=X_0+M_n+A_n\qquad(n\ge 0),
+  \label{eq:doob-decomp}
+\end{equation}
+其中 $\set{M_n}$ 是满足 $M_0=0$ 的鞅，$\set{A_n}$ 是满足 $A_0=0$ 的可预测过程（称为\textbf{补偿子}）。此外，$\set{X_n}$ 是下鞅当且仅当 $\set{A_n}$ 几乎必然单调不减（$A_{n+1}\ge A_n\text{ a.s.}$）。
+\end{theorem}
+\begin{proof}
+\emph{构造}：令 $A_0=M_0=0$，对 $n\ge 1$ 递归定义
+\[
+  A_n:=\sum_{k=1}^{n}\mathbb{E}[X_k-X_{k-1}\mid\mathcal{F}_{k-1}],\qquad
+  M_n:=X_n-X_0-A_n=\sum_{k=1}^{n}\bigl(X_k-\mathbb{E}[X_k\mid\mathcal{F}_{k-1}]\bigr).
+\]
+显然 $A_n$ 是 $\mathcal{F}_{n-1}$-可测（可预测）的，且 $\mathbb{E}[M_n-M_{n-1}\mid\mathcal{F}_{n-1}]=0\text{ a.s.}$，故 $\set{M_n}$ 为鞅；而 $A_n-A_{n-1}=\mathbb{E}[X_n-X_{n-1}\mid\mathcal{F}_{n-1}]\ge 0\text{ a.s.}$ 当且仅当 $\set{X_n}$ 为下鞅。
+
+\emph{唯一性}：若另有分解 $X_n=X_0+\widetilde{M}_n+\widetilde{A}_n$，则 $A_n-\widetilde{A}_n=\widetilde{M}_n-M_n$ 既是鞅又是可预测过程，于是 $A_n-\widetilde{A}_n=\mathbb{E}[A_n-\widetilde{A}_n\mid\mathcal{F}_{n-1}]=\mathbb{E}[\widetilde{M}_n-M_n\mid\mathcal{F}_{n-1}]=\widetilde{M}_{n-1}-M_{n-1}=A_{n-1}-\widetilde{A}_{n-1}\text{ a.s.}$。由 $A_0-\widetilde{A}_0=0$ 递推即得 $A_n=\widetilde{A}_n\text{ a.s.}$ 且 $M_n=\widetilde{M}_n\text{ a.s.}$。
+\end{proof}
+
+特别地，若 $\set{M_n}$ 是平方可积鞅（$M_n\in L^2$），则 $\set{M_n^2}$ 是下鞅，其杜布分解中的递增可预测补偿子
+\[
+  \langle M\rangle_n:=\sum_{k=1}^{n}\mathbb{E}\bigl[(M_k-M_{k-1})^2\mid\mathcal{F}_{k-1}\bigr]
+\]
+称为鞅的\textbf{可预测二次变差}；它是\cref{eg:classic-martingales}(2) 中 $\sum_{k=1}^{n}\sigma_k^2$ 在非独立情形下的自然推广。
+
+\begin{example}[title={高尔顿—沃森（Galton--Watson）分支过程的灭绝定理}]
+\label{eg:galton-watson}
+设某生物种群第 $0$ 代有 $Z_0=1$ 个个体，每一代中的每个个体独立地产生随机个后代，后代数的分布律为 $p_k=P(\xi=k)\,(k\in\N)$，且平均后代数 $\mu=\mathbb{E}(\xi)\in(0,+\infty)$。记第 $n$ 代种群规模为 $Z_n=\sum_{i=1}^{Z_{n-1}}\xi_{n,i}$（$Z_{n-1}=0$ 时 $Z_n=0$），自然信息流 $\mathcal{F}_n=\sigma(Z_0,\ldots,Z_n)$。证明：
+(1) $W_n:=Z_n/\mu^n$ 是非负鞅，因而几乎必然收敛到某个 $W_\infty\in L^1(P)$；
+(2) 当 $\mu\le 1$ 且 $p_1<1$（非退化情形）时，种群几乎必然灭绝，即 $P(\exists n\ge 1: Z_n=0)=1$。
+\begin{solution}
+(1) 给定 $\mathcal{F}_{n-1}$ 时 $Z_{n-1}$ 已知，且第 $n$ 代各繁殖数 $\xi_{n,i}$ 独立于 $\mathcal{F}_{n-1}$、均值为 $\mu$，故 $\mathbb{E}[Z_n\mid\mathcal{F}_{n-1}]=\mu Z_{n-1}\text{ a.s.}$。两边同除以 $\mu^n$ 立得 $\mathbb{E}[W_n\mid\mathcal{F}_{n-1}]=W_{n-1}\text{ a.s.}$。显然 $W_n\ge 0$ 且 $\mathbb{E}(W_n)=W_0=1$，由\cref{cor:nonneg-supermartingale} 即知 $W_n\to W_\infty\text{ a.s.}$。
+
+(2) 当 $\mu<1$ 时，由马尔可夫不等式 $P(Z_n\ge 1)\le\mathbb{E}(Z_n)=\mu^n\to 0$；因事件 $\set{Z_n=0}$ 随 $n$ 单调递增，故 $P(\bigcup_{n=1}^{\infty}\set{Z_n=0})=\lim_{n\to\infty}P(Z_n=0)=1$。
+
+当 $\mu=1$ 且 $p_1<1$ 时，必有 $p_0>0$（否则 $\xi\ge 1$ 且 $P(\xi\ge 2)>0$ 导致 $\mu>1$）。此时 $Z_n=W_n$ 本身是非负整数值鞅，由 (1) 知 $Z_n\to Z_\infty\text{ a.s.}$ 且 $Z_\infty$ 为有限非负整数。由于整数序列收敛必从某项起恒定，对任意整数 $m\ge 1$，一旦 $Z_n=m$，下一步跌落至 $0$ 的条件概率为 $p_0^m>0$，故不可能在任意正整数 $m$ 上永远停留（否则条件概率连乘 $(1-p_0^m)^k\to 0$）。因此只能有 $Z_\infty=0\text{ a.s.}$，即种群几乎必然在有限代内灭绝。
+\end{solution}
+\end{example}
+
+\begin{example}[title={多期二叉树模型中的等价鞅测度与无套利定价}]
+\label{eg:binomial-emm}
+承接第 11 章\cref{eg:rn-derivative-finance} 与第 14 章\cref{eg:binomial-tree-cond-exp}，考虑 $N$ 期离散市场：初始股价 $S_0>0$，每期涨跌因子 $\xi_k\in\set{u,d}\,(0<d<u)$ 在真实测度 $P$ 下独立同分布且 $P(\xi_k=u)=p\in(0,1)$，$S_n=S_0\prod_{k=1}^{n}\xi_k$，无风险每期利率为 $r>-1$，记折现股价 $\widetilde{S}_n:=(1+r)^{-n}S_n$，自然信息流 $\mathcal{F}_n=\sigma(\xi_1,\ldots,\xi_n)$。
+\begin{enumerate}
+  \item 当且仅当满足无套利条件 $d<1+r<u$ 时，存在唯一的与 $P$ 等价的概率测度 $Q$（即 $Q\ll P$ 且 $P\ll Q$），使得折现股价 $\set{\widetilde{S}_n}_{0\le n\le N}$ 成为 $Q$-鞅（$Q$ 称为\textbf{等价鞅测度}），且 $Q(\xi_k=u)=q:=\dfrac{1+r-d}{u-d}\in(0,1)$；
+  \item 测度变换的拉东—尼科迪姆密度过程 $L_n:=\dfrac{\dd Q}{\dd P}\Big|_{\mathcal{F}_n}=\prod_{k=1}^{n}\Bigl(\dfrac{q}{p}\mathbf{1}_{\set{\xi_k=u}}+\dfrac{1-q}{1-p}\mathbf{1}_{\set{\xi_k=d}}\Bigr)$ 自身是一个正的 $P$-鞅；
+  \item 对任意以可预测持股量 $\set{\phi_k}_{1\le k\le N}$ 构造的自融资投资组合，其折现财富过程恰好是鞅变换
+  \[
+    \widetilde{V}_n=\widetilde{V}_0+\sum_{k=1}^{n}\phi_k(\widetilde{S}_k-\widetilde{S}_{k-1})=\widetilde{V}_0+(\phi\cdot\widetilde{S})_n,
+  \]
+  从而 $\set{\widetilde{V}_n}$ 是 $Q$-鞅。若该组合在期末完美复制或有要求权 $H\in\mathcal{F}_N$（即 $V_N=H$），则任意时刻的无套利价格唯一确定为
+  \begin{equation}
+    V_n=(1+r)^{-(N-n)}\mathbb{E}_Q[H\mid\mathcal{F}_n]\qquad(0\le n\le N).
+    \label{eq:risk-neutral-pricing}
+  \end{equation}
+\end{enumerate}
+\begin{solution}
+(1) $\set{\widetilde{S}_n}$ 为 $Q$-鞅等价于对一切 $n$ 有 $\mathbb{E}_Q[\widetilde{S}_{n+1}\mid\mathcal{F}_n]=\widetilde{S}_n$，即 $\mathbb{E}_Q[\xi_{n+1}\mid\mathcal{F}_n]=1+r$。因 $\xi_{n+1}$ 仅取 $u,d$ 两值，这唯一确定条件概率 $Q(\xi_{n+1}=u\mid\mathcal{F}_n)=\frac{1+r-d}{u-d}=q$。该值属于 $(0,1)$（从而与 $P$ 等价）当且仅当 $d<1+r<u$。
+
+(2) 单期似然比 $\eta_k=\frac{q}{p}\mathbf{1}_{\set{\xi_k=u}}+\frac{1-q}{1-p}\mathbf{1}_{\set{\xi_k=d}}>0$ 在 $P$ 下独立且 $\mathbb{E}_P(\eta_k)=p\cdot\frac{q}{p}+(1-p)\cdot\frac{1-q}{1-p}=1$，由\cref{eg:classic-martingales}(3) 知 $L_n=\prod_{k=1}^{n}\eta_k$ 是正 $P$-鞅。
+
+(3) 自融资条件意味着第 $k$ 期财富增量完全来自持有 $\phi_k$ 份股票与现金账户的收益，经折现后恰好化简为 $\widetilde{V}_k-\widetilde{V}_{k-1}=\phi_k(\widetilde{S}_k-\widetilde{S}_{k-1})$。因为 $\phi_k$ 是 $\mathcal{F}_{k-1}$-可测且在有限样本空间上有界，由\cref{eg:martingale-transform} 知 $\set{\widetilde{V}_n}$ 为 $Q$-鞅，于是 $\widetilde{V}_n=\mathbb{E}_Q[\widetilde{V}_N\mid\mathcal{F}_n]=(1+r)^{-N}\mathbb{E}_Q[H\mid\mathcal{F}_n]$，两边同乘 $(1+r)^n$ 即得\eqref{eq:risk-neutral-pricing}。这正是第 14 章\cref{eg:binomial-tree-cond-exp} 中向后条件期望递推背后的统一鞅论原理。
+\end{solution}
+\end{example}
+
+\begin{method}[鞅论分析与证明的四步工具箱]
+\begin{enumerate}
+  \item \textbf{构造与核验}：明确信息流 $\set{\mathcal{F}_n}$，优先检查线性鞅、方差补偿鞅、乘积/指数鞅或杜布闭鞅，并依次核实适应性、可积性与一步条件期望关系；
+  \item \textbf{停时与截断}：遇到首达概率或期望等待时间，构造合适的停时 $\tau$；若 $\tau$ 无界，先对有界停时 $n\wedge\tau$ 写等式，再借助\cref{thm:doob-ost} 的有界性、增量有界或一致可积条件安全取极限；
+  \item \textbf{极大值与上穿控尾}：控制路径最大偏离用杜布弱型/$L^p$ 极大值不等式（\cref{thm:doob-maximal}）；判断几乎必然收敛先检验 $\sup_n\mathbb{E}[X_n^+]<+\infty$（对非负上鞅/鞅自动满足）；
+  \item \textbf{升级至 $L^1$/$L^p$ 收敛}：需要交换极限与期望或写成闭鞅 $M_n=\mathbb{E}[M_\infty\mid\mathcal{F}_n]$ 时，必须额外核验一致可积性（最常用充分条件是 $L^p$ 一致有界，$p>1$）。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[鞅论中的三大高频误区]
+\begin{enumerate}
+  \item \textbf{误将“几乎必然收敛”等同于“$L^1$ 收敛”}：设 $Y_1,Y_2,\ldots$ 独立同分布且 $P(Y_k=0)=P(Y_k=2)=\frac{1}{2}$，则乘积鞅 $M_n=\prod_{k=1}^{n}Y_k$ 非负且 $\mathbb{E}(M_n)=1$；然而只要出现一次 $0$ 便永久归零，故 $M_n\to 0\text{ a.s.}$，显然 $\mathbb{E}(M_\infty)=0\neq 1=\mathbb{E}(M_0)$（原因在于 $\set{M_n}$ 不一致可积）；
+  \item \textbf{忽略可选停时定理的附加条件}：如\cref{pit:ost-failure} 所示，仅满足 $\tau<+\infty\text{ a.s.}$ 远不足以推出 $\mathbb{E}(M_\tau)=\mathbb{E}(M_0)$；
+  \item \textbf{混淆适应过程与可预测过程}：鞅变换 $(H\cdot M)_n=\sum_{k=1}^{n}H_k(M_k-M_{k-1})$ 要求 $H_k$ 是 $\mathcal{F}_{k-1}$-可测而非 $\mathcal{F}_k$-可测；若允许 $H_k=\operatorname{sgn}(M_k-M_{k-1})\in\mathcal{F}_k$，则相当于偷看结果后下注，鞅性立即破坏。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{核心概念}：信息流 $\set{\mathcal{F}_n}$、适应过程与可预测过程；鞅、下鞅与上鞅；停时 $\tau$ 与停止过程 $M_{n\wedge\tau}$；鞅变换 $(H\cdot M)_n$。
+  \item \textbf{四大支柱定理}：杜布可选停时定理（\cref{thm:doob-ost}）、杜布弱型与 $L^p$ 极大值不等式（\cref{thm:doob-maximal}）、杜布上穿引理与鞅收敛定理（\cref{lem:upcrossing,thm:doob-convergence}）、一致可积闭鞅与 $L^p$ 鞅收敛刻画（\cref{thm:ui-martingale}），以及杜布分解定理（\cref{thm:doob-decomposition}）。
+  \item \textbf{全书第三部分收官总览}：从第 8 章测度与概率空间出发，经第 9–10 章可测随机变量与勒贝格积分、第 11 章乘积测度与拉东—尼科迪姆定理、第 12 章 $L^p$ 空间与一致可积性、第 13 章特征函数与经典极限定理严格证明、第 14 章现代条件期望，最终在本章汇聚为离散时间鞅论。以此为起点，读者已具备继续研读布朗运动、伊藤（Itô）随机微积分与连续时间随机过程所需的全部测度论与概率论基础。
+\end{itemize}
+\end{summary}

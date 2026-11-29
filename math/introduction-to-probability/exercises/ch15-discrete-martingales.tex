@@ -1,0 +1,246 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{离散时间鞅论入门}
+
+\begin{exercise}[title={带漂移随机游走的鞅化与指数鞅验证},level=basic,points=6,tags={鞅的定义,指数鞅}]
+设 $X_1,X_2,\ldots$ 独立同分布，均服从标准正态分布 $N(0,1)$，记 $S_0=0$，$S_n=X_1+\cdots+X_n$，自然信息流 $\mathcal{F}_n=\sigma(X_1,\ldots,X_n)$。对任意实常数 $\theta\in\R$，证明过程
+\[
+  M_n=\exp\!\left(\theta S_n-\frac{\theta^2}{2}n\right)\qquad(n\ge 0)
+\]
+是关于 $\set{\mathcal{F}_n}$ 的鞅。
+\begin{answer}
+利用 $X_{n+1}$ 与 $\mathcal{F}_n$ 独立及标准正态矩母函数 $\mathbb{E}[\e^{\theta X_{n+1}}]=\e^{\theta^2/2}$ 验证 $\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=M_n$。
+\end{answer}
+\begin{solution}
+显然 $M_n>0$ 是 $\mathcal{F}_n$-可测的，且因 $S_n\sim N(0,n)$，有 $\mathbb{E}\abs{M_n}=\mathbb{E}(M_n)=\e^{-\theta^2 n/2}\mathbb{E}[\e^{\theta S_n}]=1<+\infty$。再由 $M_n$ 的 $\mathcal{F}_n$-可测性与 $X_{n+1}$ 独立于 $\mathcal{F}_n$：
+\[
+  \mathbb{E}[M_{n+1}\mid\mathcal{F}_n]
+  =M_n\e^{-\theta^2/2}\mathbb{E}[\e^{\theta X_{n+1}}\mid\mathcal{F}_n]
+  =M_n\e^{-\theta^2/2}\cdot\e^{\theta^2/2}=M_n\quad\text{a.s.}
+\]
+因此 $\set{M_n}_{n\ge 0}$ 为鞅。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={停时的运算性质与非停时反例},level=basic,points=6,tags={停时,信息流}]
+设 $\sigma,\tau$ 为关于信息流 $\set{\mathcal{F}_n}_{n\ge 0}$ 的两个停时。
+(1) 证明 $\sigma\wedge\tau$、$\sigma\vee\tau$ 与 $\sigma+\tau$ 均为停时；
+(2) 设 $\set{S_n}_{0\le n\le N}$ 为 $N$ 步对称简单随机游走（$N\ge 2$），说明最后一次回到原点的时刻 $L:=\max\set{0\le k\le N: S_k=0}$ 一般\textbf{不是}关于自然信息流 $\set{\mathcal{F}_n}$ 的停时。
+\begin{answer}
+(1) 分别将 $\set{\sigma\wedge\tau\le n}$、$\set{\sigma\vee\tau\le n}$ 与 $\set{\sigma+\tau\le n}$ 表为 $\mathcal{F}_n$ 中事件的有限并交；(2) 事件 $\set{L=0}$ 依赖未来全部步数 $S_1,\ldots,S_N$，不属于 $\mathcal{F}_0$。
+\end{answer}
+\begin{solution}
+(1) 对任意 $n\in\N$：
+\begin{itemize}
+  \item $\set{\sigma\wedge\tau\le n}=\set{\sigma\le n}\cup\set{\tau\le n}\in\mathcal{F}_n$；
+  \item $\set{\sigma\vee\tau\le n}=\set{\sigma\le n}\cap\set{\tau\le n}\in\mathcal{F}_n$；
+  \item $\set{\sigma+\tau\le n}=\bigcup_{k=0}^{n}\bigl(\set{\sigma=k}\cap\set{\tau\le n-k}\bigr)\in\mathcal{F}_n$，因对每个 $0\le k\le n$ 有 $\set{\sigma=k}\in\mathcal{F}_k\subset\mathcal{F}_n$ 且 $\set{\tau\le n-k}\in\mathcal{F}_{n-k}\subset\mathcal{F}_n$。
+\end{itemize}
+故三者均为停时。
+
+(2) 考察事件 $\set{L\le 0}=\set{L=0}=\bigcap_{k=1}^{N}\set{S_k\neq 0}$。当 $N=2$ 时，该事件为 $\set{X_1=X_2}$，其概率为 $\frac{1}{2}\notin\set{0,1}$，而 $\mathcal{F}_0=\set{\varnothing,S}$ 仅含概率为 $0$ 或 $1$ 的事件，故 $\set{L\le 0}\notin\mathcal{F}_0$，因此 $L$ 不是停时。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={平方可积鞅的增量正交性与方差可加性},level=basic,points=6,tags={平方可积鞅,正交性}]
+设 $\set{M_n}_{n\ge 0}$ 为平方可积鞅（即对一切 $n$ 有 $\mathbb{E}(M_n^2)<+\infty$）。证明：
+(1) 对任意 $0\le j<k$，增量与历史状态正交，即 $\mathbb{E}\bigl[M_j(M_k-M_j)\bigr]=0$，进而不同时段的增量两两正交：对 $0\le i<j\le k<\ell$ 有 $\mathbb{E}\bigl[(M_j-M_i)(M_\ell-M_k)\bigr]=0$；
+(2) 满足勾股型方差分解 $\mathbb{E}(M_n^2)=\mathbb{E}(M_0^2)+\sum_{k=1}^{n}\mathbb{E}\bigl[(M_k-M_{k-1})^2\bigr]$。
+\begin{answer}
+利用重期望公式与提已知因子验证增量与历史正交，再展开 $M_n=M_0+\sum_{k=1}^{n}(M_k-M_{k-1})$ 的平方期望即得。
+\end{answer}
+\begin{solution}
+(1) 因 $M_j$ 是 $\mathcal{F}_j$-可测的且 $\mathbb{E}[M_k\mid\mathcal{F}_j]=M_j\text{ a.s.}$，由全期望公式与提已知因子得
+\[
+  \mathbb{E}\bigl[M_j(M_k-M_j)\bigr]
+  =\mathbb{E}\bigl[\mathbb{E}[M_j(M_k-M_j)\mid\mathcal{F}_j]\bigr]
+  =\mathbb{E}\bigl[M_j\,\mathbb{E}[M_k-M_j\mid\mathcal{F}_j]\bigr]=0.
+\]
+同理，对 $i<j\le k<\ell$，因 $M_j-M_i$ 是 $\mathcal{F}_k$-可测的，有 $\mathbb{E}[(M_j-M_i)(M_\ell-M_k)]=\mathbb{E}\bigl[(M_j-M_i)\mathbb{E}[M_\ell-M_k\mid\mathcal{F}_k]\bigr]=0$。
+
+(2) 写 $M_n=M_0+\sum_{k=1}^{n}(M_k-M_{k-1})$，两边平方取期望。由 (1) 知所有交叉项期望均为 $0$，于是
+\[
+  \mathbb{E}(M_n^2)=\mathbb{E}(M_0^2)+\sum_{k=1}^{n}\mathbb{E}\bigl[(M_k-M_{k-1})^2\bigr].
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={非对称随机游走的赌徒破产概率},level=basic,points=6,tags={可选停时定理,指数鞅,赌徒破产}]
+设 $\set{S_n}_{n\ge 0}$ 为非对称简单随机游走，$S_0=0$，每步独立满足 $P(X_k=1)=p$，$P(X_k=-1)=q=1-p$，其中 $p\in(0,1)$ 且 $p\neq\frac{1}{2}$。给定正整数 $a,b$，记 $\tau=\inf\set{n\ge 0: S_n=-a\text{ 或 }S_n=b}$。利用棣莫弗（De Moivre）鞅 $Z_n=(q/p)^{S_n}$ 与杜布可选停时定理求 $P(S_\tau=b)$。
+\begin{answer}
+$P(S_\tau=b)=\dfrac{1-(q/p)^{-a}}{(q/p)^b-(q/p)^{-a}}=\dfrac{(q/p)^a-1}{(q/p)^{a+b}-1}$。
+\end{answer}
+\begin{solution}
+与对称情形相同，每段连续 $a+b$ 步全为 $+1$ 的概率为 $p^{a+b}>0$，故 $\tau<+\infty\text{ a.s.}$。又 $Z_n=(q/p)^{S_n}$ 是鞅且满足 $Z_0=1$；在停止前 $-a\le S_{n\wedge\tau}\le b$，从而停止过程 $Z_{n\wedge\tau}$ 夹在常数 $\min\set{(q/p)^{-a},(q/p)^b}$ 与 $\max\set{(q/p)^{-a},(q/p)^b}$ 之间，一致有界。由可选停时定理得
+\[
+  1=\mathbb{E}(Z_0)=\mathbb{E}(Z_\tau)=(q/p)^b\,P(S_\tau=b)+(q/p)^{-a}\bigl(1-P(S_\tau=b)\bigr).
+\]
+解此线性方程立得
+\[
+  P(S_\tau=b)=\frac{1-(q/p)^{-a}}{(q/p)^b-(q/p)^{-a}}=\frac{(q/p)^a-1}{(q/p)^{a+b}-1}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={瓦尔德（Wald）第一与第二恒等式的鞅论证明},level=standard,points=8,tags={可选停时定理,瓦尔德恒等式}]
+设 $X_1,X_2,\ldots$ 独立同分布，满足 $\mathbb{E}(X_1)=\mu$、$D(X_1)=\sigma^2<+\infty$，记 $S_n=X_1+\cdots+X_n$，$\mathcal{F}_n=\sigma(X_1,\ldots,X_n)$。设 $\tau$ 为关于 $\set{\mathcal{F}_n}$ 的停时且 $\mathbb{E}(\tau)<+\infty$。
+(1) 利用鞅 $M_n=S_n-n\mu$ 证明\textbf{瓦尔德第一恒等式}：$\mathbb{E}(S_\tau)=\mu\,\mathbb{E}(\tau)$；
+(2) 若进一步假设存在常数 $C$ 使 $\abs{X_k}\le C\text{ a.s.}$（或 $\tau$ 有界），利用鞅 $N_n=(S_n-n\mu)^2-n\sigma^2$ 证明\textbf{瓦尔德第二恒等式}：$\mathbb{E}\bigl[(S_\tau-\mu\tau)^2\bigr]=\sigma^2\,\mathbb{E}(\tau)$。
+\begin{answer}
+(1) 验证 $\mathbb{E}[\abs{M_{n+1}-M_n}\mid\mathcal{F}_n]=\mathbb{E}\abs{X_1-\mu}<+\infty$ 后套用可选停时定理；(2) 先对 $n\wedge\tau$ 写 $\mathbb{E}[(S_{n\wedge\tau}-\mu(n\wedge\tau))^2]=\sigma^2\mathbb{E}(n\wedge\tau)$，再利用 $L^2$ 增量估计取极限。
+\end{answer}
+\begin{solution}
+(1) 易验证 $M_n=S_n-n\mu$ 是初值为 $0$ 的鞅，且其一步条件绝对增量为常数：
+\[
+  \mathbb{E}\bigl[\abs{M_{n+1}-M_n}\mid\mathcal{F}_n\bigr]
+  =\mathbb{E}\bigl[\abs{X_{n+1}-\mu}\mid\mathcal{F}_n\bigr]
+  =\mathbb{E}\abs{X_1-\mu}\le\sigma<+\infty.
+\]
+又已知 $\mathbb{E}(\tau)<+\infty$，由杜布可选停时定理（增量条件绝对期望有界情形）立得 $\mathbb{E}(M_\tau)=\mathbb{E}(M_0)=0$，即 $\mathbb{E}(S_\tau)=\mu\,\mathbb{E}(\tau)$。
+
+(2) 对鞅 $N_n=(S_n-n\mu)^2-n\sigma^2$，由停时保持鞅性得对一切 $n\ge 1$ 有
+\[
+  \mathbb{E}\bigl[(S_{n\wedge\tau}-\mu(n\wedge\tau))^2\bigr]=\sigma^2\,\mathbb{E}(n\wedge\tau).
+\]
+当 $\tau\le K$ 有界时取 $n=K$ 即毕。当 $\abs{X_k}\le C\text{ a.s.}$ 且 $\mathbb{E}(\tau)<+\infty$ 时，记 $Y_n:=M_{n\wedge\tau}=S_{n\wedge\tau}-\mu(n\wedge\tau)$。对任意 $m>n$，利用鞅增量正交性得
+\[
+  \mathbb{E}\bigl[(Y_m-Y_n)^2\bigr]
+  =\sum_{k=n+1}^{m}\mathbb{E}\bigl[\mathbf{1}_{\set{\tau\ge k}}(X_k-\mu)^2\bigr]
+  =\sigma^2\sum_{k=n+1}^{m}P(\tau\ge k)\to 0\qquad(m,n\to\infty),
+\]
+因 $\sum_{k=1}^{\infty}P(\tau\ge k)=\mathbb{E}(\tau)<+\infty$。故 $\set{Y_n}$ 是 $L^2(P)$ 柯西列，由完备性知 $Y_n\xrightarrow{L^2}M_\tau=S_\tau-\mu\tau$，从而 $\mathbb{E}[(S_\tau-\mu\tau)^2]=\lim_{n\to\infty}\mathbb{E}(Y_n^2)=\sigma^2\lim_{n\to\infty}\mathbb{E}(n\wedge\tau)=\sigma^2\,\mathbb{E}(\tau)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={抛硬币首次出现指定花样的期望等待次数},level=standard,points=8,tags={可选停时定理,博弈构造}]
+连续独立投掷一枚均匀硬币（正面 $\mathrm{H}$ 与反面 $\mathrm{T}$ 各以概率 $\frac{1}{2}$ 出现）。利用公平赌场鞅构造与可选停时定理，分别求首次出现连续花样 $\mathrm{HT}$ 与 $\mathrm{HH}$ 所需的期望投掷次数 $\mathbb{E}(\tau_{\mathrm{HT}})$ 与 $\mathbb{E}(\tau_{\mathrm{HH}})$。
+\begin{answer}
+$\mathbb{E}(\tau_{\mathrm{HT}})=4$；$\mathbb{E}(\tau_{\mathrm{HH}})=6$。
+\end{answer}
+\begin{solution}
+构造公平赌场博弈：在第 $k$ 步（$k\ge 1$）开局前，第 $k$ 位赌客携带 $1$ 元入场，押第 $k$ 次出现目标花样的第 1 个字符；若押中（翻倍为 $2$ 元），第 $k+1$ 步将全部 $2$ 元押在目标花样的第 2 个字符上；若全中则赢取 $4$ 元离场，任一步押错即清零离场。记 $M_n$ 为前 $n$ 步全体赌客的累计净盈利（总兑付减去总投入 $n$ 元）。因每轮下注均公平，易知 $\set{M_n}$ 是初值为 $0$ 的鞅，且停时 $\tau$ 满足 $\mathbb{E}(\tau)<+\infty$、每步净增量有界（在任一时刻最多仅有 2 位赌客在场，单步增量绝对值不超过 $4$）。由可选停时定理得 $\mathbb{E}(M_\tau)=0$，即 $\mathbb{E}(\tau)=\mathbb{E}(\text{时刻 }\tau\text{ 的总兑付})$：
+\begin{itemize}
+  \item \textbf{花样 $\mathrm{HT}$}：当 $\tau_{\mathrm{HT}}$ 发生时，最后两步为 $\mathrm{HT}$。第 $\tau-1$ 位赌客连中 $\mathrm{H},\mathrm{T}$ 获得 $4$ 元；第 $\tau$ 位赌客刚入场押 $\mathrm{H}$ 却开出 $\mathrm{T}$，获得 $0$ 元。故总兑付恒为 $4$ 元，从而 $\mathbb{E}(\tau_{\mathrm{HT}})=4$。
+  \item \textbf{花样 $\mathrm{HH}$}：当 $\tau_{\mathrm{HH}}$ 发生时，最后两步为 $\mathrm{HH}$。第 $\tau-1$ 位赌客连中 $\mathrm{H},\mathrm{H}$ 获得 $4$ 元；第 $\tau$ 位赌客刚入场押 $\mathrm{H}$ 且开出 $\mathrm{H}$，获得 $2$ 元。故总兑付恒为 $4+2=6$ 元，从而 $\mathbb{E}(\tau_{\mathrm{HH}})=6$。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={具体随机过程的杜布分解与可预测二次变差},level=standard,points=8,tags={杜布分解,二次变差}]
+设 $\xi_1,\xi_2,\ldots$ 独立同分布，满足 $\mathbb{E}(\xi_k)=0$、$D(\xi_k)=\sigma^2>0$，自然信息流 $\mathcal{F}_n=\sigma(\xi_1,\ldots,\xi_n)$。考虑自回归过程 $X_0=0$，$X_n=\rho X_{n-1}+\xi_n\,(n\ge 1)$，其中 $\rho\in(0,1)$。
+(1) 求 $\set{X_n}$ 的杜布分解 $X_n=M_n+A_n$；
+(2) 令 $Y_n=X_n^2$，求 $\set{Y_n}$ 的杜布分解中的可预测补偿子 $B_n$，并判断 $\set{Y_n}$ 是否为下鞅。
+\begin{answer}
+(1) $A_n=(\rho-1)\sum_{k=0}^{n-1}X_k$，$M_n=\sum_{k=1}^{n}\xi_k$；(2) $B_n=n\sigma^2+(\rho^2-1)\sum_{k=0}^{n-1}X_k^2$，一般不是下鞅。
+\end{answer}
+\begin{solution}
+(1) 计算一步条件期望增量：
+\[
+  \mathbb{E}[X_k-X_{k-1}\mid\mathcal{F}_{k-1}]
+  =\mathbb{E}[(\rho-1)X_{k-1}+\xi_k\mid\mathcal{F}_{k-1}]
+  =(\rho-1)X_{k-1}.
+\]
+由杜布分解构造公式得
+\[
+  A_n=(\rho-1)\sum_{k=0}^{n-1}X_k,\qquad
+  M_n=X_n-A_n=\sum_{k=1}^{n}\bigl(X_k-\rho X_{k-1}\bigr)=\sum_{k=1}^{n}\xi_k.
+\]
+
+(2) 对 $Y_k=X_k^2=\rho^2 X_{k-1}^2+2\rho X_{k-1}\xi_k+\xi_k^2$，取条件期望得
+\[
+  \mathbb{E}[Y_k-Y_{k-1}\mid\mathcal{F}_{k-1}]
+  =(\rho^2-1)X_{k-1}^2+\sigma^2.
+\]
+因此可预测补偿子为 $B_n=\sum_{k=1}^{n}\bigl[\sigma^2+(\rho^2-1)X_{k-1}^2\bigr]=n\sigma^2+(\rho^2-1)\sum_{k=0}^{n-1}X_k^2$。当 $X_{k-1}^2>\frac{\sigma^2}{1-\rho^2}$ 时，增量 $B_k-B_{k-1}<0$，故 $\set{Y_n}$ 一般不是下鞅。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={两期二叉树中的等价鞅测度与密度鞅验证},level=standard,points=8,tags={等价鞅测度,密度鞅,无套利定价}]
+在两期二叉树模型中，设初始股价 $S_0=50$，每期涨跌因子 $u=1.25$、$d=0.8$，在真实测度 $P$ 下每期上涨概率 $p=0.5$，无风险每期利率 $r=0.07$。
+(1) 求唯一的等价鞅测度 $Q$ 下的单期上涨概率 $q$；
+(2) 写出拉东—尼科迪姆密度鞅 $L_n=\frac{\dd Q}{\dd P}\big|_{\mathcal{F}_n}$ 在 $n=1,2$ 时的显式取值，并直接验证 $\mathbb{E}_P[L_2\mid\mathcal{F}_1]=L_1$；
+(3) 对期末收益 $H=\max\set{S_2-55,0}$ 的两期欧式看涨期权，计算其无套利初始价格 $V_0$。
+\begin{answer}
+(1) $q=0.6$；(2) $L_1(\mathrm{u})=1.2$、$L_1(\mathrm{d})=0.8$，$L_2=(1.44,0.96,0.96,0.64)$；(3) $V_0=\frac{8.325}{1.07^2}\approx 7.271$。
+\end{answer}
+\begin{solution}
+(1) 检验无套利条件 $d=0.8<1+r=1.07<u=1.25$，唯一风险中性上涨概率为
+\[
+  q=\frac{1+r-d}{u-d}=\frac{1.07-0.8}{1.25-0.8}=\frac{0.27}{0.45}=0.6.
+\]
+(2) 单期似然比为 $\eta_k=\frac{0.6}{0.5}\mathbf{1}_{\set{\xi_k=u}}+\frac{0.4}{0.5}\mathbf{1}_{\set{\xi_k=d}}=1.2\mathbf{1}_{\set{\xi_k=u}}+0.8\mathbf{1}_{\set{\xi_k=d}}$。于是 $L_1(\mathrm{u})=1.2$、$L_1(\mathrm{d})=0.8$，而 $L_2(\mathrm{uu})=1.44$、$L_2(\mathrm{ud})=L_2(\mathrm{du})=0.96$、$L_2(\mathrm{dd})=0.64$。在 $P$ 下验证条件期望：
+\[
+  \mathbb{E}_P[L_2\mid\xi_1=u]=0.5\times 1.44+0.5\times 0.96=1.2=L_1(\mathrm{u}),\quad
+  \mathbb{E}_P[L_2\mid\xi_1=d]=0.5\times 0.96+0.5\times 0.64=0.8=L_1(\mathrm{d}),
+\]
+故 $\mathbb{E}_P[L_2\mid\mathcal{F}_1]=L_1$。
+
+(3) 期末股价取值：$S_2(\mathrm{uu})=50\times 1.25^2=78.125$，$S_2(\mathrm{ud})=S_2(\mathrm{du})=50\times 1.25\times 0.8=50$，$S_2(\mathrm{dd})=50\times 0.8^2=32$。相应期权收益仅在 $\mathrm{uu}$ 路径非零：$H(\mathrm{uu})=78.125-55=23.125$，其余路径均为 $0$。于是
+\[
+  V_0=\frac{1}{1.07^2}\mathbb{E}_Q[H]=\frac{1}{1.07^2}\cdot 0.6^2\times 23.125=\frac{8.325}{1.1449}\approx 7.271.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={波利亚（Pólya）坛子模型中的有界鞅收敛},level=advanced,points=10,tags={鞅收敛定理,一致可积,波利亚坛子}]
+一个坛子初始装有 $1$ 个红球与 $1$ 个白球。每次随机摸出一个球，记下颜色后将其放回坛子，并\textbf{额外再放入 $1$ 个同色球}。记 $R_n$ 为第 $n$ 次操作后坛子中的红球数，$M_n:=\dfrac{R_n}{n+2}$ 为红球比例（$M_0=\frac{1}{2}$），$\mathcal{F}_n=\sigma(R_0,\ldots,R_n)$。
+(1) 证明 $\set{M_n}_{n\ge 0}$ 是有界鞅；
+(2) 证明存在随机变量 $M_\infty\in[0,1]$，使得 $M_n\to M_\infty$ 几乎必然且在所有 $L^p\,(1\le p<+\infty)$ 中收敛，并求 $\mathbb{E}(M_\infty)$；
+(3) 归纳证明对任意 $n\ge 1$ 与 $k\in\set{1,2,\ldots,n+1}$ 均有 $P(R_n=k)=\dfrac{1}{n+1}$，并由此推断 $M_\infty\sim U(0,1)$。
+\begin{answer}
+(1) 验证 $\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=M_n$ 且 $0\le M_n\le 1$；(2) 由一致有界性得 a.s. 与 $L^p$ 收敛，$\mathbb{E}(M_\infty)=\frac{1}{2}$；(3) 归纳得 $R_n$ 离散均匀分布，故 $M_n$ 依分布收敛于 $U(0,1)$，从而 $M_\infty\sim U(0,1)$。
+\end{answer}
+\begin{solution}
+(1) 显然 $0\le M_n\le 1$ 适应且有界。给定 $\mathcal{F}_n$，第 $n+1$ 次摸到红球的条件概率为 $M_n=\frac{R_n}{n+2}$（此时 $R_{n+1}=R_n+1$），摸到白球的条件概率为 $1-M_n$（此时 $R_{n+1}=R_n$）。于是
+\[
+  \mathbb{E}[R_{n+1}\mid\mathcal{F}_n]=(R_n+1)\frac{R_n}{n+2}+R_n\left(1-\frac{R_n}{n+2}\right)=R_n+\frac{R_n}{n+2}=\frac{n+3}{n+2}R_n\quad\text{a.s.}
+\]
+两边同除以 $n+3$ 即得 $\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=M_n\text{ a.s.}$。
+
+(2) 因为 $0\le M_n\le 1$，故 $\set{M_n}$ 在任意 $L^p\,(p>1)$ 中一致有界，由杜布鞅收敛定理与控制收敛定理知存在 $M_\infty\in[0,1]$ 使 $M_n\to M_\infty$ 几乎必然且在一切 $L^p\,(1\le p<+\infty)$ 中收敛，且 $\mathbb{E}(M_\infty)=\mathbb{E}(M_0)=\frac{1}{2}$。
+
+(3) 用数学归纳法：$n=0$ 时 $P(R_0=1)=1$ 成立。设对 $n-1$ 成立 $P(R_{n-1}=j)=\frac{1}{n}\,(1\le j\le n)$，则对 $1\le k\le n+1$，由全概率公式：
+\[
+\begin{aligned}
+  P(R_n=k)
+  &=P(R_{n-1}=k-1)\frac{k-1}{n+1}+P(R_{n-1}=k)\frac{n+1-k}{n+1}\\
+  &=\frac{1}{n}\cdot\frac{k-1}{n+1}+\frac{1}{n}\cdot\frac{n+1-k}{n+1}
+  =\frac{1}{n+1}
+\end{aligned}
+\]
+（边界 $k=1$ 与 $k=n+1$ 时对应越界项为 $0$，仍得 $\frac{1}{n+1}$）。因此对任意 $x\in[0,1]$，$P(M_n\le x)=P(R_n\le (n+2)x)=\frac{\lfloor(n+2)x\rfloor}{n+1}\to x$。因几乎必然收敛蕴含依分布收敛，故 $M_\infty$ 的分布函数在 $[0,1]$ 上为 $F(x)=x$，即 $M_\infty\sim U(0,1)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={正乘积鞅的几乎必然收敛与非一致可积性},level=advanced,points=10,tags={乘积鞅,鞅收敛定理,一致可积}]
+设 $Y_1,Y_2,\ldots$ 独立同分布，均服从均匀分布 $U(0,2)$，记乘积鞅 $M_0=1$，$M_n=\prod_{k=1}^{n}Y_k$。
+(1) 证明 $\set{M_n}_{n\ge 0}$ 是正鞅且 $\mathbb{E}(M_n)=1$；
+(2) 利用强大数定律计算 $\frac{1}{n}\ln M_n$ 的几乎必然极限，由此证明 $M_n\xrightarrow{\text{a.s.}}0$；
+(3) 由此说明 $\set{M_n}_{n\ge 0}$ 虽然满足 $\sup_n\mathbb{E}\abs{M_n}=1<+\infty$，却\textbf{不一致可积}，也不可能写成任何 $X\in L^1(P)$ 的闭鞅 $\mathbb{E}[X\mid\mathcal{F}_n]$。
+\begin{answer}
+(1) $\mathbb{E}(Y_k)=1$ 得乘积鞅；(2) $\mathbb{E}[\ln Y_1]=\ln 2-1<0$，故 $\ln M_n\to -\infty\text{ a.s.}$ 即 $M_n\to 0\text{ a.s.}$；(3) 若一致可积则必有 $\mathbb{E}(M_\infty)=1$，与 $M_\infty=0\text{ a.s.}$ 矛盾。
+\end{answer}
+\begin{solution}
+(1) $Y_k>0$ 几乎必然成立，相互独立且 $\mathbb{E}(Y_k)=\frac{0+2}{2}=1$，故 $M_n$ 为正鞅且 $\mathbb{E}(M_n)=1$。
+
+(2) 对 $Y_1\sim U(0,2)$ 计算对数期望：
+\[
+  \mathbb{E}[\ln Y_1]=\frac{1}{2}\int_{0}^{2}\ln y\dd y=\frac{1}{2}\bigl[y\ln y-y\bigr]_{0}^{2}=\ln 2-1\approx -0.3069<0.
+\]
+因为 $\ln Y_1,\ln Y_2,\ldots$ 独立同分布且可积，由强大数定律得
+\[
+  \frac{1}{n}\ln M_n=\frac{1}{n}\sum_{k=1}^{n}\ln Y_k\xrightarrow{\text{a.s.}}\ln 2-1<0.
+\]
+从而 $\ln M_n\xrightarrow{\text{a.s.}}-\infty$，取指数即得 $M_n\xrightarrow{\text{a.s.}}0$。
+
+(3) 若 $\set{M_n}$ 一致可积，则由一致可积鞅收敛定理（维塔利收敛定理）必有 $M_n\xrightarrow{L^1}0$，从而 $\lim_{n\to\infty}\mathbb{E}(M_n)=0$，与 $\mathbb{E}(M_n)\equiv 1$ 矛盾。同理，任意闭鞅 $\mathbb{E}[X\mid\mathcal{F}_n]$ 必一致可积，故 $\set{M_n}$ 不可能是任何可积随机变量的闭鞅。
+\end{solution}
+\end{exercise}
