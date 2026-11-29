@@ -30,7 +30,7 @@
   \draw[dropped] (5.0,1.4) rectangle (5.9,2.1);
   \draw[lc-def, line width=1.0pt] (5.08,2.92) -- (5.82,2.18);
   \draw[lc-note, dashed, line width=0.7pt] (5.98,2.02) -- (6.52,1.48);
-  \node[text=lc-def] at (5.45,2.55) {$\boldsymbol{\Sigma}_K$};
+  \node[text=lc-def, fill=lc-def!16, inner sep=1pt] at (5.45,2.55) {$\boldsymbol{\Sigma}_K$};
   \node[dim, above=1mm] at (5.45,3.0) {$K$};
   \node[dim, below=2mm, align=center] at (5.8,1.4) {保留最大 $K$ 个\\奇异值，其余置零};
 
@@ -44,8 +44,8 @@
   \node[dim, text=lc-method, below=3mm, align=center] at (7.95,1.4) {每列：文档的\\$K$ 维语义坐标};
 
   % Legend
-  \draw[kept] (0.0,-1.1) rectangle (0.45,-0.8);
-  \node[dim, right=1.5mm] at (0.45,-0.95) {保留的低秩语义子空间（秩 $K$）};
-  \draw[dropped] (4.8,-1.1) rectangle (5.25,-0.8);
-  \node[dim, right=1.5mm] at (5.25,-0.95) {截断舍弃的噪声分量};
+  \draw[kept] (0.0,-1.75) rectangle (0.45,-1.45);
+  \node[dim, right=1.5mm] at (0.45,-1.60) {保留的低秩语义子空间（秩 $K$）};
+  \draw[dropped] (4.8,-1.75) rectangle (5.25,-1.45);
+  \node[dim, right=1.5mm] at (5.25,-1.60) {截断舍弃的噪声分量};
 \end{tikzpicture}

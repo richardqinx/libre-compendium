@@ -1,6 +1,6 @@
 \begin{tikzpicture}[font=\small]
   % Horizontal reference axis
-  \draw[lc axis] (0,0) -- (12.8,0) node[right, lc label] {$x$};
+  \draw[lc axis] (0,0) -- (13.8,0) node[right, lc label] {$x$};
 
   % Key x-coordinates:
   % Lower fence = 1.6, Q1 = 4.2, Q2 = 5.6, Q3 = 6.8, Upper fence = 9.4
@@ -28,9 +28,9 @@
   \draw[draw=lc-method, line width=0.8pt, {Stealth}-{Stealth}] (4.2, 2.2) -- node[above, lc label, text=lc-method] {$\mathrm{IQR} = Q_3 - Q_1$} (6.8, 2.2);
 
   % Outliers
-  \fill[lc-exam] (10.6, 1.35) circle (2.2pt);
-  \node[above=5pt, lc label, text=lc-exam, align=center] at (10.6, 1.35) {普通异常值\\{\footnotesize $(>1.5\,\mathrm{IQR})$}};
+  \fill[lc-exam] (10.5, 1.35) circle (2.2pt);
+  \node[above=5pt, lc label, text=lc-exam, align=center] at (10.5, 1.35) {普通异常值\\{\footnotesize $(>1.5\,\mathrm{IQR})$}};
 
-  \fill[lc-pitfall] (12.1, 1.35) circle (2.4pt);
-  \node[above=5pt, lc label, text=lc-pitfall, align=center] at (12.1, 1.35) {极端异常值\\{\footnotesize $(>3\,\mathrm{IQR})$}};
+  \fill[lc-pitfall] (12.7, 1.35) circle (2.4pt);
+  \node[above=5pt, lc label, text=lc-pitfall, align=center] at (12.7, 1.35) {极端异常值\\{\footnotesize $(>3\,\mathrm{IQR})$}};
 \end{tikzpicture}

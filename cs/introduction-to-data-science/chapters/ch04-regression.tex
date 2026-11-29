@@ -206,6 +206,27 @@ MSE 曲线处处光滑可导且有唯一解，但平方项会急剧放大异常�
 故 $\hat{\bm{\theta}}$ 必为全局最优解。又因为 $\mathrm{rank}(\bm{X}^\top\bm{X}) = \mathrm{rank}(\bm{X})$，方阵 $\bm{X}^\top\bm{X}\in\R^{(d+1)\times(d+1)}$ 可逆当且仅当 $\mathrm{rank}(\bm{X}) = d+1$，此时闭式解 \cref{eq:ols-closed-form} 唯一存在。
 \end{proof}
 
+上述正交投影性质也直接给出了 \cref{eq:r-squared} 中拟合优度 $R^2$ 等价形式的严格推导。
+
+\begin{proposition}[含截距最小二乘回归的平方和分解与 $R^2$]\label{prop:anova-r2}
+对包含全 $1$ 截距列的最小二乘线性回归，记总离差平方和 $\mathrm{SST} = \sum_{i=1}^{n}(y_i - \bar{y})^2$、回归平方和 $\mathrm{SSR} = \sum_{i=1}^{n}(\hat{y}_i - \bar{y})^2$ 与残差平方和 $\mathrm{SSE} = \sum_{i=1}^{n}(y_i - \hat{y}_i)^2$，则恒有
+\[
+  \mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}, \qquad
+  R^2 = r(\bm{y}, \hat{\bm{y}})^2 = \frac{\mathrm{SSR}}{\mathrm{SST}} = \frac{\sigma_{\hat{y}}^2}{\sigma_y^2} = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}.
+\]
+\end{proposition}
+\begin{proof}
+由于设计矩阵 $\bm{X}$ 包含全 $1$ 列 $\bm{1}$，正规方程 $\bm{X}^\top\bm{e}=\bm{0}$ 隐含 $\bm{1}^\top\bm{e}=0$（即残差均值为 $0$，从而 $\bar{\hat{y}} = \bar{y}$）以及 $\hat{\bm{y}}^\top\bm{e} = \hat{\bm{\theta}}^\top\bm{X}^\top\bm{e}=0$。由此 $(\hat{\bm{y}} - \bar{y}\bm{1})^\top\bm{e} = \hat{\bm{y}}^\top\bm{e} - \bar{y}\bm{1}^\top\bm{e} = 0$，即中心化预测向量与残差向量正交。将 $\bm{y}-\bar{y}\bm{1} = (\hat{\bm{y}}-\bar{y}\bm{1}) + \bm{e}$ 两边取欧氏范数平方即得 $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$。进而由 $\bar{\hat{y}}=\bar{y}$ 与正交性，
+\[
+  r(\bm{y}, \hat{\bm{y}})^2
+  = \frac{\bigl[(\bm{y}-\bar{y}\bm{1})^\top(\hat{\bm{y}}-\bar{y}\bm{1})\bigr]^2}{\mathrm{SST}\cdot\mathrm{SSR}}
+  = \frac{\mathrm{SSR}^2}{\mathrm{SST}\cdot\mathrm{SSR}}
+  = \frac{\mathrm{SSR}}{\mathrm{SST}}
+  = \frac{\sigma_{\hat{y}}^2}{\sigma_y^2}
+  = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}. \qedhere
+\]
+\end{proof}
+
 \begin{pitfall}[多重共线性与解析解的计算瓶颈]\label{pit:ols-bottleneck}
 解析解 \cref{eq:ols-closed-form} 在实际工程中有两大限制：（1）若特征之间存在精确线性相关（多重共线性，如同时加入华氏温度与摄氏温度列），则 $\bm{X}$ 秩亏、$\bm{X}^\top\bm{X}$ 不可逆，参数解不唯一；（2）计算 $(d+1)\times(d+1)$ 矩阵逆的时间复杂度高达 $O(d^3)$，当特征维度 $d$ 达到数万甚至更高时，直接求逆在时间与内存上均不可行，必须改用迭代优化算法。
 \end{pitfall}
@@ -236,12 +257,20 @@ MSE 曲线处处光滑可导且有唯一解，但平方项会急剧放大异常�
 
 \subsection{线性回归的梯度与小批量随机梯度下降（SGD）}
 
-对多元线性回归目标函数 \cref{eq:mlr-mse} 求梯度，可得向量化的梯度公式：
+将多元线性回归目标函数 \cref{eq:mlr-mse} 按二次型展开：
+\[
+  R(\bm{\theta})
+  = \frac{1}{2n}(\bm{y} - \bm{X}\bm{\theta})^\top(\bm{y} - \bm{X}\bm{\theta})
+  = \frac{1}{2n}\bigl(\bm{y}^\top\bm{y} - 2\bm{\theta}^\top\bm{X}^\top\bm{y} + \bm{\theta}^\top\bm{X}^\top\bm{X}\bm{\theta}\bigr).
+\]
+利用向量求导恒等式 $\nabla_{\bm{\theta}}(\bm{a}^\top\bm{\theta})=\bm{a}$ 与 $\nabla_{\bm{\theta}}(\bm{\theta}^\top\bm{A}\bm{\theta})=2\bm{A}\bm{\theta}$（对称矩阵 $\bm{A}=\bm{X}^\top\bm{X}$），即得向量化的梯度公式：
 \begin{equation}\label{eq:mlr-gradient}
   \nabla_{\bm{\theta}}R(\bm{\theta})
+  = \frac{1}{2n}\bigl(-2\bm{X}^\top\bm{y} + 2\bm{X}^\top\bm{X}\bm{\theta}\bigr)
   = \frac{1}{n}\bm{X}^\top(\bm{X}\bm{\theta} - \bm{y})
   = \frac{1}{n}\sum_{i=1}^{n}(\bm{x}_i^\top\bm{\theta} - y_i)\bm{x}_i.
 \end{equation}
+令 $\nabla_{\bm{\theta}}R(\bm{\theta})=\bm{0}$ 同样直接回到正规方程 \cref{eq:normal-equation}。
 注意到批量梯度下降（Batch GD）每更新一次参数，都必须将全部 $n$ 条样本载入并求和，当 $n$ 达到百万或十亿级时单步代价极高。为此，现代机器学习普遍采用\textbf{小批量随机梯度下降}（Mini-batch Stochastic Gradient Descent, SGD）：在每一轮（Epoch）先将训练集随机打乱（Shuffle），再划分为若干大小为 $B$ 的小批量（Mini-batch），仅凭当前小批量估计梯度并立刻更新参数，如 \cref{alg:minibatch-sgd} 所示。
 
 \begin{algorithm}[小批量随机梯度下降（Mini-batch SGD）]\label{alg:minibatch-sgd}

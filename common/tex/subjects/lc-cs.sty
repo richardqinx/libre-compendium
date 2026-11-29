@@ -43,8 +43,12 @@
       }
   }
 
-\str_if_eq:eeTF{\lc@style}{boxed}
-  {\def\lc@code@framerule{2.4pt}}
+\cs_if_exist:NTF\lc@style
+  {
+    \str_if_eq:eeTF{\lc@style}{boxed}
+      {\def\lc@code@framerule{2.4pt}}
+      {\def\lc@code@framerule{1.2pt}}
+  }
   {\def\lc@code@framerule{1.2pt}}
 
 \lstdefinestyle{lc}{

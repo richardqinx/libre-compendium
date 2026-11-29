@@ -8,8 +8,11 @@
     ytick={0, 0.5, 1.0},
     xlabel={正类概率 $p$},
     ylabel={混杂度指标},
-    legend pos=north east,
-    legend style={draw=none, fill=none, font=\footnotesize}
+    legend style={
+      at={(0.5,1.04)}, anchor=south, legend columns=3,
+      draw=none, fill=none, font=\footnotesize,
+      /tikz/every even column/.append style={column sep=6pt}
+    }
   ]
     % Entropy H(p) = -p log2(p) - (1-p) log2(1-p)
     \addplot[lc curve 1, domain=0.002:0.998, samples=120] {-x*ln(x)/ln(2) - (1-x)*ln(1-x)/ln(2)};

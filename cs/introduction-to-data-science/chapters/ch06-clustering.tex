@@ -51,7 +51,11 @@
       \mathrm{Purity}_{\text{total}}(D) = \sum_{j=1}^{K}\frac{\abs{D_j}}{\abs{D}} \max_{c\in C} P(c\mid D_j),
     \end{equation}
     熵越低、纯度越高，说明各簇内部类别越纯粹；
-    \item \textbf{调整兰德指数（Adjusted Rand Index, ARI）}：在样本对层面衡量聚类划分与真实分类的一致性，并对随机划分的期望一致性作了零均值校正（最大为 $1$，随机划分期望约为 $0$）。
+    \item \textbf{兰德指数（RI）与调整兰德指数（ARI）}：在全部 $\binom{N}{2}$ 个无序样本对中，记 $a$ 为“在真实标签与聚类结果中均属同类”的样本对数，$d$ 为“在两者中均属异类”的样本对数，则兰德指数为 $\mathrm{RI} = \frac{a+d}{\binom{N}{2}}$。为消除随机划分带来的基线得分，\textbf{调整兰德指数（Adjusted Rand Index, ARI）}对随机期望一致性 $\E[\mathrm{RI}]$ 作零均值归一化：
+    \begin{equation}\label{eq:ari}
+      \mathrm{ARI} = \frac{\mathrm{RI} - \E[\mathrm{RI}]}{\max(\mathrm{RI}) - \E[\mathrm{RI}]} \in [-1, 1],
+    \end{equation}
+    完全一致时 $\mathrm{ARI}=1$，随机划分时期望约为 $0$。
   \end{itemize}
 \end{enumerate}
 须注意：\textbf{聚类簇编号本身只是任意记号}，将所有簇编号整体置换（如 $0\leftrightarrow 1$）不改变任何内部或外部评价指标。
@@ -147,10 +151,48 @@ GMM 假设每个观测样本 $\bm{x}_i\in\R^d$ 由 $K$ 个高斯分布按混合�
 \lcfigure[caption={一维双高斯混合模型（GMM）软聚类示意图。交叠区样本 $x=170$ 不作非此即彼的硬切分，而是按贝叶斯公式计算属于各高斯分量的后验概率。},label=fig:gmm-soft]{ch06-gmm-soft}
 
 对于单个高斯分布，最大化对数似然 $\sum_{i=1}^{N}\ln\mathcal{N}(\bm{x}_i\mid \bm{\mu}, \bm{\Sigma})$ 可直接求导得到闭式解（样本均值与样本协方差）。但对混合高斯模型，对数似然函数
-\[
+\begin{equation}\label{eq:gmm-loglik}
   \ell(\bm{\pi}, \bm{\mu}, \bm{\Sigma}) = \sum_{i=1}^{N}\ln\left(\sum_{k=1}^{K}\pi_k\,\mathcal{N}(\bm{x}_i\mid \bm{\mu}_k, \bm{\Sigma}_k)\right)
+\end{equation}
+的对数内部包含求和，无法直接显式解出参数。尽管如此，对其求偏导并置零仍能揭示出优雅的隐式不动点结构，自然导出 EM 算法的交替更新规则。
+
+\begin{proposition}[GMM 对数似然的驻点条件与 M-Step 推导]\label{prop:gmm-em-derivation}
+定义样本 $\bm{x}_i$ 由第 $k$ 个高斯分量生成的后验概率（责任度）及第 $k$ 个分量的有效样本数为
+\[
+  \gamma_{ik} = \frac{\pi_k\,\mathcal{N}(\bm{x}_i\mid \bm{\mu}_k, \bm{\Sigma}_k)}{\sum_{j=1}^{K}\pi_j\,\mathcal{N}(\bm{x}_i\mid \bm{\mu}_j, \bm{\Sigma}_j)},\qquad
+  N_k = \sum_{i=1}^{N}\gamma_{ik}.
 \]
-的对数内部包含求和，无法直接解析求解。对此，对 $\bm{\mu}_k$ 求偏导并令其为零可得隐式不动点方程，自然引出交替迭代的\textbf{期望最大化}（Expectation-Maximization, EM）算法。
+则对数似然 \cref{eq:gmm-loglik} 在概率单纯形约束 $\sum_{k=1}^{K}\pi_k = 1$ 下的一阶必要驻点条件必满足
+\begin{equation}\label{eq:gmm-fixed-point}
+  \bm{\mu}_k = \frac{1}{N_k}\sum_{i=1}^{N}\gamma_{ik}\bm{x}_i,\qquad
+  \bm{\Sigma}_k = \frac{1}{N_k}\sum_{i=1}^{N}\gamma_{ik}(\bm{x}_i - \bm{\mu}_k)(\bm{x}_i - \bm{\mu}_k)^\top,\qquad
+  \pi_k = \frac{N_k}{N}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+记 $p(\bm{x}_i) = \sum_{j=1}^{K}\pi_j\,\mathcal{N}(\bm{x}_i\mid \bm{\mu}_j, \bm{\Sigma}_j)$。由链式法则与多元高斯密度对数导数 $\nabla_{\bm{\mu}_k}\ln\mathcal{N}(\bm{x}_i\mid \bm{\mu}_k, \bm{\Sigma}_k) = \bm{\Sigma}_k^{-1}(\bm{x}_i - \bm{\mu}_k)$，对 \cref{eq:gmm-loglik} 关于 $\bm{\mu}_k$ 求梯度并令其为零：
+\[
+  \nabla_{\bm{\mu}_k}\ell
+  = \sum_{i=1}^{N}\frac{\pi_k\,\mathcal{N}(\bm{x}_i\mid \bm{\mu}_k, \bm{\Sigma}_k)}{p(\bm{x}_i)}\,\bm{\Sigma}_k^{-1}(\bm{x}_i - \bm{\mu}_k)
+  = \bm{\Sigma}_k^{-1}\sum_{i=1}^{N}\gamma_{ik}(\bm{x}_i - \bm{\mu}_k) = \bm{0}.
+\]
+因 $\bm{\Sigma}_k$ 正定可逆，两边左乘 $\bm{\Sigma}_k$ 并移项即得 $\bm{\mu}_k = \frac{1}{N_k}\sum_{i=1}^{N}\gamma_{ik}\bm{x}_i$。
+
+类似地，令精度矩阵 $\bm{\Lambda}_k = \bm{\Sigma}_k^{-1}$，利用矩阵求导恒等式 $\nabla_{\bm{\Lambda}_k}\ln\abs{\bm{\Lambda}_k} = \bm{\Lambda}_k^{-1} = \bm{\Sigma}_k$ 与 $\nabla_{\bm{\Lambda}_k}\bigl[(\bm{x}_i-\bm{\mu}_k)^\top\bm{\Lambda}_k(\bm{x}_i-\bm{\mu}_k)\bigr] = (\bm{x}_i-\bm{\mu}_k)(\bm{x}_i-\bm{\mu}_k)^\top$，令 $\nabla_{\bm{\Lambda}_k}\ell = \bm{0}$ 得
+\[
+  \frac{1}{2}\sum_{i=1}^{N}\gamma_{ik}\bigl[\bm{\Sigma}_k - (\bm{x}_i-\bm{\mu}_k)(\bm{x}_i-\bm{\mu}_k)^\top\bigr] = \bm{0}
+  \implies \bm{\Sigma}_k = \frac{1}{N_k}\sum_{i=1}^{N}\gamma_{ik}(\bm{x}_i-\bm{\mu}_k)(\bm{x}_i-\bm{\mu}_k)^\top.
+\]
+
+最后，为满足约束 $\sum_{k=1}^{K}\pi_k = 1$，构造拉格朗日函数 $\mathcal{L} = \ell + \lambda\bigl(\sum_{k=1}^{K}\pi_k - 1\bigr)$ 并对 $\pi_k$ 求偏导置零：
+\[
+  \frac{\partial \mathcal{L}}{\partial \pi_k}
+  = \sum_{i=1}^{N}\frac{\mathcal{N}(\bm{x}_i\mid \bm{\mu}_k, \bm{\Sigma}_k)}{p(\bm{x}_i)} + \lambda = 0.
+\]
+两边同乘 $\pi_k$ 可得 $N_k + \lambda\pi_k = 0$。对 $k=1,\dots,K$ 求和，利用 $\sum_{k=1}^{K} N_k = \sum_{i=1}^{N}\sum_{k=1}^{K}\gamma_{ik} = N$ 与 $\sum_{k=1}^{K}\pi_k = 1$，解得 $\lambda = -N$，回代即得 $\pi_k = N_k / N$。
+\end{proof}
+
+注意 \cref{eq:gmm-fixed-point} 并非显式闭式解——因为右端的责任度 $\gamma_{ik}$ 本身又依赖于待求参数 $\{\pi_k, \bm{\mu}_k, \bm{\Sigma}_k\}$。因此，自然采用\textbf{期望最大化（Expectation-Maximization, EM）}交替不动点迭代：先固定参数计算 $\gamma_{ik}$（E-Step），再固定 $\gamma_{ik}$ 按 \cref{eq:gmm-fixed-point} 更新参数（M-Step）。可以借助 Jensen 不等式证明，每轮 EM 迭代均保证对数似然 $\ell$ 单调不减。
 
 \subsection{EM 算法的 E-Step 与 M-Step}
 

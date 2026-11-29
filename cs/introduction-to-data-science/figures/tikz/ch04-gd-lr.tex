@@ -6,12 +6,13 @@
     axis lines=middle,
     axis line style={lc axis},
     xmin=-2.6, xmax=2.6, ymin=-0.2, ymax=5.5,
+    clip=false,
     xtick=\empty, ytick=\empty,
     xlabel={$\theta$}, ylabel={$R(\theta)$},
     xlabel style={at={(ticklabel* cs:1)}, anchor=west, font=\small},
     ylabel style={at={(ticklabel* cs:1)}, anchor=south, font=\small},
     title={合适学习率（平滑收敛）},
-    title style={font=\small\bfseries, text=lc-ink}
+    title style={font=\small\bfseries, text=lc-ink, yshift=5mm}
   ]
     \addplot[lc curve 1, domain=-2.2:2.2, samples=60] {x^2 + 0.4};
     % Trajectory from x=2.0 with alpha=0.25 (step factor 0.5)
@@ -19,7 +20,7 @@
       (2.0, 4.4) (1.0, 1.4) (0.5, 0.65) (0.25, 0.4625) (0.125, 0.4156) (0.0, 0.4)
     };
     \node[lc label, text=lc-velocity, right] at (axis cs:2.0,4.4) {$\theta^{(0)}$};
-    \node[lc label, text=lc-def, below] at (axis cs:0.0,0.4) {$\theta^*$};
+    \node[lc label, text=lc-def, below=2pt] at (axis cs:0.0,0.0) {$\theta^*$};
   \end{axis}
 
   % Right panel: Too large learning rate (oscillation / divergence)
@@ -29,12 +30,13 @@
     axis lines=middle,
     axis line style={lc axis},
     xmin=-2.6, xmax=2.6, ymin=-0.2, ymax=5.5,
+    clip=false,
     xtick=\empty, ytick=\empty,
     xlabel={$\theta$}, ylabel={$R(\theta)$},
     xlabel style={at={(ticklabel* cs:1)}, anchor=west, font=\small},
     ylabel style={at={(ticklabel* cs:1)}, anchor=south, font=\small},
     title={过大学习率（震荡发散）},
-    title style={font=\small\bfseries, text=lc-ink}
+    title style={font=\small\bfseries, text=lc-ink, yshift=5mm}
   ]
     \addplot[lc curve 1, domain=-2.2:2.2, samples=60] {x^2 + 0.4};
     % Diverging trajectory from x=0.9 with factor -1.25

@@ -61,6 +61,17 @@
 设某 $100$ 条测试样本中仅有 $20$ 条正例、$80$ 条负例，分类器测得 $\mathrm{TP}=8,\ \mathrm{FN}=12,\ \mathrm{FP}=8,\ \mathrm{TN}=72$。此时 $\mathrm{Accuracy} = (8+72)/100 = 80\%$，表面看似尚可，但实际上 $\mathrm{Precision} = 8/16 = 50\%$、$\mathrm{Recall} = 8/20 = 40\%$、$F_1 \approx 44.4\%$——它漏掉了六成正例且半数报警为误报！在类别不平衡场景（如欺诈检测、罕见病筛查）中，切不可单凭 Accuracy 评价分类器。
 \end{pitfall}
 
+此外，对于输出连续得分或正类概率 $\hat{p}_i\in[0,1]$ 的分类器（如逻辑回归），分类结果依赖于人为设定的判定阈值 $\tau$。为了在不绑定单一阈值的前提下综合评估模型的排序区分能力，工程上广泛采用 \textbf{ROC 曲线}（Receiver Operating Characteristic Curve）与 \textbf{AUC}（Area Under the ROC Curve）：
+\begin{itemize}
+  \item 随着阈值 $\tau$ 从 $1$ 连续降至 $0$，依次计算不同阈值下的\textbf{真正例率}（True Positive Rate，即召回率）与\textbf{假正例率}（False Positive Rate）：
+  \begin{equation}\label{eq:tpr-fpr}
+    \mathrm{TPR}(\tau) = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}},\qquad
+    \mathrm{FPR}(\tau) = \frac{\mathrm{FP}}{\mathrm{FP} + \mathrm{TN}},
+  \end{equation}
+  以 $\mathrm{FPR}$ 为横轴、$\mathrm{TPR}$ 为纵轴绘制的曲线即为 ROC 曲线，曲线越贴近左上角 $(0,1)$ 分类器越优；
+  \item ROC 曲线下方围成的面积称为 $\mathrm{AUC}\in[0,1]$。在概率意义上，$\mathrm{AUC}$ 恰好等于“随机抽取一个正例与一个负例时，分类器给正例打分高于负例的概率”：随机猜测对应对角线 $\mathrm{AUC}=0.5$，完美排序对应 $\mathrm{AUC}=1$。
+\end{itemize}
+
 \section{逻辑回归与交叉熵损失}\label{sec:logistic-regression}
 
 能否把上一章的线性回归模型改造为分类器？对于二分类标签 $Y\in\{0,1\}$，样本的条件期望恰等于正类概率 $\E[Y\mid \bm{x}] = P(Y=1\mid \bm{x}) \in [0, 1]$，而线性输出 $\bm{x}^\top\bm{\theta}\in\R$ 无界。为此，\textbf{逻辑回归}（Logistic Regression）假设\textbf{对数几率}（Log-odds）是特征的线性函数：
@@ -169,12 +180,25 @@
   = \frac{\abs{\bm{w}^\top(\bm{x}_i - \bm{x}')}}{\norm{\bm{w}}_2}
   = \frac{\abs{\bm{w}^\top\bm{x}_i + b}}{\norm{\bm{w}}_2}.
 \]
-对所有正确分类的样本（$y_i(\bm{w}^\top\bm{x}_i + b) > 0$），超平面的\textbf{分类边距}定义为最近样本的几何距离，如 \cref{fig:svm-margin} 所示。因此硬间隔 SVM 的优化目标写为：
+对所有正确分类的样本（$y_i(\bm{w}^\top\bm{x}_i + b) > 0$），超平面的\textbf{分类边距}定义为最近样本的几何距离，如 \cref{fig:svm-margin} 所示。因此硬间隔 SVM 的原始最大边距优化目标写为：
 \begin{equation}\label{eq:svm-margin}
   \max_{\bm{w}, b}\ \min_{1\le i\le n} \frac{y_i(\bm{w}^\top\bm{x}_i + b)}{\norm{\bm{w}}_2}
   \qquad \text{s.t.}\quad y_i(\bm{w}^\top\bm{x}_i + b) > 0,\ \forall i.
 \end{equation}
-恰好落在最近边距边界上的训练样本称为\textbf{支持向量}（Support Vectors），最终分类超平面完全由这少量关键样本决定。
+
+\begin{proposition}[硬间隔 SVM 的标准凸二次规划等价形式]\label{prop:svm-qp}
+对线性可分训练集，最大边距优化问题 \cref{eq:svm-margin} 等价于如下带线性约束的凸二次规划问题：
+\begin{equation}\label{eq:svm-qp}
+  \min_{\bm{w}, b}\ \frac{1}{2}\norm{\bm{w}}_2^2
+  \qquad \text{s.t.}\quad y_i(\bm{w}^\top\bm{x}_i + b) \ge 1,\quad i = 1, \dots, n.
+\end{equation}
+此时两类最近边界 $\bm{w}^\top\bm{x}+b = \pm 1$ 之间的总间隔宽度恰为 $\frac{2}{\norm{\bm{w}}_2}$。
+\end{proposition}
+\begin{proof}
+注意到对任意正缩放系数 $\alpha > 0$，将 $(\bm{w}, b)$ 替换为 $(\alpha\bm{w}, \alpha b)$ 既不改变超平面 $\bm{w}^\top\bm{x}+b=0$ 的几何位置，也不改变每个样本到超平面的几何距离 $\frac{y_i(\bm{w}^\top\bm{x}_i+b)}{\norm{\bm{w}}_2}$。记函数边距 $m = \min_{1\le i\le n} y_i(\bm{w}^\top\bm{x}_i + b) > 0$，取 $\alpha = 1/m$ 对参数进行归一化，便可不失一般性地固定 $\min_{1\le i\le n} y_i(\bm{w}^\top\bm{x}_i + b) = 1$（即所有样本满足 $y_i(\bm{w}^\top\bm{x}_i + b)\ge 1$，且至少有一个样本取等号）。此时 \cref{eq:svm-margin} 化简为 $\max_{\bm{w}, b} \frac{1}{\norm{\bm{w}}_2}$，而最大化 $\frac{1}{\norm{\bm{w}}_2}$ 严格等价于最小化光滑凸函数 $\frac{1}{2}\norm{\bm{w}}_2^2$，即得 \cref{eq:svm-qp}。
+\end{proof}
+
+恰好使约束取等号 $y_i(\bm{w}^\top\bm{x}_i + b)=1$、落在最近边距边界上的训练样本称为\textbf{支持向量}（Support Vectors），最终分类超平面完全由这少量关键样本决定。
 
 \lcfigure[caption={线性可分二分类中的支持向量机（SVM）最大边距示意图。加圈样本为支持向量，落在 $\bm{w}^\top\bm{x}+b=\pm 1$ 两条平行边距边界上，总间隔宽度为 $2/\norm{\bm{w}}_2$。},label=fig:svm-margin]{ch05-svm-margin}
 
@@ -199,9 +223,16 @@
   满足链式法则 $H(Y, A) = H(A) + H(Y\mid A)$。
   \item \textbf{信息增益（Information Gain）}度量以特征 $A$ 划分后不确定性的减少量（ID3 算法准则）：
   \begin{equation}\label{eq:info-gain}
-    \mathrm{IG}(Y\mid A) = H(Y) - H(Y\mid A) = H(Y) - \sum_{a}\frac{\abs{D_a}}{\abs{D}} H(D_a),
+    \mathrm{IG}(Y\mid A) = H(Y) - H(Y\mid A) = H(Y) - \sum_{a}\frac{\abs{D_a}}{\abs{D}} H(D_a).
   \end{equation}
-  且具有对称性 $\mathrm{IG}(Y\mid A) = \mathrm{IG}(A\mid Y) = H(Y) + H(A) - H(Y, A)$。
+  由链式法则 $H(Y, A) = H(A) + H(Y\mid A) = H(Y) + H(A\mid Y)$，立刻有对称性（即互信息）：
+  \[
+    \mathrm{IG}(Y\mid A) = H(Y) - \bigl(H(Y, A) - H(A)\bigr) = H(Y) + H(A) - H(Y, A) = \mathrm{IG}(A\mid Y).
+  \]
+  \item \textbf{信息增益率（Gain Ratio）}：信息增益天然偏向取值个数较多的特征（极端如“学号”可把每个样本单独分成纯节点，使条件熵为 $0$）。为此 C4.5 算法引入特征自身熵 $H(A)$ 作归一化惩罚：
+  \begin{equation}\label{eq:gain-ratio}
+    \mathrm{GR}(Y\mid A) = \frac{\mathrm{IG}(Y\mid A)}{H(A)}.
+  \end{equation}
   \item \textbf{基尼指数（Gini Index）}刻画从集合中随机抽取两样本类别不一致的概率（CART 算法准则）：
   \begin{equation}\label{eq:gini}
     \mathrm{Gini}(D) = 1 - \sum_{k=1}^{\abs{C}} p_k^2,\qquad
