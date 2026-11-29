@@ -562,13 +562,27 @@ div.figure {
   border-radius: 4px;
 }
 
+figure p,
+div.figure p {
+  text-align: center;
+}
+
 img,
-.lc-figure-svg,
 .lc-figure-img {
   display: inline-block;
   max-width: 100%;
   height: auto;
   vertical-align: middle;
+}
+
+.lc-figure-svg {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 44rem;
+  max-height: 36rem;
+  height: auto;
+  object-fit: contain;
 }
 
 /* Code listings & algorithm steps */
