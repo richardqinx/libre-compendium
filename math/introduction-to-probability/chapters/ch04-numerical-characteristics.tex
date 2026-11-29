@@ -122,7 +122,7 @@
   g(4)&=1+0.25-0.9^4=0.5939,& g(5)&=1+0.20-0.9^5\approx 0.6095.
 \end{aligned}
 \]
-又当 $k\ge 5$ 时，$(1-0.1)^k\le 0.9^5=0.59049$，于是 $g(k)>1-0.59049=0.40951$；更精确地，对 $k\ge 6$ 有 $g(k)\ge 1-0.9^6=0.46856$ 且 $g(6)=1+\frac{1}{6}-0.9^6\approx 0.6352$，而对 $k\ge 7$ 有 $1-0.9^k\ge 1-0.9^7\approx 0.5217$，进一步 $g(k)$ 在 $k\ge 5$ 时满足 $g(k+1)-g(k)=0.1\cdot 0.9^k-\frac{1}{k(k+1)}$：验证 $k=5$ 时 $0.05905>\frac{1}{30}\approx 0.0333$，$k=6,7,\ldots$ 均大于零直至尾部 $g(k)\to 1$，故 $k=4$ 取得全局最小值 $g(4)=0.5939$，可节省约 $40.6\%$ 的检测工作量。
+又直接计算得 $g(6)\approx 0.6352$、$g(7)\approx 0.6646$、$g(8)\approx 0.6945$，均大于 $g(4)=0.5939$；而当 $k\ge 9$ 时，有 $g(k)>1-0.9^k\ge 1-0.9^9\approx 0.6126>0.5939=g(4)$。因此 $k=4$ 严格取得全局最小值 $g(4)=0.5939$，可节省约 $40.6\%$ 的检测工作量。
 \end{solution}
 \end{example}
 
@@ -172,14 +172,6 @@
 \]
 作积分换元 $x=h(y)$（则 $y=g(x),\,\dd x=h'(y)\dd y$），立得 $E(Y)=\int_{a}^{b}g(x)f_X(x)\dd x$；$g$ 严格递减时同理（反函数导数为负，积分上下限同步反转）。一般可测函数及多维情形的严格证明依赖于测度论的勒贝格积分变换定理。
 \end{proof}
-
-\begin{lemma}[期望的单调性与有界收敛性质]
-\label{lem:expectation-limits}
-\begin{enumerate}
-  \item 若随机变量 $X\le Y$ 几乎必然成立且两者期望均存在，则 $E(X)\le E(Y)$；特别地，若 $X\ge 0$，则 $E(X)\ge 0$。
-  \item 若随机变量列 $\set{X_n}$ 满足 $\abs{X_n}\le M$（$M$ 为有限常数）且 $X_n$ 按概率收敛（或几乎必然收敛）于 $X$，则 $\lim_{n\to\infty}E(X_n)=E(X)$。
-\end{enumerate}
-\end{lemma}
 
 \begin{example}[title={无界曲边支集上的二维函数期望}]
 \label{eg:unbounded-function-expectation}
@@ -293,7 +285,8 @@
   \[
     E\!\left(b+\sum_{i=1}^{n}a_i X_i\right)=b+\sum_{i=1}^{n}a_i E(X_i);
   \]
-  \item \textbf{独立乘积性}：若 $X$ 与 $Y$ \textbf{相互独立}，则 $E(XY)=E(X)E(Y)$。
+  \item \textbf{独立乘积性}：若 $X$ 与 $Y$ \textbf{相互独立}，则 $E(XY)=E(X)E(Y)$；
+  \item \textbf{单调性}：若 $P(X\le Y)=1$，则 $E(X)\le E(Y)$；特别地，若 $P(X\ge 0)=1$，则 $E(X)\ge 0$。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -583,7 +576,7 @@
 
 \begin{theorem}[相关系数的有界性与最佳线性预测]
 \label{thm:correlation-bound}
-设 $D(X)>0$ 且 $D(Y)>0$，记 $\mu_X=E(X),\,\mu_Y=E(Y),\,\sigma_X=\sqrt{D(X)},\,\sigma_Y=\sqrt{D(Y)}$。则：
+设 $0<D(X)<+\infty$ 且 $0<D(Y)<+\infty$，记 $\mu_X=E(X),\,\mu_Y=E(Y),\,\sigma_X=\sqrt{D(X)},\,\sigma_Y=\sqrt{D(Y)}$。则：
 \begin{enumerate}
   \item 恒有 $\abs{\rho_{XY}}\le 1$；
   \item 在所有线性预测 $\hat{Y}=a+bX\,(a,b\in\R)$ 中，均方误差 $e(a,b)=E\bigl[(Y-a-bX)^2\bigr]$ 在
@@ -613,7 +606,7 @@
 
 因为 $e(a^*,b^*)=E[(Y-a^*-b^*X)^2]\ge 0$ 且 $\sigma_Y^2>0$，必有 $1-\rho_{XY}^2\ge 0$，即 $\abs{\rho_{XY}}\le 1$，证明了 (1)。
 
-最后，由\cref{prop:variance-properties}(4)，$\abs{\rho_{XY}}=1\iff\sigma_Y^2(1-\rho_{XY}^2)=0\iff E[(Y-a^*-b^*X)^2]=0\iff P(Y=a^*+b^*X)=1$；且由 $b^*=\rho_{XY}\frac{\sigma_Y}{\sigma_X}$ 知 $b^*$ 与 $\rho_{XY}$ 同号，证明了 (3)。
+最后，由\cref{prop:variance-properties}(4)，若 $\abs{\rho_{XY}}=1$，则 $E[(Y-a^*-b^*X)^2]=\sigma_Y^2(1-\rho_{XY}^2)=0$，从而 $P(Y=a^*+b^*X)=1$ 且 $b^*=\rho_{XY}\frac{\sigma_Y}{\sigma_X}$ 与 $\rho_{XY}$ 同号；反之，若存在常数 $a,b\,(b\ne 0)$ 使 $P(Y=a+bX)=1$，则 $0\le\sigma_Y^2(1-\rho_{XY}^2)\le e(a,b)=0$，故 $\abs{\rho_{XY}}=1$，且由最小值唯一性必有 $(a,b)=(a^*,b^*)$，从而 $b$ 与 $\rho_{XY}$ 同号，证明了 (3)。
 \end{proof}
 
 \cref{thm:correlation-bound}清楚地表明：$\rho_{XY}$ 刻画的是 $X$ 与 $Y$ 之间的\textbf{线性相关程度}。$\abs{\rho_{XY}}$ 越接近 $1$，最小线性预测误差 $\sigma_Y^2(1-\rho_{XY}^2)$ 越小，线性关联越紧密；当 $\rho_{XY}=0$ 时，最佳线性预测退化为常数 $\mu_Y$，两者不存在线性关联。
@@ -842,7 +835,7 @@
     D(Y)=\sum_{i=1}^{r}D(T_i)=\frac{rq}{p^2}.
   \]
 
-  \item \textbf{超几何分布 $H(N,M,n)$}（参数 $N,M,n\in\N^+,\,M\le N,\,n\le N$，取值满足 $\max\set{0,n-(N-M)}\le k\le\min\set{n,M}$）：分布律为 $P(X=k)=\dfrac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$。设总体 $N$ 件产品含 $M$ 件次品，不放回抽取 $n$ 件，记 $X=I_1+I_2+\cdots+I_n$，其中 $I_i$ 为第 $i$ 次抽到次品的指示变量。记 $p=\frac{M}{N},\,q=1-p$。由抽签对称性，每次抽到次品的无条件概率均相等，即
+  \item \textbf{超几何分布 $H(N,M,n)$}（参数 $N\ge 2,\,0\le M\le N,\,1\le n\le N$，取值满足 $\max\set{0,n-(N-M)}\le k\le\min\set{n,M}$）：分布律为 $P(X=k)=\dfrac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$。设总体 $N$ 件产品含 $M$ 件次品，不放回抽取 $n$ 件，记 $X=I_1+I_2+\cdots+I_n$，其中 $I_i$ 为第 $i$ 次抽到次品的指示变量。记 $p=\frac{M}{N},\,q=1-p$。由抽签对称性，每次抽到次品的无条件概率均相等，即
   \[
     E(I_i)=P(I_i=1)=\frac{M}{N}=p,\qquad
     D(I_i)=pq.
@@ -970,11 +963,11 @@
 
 \begin{table}[htbp]
 \centering
-\caption{常用概率分布的核心要素汇总（$q=1-p$）}
+\caption{常用概率分布的核心要素汇总（$q=1-p$；超几何分布中记 $p=M/N$）}
 \label{tab:common-distributions}
 \renewcommand{\arraystretch}{1.55}
 \small
-\begin{tabularx}{\textwidth}{@{}llllll@{}}
+\begin{tabularx}{\textwidth}{@{}lXllll@{}}
 \toprule
 分布与记号 & 参数条件 & 取值范围 & 分布律 / 概率密度 & $E(X)$ & $D(X)$ \\
 \midrule
@@ -983,7 +976,7 @@
 泊松 $\pi(\lambda)$ & $\lambda>0$ & $\set{0,1,2,\ldots}$ & $\dfrac{\lambda^k\e^{-\lambda}}{k!}$ & $\lambda$ & $\lambda$ \\
 几何 $G(p)$ & $0<p<1$ & $\set{1,2,\ldots}$ & $pq^{k-1}$ & $\dfrac{1}{p}$ & $\dfrac{q}{p^2}$ \\
 负二项 $NB(r,p)$ & $r\in\N^+,\,0<p<1$ & $\set{r,r+1,\ldots}$ & $\binom{k-1}{r-1}p^r q^{k-r}$ & $\dfrac{r}{p}$ & $\dfrac{rq}{p^2}$ \\
-超几何 $H(N,M,n)$ & $M,n\le N$ & 合法整数 $k$ & $\dfrac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$ & $n\dfrac{M}{N}$ & $npq\dfrac{N-n}{N-1}$ \\
+超几何 $H(N,M,n)$ & $N\ge 2,\,0\le M\le N,\,1\le n\le N$ & 合法整数 $k$ & $\dfrac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$ & $n\dfrac{M}{N}$ & $npq\dfrac{N-n}{N-1}$ \\
 \midrule
 均匀 $U(a,b)$ & $a<b$ & $(a,b)$ & $\dfrac{1}{b-a}$ & $\dfrac{a+b}{2}$ & $\dfrac{(b-a)^2}{12}$ \\
 指数 $\operatorname{Exp}(\theta)$ & $\theta>0$ & $(0,+\infty)$ & $\dfrac{1}{\theta}\e^{-x/\theta}$ & $\theta$ & $\theta^2$ \\

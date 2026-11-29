@@ -54,8 +54,8 @@
     \draw[lc aux] (axis cs:1,0) -- (axis cs:1,0.242);
     \draw[lc aux] (axis cs:-2,0) -- (axis cs:-2,0.054);
     \draw[lc aux] (axis cs:2,0) -- (axis cs:2,0.054);
-    \node[lc label] at (axis cs:0,0.15) {$68.27\%$};
-    \draw[lc aux,<->] (axis cs:-2,-0.09) -- (axis cs:2,-0.09) node[midway,below,lc label] {$95.45\%$};
-    \draw[lc aux,<->] (axis cs:-3,-0.17) -- (axis cs:3,-0.17) node[midway,below,lc label] {$99.73\%$};
+    \node[lc label,fill=lc-vector!15,inner sep=1.5pt] at (axis cs:0,0.15) {$68.27\%$};
+    \draw[draw=lc-note,line width=0.5pt,<->] (axis cs:-2,-0.10) -- (axis cs:2,-0.10) node[midway,below,lc label] {$95.45\%$};
+    \draw[draw=lc-note,line width=0.5pt,<->] (axis cs:-3,-0.20) -- (axis cs:3,-0.20) node[midway,below,lc label] {$99.73\%$};
   \end{axis}
 \end{tikzpicture}

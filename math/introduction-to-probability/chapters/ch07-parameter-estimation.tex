@@ -98,7 +98,7 @@
 \begin{example}[title={两点分布、正态分布与均匀分布的最大似然估计}]
 \label{eg:mle-classics}
 设 $X_1,\ldots,X_n$ 为简单随机样本，观察值为 $x_1,\ldots,x_n$，分别求以下三个总体的未知参数的最大似然估计量：
-(1) $X\sim b(1,p)$（$p\in(0,1)$ 未知）；
+(1) $X\sim b(1,p)$（$p\in[0,1]$ 未知）；
 (2) $X\sim N(\mu,\sigma^2)$（$\mu\in\R,\,\sigma^2>0$ 未知）；
 (3) $X\sim U(a,b)$（$a<b$ 未知）。
 \begin{solution}
@@ -420,7 +420,7 @@
 求根得
 \[
   p_{1,2}=\frac{123.8416\mp\sqrt{123.8416^2-4\times 103.8416\times 36}}{2\times 103.8416}
-  \approx 0.5963\mp 0.0942,
+  \approx 0.5963\mp 0.0943,
 \]
 故 $p$ 的 $0.95$ 近似置信区间为 $(0.502,\,0.691)$（取两位小数为 $(0.50,\,0.69)$）。
 \end{solution}

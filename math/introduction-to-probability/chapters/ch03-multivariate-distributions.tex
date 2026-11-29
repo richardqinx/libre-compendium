@@ -64,9 +64,9 @@
 \begin{proof}
 性质 (1) 由事件包含关系 $\set{X\le x_1,Y\le y}\subset\set{X\le x_2,Y\le y}$ 及概率单调性即得；性质 (4) 由\eqref{eq:joint-rect-prob}与概率的非负性立得。
 
-对于性质 (2)，任取递减趋于 $-\infty$ 的数列 $\set{x_n}$，事件列 $A_n=\set{X\le x_n,Y\le y}$ 满足 $A_1\supset A_2\supset\cdots$ 且 $\bigcap_{n=1}^{\infty}A_n=\varnothing$，由概率的下连续性得 $\lim_{n\to\infty}F(x_n,y)=P(\varnothing)=0$，结合单调性知 $F(-\infty,y)=0$；同理 $F(x,-\infty)=0$。取递增趋于 $+\infty$ 的数列 $\set{x_n}$ 与 $\set{y_n}$，事件列 $B_n=\set{X\le x_n,Y\le y_n}$ 单调递增且 $\bigcup_{n=1}^{\infty}B_n=S$，由概率的上连续性得 $F(+\infty,+\infty)=1$。
+对于性质 (2)，任取递减趋于 $-\infty$ 的数列 $\set{x_n}$，事件列 $A_n=\set{X\le x_n,Y\le y}$ 满足 $A_1\supset A_2\supset\cdots$ 且 $\bigcap_{n=1}^{\infty}A_n=\varnothing$，由概率的上连续性得 $\lim_{n\to\infty}F(x_n,y)=P(\varnothing)=0$，结合单调性知 $F(-\infty,y)=0$；同理 $F(x,-\infty)=0$。取递增趋于 $+\infty$ 的数列 $\set{x_n}$ 与 $\set{y_n}$，事件列 $B_n=\set{X\le x_n,Y\le y_n}$ 单调递增且 $\bigcup_{n=1}^{\infty}B_n=S$，由概率的下连续性并结合二元单调性得 $F(+\infty,+\infty)=1$。
 
-对于性质 (3)，任取严格递减趋于 $x$ 的数列 $\set{x_n}$，事件列 $\set{X\le x_n,Y\le y}$ 单调递减且交为 $\set{X\le x,Y\le y}$，再由概率的下连续性即得 $F(x+0,y)=F(x,y)$；关于 $y$ 的右连续性同理可证。
+对于性质 (3)，任取严格递减趋于 $x$ 的数列 $\set{x_n}$，事件列 $\set{X\le x_n,Y\le y}$ 单调递减且交为 $\set{X\le x,Y\le y}$，再由概率的上连续性即得 $F(x+0,y)=F(x,y)$；关于 $y$ 的右连续性同理可证。
 \end{proof}
 
 与一维情形类似，满足\cref{prop:joint-cdf-properties}四条性质的任意二元函数 $F(x,y)$ 必定是某个二维随机变量的联合分布函数。特别注意性质 (4) 是二维情形特有的条件：仅分别关于 $x$ 和 $y$ 单调不减，未必能保证矩形增量为非负。
@@ -227,7 +227,7 @@
 
 \begin{definition}[边缘分布函数、边缘分布律与边缘概率密度]
 \label{def:marginal-distribution}
-设二维随机变量 $(X,Y)$ 的联合分布函数为 $F(x,y)$，则分量 $X$ 与 $Y$ 的分布函数分别称为关于 $X$ 和关于 $Y$ 的\textbf{边缘分布函数}，记为 $F_X(x)$ 与 $F_Y(y)$，由概率的上连续性有
+设二维随机变量 $(X,Y)$ 的联合分布函数为 $F(x,y)$，则分量 $X$ 与 $Y$ 的分布函数分别称为关于 $X$ 和关于 $Y$ 的\textbf{边缘分布函数}，记为 $F_X(x)$ 与 $F_Y(y)$，由概率的下连续性有
 \begin{equation}
   F_X(x)=P(X\le x,\,Y<+\infty)=F(x,+\infty),\qquad
   F_Y(y)=P(X<+\infty,\,Y\le y)=F(+\infty,y).

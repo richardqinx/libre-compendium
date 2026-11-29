@@ -185,7 +185,7 @@ $2W\sim F(n,m)$。
 \end{exercise}
 
 \begin{exercise}
-设 $X_1,\ldots,X_n$ 来自总体 $N(\mu,\sigma^2)$，$S^2$ 为样本方差。求样本标准差 $S$ 的数学期望 $E(S)$，并说明 $S$ 不是 $\sigma$ 的无偏估计（但当 $n\to\infty$ 时渐近无偏）。
+设 $X_1,\ldots,X_n\,(n\ge 2)$ 来自总体 $N(\mu,\sigma^2)$，$S^2$ 为样本方差。求样本标准差 $S$ 的数学期望 $E(S)$，并说明 $S$ 不是 $\sigma$ 的无偏估计（但当 $n\to\infty$ 时渐近无偏）。
 \begin{answer}
 $E(S)=\sqrt{\dfrac{2}{n-1}}\,\dfrac{\Gamma(n/2)}{\Gamma\bigl((n-1)/2\bigr)}\,\sigma<\sigma$。
 \end{answer}
@@ -196,12 +196,12 @@ $E(S)=\sqrt{\dfrac{2}{n-1}}\,\dfrac{\Gamma(n/2)}{\Gamma\bigl((n-1)/2\bigr)}\,\si
   =\frac{\sqrt{2}}{\Gamma(k/2)}\int_{0}^{+\infty}t^{(k+1)/2-1}\e^{-t}\dd t
   =\sqrt{2}\,\frac{\Gamma\bigl((k+1)/2\bigr)}{\Gamma(k/2)}.
 \]
-代入 $k=n-1$ 即得 $E(S)=\sqrt{\dfrac{2}{n-1}}\,\dfrac{\Gamma(n/2)}{\Gamma\bigl((n-1)/2\bigr)}\,\sigma$。又因 $D(S)=E(S^2)-[E(S)]^2>0$，必有 $[E(S)]^2<E(S^2)=\sigma^2$，即 $E(S)<\sigma$，故 $S$ 对 $\sigma$ 略偏低。
+代入 $k=n-1$ 即得 $E(S)=\sqrt{\dfrac{2}{n-1}}\,\dfrac{\Gamma(n/2)}{\Gamma\bigl((n-1)/2\bigr)}\,\sigma$。又因 $D(S)=E(S^2)-[E(S)]^2>0$，必有 $[E(S)]^2<E(S^2)=\sigma^2$，即 $E(S)<\sigma$，故 $S$ 对 $\sigma$ 略偏低。另一方面，由斯特林公式 $\Gamma(x)\sim\sqrt{2\pi}\,x^{x-1/2}\e^{-x}\,(x\to+\infty)$，当 $n\to\infty$ 时有 $\frac{\Gamma(n/2)}{\Gamma((n-1)/2)}\sim\sqrt{\frac{n-1}{2}}$，从而 $\lim_{n\to\infty}E(S)=\sigma$，即 $S$ 是 $\sigma$ 的渐近无偏估计。
 \end{solution}
 \end{exercise}
 
 \begin{exercise}
-设总体 $X$ 具有有限的四阶中心矩，证明样本均值 $\bar{X}$ 与任意样本方差（样本二阶中心矩）$B_2=\frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^2$ 在 $n\to\infty$ 时均有 $B_2\xrightarrow{P}\sigma^2$，进而 $S^2\xrightarrow{P}\sigma^2$。
+设总体 $X$ 具有有限期望 $\mu$ 与有限方差 $\sigma^2$，证明当 $n\to\infty$ 时样本均值 $\bar{X}\xrightarrow{P}\mu$，样本二阶中心矩 $B_2=\frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^2\xrightarrow{P}\sigma^2$，进而样本方差 $S^2\xrightarrow{P}\sigma^2$。
 \begin{answer}
 证明见解答。
 \end{answer}

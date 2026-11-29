@@ -142,7 +142,7 @@
 
 \begin{theorem}[独立同分布的中心极限定理（林德伯格—莱维定理）]
 \label{thm:lindeberg-levy}
-设随机变量序列 $X_1,X_2,\ldots,X_n,\ldots$ 相互独立、服从同一分布，且具有有限的数学期望与正方差：$E(X_k)=\mu$，$D(X_k)=\sigma^2>0\,(k=1,2,\ldots)$。记随机变量之和 $S_n=\sum_{k=1}^{n}X_k$ 的标准化变量为
+设随机变量序列 $X_1,X_2,\ldots,X_n,\ldots$ 相互独立、服从同一分布，且具有有限的数学期望与有限正方差：$E(X_k)=\mu$，$0<D(X_k)=\sigma^2<+\infty\,(k=1,2,\ldots)$。记随机变量之和 $S_n=\sum_{k=1}^{n}X_k$ 的标准化变量为
 \[
   Y_n=\frac{S_n-E(S_n)}{\sqrt{D(S_n)}}=\frac{\displaystyle\sum_{k=1}^{n}X_k-n\mu}{\sqrt{n}\,\sigma},
 \]
@@ -167,7 +167,7 @@
 
 \begin{theorem}[李雅普诺夫（Lyapunov）中心极限定理]
 \label{thm:lyapunov-clt}
-设随机变量序列 $X_1,X_2,\ldots,X_n,\ldots$ 相互独立，具有有限数学期望 $E(X_k)=\mu_k$ 与正方差 $D(X_k)=\sigma_k^2>0$，记 $B_n^2=\sum_{k=1}^{n}\sigma_k^2$。若存在常数 $\delta>0$，使得当 $n\to\infty$ 时成立\textbf{李雅普诺夫条件}：
+设随机变量序列 $X_1,X_2,\ldots,X_n,\ldots$ 相互独立，具有有限数学期望 $E(X_k)=\mu_k$ 与有限正方差 $0<D(X_k)=\sigma_k^2<+\infty$，记 $B_n^2=\sum_{k=1}^{n}\sigma_k^2$。若存在常数 $\delta>0$ 使得 $E\bigl[\abs{X_k-\mu_k}^{2+\delta}\bigr]<+\infty$ 对一切 $k$ 成立，且当 $n\to\infty$ 时满足\textbf{李雅普诺夫条件}：
 \begin{equation}
   \lim_{n\to\infty}\frac{1}{B_n^{2+\delta}}\sum_{k=1}^{n}E\bigl[\abs{X_k-\mu_k}^{2+\delta}\bigr]=0,
   \label{eq:lyapunov-cond}

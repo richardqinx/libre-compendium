@@ -29,7 +29,7 @@
 特别地，$\set{X=x}$、$\set{X\le x}$、$\set{a<X\le b}$ 均代表样本空间中的随机事件。
 
 \begin{remark}[可测性说明]
-严格公理化定义要求随机变量满足可测性条件：对任意实数 $x$，集合 $\set{e\in S\mid X(e)\le x}$ 属于事件域 $\mathcal{F}$，从而保证各类区间事件的概率均有定义。相关细节将在文末附录中统一讨论。
+严格公理化定义要求随机变量满足可测性条件：对任意实数 $x$，集合 $\set{e\in S\mid X(e)\le x}$ 属于事件域 $\mathcal{F}$，从而保证各类区间事件的概率均有定义。相关细节将在第三部分（见\cref{sec:app-measurability}）中统一讨论。
 \end{remark}
 
 \begin{example}[title={从样本点映射到随机变量}]
@@ -305,7 +305,7 @@
   \lim_{n\to\infty}F(-n)=P(\varnothing)=0,\qquad \lim_{n\to\infty}F(n)=P(S)=1.
 \]
 
-(3) 任取单调递减序列 $t_n\downarrow x$，事件列 $\set{X\le t_n}$ 单调递减且 $\bigcap_{n=1}^{\infty}\set{X\le t_n}=\set{X\le x}$。由上连续性得 $\lim_{n\to\infty}F(t_n)=P(X\le x)=F(x)$，即 $F(x+0)=F(x)$。充分性的构造涉及区间测度扩张，详见文末附录。
+(3) 任取单调递减序列 $t_n\downarrow x$，事件列 $\set{X\le t_n}$ 单调递减且 $\bigcap_{n=1}^{\infty}\set{X\le t_n}=\set{X\le x}$。由上连续性得 $\lim_{n\to\infty}F(t_n)=P(X\le x)=F(x)$，即 $F(x+0)=F(x)$。充分性的分位函数构造详见\cref{thm:cdf-sufficiency}。
 \end{proof}
 
 类似地，取严格递增序列 $t_n\uparrow x$，事件列 $\set{X\le t_n}$ 单调递增且并集为 $\set{X<x}$，由下连续性得到左极限与点概率的关系：

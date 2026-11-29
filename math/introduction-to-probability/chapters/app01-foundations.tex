@@ -75,14 +75,14 @@
 \]
 故 $\mathcal{C}_1\subset\mathcal{B}(\R)$，由最小性得 $\sigma(\mathcal{C}_1)\subset\mathcal{B}(\R)$。
 
-再证 $\mathcal{B}(\R)\subset\sigma(\mathcal{C}_1)$：对任意开区间 $(a,b)$，
+再证 $\mathcal{B}(\R)\subset\sigma(\mathcal{C}_1)$：对任意开区间 $(a,b)$，取正整数 $N$ 使 $a+\frac{2}{N}\le b$，则
 \[
-  (a,b)=\bigcup_{n=1}^{\infty}\left(a,\,b-\frac{1}{n}\right]
-  =\bigcup_{n=1}^{\infty}\left[\left(-\infty,b-\frac{1}{n}\right]\setminus(-\infty,a]\right]\in\sigma(\mathcal{C}_1),
+  (a,b)=\bigcup_{n=N}^{\infty}\left(a,\,b-\frac{1}{n}\right]
+  =\bigcup_{n=N}^{\infty}\left[\left(-\infty,b-\frac{1}{n}\right]\setminus(-\infty,a]\right]\in\sigma(\mathcal{C}_1),
 \]
 故 $\mathcal{O}\subset\sigma(\mathcal{C}_1)$，从而 $\mathcal{B}(\R)\subset\sigma(\mathcal{C}_1)$。两相包含即得 $\sigma(\mathcal{C}_1)=\mathcal{B}(\R)$。
 
-同理，由 $(-\infty,x)=\bigcup_{n=1}^{\infty}\bigl(-\infty,x-\frac{1}{n}\bigr]$ 与 $(-\infty,x]=\bigcap_{n=1}^{\infty}\bigl(-\infty,x+\frac{1}{n}\bigr)$ 得 $\sigma(\mathcal{C}_2)=\sigma(\mathcal{C}_1)$；由 $(a,b)=\bigcup_{n=1}^{\infty}\bigl[a+\frac{1}{n},b-\frac{1}{n}\bigr]$ 与 $[a,b]=\bigcap_{n=1}^{\infty}\bigl(a-\frac{1}{n},b+\frac{1}{n}\bigr)$ 得 $\sigma(\mathcal{C}_3)=\mathcal{B}(\R)$。
+同理，由 $(-\infty,x)=\bigcup_{n=1}^{\infty}\bigl(-\infty,x-\frac{1}{n}\bigr]$ 与 $(-\infty,x]=\bigcap_{n=1}^{\infty}\bigl(-\infty,x+\frac{1}{n}\bigr)$ 得 $\sigma(\mathcal{C}_2)=\sigma(\mathcal{C}_1)$；由 $(a,b)=\bigcup_{n=N}^{\infty}\bigl[a+\frac{1}{n},b-\frac{1}{n}\bigr]$（其中 $a+\frac{2}{N}\le b$）与 $[a,b]=\bigcap_{n=1}^{\infty}\bigl(a-\frac{1}{n},b+\frac{1}{n}\bigr)$ 得 $\sigma(\mathcal{C}_3)=\mathcal{B}(\R)$。
 \end{proof}
 
 \begin{definition}[概率空间]
@@ -271,7 +271,7 @@
 
 在应用莱维连续性定理证明辛钦弱大数定律之前，再补一个简洁的桥梁引理。
 
-\begin{lemma}[依分布收敛于常数等价于依概率收敛]
+\begin{lemma}[依分布收敛于常数蕴含依概率收敛]
 \label{lem:conv-d-to-const}
 设 $c\in\R$ 为常数，若随机变量列 $\set{Y_n}$ 依分布收敛于退化在 $c$ 处的常数分布（即对一切 $x<c$ 有 $F_n(x)\to 0$，对一切 $x>c$ 有 $F_n(x)\to 1$），则 $Y_n\xrightarrow{P} c$。
 \end{lemma}
@@ -403,7 +403,7 @@
 则称序列 $\set{Y_n}$ \textbf{几乎必然收敛}（或以概率 $1$ 收敛）于 $Y$，记作 $Y_n\xrightarrow{\text{a.s.}} Y$。
 \end{definition}
 
-按极限定义，$\set{\lim_{n\to\infty}Y_n=Y}=\bigcap_{m=1}^{\infty}\bigcup_{N=1}^{\infty}\bigcap_{n=N}^{\infty}\set{\abs{Y_n-Y}<\frac{1}{m}}$；取补集并利用概率测度的下连续性（单调递减事件列极限），可得几乎必然收敛的等价判别准则：
+按极限定义，$\set{\lim_{n\to\infty}Y_n=Y}=\bigcap_{m=1}^{\infty}\bigcup_{N=1}^{\infty}\bigcap_{n=N}^{\infty}\set{\abs{Y_n-Y}<\frac{1}{m}}$；取补集并利用概率测度的上连续性（单调递减事件列极限），可得几乎必然收敛的等价判别准则：
 \[
   Y_n\xrightarrow{\text{a.s.}} Y
   \iff \forall\,\varepsilon>0,\quad \lim_{N\to\infty}P\!\left(\sup_{n\ge N}\abs{Y_n-Y}\ge\varepsilon\right)=0.
@@ -469,13 +469,14 @@
 记 $S_m=\sum_{k=1}^{m}X_k$。对任意 $\varepsilon>0$ 与正整数 $m$，由概率下连续性与柯尔莫哥洛夫极大值不等式（\cref{lem:kolmogorov-maximal}），
 \[
 \begin{aligned}
-  P\!\left(\sup_{r\ge 1}\abs{S_{m+r}-S_m}\ge\varepsilon\right)
-  &=\lim_{N\to\infty}P\!\left(\max_{1\le r\le N}\abs{S_{m+r}-S_m}\ge\varepsilon\right)\\
+  P\!\left(\sup_{r\ge 1}\abs{S_{m+r}-S_m}>\varepsilon\right)
+  &=\lim_{N\to\infty}P\!\left(\max_{1\le r\le N}\abs{S_{m+r}-S_m}>\varepsilon\right)\\
+  &\le\lim_{N\to\infty}P\!\left(\max_{1\le r\le N}\abs{S_{m+r}-S_m}\ge\varepsilon\right)\\
   &\le\lim_{N\to\infty}\frac{1}{\varepsilon^2}\sum_{k=m+1}^{m+N}D(X_k)
   =\frac{1}{\varepsilon^2}\sum_{k=m+1}^{\infty}D(X_k).
 \end{aligned}
 \]
-令 $B_m(\varepsilon)=\set{\sup_{r\ge 1}\abs{S_{m+r}-S_m}\ge\varepsilon}$，则 $B_1(\varepsilon)\supset B_2(\varepsilon)\supset\cdots$，由级数余项趋于零得
+令 $B_m(\varepsilon)=\set{\sup_{r\ge 1}\abs{S_{m+r}-S_m}>\varepsilon}$，则 $B_1(\varepsilon)\supset B_2(\varepsilon)\supset\cdots$，由级数余项趋于零得
 \[
   P\!\left(\bigcap_{m=1}^{\infty}B_m(\varepsilon)\right)=\lim_{m\to\infty}P\bigl(B_m(\varepsilon)\bigr)=0.
 \]

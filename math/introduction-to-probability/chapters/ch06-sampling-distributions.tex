@@ -80,7 +80,7 @@
   \bottomrule
 \end{tabular}
 \end{center}
-由表及\cref{fig:histogram-boxplot}(1)可见，矩形高度在中心区间 $[139.5,144.5)$ 处达到单峰并向两侧较对称地递减，与正态密度外廓高度吻合；同时可直接读出宽度落在 $(134.5,144.5)$ 内的比例约 $51.2\%$。
+由表及\cref{fig:histogram-boxplot}(1)可见，矩形高度在中心区间 $[139.5,144.5)$ 处达到单峰并向两侧较对称地递减，与正态密度外廓高度吻合；同时可直接读出宽度落在 $[134.5,144.5)$ 内的比例约 $51.2\%$。
 \end{solution}
 \end{example}
 
@@ -140,7 +140,7 @@
 最常用的五个基本统计量定义如下：
 \begin{enumerate}
   \item \textbf{样本均值}：$\displaystyle\bar{X}=\frac{1}{n}\sum_{i=1}^{n}X_i$；
-  \item \textbf{样本方差}：$\displaystyle S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar{X})^2=\frac{1}{n-1}\left(\sum_{i=1}^{n}X_i^2-n\bar{X}^2\right)$；
+  \item \textbf{样本方差}（$n\ge 2$）：$\displaystyle S^2=\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar{X})^2=\frac{1}{n-1}\left(\sum_{i=1}^{n}X_i^2-n\bar{X}^2\right)$；
   \item \textbf{样本标准差}：$S=\sqrt{S^2}$；
   \item \textbf{样本 $k$ 阶原点矩}：$\displaystyle A_k=\frac{1}{n}\sum_{i=1}^{n}X_i^k\,(k=1,2,\ldots)$（特别地 $A_1=\bar{X}$）；
   \item \textbf{样本 $k$ 阶中心矩}：$\displaystyle B_k=\frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^k\,(k=2,3,\ldots)$（注意 $B_2=\frac{n-1}{n}S^2$）。
@@ -188,7 +188,7 @@
 \[
   P\!\left(\lim_{n\to\infty}\sup_{x\in\R}\abs{F_n(x)-F(x)}=0\right)=1,
 \]
-即 $F_n(x)$ 以概率 $1$ 关于 $x\in\R$ 一致收敛于总体分布函数 $F(x)$。
+即 $F_n(x)$ 以概率 $1$（几乎必然收敛的严格定义见\cref{def:as-convergence}）关于 $x\in\R$ 一致收敛于总体分布函数 $F(x)$。
 \end{theorem}
 
 \subsection{统计学三大抽样分布：\texorpdfstring{$\chi^2$}{χ²} 分布、\texorpdfstring{$t$}{t} 分布与 \texorpdfstring{$F$}{F} 分布}
@@ -333,7 +333,7 @@ $y\le 0$ 时为 $0$。
 
 \begin{proposition}[样本均值与样本方差的无偏性]
 \label{prop:sample-mean-var-moments}
-设 $X_1,\ldots,X_n$ 是来自总体 $X$（$E(X)=\mu,\,D(X)=\sigma^2$）的样本，则
+设 $X_1,\ldots,X_n\,(n\ge 2)$ 是来自总体 $X$（$E(X)=\mu,\,D(X)=\sigma^2<+\infty$）的样本，则
 \begin{equation}
   E(\bar{X})=\mu,\qquad D(\bar{X})=\frac{\sigma^2}{n},\qquad E(S^2)=\sigma^2.
   \label{eq:sample-moments}
@@ -354,7 +354,7 @@ $y\le 0$ 时为 $0$。
 
 \begin{theorem}[单个正态总体的抽样分布（Fisher 定理）]
 \label{thm:normal-sampling-one}
-设 $X_1,X_2,\ldots,X_n$ 是来自正态总体 $N(\mu,\sigma^2)$ 的样本，$\bar{X}$ 与 $S^2$ 分别为样本均值与样本方差，则：
+设 $X_1,X_2,\ldots,X_n\,(n\ge 2)$ 是来自正态总体 $N(\mu,\sigma^2)$ 的样本，$\bar{X}$ 与 $S^2$ 分别为样本均值与样本方差，则：
 \begin{enumerate}
   \item $\bar{X}\sim N\!\left(\mu,\,\dfrac{\sigma^2}{n}\right)$；
   \item $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$；
@@ -395,7 +395,7 @@ $y\le 0$ 时为 $0$。
 
 \begin{theorem}[两个独立正态总体的抽样分布]
 \label{thm:normal-sampling-two}
-设 $X_1,\ldots,X_{n_1}$ 与 $Y_1,\ldots,Y_{n_2}$ 分别是来自正态总体 $N(\mu_1,\sigma_1^2)$ 与 $N(\mu_2,\sigma_2^2)$ 的两个相互独立的样本，样本均值与样本方差分别为 $\bar{X},\bar{Y}$ 与 $S_1^2,S_2^2$，则：
+设 $X_1,\ldots,X_{n_1}\,(n_1\ge 2)$ 与 $Y_1,\ldots,Y_{n_2}\,(n_2\ge 2)$ 分别是来自正态总体 $N(\mu_1,\sigma_1^2)$ 与 $N(\mu_2,\sigma_2^2)$ 的两个相互独立的样本，样本均值与样本方差分别为 $\bar{X},\bar{Y}$ 与 $S_1^2,S_2^2$，则：
 \begin{enumerate}
   \item $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,\,n_2-1)$；
   \item 当 $\sigma_1^2=\sigma_2^2=\sigma^2$ 时，
