@@ -62,7 +62,9 @@
 
 \begin{example}[title={头颅最大宽度数据的分组频数表}]
 \label{eg:etruscan-histogram}
-实测 $n=84$ 名成年男子的头颅最大宽度（单位：$\mathrm{mm}$），最小值 $126$，最大值 $158$。取覆盖区间 $[124.5,159.5]$ 等分为 $7$ 组（组距 $\Delta=5$），整理得频数与频率表如下：
+实测 $n=84$ 名成年男子的头颅最大宽度（单位：$\mathrm{mm}$），最小值 $126$，最大值 $158$。取覆盖区间 $[124.5,159.5]$ 等分为 $7$ 组（组距 $\Delta=5$），整理分组频数表并绘制频率直方图以判断总体分布形态。
+\begin{solution}
+逐组统计频数、频率及直方图矩形高度 $\dfrac{f_j}{n\Delta}$，整理得下表：
 \begin{center}
 \begin{tabular}{cccc}
   \toprule
@@ -78,7 +80,8 @@
   \bottomrule
 \end{tabular}
 \end{center}
-由表可见，矩形高度在中心区间 $[139.5,144.5)$ 处达到单峰并向两侧较对称地递减，提示总体近似呈正态分布；同时可直接读出宽度落在 $(134.5,144.5)$ 内的比例约 $51.2\%$。
+由表及\cref{fig:histogram-boxplot}(1)可见，矩形高度在中心区间 $[139.5,144.5)$ 处达到单峰并向两侧较对称地递减，与正态密度外廓高度吻合；同时可直接读出宽度落在 $(134.5,144.5)$ 内的比例约 $51.2\%$。
+\end{solution}
 \end{example}
 
 \subsection{样本分位数与箱线图}
@@ -118,9 +121,11 @@
 \[
   Q_1-1.5\mathrm{IQR}=4-12=-8,\qquad Q_3+1.5\mathrm{IQR}=12+12=24.
 \]
-观察值 $55>24$，为唯一的疑似异常值；剔除 $55$ 后右侧须线延伸至 $23$。数据明显右偏，中位数 $7$ 比受极端值 $55$ 拉高的均值更能稳健反映中心趋势。
+观察值 $55>24$，为唯一的疑似异常值；剔除 $55$ 后右侧须线延伸至 $23$（见\cref{fig:histogram-boxplot}(2)）。数据明显右偏，中位数 $7$ 比受极端值 $55$ 拉高的均值更能稳健反映中心趋势。
 \end{solution}
 \end{example}
+
+\lcfigure[caption={探索性统计图形示例。左图（\cref{eg:etruscan-histogram}）为 84 名男子头颅最大宽度的频率直方图及近似正态密度外廓；右图（\cref{eg:boxplot-outlier}）为 21 名患者住院天数的修正箱线图，虚线标出上界 $Q_3+1.5\mathrm{IQR}=24$，红点标出疑似异常值 $55$。},label=fig:histogram-boxplot]{ch06-histogram-boxplot}
 
 \section{抽样分布}
 \label{sec:sampling-distribution}
@@ -158,6 +163,24 @@
 为\textbf{经验分布函数}（若出现重值，跳跃高度为该值频数除以 $n$）。
 \end{definition}
 
+\begin{example}[title={由样本值写出经验分布函数}]
+\label{eg:empirical-cdf-example}
+设来自总体 $X$ 的一个容量为 $3$ 的样本观察值为 $x_1=-1,\,x_2=2,\,x_3=1$，写出其经验分布函数 $F_3(x)$。
+\begin{solution}
+将样本值按升序排列得 $x_{(1)}=-1,\,x_{(2)}=1,\,x_{(3)}=2$（无重值，各点跃度均为 $1/3$）。由\eqref{eq:empirical-cdf}直接写出分段表达式：
+\[
+  F_3(x)=
+  \begin{cases}
+    0,& x<-1,\\
+    1/3,& -1\le x<1,\\
+    2/3,& 1\le x<2,\\
+    1,& x\ge 2.
+  \end{cases}
+\]
+可见 $F_3(x)$ 是单调不减、右连续的阶梯函数，且满足 $F_3(-\infty)=0$、$F_3(+\infty)=1$，本身就是一个离散型分布函数。
+\end{solution}
+\end{example}
+
 对每个固定 $x$，$nF_n(x)\sim b\bigl(n,F(x)\bigr)$，由伯努利大数定律知 $F_n(x)\xrightarrow{P} F(x)$。更强地，成立格里汶科（Glivenko--Cantelli）定理：
 \begin{theorem}[格里汶科定理]
 \label{thm:glivenko}
@@ -192,10 +215,11 @@
 $\chi^2$ 分布具有以下基本性质：
 \begin{enumerate}
   \item \textbf{可加性}：若 $\chi_1^2\sim\chi^2(n_1)$ 与 $\chi_2^2\sim\chi^2(n_2)$ 相互独立，则 $\chi_1^2+\chi_2^2\sim\chi^2(n_1+n_2)$；
-  \item \textbf{期望与方差}：由 $\Gamma(n/2,2)$ 的数字特征（或利用 $E(X_i^2)=1,\,D(X_i^2)=E(X_i^4)-1=3-1=2$），得
+  \item \textbf{期望与方差}：由于 $\chi^2(n)$ 即 $\Gamma(n/2,2)$，直接套用\cref{tab:common-distributions}中 $\Gamma(\alpha,\theta)$ 的期望 $\alpha\theta$ 与方差 $\alpha\theta^2$ 得
   \[
-    E(\chi^2)=n,\qquad D(\chi^2)=2n;
+    E(\chi^2)=\frac{n}{2}\cdot 2=n,\qquad D(\chi^2)=\frac{n}{2}\cdot 2^2=2n.
   \]
+  （也可直接由 $X_i\sim N(0,1)$ 计算：$E(X_i^2)=1$，而由分部积分与 $\varphi'(z)=-z\varphi(z)$ 得 $E(X_i^4)=\int_{-\infty}^{+\infty}z^3\cdot z\varphi(z)\dd z=3\int_{-\infty}^{+\infty}z^2\varphi(z)\dd z=3$，故 $D(X_i^2)=E(X_i^4)-\bigl[E(X_i^2)\bigr]^2=3-1=2$，由独立可加性亦得 $E(\chi^2)=n,\,D(\chi^2)=2n$。）
   \item \textbf{上 $\alpha$ 分位数}：对 $\alpha\in(0,1)$，满足 $P\bigl(\chi^2>\chi_\alpha^2(n)\bigr)=\alpha$ 的数 $\chi_\alpha^2(n)$ 称为 $\chi^2(n)$ 的上 $\alpha$ 分位数。当自由度 $n>40$ 时，可用费希尔近似公式
   \[
     \chi_\alpha^2(n)\approx\frac{1}{2}\left(z_\alpha+\sqrt{2n-1}\right)^2.
@@ -215,6 +239,43 @@ $\chi^2$ 分布具有以下基本性质：
   \label{eq:t-density}
 \end{equation}
 \end{definition}
+\begin{proof}[$t(n)$ 密度\eqref{eq:t-density}及渐近正态性的推导]
+因 $X\sim N(0,1)$ 与 $Y\sim\chi^2(n)$ 相互独立，其联合概率密度在 $x\in\R,\,y>0$ 上为
+\[
+  f(x,y)=\frac{1}{\sqrt{2\pi}}\e^{-x^2/2}\cdot\frac{1}{2^{n/2}\Gamma(n/2)}y^{n/2-1}\e^{-y/2}
+  =\frac{1}{\sqrt{2\pi}\,2^{n/2}\Gamma(n/2)}y^{n/2-1}\exp\!\left(-\frac{x^2+y}{2}\right).
+\]
+作二维变量替换 $t=\frac{x}{\sqrt{y/n}},\,u=y$，逆变换为 $x=t\sqrt{u/n},\,y=u\,(t\in\R,\,u>0)$，雅可比行列式为
+\[
+  J=\frac{\partial(x,y)}{\partial(t,u)}=
+  \begin{vmatrix}
+    \sqrt{u/n} & \dfrac{t}{2\sqrt{nu}}\\
+    0 & 1
+  \end{vmatrix}
+  =\sqrt{\frac{u}{n}}>0.
+\]
+于是 $(T,U)$ 的联合密度为
+\[
+  g(t,u)=f\!\left(t\sqrt{\frac{u}{n}},\,u\right)\sqrt{\frac{u}{n}}
+  =\frac{1}{\sqrt{2\pi n}\,2^{n/2}\Gamma(n/2)}\,u^{(n-1)/2}\exp\!\left[-\frac{u}{2}\left(1+\frac{t^2}{n}\right)\right],\quad u>0.
+\]
+对 $u$ 从 $0$ 到 $+\infty$ 积分，令 $v=\frac{u}{2}\bigl(1+\frac{t^2}{n}\bigr)$，则 $u=\frac{2v}{1+t^2/n}$，$\dd u=\frac{2\dd v}{1+t^2/n}$，且 $2^{(n-1)/2}\cdot 2=2^{(n+1)/2}$ 恰与分母中的 $\sqrt{2}\cdot 2^{n/2}$ 消去：
+\[
+\begin{aligned}
+  h_n(t)&=\int_{0}^{+\infty}g(t,u)\dd u
+  =\frac{1}{\sqrt{n\pi}\,\Gamma(n/2)}\left(1+\frac{t^2}{n}\right)^{-(n+1)/2}\int_{0}^{+\infty}v^{(n+1)/2-1}\e^{-v}\dd v\\
+  &=\frac{\Gamma\bigl((n+1)/2\bigr)}{\sqrt{n\pi}\,\Gamma(n/2)}\left(1+\frac{t^2}{n}\right)^{-(n+1)/2}.
+\end{aligned}
+\]
+进一步，当 $n\to\infty$ 时，一方面 $\bigl(1+\frac{t^2}{n}\bigr)^{-(n+1)/2}=\bigl[\bigl(1+\frac{t^2}{n}\bigr)^n\bigr]^{-1/2}\bigl(1+\frac{t^2}{n}\bigr)^{-1/2}\to\e^{-t^2/2}$；另一方面由斯特林公式 $\Gamma(z)\sim\sqrt{2\pi}\,z^{z-1/2}\e^{-z}\,(z\to+\infty)$ 得
+\[
+  \frac{\Gamma\bigl((n+1)/2\bigr)}{\Gamma(n/2)}
+  \sim\frac{\bigl(\frac{n+1}{2}\bigr)^{n/2}\e^{-(n+1)/2}}{\bigl(\frac{n}{2}\bigr)^{(n-1)/2}\e^{-n/2}}
+  =\sqrt{\frac{n}{2}}\left(1+\frac{1}{n}\right)^{n/2}\e^{-1/2}
+  \sim\sqrt{\frac{n}{2}},
+\]
+从而 $\lim_{n\to\infty}\frac{\Gamma((n+1)/2)}{\sqrt{n\pi}\,\Gamma(n/2)}=\frac{1}{\sqrt{2\pi}}$，立得 $\lim_{n\to\infty}h_n(t)=\frac{1}{\sqrt{2\pi}}\e^{-t^2/2}=\varphi(t)$。
+\end{proof}
 
 $t(n)$ 密度曲线关于 $t=0$ 对称、呈钟形，但尾部比标准正态分布更厚（$n=1$ 时即标准柯西分布）；随着 $n\to\infty$，有 $\lim_{n\to\infty}h_n(t)=\varphi(t)$（见\cref{fig:sampling-densities}右图）。由对称性，$t(n)$ 的上 $\alpha$ 分位数 $t_\alpha(n)$ 满足
 \begin{equation}
@@ -239,6 +300,19 @@ $t(n)$ 密度曲线关于 $t=0$ 对称、呈钟形，但尾部比标准正态分
 \end{equation}
 $y\le 0$ 时为 $0$。
 \end{definition}
+\begin{proof}[$F(n_1,n_2)$ 密度\eqref{eq:f-density}的推导]
+因 $U\sim\chi^2(n_1)$ 与 $V\sim\chi^2(n_2)$ 相互独立，在 $u>0,\,v>0$ 上的联合概率密度为
+\[
+  f(u,v)=\frac{1}{2^{(n_1+n_2)/2}\Gamma(n_1/2)\Gamma(n_2/2)}\,u^{n_1/2-1}v^{n_2/2-1}\exp\!\left(-\frac{u+v}{2}\right).
+\]
+作变量替换 $y=\frac{u/n_1}{v/n_2},\,w=v$，逆变换为 $u=\frac{n_1}{n_2}yw,\,v=w\,(y>0,\,w>0)$，雅可比行列式为 $J=\frac{\partial(u,v)}{\partial(y,w)}=\frac{n_1}{n_2}w>0$。于是 $(F,W)$ 的联合密度为
+\[
+  g(y,w)=f\!\left(\frac{n_1}{n_2}yw,\,w\right)\frac{n_1}{n_2}w
+  =\frac{(n_1/n_2)^{n_1/2}\,y^{n_1/2-1}}{2^{(n_1+n_2)/2}\Gamma(n_1/2)\Gamma(n_2/2)}\,
+  w^{(n_1+n_2)/2-1}\exp\!\left[-\frac{w}{2}\left(1+\frac{n_1}{n_2}y\right)\right].
+\]
+对 $w$ 从 $0$ 到 $+\infty$ 积分，令 $s=\frac{w}{2}\bigl(1+\frac{n_1}{n_2}y\bigr)$，则 $w^{(n_1+n_2)/2-1}\dd w=\dfrac{2^{(n_1+n_2)/2}}{\bigl(1+\frac{n_1}{n_2}y\bigr)^{(n_1+n_2)/2}}\,s^{(n_1+n_2)/2-1}\dd s$，消去 $2^{(n_1+n_2)/2}$ 并利用 $\Gamma$ 函数定义即得\eqref{eq:f-density}。
+\end{proof}
 
 由定义直接可得 $F$ 分布的两条核心性质：
 \begin{enumerate}
@@ -357,7 +431,7 @@ $y\le 0$ 时为 $0$。
 \[
   D(S^2)=\left(\frac{\sigma^2}{15}\right)^2 D(W)=\frac{30}{225}\sigma^4=\frac{2}{15}\sigma^4.
 \]
-（一般地，对容量 $n$ 的正态样本有 $D(S^2)=\frac{2\sigma^4}{n-1}$。）又
+（一般地，对容量 $n$ 的正态样本有 $D(S^2)=\frac{2\sigma^4}{n-1}$。）又因 $15\times 2.041=30.615\approx 30.578=\chi_{0.01}^2(15)$，故
 \[
   P\!\left(\frac{S^2}{\sigma^2}<2.041\right)
   =P\!\left(\frac{15S^2}{\sigma^2}<30.615\right)\approx 1-0.01=0.99.

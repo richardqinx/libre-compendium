@@ -110,7 +110,7 @@
   \frac{\dd\ln L}{\dd p}=\frac{\sum_{i=1}^{n}x_i}{p}-\frac{n-\sum_{i=1}^{n}x_i}{1-p}=0
   \implies \hat{p}=\frac{1}{n}\sum_{i=1}^{n}x_i=\bar{x}.
 \]
-故最大似然估计量为 $\hat{p}=\bar{X}$（与矩估计相同）。
+当 $0<\bar{x}<1$ 时，$\frac{\dd^2\ln L}{\dd p^2}=-\frac{\sum x_i}{p^2}-\frac{n-\sum x_i}{(1-p)^2}<0$ 恒成立，故 $\ln L(p)$ 在 $(0,1)$ 上严格凹，$\hat{p}=\bar{x}$ 是唯一全局最大值点（而当 $\bar{x}=0$ 或 $1$ 时，$L(p)=(1-p)^n$ 或 $p^n$ 亦直接在边界 $p=\bar{x}$ 处取最大值）。因此最大似然估计量为 $\hat{p}=\bar{X}$（与矩估计相同）。
 
 (2) 正态样本的似然函数与对数似然函数为
 \[
@@ -124,7 +124,7 @@
   \frac{\partial\ln L}{\partial\mu}=\frac{1}{\sigma^2}\sum_{i=1}^{n}(x_i-\mu)=0,\qquad
   \frac{\partial\ln L}{\partial(\sigma^2)}=-\frac{n}{2\sigma^2}+\frac{1}{2\sigma^4}\sum_{i=1}^{n}(x_i-\mu)^2=0.
 \]
-由第一式解得 $\hat{\mu}=\bar{x}$，代入第二式解得 $\hat{\sigma}^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2$。因此最大似然估计量为
+由第一式解得 $\hat{\mu}=\bar{x}$，代入第二式解得 $\hat{\sigma}^2=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2$。验证其为全局最大值：由恒等式 $\sum_{i=1}^{n}(x_i-\mu)^2=\sum_{i=1}^{n}(x_i-\bar{x})^2+n(\bar{x}-\mu)^2$，对任意固定 $\sigma^2>0$，当且仅当 $\mu=\bar{x}$ 时 $\ln L(\mu,\sigma^2)$ 取最大值；记 $C=\sum_{i=1}^{n}(x_i-\bar{x})^2>0$，再看一元函数 $h(\sigma^2)=-\frac{n}{2}\ln\sigma^2-\frac{C}{2\sigma^2}$，其导数 $h'(\sigma^2)=\frac{C-n\sigma^2}{2\sigma^4}$ 在 $(0,C/n)$ 上为正、在 $(C/n,+\infty)$ 上为负，故 $(\hat{\mu},\hat{\sigma}^2)$ 确为全局唯一最大值点。因此最大似然估计量为
 \[
   \hat{\mu}=\bar{X},\qquad \hat{\sigma}^2=\frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^2.
 \]
@@ -178,9 +178,9 @@
 其中 $s(t_m)=\sum_{i=1}^{m}t_i+(n-m)t_m$ 称为\textbf{总试验时间}（即全部 $n$ 个样品累计运行的总时长）。取对数并令导数为零：
 \[
   \ln L(\theta)=-m\ln\theta-\frac{s(t_m)}{\theta},\qquad
-  \frac{\dd\ln L}{\dd\theta}=-\frac{m}{\theta}+\frac{s(t_m)}{\theta^2}=0,
+  \frac{\dd\ln L}{\dd\theta}=\frac{s(t_m)-m\theta}{\theta^2}=0,
 \]
-解得定数截尾下平均寿命 $\theta$ 的最大似然估计为
+因导数在 $0<\theta<\frac{s(t_m)}{m}$ 时为正、在 $\theta>\frac{s(t_m)}{m}$ 时为负，故唯一全局最大值点即定数截尾下平均寿命 $\theta$ 的最大似然估计：
 \begin{equation}
   \hat{\theta}=\frac{s(t_m)}{m}=\frac{1}{m}\left[\sum_{i=1}^{m}t_i+(n-m)t_m\right].
   \label{eq:mle-type2-censored}
@@ -221,7 +221,7 @@
 \end{enumerate}
 \end{definition}
 
-由第六章\cref{prop:sample-mean-var-moments}可知，不论总体服从何种分布（只要二阶矩存在），样本均值 $\bar{X}$ 恒为 $\mu$ 的无偏估计，样本方差 $S^2$ 恒为 $\sigma^2$ 的无偏估计；而正态方差的最大似然估计 $B_2=\frac{n-1}{n}S^2$ 满足 $E(B_2)=\frac{n-1}{n}\sigma^2\ne\sigma^2$，是有偏估计（不过当 $n\to\infty$ 时 $E(B_2)\to\sigma^2$，称为\textbf{渐近无偏}，且仍是相合估计）。
+由第六章\cref{prop:sample-mean-var-moments}可知，不论总体服从何种分布（只要二阶矩存在），样本均值 $\bar{X}$ 恒为 $\mu$ 的无偏估计，样本方差 $S^2$ 恒为 $\sigma^2$ 的无偏估计；更一般地，只要总体 $k$ 阶原点矩 $\mu_k=E(X^k)$ 存在，样本 $k$ 阶原点矩 $A_k=\frac{1}{n}\sum_{i=1}^{n}X_i^k$ 满足 $E(A_k)=\frac{1}{n}\sum_{i=1}^{n}E(X_i^k)=\mu_k$，故 $A_k$ 恒为 $\mu_k$ 的无偏估计。相比之下，正态方差的最大似然估计 $B_2=\frac{n-1}{n}S^2$ 满足 $E(B_2)=\frac{n-1}{n}\sigma^2\ne\sigma^2$，是有偏估计（不过当 $n\to\infty$ 时 $E(B_2)\to\sigma^2$，称为\textbf{渐近无偏}，且仍是相合估计）。
 
 \begin{example}[title={指数分布参数的两个无偏估计量及其有效性比较}]
 \label{eg:unbiased-efficient-exp}
@@ -274,7 +274,7 @@
   P\!\left(\left|\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\right|<z_{\alpha/2}\right)=1-\alpha
   \iff P\!\left(\bar{X}-\frac{\sigma}{\sqrt{n}}z_{\alpha/2}<\mu<\bar{X}+\frac{\sigma}{\sqrt{n}}z_{\alpha/2}\right)=1-\alpha,
 \]
-得到 $\mu$ 的置信水平为 $1-\alpha$ 的置信区间 $\left(\bar{X}\pm\dfrac{\sigma}{\sqrt{n}}z_{\alpha/2}\right)$。若改用不对称的尾部划分（如 $\alpha=0.05$ 时取左尾 $0.04$、右尾 $0.01$），区间长度将由 $2z_{0.025}\frac{\sigma}{\sqrt{n}}=3.92\frac{\sigma}{\sqrt{n}}$ 增至 $(z_{0.04}+z_{0.01})\frac{\sigma}{\sqrt{n}}\approx 4.08\frac{\sigma}{\sqrt{n}}$，精度更差；因此对称分布一律采用等尾分位点。
+得到 $\mu$ 的置信水平为 $1-\alpha$ 的置信区间 $\left(\bar{X}\pm\dfrac{\sigma}{\sqrt{n}}z_{\alpha/2}\right)$。为何对称单峰分布一律采用等尾分位点？设任意 $a<b$ 满足 $\Phi(b)-\Phi(a)=1-\alpha$，将 $b$ 视作 $a$ 的隐函数并对 $a$ 求导，得 $\varphi(b)\frac{\dd b}{\dd a}-\varphi(a)=0$，即 $\frac{\dd b}{\dd a}=\frac{\varphi(a)}{\varphi(b)}$。要使区间长度 $L(a)=\frac{\sigma}{\sqrt{n}}(b-a)$ 最小，须满足 $\frac{\dd}{\dd a}(b-a)=\frac{\varphi(a)}{\varphi(b)}-1=0\iff\varphi(a)=\varphi(b)$；由标准正态密度 $\varphi$ 的偶对称与单峰性，唯一解为 $a=-b$（即双侧各留尾概率 $\alpha/2$）。具体以 $\alpha=0.05$ 为例，若改取左尾 $0.04$、右尾 $0.01$，区间长度将由 $2z_{0.025}\frac{\sigma}{\sqrt{n}}=3.92\frac{\sigma}{\sqrt{n}}$ 增至 $(z_{0.04}+z_{0.01})\frac{\sigma}{\sqrt{n}}\approx 4.08\frac{\sigma}{\sqrt{n}}$，精度更差。
 
 \section{正态总体均值与方差的区间估计}
 \label{sec:normal-ci}
@@ -296,15 +296,16 @@
   \end{equation}
   \item \textbf{方差 $\sigma^2$ 与标准差 $\sigma$（$\mu$ 未知）}：取枢轴量 $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$。按习惯取等尾分位点，由
   \[
-    P\!\left(\chi_{1-\alpha/2}^2(n-1)<\frac{(n-1)S^2}{\sigma^2}<\chi_{\alpha/2}^2(n-1)\right)=1-\alpha
+    P\!\left(\chi_{1-\alpha/2}^2(n-1)<\frac{(n-1)S^2}{\sigma^2}<\chi_{\alpha/2}^2(n-1)\right)=1-\alpha,
   \]
-  取倒数不等号反转，即得 $\sigma^2$ 与 $\sigma$ 的置信水平为 $1-\alpha$ 的置信区间：
+  三边均为正数，取倒数不等号反转得 $\dfrac{1}{\chi_{\alpha/2}^2(n-1)}<\dfrac{\sigma^2}{(n-1)S^2}<\dfrac{1}{\chi_{1-\alpha/2}^2(n-1)}$，再同乘 $(n-1)S^2$ 即得 $\sigma^2$ 与 $\sigma$ 的置信水平为 $1-\alpha$ 的置信区间：
   \begin{equation}
     \left(\frac{(n-1)S^2}{\chi_{\alpha/2}^2(n-1)},\;\frac{(n-1)S^2}{\chi_{1-\alpha/2}^2(n-1)}\right),
     \qquad
     \left(\frac{\sqrt{n-1}\,S}{\sqrt{\chi_{\alpha/2}^2(n-1)}},\;\frac{\sqrt{n-1}\,S}{\sqrt{\chi_{1-\alpha/2}^2(n-1)}}\right).
     \label{eq:ci-sigma2}
   \end{equation}
+  （注：若总体均值 $\mu$ 已知，则改用枢轴量 $\frac{1}{\sigma^2}\sum_{i=1}^{n}(X_i-\mu)^2\sim\chi^2(n)$，同理可得 $\sigma^2$ 的 $1-\alpha$ 置信区间 $\left(\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi_{\alpha/2}^2(n)},\;\frac{\sum_{i=1}^{n}(X_i-\mu)^2}{\chi_{1-\alpha/2}^2(n)}\right)$。）
 \end{enumerate}
 
 \begin{example}[title={袋装糖果质量的均值与标准差置信区间}]
@@ -341,9 +342,9 @@
   其中合并样本方差 $S_w^2=\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。
   \item \textbf{方差比 $\sigma_1^2/\sigma_2^2$（$\mu_1,\mu_2$ 未知）}：取枢轴量 $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1)$，由
   \[
-    P\!\left(F_{1-\alpha/2}(n_1-1,n_2-1)<\frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}<F_{\alpha/2}(n_1-1,n_2-1)\right)=1-\alpha
+    P\!\left(F_{1-\alpha/2}(n_1-1,n_2-1)<\frac{S_1^2/S_2^2}{\sigma_1^2/\sigma_2^2}<F_{\alpha/2}(n_1-1,n_2-1)\right)=1-\alpha,
   \]
-  解得 $\sigma_1^2/\sigma_2^2$ 的置信水平为 $1-\alpha$ 的置信区间（注意可利用\eqref{eq:f-quantile-recip}将 $F_{1-\alpha/2}(n_1-1,n_2-1)$ 换算为 $1/F_{\alpha/2}(n_2-1,n_1-1)$）：
+  取倒数并同乘 $S_1^2/S_2^2$ 得 $\dfrac{S_1^2/S_2^2}{F_{\alpha/2}(n_1-1,n_2-1)}<\dfrac{\sigma_1^2}{\sigma_2^2}<\dfrac{S_1^2/S_2^2}{F_{1-\alpha/2}(n_1-1,n_2-1)}$；再利用分位数倒数公式\eqref{eq:f-quantile-recip}将右端分母换作 $1/F_{\alpha/2}(n_2-1,n_1-1)$，即得 $\sigma_1^2/\sigma_2^2$ 的置信水平为 $1-\alpha$ 的置信区间：
   \begin{equation}
     \left(\frac{S_1^2}{S_2^2}\cdot\frac{1}{F_{\alpha/2}(n_1-1,n_2-1)},\;\frac{S_1^2}{S_2^2}\cdot F_{\alpha/2}(n_2-1,n_1-1)\right).
     \label{eq:ci-var-ratio}
@@ -387,12 +388,22 @@
 \[
   P\!\left(\left|\frac{n\bar{X}-np}{\sqrt{np(1-p)}}\right|\le z_{\alpha/2}\right)\approx 1-\alpha.
 \]
-将绝对值不等式两边平方整理，等价于关于 $p$ 的一元二次不等式：
+将绝对值不等式两边平方并消去公因子 $n$：
+\[
+  n(\bar{X}-p)^2\le z_{\alpha/2}^2\,p(1-p)
+  \iff n(p^2-2\bar{X}p+\bar{X}^2)-z_{\alpha/2}^2(p-p^2)\le 0,
+\]
+按 $p$ 降幂合并同类项，即得关于 $p$ 的一元二次不等式：
 \begin{equation}
   (n+z_{\alpha/2}^2)p^2-(2n\bar{X}+z_{\alpha/2}^2)p+n\bar{X}^2\le 0.
   \label{eq:wilson-quadratic}
 \end{equation}
-记 $a=n+z_{\alpha/2}^2$，$b=-(2n\bar{X}+z_{\alpha/2}^2)$，$c=n\bar{X}^2$，解出两个实根
+记 $a=n+z_{\alpha/2}^2>0$，$b=-(2n\bar{X}+z_{\alpha/2}^2)$，$c=n\bar{X}^2$，其判别式为
+\[
+  \Delta=b^2-4ac=(2n\bar{X}+z_{\alpha/2}^2)^2-4(n+z_{\alpha/2}^2)n\bar{X}^2
+  =z_{\alpha/2}^2\bigl[4n\bar{X}(1-\bar{X})+z_{\alpha/2}^2\bigr]>0,
+\]
+从而方程恒有两个相异实根（且满足 $0\le p_1<p_2\le 1$）：
 \[
   p_1=\frac{-b-\sqrt{b^2-4ac}}{2a},\qquad p_2=\frac{-b+\sqrt{b^2-4ac}}{2a},
 \]

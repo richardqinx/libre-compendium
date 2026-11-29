@@ -56,6 +56,8 @@
 故 $g(X_n,Y_n)\xrightarrow{P} g(a,b)$。
 \end{proof}
 
+上述证明不加实质改动即可推广到任意有限个变量：若 $X_{n,1}\xrightarrow{P} a_1,\ldots,X_{n,k}\xrightarrow{P} a_k$ 且 $k$ 元函数 $g(x_1,\ldots,x_k)$ 在 $(a_1,\ldots,a_k)$ 处连续，则 $g(X_{n,1},\ldots,X_{n,k})\xrightarrow{P} g(a_1,\ldots,a_k)$。这一推广在数理统计中证明矩估计量的相合性时将直接用到。
+
 \subsection{切比雪夫、辛钦与伯努利大数定律}
 
 利用第四章的切比雪夫不等式，可以非常直接地证明一类相当一般的大数定律。
@@ -96,7 +98,7 @@
 \end{equation}
 \end{theorem}
 
-当方差 $D(X_k)=\sigma^2<+\infty$ 存在时，\cref{thm:khinchin-lln}是\cref{thm:chebyshev-lln}的特例（取 $\mu_k=\mu,\,C=\sigma^2$ 即得）。当仅假定一阶矩 $E\abs{X_1}<+\infty$ 而方差未必存在时，可通过截断法或特征函数证明\eqref{eq:khinchin-lln}（特征函数方法见附录）。
+当方差 $D(X_k)=\sigma^2<+\infty$ 存在时，\cref{thm:khinchin-lln}是\cref{thm:chebyshev-lln}的特例（取 $\mu_k=\mu,\,C=\sigma^2$ 即得）。当仅假定一阶矩 $E\abs{X_1}<+\infty$ 而方差未必存在时，可通过截断法或特征函数证明\eqref{eq:khinchin-lln}（特征函数完整证明见\cref{sec:app-characteristic-clt}）。
 
 作为辛钦大数定律最著名的推论，我们得到频率稳定性的严格理论表述。
 
@@ -123,7 +125,7 @@
 \[
   E(X_k)=E\bigl[g(U_k)\bigr]=\int_{0}^{1}g(x)\cdot 1\dd x=I.
 \]
-由辛钦大数定律（\cref{thm:khinchin-lln}），立得 $\hat{I}_n=\frac{1}{n}\sum_{k=1}^{n}X_k\xrightarrow{P} I$。这一原理在高维定积分的数值计算中威力巨大，因为其收敛阶 $O(n^{-1/2})$ 与积分维数无关。
+由辛钦大数定律（\cref{thm:khinchin-lln}），立得 $\hat{I}_n=\frac{1}{n}\sum_{k=1}^{n}X_k\xrightarrow{P} I$。进一步，记 $\sigma^2=D(X_k)<+\infty$，由独立性有 $D(\hat{I}_n)=\frac{\sigma^2}{n}$，故估计误差的标准差为 $\sqrt{D(\hat{I}_n)}=\frac{\sigma}{\sqrt{n}}$，收敛阶为 $O(n^{-1/2})$ 且与积分维数无关，这使得蒙特卡洛方法在高维定积分数值计算中威力巨大。
 \end{solution}
 \end{example}
 
@@ -153,7 +155,7 @@
 \end{equation}
 \end{theorem}
 
-\cref{thm:lindeberg-levy}的严格证明需要借助特征函数与莱维连续性定理（见附录）。在应用层面上，\eqref{eq:lindeberg-levy}表明当 $n$ 充分大时，有如下等价的正态近似关系：
+\cref{thm:lindeberg-levy}的严格证明需要借助特征函数与莱维连续性定理（完整证明见\cref{sec:app-characteristic-clt}）。在应用层面上，\eqref{eq:lindeberg-levy}表明当 $n$ 充分大时，有如下等价的正态近似关系：
 \begin{equation}
   \sum_{k=1}^{n}X_k\;\dot{\sim}\;N(n\mu,\,n\sigma^2),\qquad
   \bar{X}_n=\frac{1}{n}\sum_{k=1}^{n}X_k\;\dot{\sim}\;N\!\left(\mu,\,\frac{\sigma^2}{n}\right).
@@ -177,7 +179,7 @@
 \end{equation}
 \end{theorem}
 
-李雅普诺夫定理深刻解释了正态分布的普遍起源：自然界与工程中的测量误差、城市总用电负荷、群体身高体重等随机量，往往是成百上千个微小独立随机因素叠加的综合结果，单个因素无须同分布，也不起决定性作用，因而总和天然呈现钟形正态分布。
+李雅普诺夫定理的完整证明见\cref{sec:app-characteristic-clt}。该定理深刻解释了正态分布的普遍起源：自然界与工程中的测量误差、城市总用电负荷、群体身高体重等随机量，往往是成百上千个微小独立随机因素叠加的综合结果，单个因素无须同分布，也不起决定性作用，因而总和天然呈现钟形正态分布。
 
 将\cref{thm:lindeberg-levy}应用于二项分布，便得到历史上最早的中心极限定理。
 

@@ -1,0 +1,78 @@
+\begin{tikzpicture}
+  % Left panel: frequency histogram of Etruscan skull widths (n = 84)
+  \begin{axis}[
+    width=6.6cm,
+    height=4.7cm,
+    lc plot,
+    clip=false,
+    xmin=122, xmax=162,
+    ymin=0, ymax=0.092,
+    xtick={124.5,134.5,144.5,154.5},
+    xticklabels={$124.5$,$134.5$,$144.5$,$154.5$},
+    ytick={0,0.02,0.04,0.06,0.08},
+    yticklabels={$0$,$0.02$,$0.04$,$0.06$,$0.08$},
+    scaled y ticks=false,
+    xlabel={宽度（$\mathrm{mm}$）},
+    ylabel={频率/组距},
+    every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west,font=\footnotesize},
+    every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south,font=\footnotesize}
+  ]
+    \addplot[ybar interval,lc fill,draw=lc-curve2,line width=0.55pt] coordinates {
+      (124.5,0.0024)
+      (129.5,0.0095)
+      (134.5,0.0238)
+      (139.5,0.0786)
+      (144.5,0.0571)
+      (149.5,0.0214)
+      (154.5,0.0071)
+      (159.5,0.0000)
+    };
+    \addplot[lc curve 1,thick,samples=100,domain=124:160]
+      {1/(5.75*sqrt(2*pi))*exp(-((x-143.8)^2)/(2*5.75^2))};
+    \node[lc label,anchor=north] at (axis cs:142,-0.022) {(1) 频率直方图与密度外廓};
+  \end{axis}
+
+  % Right panel: modified boxplot of hospital stay days (n = 21) with axis break
+  \begin{scope}[shift={(7.4,0.55)}]
+    % Main axis segment [0, 25] at 0.15 cm/day -> [0, 3.75]
+    \draw[lc axis,-] (0,0) -- (3.85,0);
+    % Axis break symbol
+    \draw[draw=lc-ink,line width=0.7pt] (3.80,-0.10) -- (3.92,0.10);
+    \draw[draw=lc-ink,line width=0.7pt] (3.93,-0.10) -- (4.05,0.10);
+    % Post-break axis segment up to outlier 55 (placed at x = 4.85)
+    \draw[lc axis] (4.00,0) -- (5.45,0) node[lc label,right] {天数};
+
+    % Ticks on horizontal axis
+    \foreach \x/\lbl in {0.15/1, 0.60/4, 1.05/7, 1.80/12, 3.45/23, 4.85/55} {
+      \draw[draw=lc-ink] (\x,0) -- (\x,-0.08);
+      \node[lc label,below,font=\scriptsize] at (\x,-0.08) {$\lbl$};
+    }
+
+    % Upper fence dashed line at Q3 + 1.5 IQR = 24 -> x = 3.60
+    \draw[lc aux] (3.60,0.45) -- (3.60,2.55);
+    \node[lc label,above,font=\scriptsize] at (3.60,2.56) {$Q_3+1.5\mathrm{IQR}=24$};
+
+    % Whiskers (y = 1.45)
+    \draw[lc curve 1,thick] (0.15,1.45) -- (0.60,1.45);
+    \draw[lc curve 1,thick] (0.15,1.18) -- (0.15,1.72);
+    \draw[lc curve 1,thick] (1.80,1.45) -- (3.45,1.45);
+    \draw[lc curve 1,thick] (3.45,1.18) -- (3.45,1.72);
+
+    % Box [Q1=4 (0.60), Q3=12 (1.80)]
+    \fill[lc fill] (0.60,0.95) rectangle (1.80,1.95);
+    \draw[lc curve 1,thick] (0.60,0.95) rectangle (1.80,1.95);
+    % Median line at M = 7 (1.05)
+    \draw[lc curve 2,very thick] (1.05,0.95) -- (1.05,1.95);
+
+    % Outlier point at 55 (4.85)
+    \fill[lc-curve2] (4.85,1.45) circle (2.2pt);
+    \node[lc label,above,font=\scriptsize] at (4.85,1.62) {疑似异常值};
+
+    % Key quartile annotations
+    \node[lc label,above,font=\scriptsize] at (1.05,2.00) {$M$};
+    \node[lc label,below,font=\scriptsize] at (0.60,0.90) {$Q_1$};
+    \node[lc label,below,font=\scriptsize] at (1.80,0.90) {$Q_3$};
+
+    \node[lc label,anchor=north] at (2.75,-0.92) {(2) 修正箱线图与异常值};
+  \end{scope}
+\end{tikzpicture}
