@@ -9,15 +9,15 @@
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
 \begin{tikzpicture}[
-  >=stealth,
+  >={Stealth},
   mode/.style={
     rectangle,rounded corners=2pt,
     draw=lc-def,line width=0.8pt,fill=lc-subtle,
     minimum width=3.1cm,minimum height=1.05cm,
     align=center,font=\small\bfseries,text=lc-ink
   },
-  imp/.style={->,line width=0.9pt,draw=lc-curve1},
-  rev/.style={->,line width=0.75pt,dashed,draw=lc-curve2},
+  imp/.style={->,lc curve 1},
+  rev/.style={->,lc curve 2,line width=0.75pt,dashed},
   lbl/.style={font=\scriptsize,text=lc-ink,fill=white,inner sep=1.5pt,align=center}
 ]
   \node[mode] (as)  at (0,  2.6) {几乎必然收敛\\[-1pt]{\normalfont\scriptsize $Y_n\xrightarrow{\text{a.s.}}Y$}};

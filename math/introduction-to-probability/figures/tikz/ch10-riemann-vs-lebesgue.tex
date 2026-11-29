@@ -31,7 +31,7 @@
     % f(x) = 0.4 + 1.45*sin(pi*x/3) on [0,3]
     % Vertical rectangles at x = 0, 0.6, 1.2, 1.8, 2.4, 3.0 (left/min heights)
     % f(0)=0.40, f(0.6)=1.252, f(1.2)=1.779, f(1.8)=1.779, f(2.4)=1.252, f(3.0)=0.40
-    \fill[lc-vector!15,draw=lc-curve2,line width=0.5pt]
+    \filldraw[lc fill,lc curve 2,line width=0.5pt]
       (axis cs:0.0,0) rectangle (axis cs:0.6,0.40)
       (axis cs:0.6,0) rectangle (axis cs:1.2,1.252)
       (axis cs:1.2,0) rectangle (axis cs:1.8,1.779)
@@ -66,7 +66,7 @@
     % f(x)=0.5 -> sin=0.1/1.45=0.06897 -> x=0.0659, 2.9341
     % f(x)=1.0 -> sin=0.6/1.45=0.41379 -> x=0.4071, 2.5929
     % f(x)=1.5 -> sin=1.1/1.45=0.75862 -> x=0.8226, 2.1774
-    \fill[lc-vector!15,draw=lc-curve2,line width=0.5pt]
+    \filldraw[lc fill,lc curve 2,line width=0.5pt]
       (axis cs:0.0659,0) rectangle (axis cs:2.9341,0.5)
       (axis cs:0.4071,0.5) rectangle (axis cs:2.5929,1.0)
       (axis cs:0.8226,1.0) rectangle (axis cs:2.1774,1.5);

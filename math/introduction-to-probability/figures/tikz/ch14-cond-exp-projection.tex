@@ -8,14 +8,14 @@
 %   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
-\begin{tikzpicture}[>=stealth,scale=1.05]
+\begin{tikzpicture}[>={Stealth},scale=1.05]
   % Plane representing closed subspace L^2(G)
-  \fill[lc-vector!10,draw=lc-def,line width=0.8pt]
+  \filldraw[lc fill,draw=lc-def,line width=0.8pt]
     (-0.5,0) -- (6.2,0) -- (7.8,2.2) -- (1.1,2.2) -- cycle;
   \node[lc label,color=lc-def,anchor=south east] at (7.35,2.05) {$L^2(\mathcal{G})$};
 
   % Line inside plane representing coarser subspace L^2(H) subset L^2(G)
-  \draw[line width=1.4pt,draw=lc-curve3] (0.5,0.65) -- (6.4,1.55);
+  \draw[lc curve 3,line width=1.4pt] (0.5,0.65) -- (6.4,1.55);
   \node[lc label,color=lc-curve3,anchor=west] at (6.45,1.58) {$L^2(\mathcal{H})\subset L^2(\mathcal{G})$};
 
   % Points: Origin O, X (above plane), Y_G = E[X|G] (on plane), Y_H = E[X|H] (on line)
@@ -25,19 +25,19 @@
   \coordinate (YH) at (4.35,1.24);
 
   % Orthogonal projection arrows / segments
-  \draw[->,line width=1.1pt,draw=lc-curve1] (O) -- (X);
+  \draw[->,lc curve 1,line width=1.1pt] (O) -- (X);
   \draw[->,line width=1.0pt,draw=lc-def] (O) -- (YG);
-  \draw[->,line width=1.0pt,draw=lc-curve3] (O) -- (YH);
+  \draw[->,lc curve 3,line width=1.0pt] (O) -- (YH);
 
   % Error vector X - E[X|G] perpendicular to L^2(G)
-  \draw[line width=0.9pt,dashed,draw=lc-curve2] (X) -- (YG);
+  \draw[lc curve 2,dashed] (X) -- (YG);
   % Secondary projection E[X|G] -> E[X|H] perpendicular to L^2(H)
-  \draw[line width=0.85pt,dashed,draw=lc-curve2] (YG) -- (YH);
+  \draw[lc curve 2,line width=0.85pt,dashed] (YG) -- (YH);
   % Direct projection X -> E[X|H]
-  \draw[line width=0.7pt,dotted,draw=lc-note] (X) -- (YH);
+  \draw[lc aux,dotted,line width=0.7pt] (X) -- (YH);
 
   % Right-angle marker at YG (vertical drop to plane)
-  \draw[draw=lc-curve2,line width=0.6pt] (4.25,1.90) -- (4.00,1.90) -- (4.00,1.65);
+  \draw[lc curve 2,line width=0.6pt] (4.25,1.90) -- (4.00,1.90) -- (4.00,1.65);
 
   % Dots & Labels
   \fill[lc-ink] (O) circle (1.6pt);

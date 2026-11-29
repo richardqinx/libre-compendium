@@ -8,13 +8,13 @@
 %   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
-\begin{tikzpicture}[>=stealth,xscale=0.88,yscale=0.92]
+\begin{tikzpicture}[>={Stealth},xscale=0.88,yscale=0.92]
   % Shaded band [a, b]
-  \fill[lc-vector!10] (0,1.2) rectangle (10.6,2.8);
+  \fill[lc fill] (0,1.2) rectangle (10.6,2.8);
 
   % Axes
-  \draw[->,line width=0.8pt,draw=lc-ink] (0,0) -- (11.0,0) node[lc label,anchor=west] {$k$};
-  \draw[->,line width=0.8pt,draw=lc-ink] (0,0) -- (0,3.8) node[lc label,anchor=south] {$X_k$};
+  \draw[lc axis,line width=0.8pt] (0,0) -- (11.0,0) node[lc label,anchor=west] {$k$};
+  \draw[lc axis,line width=0.8pt] (0,0) -- (0,3.8) node[lc label,anchor=south] {$X_k$};
 
   % Horizontal threshold lines y = a and y = b
   \draw[dashed,line width=0.8pt,draw=lc-def] (0,1.2) -- (10.6,1.2);
@@ -38,19 +38,19 @@
   \coordinate (P10) at (10,2.35);
 
   % Drop lines for stopping times sigma_1, tau_1, sigma_2, tau_2
-  \draw[dotted,line width=0.7pt,draw=lc-note] (1,0) -- (P1);
-  \draw[dotted,line width=0.7pt,draw=lc-note] (4,0) -- (P4);
-  \draw[dotted,line width=0.7pt,draw=lc-note] (6,0) -- (P6);
-  \draw[dotted,line width=0.7pt,draw=lc-note] (9,0) -- (P9);
+  \draw[lc aux,dotted,line width=0.7pt] (1,0) -- (P1);
+  \draw[lc aux,dotted,line width=0.7pt] (4,0) -- (P4);
+  \draw[lc aux,dotted,line width=0.7pt] (6,0) -- (P6);
+  \draw[lc aux,dotted,line width=0.7pt] (9,0) -- (P9);
 
   % Non-holding segments (H_k = 0)
-  \draw[line width=1.0pt,draw=lc-curve1] (P0) -- (P1);
-  \draw[line width=1.0pt,draw=lc-curve1] (P4) -- (P5) -- (P6);
-  \draw[line width=1.0pt,draw=lc-curve1] (P9) -- (P10);
+  \draw[lc curve 1,line width=1.0pt] (P0) -- (P1);
+  \draw[lc curve 1,line width=1.0pt] (P4) -- (P5) -- (P6);
+  \draw[lc curve 1,line width=1.0pt] (P9) -- (P10);
 
   % Active upcrossing segments (H_k = 1, buy at <= a, sell at >= b)
-  \draw[line width=1.6pt,draw=lc-curve2] (P1) -- (P2) -- (P3) -- (P4);
-  \draw[line width=1.6pt,draw=lc-curve2] (P6) -- (P7) -- (P8) -- (P9);
+  \draw[lc curve 2,line width=1.6pt] (P1) -- (P2) -- (P3) -- (P4);
+  \draw[lc curve 2,line width=1.6pt] (P6) -- (P7) -- (P8) -- (P9);
 
   % Plot vertices
   \foreach \p in {P0,P2,P3,P5,P7,P8,P10}{

@@ -290,12 +290,7 @@
 称随机变量 $U_n[a,b]:=\max\set{j\ge 0: \tau_j\le n}$ 为过程 $\set{X_k}$ 在时刻 $0$ 至 $n$ 之间对区间 $[a,b]$ 的\textbf{上穿次数（number of upcrossings）}，并记 $U_\infty[a,b]:=\lim_{n\to\infty}U_n[a,b]=\sup_{n\ge 0}U_n[a,b]$。
 \end{definition}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/ch15-upcrossing}
-  \caption{杜布上穿引理示意图：每当过程跌至 $a$ 以下（$\sigma_j$）即建仓 $H_k=1$，升至 $b$ 以上（$\tau_j$）即平仓 $H_k=0$，每次完整上穿至少锁定 $(b-a)$ 的收益}
-  \label{fig:ch15-upcrossing}
-\end{figure}
+\lcfigure[caption={杜布上穿引理示意图：每当过程跌至 $a$ 以下（$\sigma_j$）即建仓 $H_k=1$，升至 $b$ 以上（$\tau_j$）即平仓 $H_k=0$，每次完整上穿至少锁定 $(b-a)$ 的收益。},label=fig:ch15-upcrossing]{ch15-upcrossing}
 
 \begin{lemma}[杜布上穿引理（Doob's Upcrossing Lemma）]
 \label{lem:upcrossing}

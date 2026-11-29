@@ -29,12 +29,12 @@
     clip=false
   ]
     % Smooth region E
-    \fill[lc-vector!14,draw=lc-curve1,thick] plot[smooth cycle,tension=0.75] coordinates {
+    \filldraw[lc fill,lc curve 1,thick] plot[smooth cycle,tension=0.75] coordinates {
       (0.55,0.65) (1.35,0.40) (2.55,0.75) (2.70,1.75) (1.85,2.20) (0.75,1.85)
     };
     % Vertical slice at x = 1.45 from y=0.41 to y=2.12
     \draw[lc aux] (axis cs:1.45,0) -- (axis cs:1.45,0.41);
-    \draw[line width=2.4pt,draw=lc-curve2] (axis cs:1.45,0.41) -- (axis cs:1.45,2.12);
+    \draw[lc curve 2,line width=2.4pt] (axis cs:1.45,0.41) -- (axis cs:1.45,2.12);
     \fill[lc-curve2] (axis cs:1.45,0.41) circle (1.8pt) (axis cs:1.45,2.12) circle (1.8pt);
     \node[lc label,color=lc-curve1] at (axis cs:0.95,1.35) {$E$};
     \node[lc label,color=lc-curve2,fill=white,inner sep=1.2pt,anchor=west] at (axis cs:1.58,1.25) {$E_x$};
@@ -61,12 +61,12 @@
     clip=false
   ]
     % Same smooth region E
-    \fill[lc-vector!14,draw=lc-curve1,thick] plot[smooth cycle,tension=0.75] coordinates {
+    \filldraw[lc fill,lc curve 1,thick] plot[smooth cycle,tension=0.75] coordinates {
       (0.55,0.65) (1.35,0.40) (2.55,0.75) (2.70,1.75) (1.85,2.20) (0.75,1.85)
     };
     % Horizontal slice at y = 1.30 from x=0.52 to x=2.69
     \draw[lc aux] (axis cs:0,1.30) -- (axis cs:0.52,1.30);
-    \draw[line width=2.4pt,draw=lc-curve2] (axis cs:0.52,1.30) -- (axis cs:2.69,1.30);
+    \draw[lc curve 2,line width=2.4pt] (axis cs:0.52,1.30) -- (axis cs:2.69,1.30);
     \fill[lc-curve2] (axis cs:0.52,1.30) circle (1.8pt) (axis cs:2.69,1.30) circle (1.8pt);
     \node[lc label,color=lc-curve1] at (axis cs:1.10,1.85) {$E$};
     \node[lc label,color=lc-curve2,fill=white,inner sep=1.2pt,anchor=north] at (axis cs:1.70,1.16) {$E^y$};
