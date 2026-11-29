@@ -1,0 +1,74 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}
+  % Left panel: vertical slice E_x
+  \begin{axis}[
+    name=slicev,
+    lc plot,
+    width=6.0cm,
+    height=4.8cm,
+    xmin=0, xmax=3.3,
+    ymin=0, ymax=2.7,
+    xtick={1.45},
+    xticklabels={$x$},
+    ytick=\empty,
+    xlabel={$S_1$},
+    ylabel={$S_2$},
+    title={（1）先对 $y$ 积分：竖直截面 $E_x$},
+    title style={font=\small\bfseries,yshift=10pt},
+    every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west,font=\small},
+    every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south,font=\small},
+    clip=false
+  ]
+    % Smooth region E
+    \fill[lc-vector!14,draw=lc-curve1,thick] plot[smooth cycle,tension=0.75] coordinates {
+      (0.55,0.65) (1.35,0.40) (2.55,0.75) (2.70,1.75) (1.85,2.20) (0.75,1.85)
+    };
+    % Vertical slice at x = 1.45 from y=0.41 to y=2.12
+    \draw[lc aux] (axis cs:1.45,0) -- (axis cs:1.45,0.41);
+    \draw[line width=2.4pt,draw=lc-curve2] (axis cs:1.45,0.41) -- (axis cs:1.45,2.12);
+    \fill[lc-curve2] (axis cs:1.45,0.41) circle (1.8pt) (axis cs:1.45,2.12) circle (1.8pt);
+    \node[lc label,color=lc-curve1] at (axis cs:0.95,1.35) {$E$};
+    \node[lc label,color=lc-curve2,fill=white,inner sep=1.2pt,anchor=west] at (axis cs:1.58,1.25) {$E_x$};
+  \end{axis}
+
+  % Right panel: horizontal slice E^y
+  \begin{axis}[
+    at={($(slicev.outer east)+(0.9cm,0)$)},
+    anchor=outer west,
+    lc plot,
+    width=6.0cm,
+    height=4.8cm,
+    xmin=0, xmax=3.3,
+    ymin=0, ymax=2.7,
+    xtick=\empty,
+    ytick={1.30},
+    yticklabels={$y$},
+    xlabel={$S_1$},
+    ylabel={$S_2$},
+    title={（2）先对 $x$ 积分：水平截面 $E^y$},
+    title style={font=\small\bfseries,yshift=10pt},
+    every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=west,font=\small},
+    every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south,font=\small},
+    clip=false
+  ]
+    % Same smooth region E
+    \fill[lc-vector!14,draw=lc-curve1,thick] plot[smooth cycle,tension=0.75] coordinates {
+      (0.55,0.65) (1.35,0.40) (2.55,0.75) (2.70,1.75) (1.85,2.20) (0.75,1.85)
+    };
+    % Horizontal slice at y = 1.30 from x=0.52 to x=2.69
+    \draw[lc aux] (axis cs:0,1.30) -- (axis cs:0.52,1.30);
+    \draw[line width=2.4pt,draw=lc-curve2] (axis cs:0.52,1.30) -- (axis cs:2.69,1.30);
+    \fill[lc-curve2] (axis cs:0.52,1.30) circle (1.8pt) (axis cs:2.69,1.30) circle (1.8pt);
+    \node[lc label,color=lc-curve1] at (axis cs:1.10,1.85) {$E$};
+    \node[lc label,color=lc-curve2,fill=white,inner sep=1.2pt,anchor=north] at (axis cs:1.70,1.16) {$E^y$};
+  \end{axis}
+\end{tikzpicture}

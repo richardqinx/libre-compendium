@@ -1,0 +1,202 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{乘积测度、符号测度与拉东—尼科迪姆定理}
+
+\begin{exercise}[title={非负随机变量的 $p$ 阶矩尾积分公式},level=basic,points=6,tags={托内利定理,尾积分}]
+设随机变量 $X\ge 0$ 且 $p>0$，利用托内利定理证明
+\[
+  \mathbb{E}(X^p)=\int_{0}^{+\infty}p t^{p-1}P(X>t)\dd t.
+\]
+\begin{answer}
+在 $(S\times[0,+\infty),P\times m)$ 上对非负函数 $pt^{p-1}\mathbf{1}_{\set{X(e)>t}}$ 应用托内利定理。
+\end{answer}
+\begin{solution}
+对任意 $e\in S$，有 $X(e)^p=\int_{0}^{X(e)}pt^{p-1}\dd t=\int_{0}^{+\infty}pt^{p-1}\mathbf{1}_{\set{X(e)>t}}\dd t$。对非负可测函数 $(e,t)\mapsto pt^{p-1}\mathbf{1}_{\set{X(e)>t}}$ 应用托内利定理交换积分次序：
+\[
+  \mathbb{E}(X^p)=\int_{S}\!\left(\int_{0}^{+\infty}pt^{p-1}\mathbf{1}_{\set{X(e)>t}}\dd t\right)\!\dd P(e)
+  =\int_{0}^{+\infty}pt^{p-1}\!\left(\int_{S}\mathbf{1}_{\set{X(e)>t}}\dd P(e)\right)\!\dd t
+  =\int_{0}^{+\infty}pt^{p-1}P(X>t)\dd t.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={用富比尼定理计算二重积分},level=basic,points=6,tags={富比尼定理,积分换序}]
+检验绝对可积性并计算积分
+\[
+  \int_{0}^{1}\!\left(\int_{x}^{1}\e^{-y^2}\dd y\right)\!\dd x.
+\]
+\begin{answer}
+$\dfrac{1-\e^{-1}}{2}$。
+\end{answer}
+\begin{solution}
+被积函数 $\e^{-y^2}\mathbf{1}_{\set{0<x<y<1}}$ 在 $[0,1]^2$ 上非负有界，显然属于 $\mathcal{L}^1([0,1]^2,m\times m)$。由富比尼—托内利定理交换积分次序：
+\[
+  \int_{0}^{1}\!\left(\int_{x}^{1}\e^{-y^2}\dd y\right)\!\dd x
+  =\int_{0}^{1}\!\left(\int_{0}^{y}\dd x\right)\e^{-y^2}\dd y
+  =\int_{0}^{1}y\e^{-y^2}\dd y
+  =\left.-\frac{1}{2}\e^{-y^2}\right|_{0}^{1}=\frac{1-\e^{-1}}{2}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={由可积函数诱导的符号测度的哈恩—若尔当分解},level=basic,points=6,tags={符号测度,哈恩分解,全变差}]
+设 $f\in\mathcal{L}^1(S,\mathcal{F},\mu)$，定义符号测度 $\nu(E)=\int_{E}f\dd\mu\,(E\in\mathcal{F})$。
+(1) 写出 $\nu$ 的一个哈恩分解 $(P,N)$；
+(2) 写出若尔当分解 $\nu^+,\nu^-$ 及全变差测度 $\abs{\nu}$ 的积分表达式。
+\begin{answer}
+(1) $P=\set{f\ge 0},\,N=\set{f<0}$；(2) $\nu^+(E)=\int_E f^+\dd\mu$，$\nu^-(E)=\int_E f^-\dd\mu$，$\abs{\nu}(E)=\int_E\abs{f}\dd\mu$。
+\end{answer}
+\begin{solution}
+(1) 令 $P=\set{e\in S:f(e)\ge 0}\in\mathcal{F}$，$N=\set{e\in S:f(e)<0}\in\mathcal{F}$。对任意 $E\subset P$ 有 $\nu(E)=\int_E f\dd\mu\ge 0$，对任意 $E\subset N$ 有 $\nu(E)=\int_E f\dd\mu\le 0$，故 $(P,N)$ 为哈恩分解。
+
+(2) 由若尔当分解定义：
+\[
+  \nu^+(E)=\nu(E\cap P)=\int_{E\cap\set{f\ge 0}}f\dd\mu=\int_{E}f^+\dd\mu,\qquad
+  \nu^-(E)=-\nu(E\cap N)=\int_{E}f^-\dd\mu,
+\]
+从而全变差测度 $\abs{\nu}(E)=\nu^+(E)+\nu^-(E)=\int_{E}(f^++f^-)\dd\mu=\int_{E}\abs{f}\dd\mu$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={非 $\sigma$-有限测度下托内利定理失效的反例},level=basic,points=6,tags={托内利定理,sigma-有限}]
+在 $[0,1]$ 上分别赋予勒贝格测度 $m$ 与计数测度 $\kappa$（均定义于 $\mathcal{B}([0,1])$ 上），考察对角线集合 $D=\set{(x,x):x\in[0,1]}\subset[0,1]^2$ 的示性函数 $f(x,y)=\mathbf{1}_D(x,y)$。计算两个累次积分并说明为何不相等。
+\begin{answer}
+先对 $x$ 积再对 $y$ 积得 $0$，先对 $y$ 积再对 $x$ 积得 $1$；因计数测度 $\kappa$ 在 $[0,1]$ 上不是 $\sigma$-有限的。
+\end{answer}
+\begin{solution}
+对每个固定 $y\in[0,1]$，$D^y=\set{y}$，故 $\int_{[0,1]}\mathbf{1}_D(x,y)\dd m(x)=m(\set{y})=0$，于是
+\[
+  \int_{[0,1]}\!\left(\int_{[0,1]}\mathbf{1}_D(x,y)\dd m(x)\right)\!\dd\kappa(y)=0.
+\]
+反之，对每个固定 $x\in[0,1]$，$D_x=\set{x}$，故 $\int_{[0,1]}\mathbf{1}_D(x,y)\dd\kappa(y)=\kappa(\set{x})=1$，于是
+\[
+  \int_{[0,1]}\!\left(\int_{[0,1]}\mathbf{1}_D(x,y)\dd\kappa(y)\right)\!\dd m(x)=\int_{[0,1]}1\dd m(x)=1\ne 0.
+\]
+原因在于不可列集 $[0,1]$ 上的计数测度 $\kappa$ 不是 $\sigma$-有限测度，不满足托内利定理的前提。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={拉东—尼科迪姆导数的链式法则与互逆公式},level=standard,points=8,tags={拉东-尼科迪姆导数,链式法则}]
+设 $\mu,\nu,\lambda$ 是 $(S,\mathcal{F})$ 上的 $\sigma$-有限正测度。
+(1) 若 $\lambda\ll\nu\ll\mu$，证明 $\lambda\ll\mu$ 且 $\dfrac{\dd\lambda}{\dd\mu}=\dfrac{\dd\lambda}{\dd\nu}\cdot\dfrac{\dd\nu}{\dd\mu}\ \mu\text{-a.e.}$；
+(2) 若 $\nu\ll\mu$ 且 $\mu\ll\nu$（记作 $\nu\sim\mu$），证明 $\dfrac{\dd\nu}{\dd\mu}>0\ \mu\text{-a.e.}$ 且 $\dfrac{\dd\mu}{\dd\nu}=\left(\dfrac{\dd\nu}{\dd\mu}\right)^{-1}\ \mu\text{-a.e.}$。
+\begin{answer}
+(1) 由标准机器证 $\int_E g\dd\nu=\int_E g\frac{\dd\nu}{\dd\mu}\dd\mu$ 后令 $g=\frac{\dd\lambda}{\dd\nu}$；(2) 在 (1) 中取 $\lambda=\mu$。
+\end{answer}
+\begin{solution}
+(1) 显然 $\mu(E)=0\implies\nu(E)=0\implies\lambda(E)=0$，故 $\lambda\ll\mu$。记 $f=\frac{\dd\nu}{\dd\mu}$ 与 $g=\frac{\dd\lambda}{\dd\nu}$。先对示性函数、简单函数及单调收敛极限应用标准机器，可得对任意非负可测函数 $h$ 均有 $\int_S h\dd\nu=\int_S hf\dd\mu$。对任意 $E\in\mathcal{F}$，取 $h=g\mathbf{1}_E$ 得
+\[
+  \lambda(E)=\int_{E}g\dd\nu=\int_{E}gf\dd\mu.
+\]
+由拉东—尼科迪姆导数的 $\mu$-a.e. 唯一性即得 $\frac{\dd\lambda}{\dd\mu}=gf\ \mu\text{-a.e.}$。
+
+(2) 在 (1) 中取 $\lambda=\mu$，因 $\frac{\dd\mu}{\dd\mu}=1\ \mu\text{-a.e.}$，立得 $\frac{\dd\mu}{\dd\nu}\cdot\frac{\dd\nu}{\dd\mu}=1\ \mu\text{-a.e.}$，从而 $\frac{\dd\nu}{\dd\mu}>0\ \mu\text{-a.e.}$ 且互为倒数。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={高斯平移测度的拉东—尼科迪姆导数（吉萨诺夫原型）},level=standard,points=8,tags={拉东-尼科迪姆导数,正态分布}]
+在 $(\R,\mathcal{B}(\R))$ 上，设 $P=N(0,1)$ 为标准正态分布测度，$Q=N(\mu,1)$ 为均值平移后的正态分布测度（$\mu\in\R$）。
+(1) 证明 $Q\sim P$ 并写出拉东—尼科迪姆导数 $\dfrac{\dd Q}{\dd P}(x)$；
+(2) 验证 $\mathbb{E}_P\bigl[\frac{\dd Q}{\dd P}\bigr]=1$ 并利用换测度公式计算 $\mathbb{E}_Q[X]$。
+\begin{answer}
+(1) $\dfrac{\dd Q}{\dd P}(x)=\exp\bigl(\mu x-\frac{1}{2}\mu^2\bigr)$；(2) $\mathbb{E}_Q[X]=\mu$。
+\end{answer}
+\begin{solution}
+(1) 两者关于勒贝格测度 $m$ 的密度分别为 $f_P(x)=\frac{1}{\sqrt{2\pi}}\e^{-x^2/2}>0$ 与 $f_Q(x)=\frac{1}{\sqrt{2\pi}}\e^{-(x-\mu)^2/2}>0$。因两密度处处严格正，故 $P\sim m\sim Q$。由链式法则，
+\[
+  \frac{\dd Q}{\dd P}(x)=\frac{f_Q(x)}{f_P(x)}
+  =\exp\!\left(-\frac{(x-\mu)^2}{2}+\frac{x^2}{2}\right)
+  =\exp\!\left(\mu x-\frac{1}{2}\mu^2\right).
+\]
+
+(2) 由标准正态矩母函数 $\mathbb{E}_P[\e^{\mu X}]=\e^{\mu^2/2}$，立得 $\mathbb{E}_P\bigl[\frac{\dd Q}{\dd P}\bigr]=\e^{-\mu^2/2}\e^{\mu^2/2}=1$；再由换测度公式及分部积分（或直接配方法），
+\[
+  \mathbb{E}_Q[X]=\mathbb{E}_P\!\left[X\e^{\mu X-\mu^2/2}\right]
+  =\e^{-\mu^2/2}\frac{\dd}{\dd\mu}\mathbb{E}_P[\e^{\mu X}]
+  =\e^{-\mu^2/2}\cdot\mu\e^{\mu^2/2}=\mu.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={混合分布测度的显式勒贝格分解},level=standard,points=8,tags={勒贝格分解,绝对连续,奇异测度}]
+在 $(\R,\mathcal{B}(\R))$ 上考虑分布测度 $\nu=\frac{1}{3}\delta_0+\frac{1}{6}\delta_1+\frac{1}{2}\mu_{\mathrm{Exp}(1)}$（其中 $\mu_{\mathrm{Exp}(1)}$ 为参数为 $1$ 的指数分布测度）。写出 $\nu$ 关于勒贝格测度 $m$ 的勒贝格分解 $\nu=\nu_{\mathrm{ac}}+\nu_{\mathrm{s}}$，并给出 $\frac{\dd\nu_{\mathrm{ac}}}{\dd m}$ 及见证 $\nu_{\mathrm{s}}\perp m$ 的集合 $A\in\mathcal{B}(\R)$。
+\begin{answer}
+$\nu_{\mathrm{ac}}=\frac{1}{2}\mu_{\mathrm{Exp}(1)}$，$\nu_{\mathrm{s}}=\frac{1}{3}\delta_0+\frac{1}{6}\delta_1$；$\frac{\dd\nu_{\mathrm{ac}}}{\dd m}(x)=\frac{1}{2}\e^{-x}\mathbf{1}_{(0,+\infty)}(x)$；$A=\set{0,1}$。
+\end{answer}
+\begin{solution}
+显然 $\nu_{\mathrm{ac}}(B):=\frac{1}{2}\int_{B\cap(0,+\infty)}\e^{-x}\dd m(x)$ 满足 $\nu_{\mathrm{ac}}\ll m$，且拉东—尼科迪姆导数为 $\frac{\dd\nu_{\mathrm{ac}}}{\dd m}(x)=\frac{1}{2}\e^{-x}\mathbf{1}_{(0,+\infty)}(x)$。余项 $\nu_{\mathrm{s}}:=\frac{1}{3}\delta_0+\frac{1}{6}\delta_1$ 满足：取 $A=\set{0,1}\in\mathcal{B}(\R)$，有 $m(A)=0$ 且 $\nu_{\mathrm{s}}(\R\setminus A)=0$，故 $\nu_{\mathrm{s}}\perp m$。由勒贝格分解唯一性，这就是唯一分解。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={卷积公式的乘积测度严格证明},level=standard,points=8,tags={乘积测度,富比尼定理,卷积}]
+设 $X,Y$ 相互独立，分布测度分别为 $P_X,P_Y$。
+(1) 利用乘积测度与托内利定理证明对任意 $B\in\mathcal{B}(\R)$，$X+Y$ 的分布测度满足
+\[
+  P_{X+Y}(B)=\int_{\R}P_X(B-y)\dd P_Y(y);
+\]
+(2) 若 $X$ 具有密度 $f_X$（即使 $Y$ 是离散或奇异的），证明 $X+Y$ 仍具有密度 $f_{X+Y}(z)=\int_{\R}f_X(z-y)\dd P_Y(y)$。
+\begin{answer}
+(1) 对 $\mathbf{1}_{\set{x+y\in B}}$ 在 $P_X\times P_Y$ 上用托内利定理；(2) 代入 $P_X(B-y)=\int_B f_X(z-y)\dd z$ 后再用托内利定理换序。
+\end{answer}
+\begin{solution}
+(1) 因 $X,Y$ 独立，有 $P_{X,Y}=P_X\times P_Y$。对任意 $B\in\mathcal{B}(\R)$，由托内利定理，
+\[
+  P_{X+Y}(B)=(P_X\times P_Y)\bigl(\set{(x,y):x+y\in B}\bigr)
+  =\int_{\R}\!\left(\int_{\R}\mathbf{1}_{B-y}(x)\dd P_X(x)\right)\!\dd P_Y(y)
+  =\int_{\R}P_X(B-y)\dd P_Y(y).
+\]
+
+(2) 若 $P_X$ 有密度 $f_X$，则由勒贝格测度平移不变性，$P_X(B-y)=\int_{B-y}f_X(u)\dd u=\int_{B}f_X(z-y)\dd z$。代入 (1) 并对非负函数 $f_X(z-y)$ 再次应用托内利定理，
+\[
+  P_{X+Y}(B)=\int_{\R}\!\left(\int_{B}f_X(z-y)\dd z\right)\!\dd P_Y(y)
+  =\int_{B}\!\left(\int_{\R}f_X(z-y)\dd P_Y(y)\right)\!\dd z,
+\]
+故 $X+Y$ 关于勒贝格测度绝对连续，其密度为 $f_{X+Y}(z)=\int_{\R}f_X(z-y)\dd P_Y(y)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={非 $\sigma$-有限测度下拉东—尼科迪姆定理失效的反例},level=advanced,points=10,tags={拉东-尼科迪姆定理,sigma-有限}]
+在 $([0,1],\mathcal{B}([0,1]))$ 上，设 $\mu=\kappa$ 为计数测度，$\nu=m$ 为勒贝格测度。证明 $\nu\ll\mu$，但不存在任何非负可测函数 $f$ 使得对一切 $E\in\mathcal{B}([0,1])$ 有 $m(E)=\int_E f\dd\kappa$。
+\begin{answer}
+若存在 $f$，则对单点集 $E=\set{x}$ 有 $f(x)=m(\set{x})=0$，导致 $m([0,1])=0$，矛盾。
+\end{answer}
+\begin{solution}
+若 $\kappa(E)=0$，则 $E=\varnothing$，从而 $m(E)=0$，故 $m\ll\kappa$ 成立。假设存在非负博雷尔函数 $f:[0,1]\to[0,+\infty)$ 使对一切 $E\in\mathcal{B}([0,1])$ 均有 $m(E)=\int_E f\dd\kappa$。对任意单点 $x\in[0,1]$，取 $E=\set{x}$ 得
+\[
+  0=m(\set{x})=\int_{\set{x}}f\dd\kappa=f(x)\cdot\kappa(\set{x})=f(x),
+\]
+故 $f(x)\equiv 0$ 处处成立。然而由此推出 $1=m([0,1])=\int_{[0,1]}0\dd\kappa=0$，矛盾！根源在于计数测度 $\kappa$ 在 $[0,1]$ 上不是 $\sigma$-有限测度。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={全变差测度的划分刻画},level=advanced,points=10,tags={符号测度,全变差}]
+设 $\nu$ 是 $(S,\mathcal{F})$ 上的有限符号测度，$\abs{\nu}=\nu^++\nu^-$ 为其全变差测度。证明对任意 $E\in\mathcal{F}$，
+\[
+  \abs{\nu}(E)=\sup\set[\Big]{\sum_{i=1}^{n}\abs{\nu(E_i)} : E_1,\ldots,E_n\in\mathcal{F}\text{ 是 }E\text{ 的有限互斥划分}}.
+\]
+\begin{answer}
+先用三角不等式证任意划分和不超过 $\abs{\nu}(E)$，再取哈恩分解诱导的二元划分 $E_1=E\cap P,\,E_2=E\cap N$ 达到上确界。
+\end{answer}
+\begin{solution}
+对 $E$ 的任意有限互斥可测划分 $E_1,\ldots,E_n$，由 $\nu=\nu^+-\nu^-$ 及三角不等式得
+\[
+  \sum_{i=1}^{n}\abs{\nu(E_i)}
+  =\sum_{i=1}^{n}\abs{\nu^+(E_i)-\nu^-(E_i)}
+  \le\sum_{i=1}^{n}\bigl[\nu^+(E_i)+\nu^-(E_i)\bigr]
+  =\sum_{i=1}^{n}\abs{\nu}(E_i)=\abs{\nu}(E),
+\]
+故右端上确界不超过 $\abs{\nu}(E)$。反之，设 $(P,N)$ 为 $\nu$ 的哈恩分解，取 $E$ 的二元互斥划分 $E_1=E\cap P$ 与 $E_2=E\cap N$，则 $\nu(E_1)=\nu^+(E)\ge 0$、$\nu(E_2)=-\nu^-(E)\le 0$，于是
+\[
+  \abs{\nu(E_1)}+\abs{\nu(E_2)}=\nu^+(E)+\nu^-(E)=\abs{\nu}(E),
+\]
+从而上确界恰好等于 $\abs{\nu}(E)$。
+\end{solution}
+\end{exercise}

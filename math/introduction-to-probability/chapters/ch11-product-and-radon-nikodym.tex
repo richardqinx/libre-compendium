@@ -1,0 +1,348 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{乘积测度、符号测度与拉东—尼科迪姆定理}
+\label{ch:product-and-radon-nikodym}
+
+第十章在一维与抽象单测度空间上建立了勒贝格积分体系。要严格处理多维随机变量、独立乘积期望、卷积公式以及“一般测度何时存在密度函数”这一根本问题，还需要两项测度论支柱工具：其一是在乘积空间上交换积分次序的\textbf{乘积测度与富比尼—托内利（Fubini--Tonelli）定理}；其二是刻画测度相对关系的\textbf{符号测度、哈恩—若尔当（Hahn--Jordan）分解与拉东—尼科迪姆（Radon--Nikodym）定理}。后者不仅彻底阐明了概率密度函数的测度论本质，也将为第 14 章现代条件期望提供与 $L^2$ 投影互补的测度视角。
+
+\section{乘积空间、乘积测度与富比尼—托内利定理}
+\label{sec:product-measure-fubini}
+
+设 $(S_1,\mathcal{F}_1,\mu_1)$ 与 $(S_2,\mathcal{F}_2,\mu_2)$ 为两个测度空间。在笛卡尔积 $S_1\times S_2$ 上，形如 $A\times B\,(A\in\mathcal{F}_1,\,B\in\mathcal{F}_2)$ 的集合称为\textbf{可测矩形}。因 $(A_1\times B_1)\cap(A_2\times B_2)=(A_1\cap A_2)\times(B_1\cap B_2)$，全体可测矩形之族 $\mathcal{R}$ 是一个 $\pi$-系。
+
+\begin{definition}[乘积 $\sigma$-代数与截面]
+\label{def:product-sigma-section}
+\begin{enumerate}
+  \item 由全体可测矩形生成的 $\sigma$-代数称为\textbf{乘积 $\sigma$-代数}，记作 $\mathcal{F}_1\otimes\mathcal{F}_2=\sigma(\mathcal{R})$；
+  \item 对子集 $E\subset S_1\times S_2$ 及固定点 $x\in S_1$、$y\in S_2$，分别称
+  \[
+    E_x=\set{y\in S_2 : (x,y)\in E},\qquad
+    E^y=\set{x\in S_1 : (x,y)\in E}
+  \]
+  为 $E$ 关于 $x$ 的\textbf{竖直截面}与关于 $y$ 的\textbf{水平截面}；对二元函数 $f:S_1\times S_2\to\overline{\R}$，称 $f_x(y)=f(x,y)$ 与 $f^y(x)=f(x,y)$ 为 $f$ 的截面函数。
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[截面的可测性]
+\label{lem:section-measurability}
+\begin{enumerate}
+  \item 若 $E\in\mathcal{F}_1\otimes\mathcal{F}_2$，则对一切 $x\in S_1$ 有 $E_x\in\mathcal{F}_2$，对一切 $y\in S_2$ 有 $E^y\in\mathcal{F}_1$；
+  \item 若 $f:S_1\times S_2\to\overline{\R}$ 是 $\mathcal{F}_1\otimes\mathcal{F}_2$-可测函数，则对一切 $x\in S_1$，$f_x$ 是 $\mathcal{F}_2$-可测的；对一切 $y\in S_2$，$f^y$ 是 $\mathcal{F}_1$-可测的。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) 固定 $x\in S_1$，记 $\mathcal{G}=\set{E\subset S_1\times S_2 : E_x\in\mathcal{F}_2}$。由于截面运算严格保持补集与任意并（$(\overline{E})_x=\overline{E_x}$、$(\bigcup E_n)_x=\bigcup(E_n)_x$），$\mathcal{G}$ 是 $S_1\times S_2$ 上的 $\sigma$-代数。对任意可测矩形 $A\times B$，其截面 $(A\times B)_x$ 当 $x\in A$ 时为 $B\in\mathcal{F}_2$，当 $x\notin A$ 时为 $\varnothing\in\mathcal{F}_2$，故 $\mathcal{R}\subset\mathcal{G}$，从而 $\mathcal{F}_1\otimes\mathcal{F}_2=\sigma(\mathcal{R})\subset\mathcal{G}$。关于 $E^y$ 对称可证。
+
+(2) 对任意 $B\in\mathcal{B}(\overline{\R})$，$(f_x)^{-1}(B)=\bigl(f^{-1}(B)\bigr)_x$。因 $f^{-1}(B)\in\mathcal{F}_1\otimes\mathcal{F}_2$，由 (1) 立得 $(f_x)^{-1}(B)\in\mathcal{F}_2$，故 $f_x$ 为 $\mathcal{F}_2$-可测函数；$f^y$ 同理。
+\end{proof}
+
+\lcfigure[caption={乘积空间中集合 $E\subset S_1\times S_2$ 的竖直截面 $E_x$ 与水平截面 $E^y$。乘积测度将截面测度沿另一坐标轴积分，富比尼—托内利定理保证了两种切片顺序给出相同结果。},label=fig:fubini-slices]{ch11-fubini-slices}
+
+\begin{theorem}[乘积测度的存在与唯一性]
+\label{thm:product-measure}
+设 $(S_1,\mathcal{F}_1,\mu_1)$ 与 $(S_2,\mathcal{F}_2,\mu_2)$ 均为\textbf{$\sigma$-有限测度空间}。则：
+\begin{enumerate}
+  \item 对任意 $E\in\mathcal{F}_1\otimes\mathcal{F}_2$，函数 $x\mapsto\mu_2(E_x)$ 是 $\mathcal{F}_1$-可测的，$y\mapsto\mu_1(E^y)$ 是 $\mathcal{F}_2$-可测的；
+  \item 在 $(S_1\times S_2,\mathcal{F}_1\otimes\mathcal{F}_2)$ 上存在\textbf{唯一}的 $\sigma$-有限测度 $\mu=\mu_1\times\mu_2$（称为\textbf{乘积测度}），满足对一切可测矩形 $A\times B\in\mathcal{R}$ 有 $\mu(A\times B)=\mu_1(A)\mu_2(B)$，且对一切 $E\in\mathcal{F}_1\otimes\mathcal{F}_2$ 成立
+  \begin{equation}
+    (\mu_1\times\mu_2)(E)
+    =\int_{S_1}\mu_2(E_x)\dd\mu_1(x)
+    =\int_{S_2}\mu_1(E^y)\dd\mu_2(y).
+    \label{eq:product-measure-formula}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+先假定 $\mu_1,\mu_2$ 均为\textbf{有限测度}（$\mu_1(S_1),\mu_2(S_2)<+\infty$）。记 $\mathcal{L}$ 为所有满足如下两条性质的集合 $E\in\mathcal{F}_1\otimes\mathcal{F}_2$ 之族：(i) $x\mapsto\mu_2(E_x)$ 与 $y\mapsto\mu_1(E^y)$ 分别可测；(ii) $\int_{S_1}\mu_2(E_x)\dd\mu_1(x)=\int_{S_2}\mu_1(E^y)\dd\mu_2(y)$。
+
+验证 $\mathcal{R}\subset\mathcal{L}$：对任意 $A\times B\in\mathcal{R}$，有 $\mu_2((A\times B)_x)=\mu_2(B)\mathbf{1}_A(x)$ 与 $\mu_1((A\times B)^y)=\mu_1(A)\mathbf{1}_B(y)$，两者显然可测且积分均为 $\mu_1(A)\mu_2(B)$。
+
+验证 $\mathcal{L}$ 是 $\lambda$-系：显然 $S_1\times S_2\in\mathcal{L}$；若 $E,F\in\mathcal{L}$ 且 $E\subset F$，因测度有限有 $\mu_2((F\setminus E)_x)=\mu_2(F_x)-\mu_2(E_x)$，由可测函数差封闭性与积分线性性知 $F\setminus E\in\mathcal{L}$；若 $E_n\in\mathcal{L}$ 单调递增至 $E$，则 $\mu_2((E_n)_x)\uparrow\mu_2(E_x)$，由可测函数列极限封闭性与单调收敛定理（\cref{thm:mct}）知 $E\in\mathcal{L}$。由邓肯 $\pi$-$\lambda$ 定理（\cref{thm:pi-lambda}）得 $\mathcal{F}_1\otimes\mathcal{F}_2=\sigma(\mathcal{R})\subset\mathcal{L}$。
+
+定义 $\mu(E):=\int_{S_1}\mu_2(E_x)\dd\mu_1(x)$。由非负级数逐项积分（\cref{cor:mct-consequences}(2)）立知 $\mu$ 是可列可加的有限测度，满足\eqref{eq:product-measure-formula}，且由\cref{cor:measure-uniqueness}在 $\mathcal{F}_1\otimes\mathcal{F}_2$ 上唯一。
+
+再推广至一般\textbf{$\sigma$-有限情形}：取递增可测集列 $A_n\uparrow S_1$ 与 $B_n\uparrow S_2$ 使 $\mu_1(A_n)<+\infty,\,\mu_2(B_n)<+\infty$。记 $W_n=A_n\times B_n\uparrow S_1\times S_2$。对任意 $E\in\mathcal{F}_1\otimes\mathcal{F}_2$，应用有限情形于 $E\cap W_n$ 得 $\mu_2((E\cap W_n)_x)\uparrow\mu_2(E_x)$ 及 $\mu_1((E\cap W_n)^y)\uparrow\mu_1(E^y)$，由极限可测性与单调收敛定理立得 (1) 与\eqref{eq:product-measure-formula}。若 $\tilde{\mu}$ 是另一满足 $\tilde{\mu}(A\times B)=\mu_1(A)\mu_2(B)$ 的测度，则在每个 $W_n$ 上两有限测度一致，由下连续性得 $\tilde{\mu}(E)=\lim_{n\to\infty}\tilde{\mu}(E\cap W_n)=\mu(E)$，唯一性得证。
+\end{proof}
+
+\begin{theorem}[富比尼—托内利（Fubini--Tonelli）定理]
+\label{thm:fubini-tonelli}
+设 $(S_1,\mathcal{F}_1,\mu_1)$ 与 $(S_2,\mathcal{F}_2,\mu_2)$ 为 $\sigma$-有限测度空间，$\mu=\mu_1\times\mu_2$ 为乘积测度，$f:S_1\times S_2\to\overline{\R}$ 为 $\mathcal{F}_1\otimes\mathcal{F}_2$-可测函数。
+\begin{enumerate}
+  \item \textbf{托内利（Tonelli）定理（非负情形）}：若 $f\ge 0$，则函数 $x\mapsto\int_{S_2}f(x,y)\dd\mu_2(y)$ 为 $\mathcal{F}_1$-可测，$y\mapsto\int_{S_1}f(x,y)\dd\mu_1(x)$ 为 $\mathcal{F}_2$-可测，且恒有
+  \begin{equation}
+    \int_{S_1\times S_2}f\dd(\mu_1\times\mu_2)
+    =\int_{S_1}\!\left(\int_{S_2}f(x,y)\dd\mu_2(y)\right)\!\dd\mu_1(x)
+    =\int_{S_2}\!\left(\int_{S_1}f(x,y)\dd\mu_1(x)\right)\!\dd\mu_2(y).
+    \label{eq:fubini-tonelli}
+  \end{equation}
+  \item \textbf{富比尼（Fubini）定理（可积情形）}：若 $f\in\mathcal{L}^1(S_1\times S_2,\mu_1\times\mu_2)$（由 (1) 可先验证 $\int_{S_1}(\int_{S_2}\abs{f}\dd\mu_2)\dd\mu_1<+\infty$），则对 $\mu_1$-几乎处处的 $x$ 有 $f_x\in\mathcal{L}^1(\mu_2)$，对 $\mu_2$-几乎处处的 $y$ 有 $f^y\in\mathcal{L}^1(\mu_1)$，两累次内积分几乎处处有限且可积，且\eqref{eq:fubini-tonelli}成立。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 按标准机器三步证毕：当 $f=\mathbf{1}_E\,(E\in\mathcal{F}_1\otimes\mathcal{F}_2)$ 时，\eqref{eq:fubini-tonelli}即\eqref{eq:product-measure-formula}；由积分线性性，结论对非负简单函数成立；对一般非负可测函数 $f$，取非负简单函数列 $\varphi_n\uparrow f$，对每个固定 $x$ 有 $(\varphi_n)_x\uparrow f_x$，由单调收敛定理得 $g_n(x):=\int_{S_2}\varphi_n(x,y)\dd\mu_2(y)\uparrow\int_{S_2}f(x,y)\dd\mu_2(y)$，故右端函数 $\mathcal{F}_1$-可测，再对 $g_n$ 应用单调收敛定理即得\eqref{eq:fubini-tonelli}。
+
+(2) 将 $f$ 写为 $f=f^+-f^-$，则 $f^+,f^-\in\mathcal{L}^1(\mu_1\times\mu_2)$。对 $f^+$ 应用 (1) 得 $\int_{S_1}\bigl(\int_{S_2}f^+(x,y)\dd\mu_2(y)\bigr)\dd\mu_1(x)=\int f^+\dd\mu<+\infty$，从而 $\int_{S_2}f^+(x,y)\dd\mu_2(y)<+\infty$ 对 $\mu_1$-a.e. $x$ 成立；对 $f^-$ 同理。于是对 $\mu_1$-a.e. $x$ 有 $f_x\in\mathcal{L}^1(\mu_2)$，将 $f^+$ 与 $f^-$ 的\eqref{eq:fubini-tonelli}两式相减即得结论（另一积分顺序完全对称）。
+\end{proof}
+
+富比尼—托内利定理立即为第一部分的两条重要公式补上了最简洁严格的证明：
+
+\begin{corollary}[独立乘积期望与非负随机变量的尾积分公式]
+\label{cor:fubini-prob-apps}
+\begin{enumerate}
+  \item 若 $X,Y\in\mathcal{L}^1(S,\mathcal{F},P)$ 相互独立，则 $XY\in\mathcal{L}^1(P)$ 且 $\mathbb{E}(XY)=\mathbb{E}(X)\mathbb{E}(Y)$；
+  \item 若随机变量 $X\ge 0$，则 $\displaystyle\mathbb{E}(X)=\int_{0}^{+\infty}P(X>t)\dd t$。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) 因 $X,Y$ 独立，其联合分布测度 $P_{X,Y}$ 在可测矩形上满足 $P_{X,Y}(A\times B)=P_X(A)P_Y(B)$，由唯一性知 $P_{X,Y}=P_X\times P_Y$。先用托内利定理检验绝对可积性：
+\[
+  \mathbb{E}\abs{XY}=\int_{\R^2}\abs{xy}\dd(P_X\times P_Y)
+  =\left(\int_{\R}\abs{x}\dd P_X\right)\left(\int_{\R}\abs{y}\dd P_Y\right)
+  =\mathbb{E}\abs{X}\cdot\mathbb{E}\abs{Y}<+\infty.
+\]
+再用富比尼定理即得 $\mathbb{E}(XY)=\int_{\R}x\dd P_X\cdot\int_{\R}y\dd P_Y=\mathbb{E}(X)\mathbb{E}(Y)$。
+
+(2) 在乘积空间 $(S\times[0,+\infty),\mathcal{F}\otimes\mathcal{B}([0,+\infty)),P\times m)$ 上对非负函数 $\mathbf{1}_{\set{(e,t):X(e)>t}}$ 应用托内利定理：
+\[
+  \mathbb{E}(X)=\int_{S}\!\left(\int_{0}^{X(e)}1\dd t\right)\!\dd P(e)
+  =\int_{0}^{+\infty}\!\left(\int_{S}\mathbf{1}_{\set{X(e)>t}}\dd P(e)\right)\!\dd t
+  =\int_{0}^{+\infty}P(X>t)\dd t.
+\]
+\end{proof}
+
+\begin{example}[title={不满足绝对可积时富比尼定理失效的反例}]
+\label{eg:fubini-counterexample}
+在 $(0,1)\times(0,1)$ 上考察函数 $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$，计算它的两个累次积分并说明为何不相等。
+\begin{solution}
+先固定 $x\in(0,1)$ 对 $y$ 积分，注意到 $\frac{\partial}{\partial y}\bigl(\frac{y}{x^2+y^2}\bigr)=\frac{x^2-y^2}{(x^2+y^2)^2}$：
+\[
+  \int_{0}^{1}\!\left(\int_{0}^{1}\frac{x^2-y^2}{(x^2+y^2)^2}\dd y\right)\!\dd x
+  =\int_{0}^{1}\left.\frac{y}{x^2+y^2}\right|_{y=0}^{y=1}\dd x
+  =\int_{0}^{1}\frac{1}{1+x^2}\dd x=\frac{\pi}{4}.
+\]
+由于 $f(y,x)=-f(x,y)$，交换积分次序后结果反号：
+\[
+  \int_{0}^{1}\!\left(\int_{0}^{1}\frac{x^2-y^2}{(x^2+y^2)^2}\dd x\right)\!\dd y=-\frac{\pi}{4}\ne\frac{\pi}{4}.
+\]
+原因在于 $\abs{f}$ 在原点附近发散过快：在区域 $0<y<x<1$ 上，
+\[
+  \int_{0}^{1}\int_{0}^{x}\frac{x^2-y^2}{(x^2+y^2)^2}\dd y\dd x
+  =\int_{0}^{1}\frac{x}{2x^2}\dd x=\int_{0}^{1}\frac{1}{2x}\dd x=+\infty,
+\]
+故 $f\notin\mathcal{L}^1((0,1)^2)$，不满足富比尼定理的绝对可积前提。
+\end{solution}
+\end{example}
+
+\section{符号测度与哈恩—若尔当分解}
+\label{sec:signed-measure-hahn-jordan}
+
+若将测度的取值范围放宽到允许取负值（例如两个正测度之差 $\nu_1-\nu_2$，或一般可积函数的不定积分 $\nu(E)=\int_E f\dd\mu$），便得到\textbf{符号测度}。
+
+\begin{definition}[符号测度]
+\label{def:signed-measure}
+设 $(S,\mathcal{F})$ 为可测空间，称集函数 $\nu:\mathcal{F}\to[-\infty,+\infty]$ 为\textbf{符号测度}（或\textbf{带号测度}），如果它满足：
+\begin{enumerate}
+  \item $\nu(\varnothing)=0$；
+  \item $\nu$ 至多取 $+\infty$ 与 $-\infty$ 两者之一（避免出现 $\infty-\infty$）；
+  \item \textbf{可列可加性}：对任意两两互不相容的 $A_1,A_2,\ldots\in\mathcal{F}$，有 $\nu\bigl(\bigcup_{n=1}^{\infty}A_n\bigr)=\sum_{n=1}^{\infty}\nu(A_n)$（当左端有限时，右端级数因并集次序无关而必\textbf{绝对收敛}）。
+\end{enumerate}
+\end{definition}
+
+类似正测度，若 $A_n\uparrow A$ 则 $\nu(A_n)\to\nu(A)$；若 $A_n\downarrow A$ 且存在某个 $k$ 使 $\abs{\nu(A_k)}<+\infty$，则 $\nu(A_n)\to\nu(A)$。
+
+要将符号测度拆回两个正测度之差，先需要把空间 $S$ 划分成“纯正”与“纯负”两块区域。
+
+\begin{definition}[正集、负集与零集]
+\label{def:pos-neg-set}
+设 $\nu$ 是 $(S,\mathcal{F})$ 上的符号测度，$A\in\mathcal{F}$：
+\begin{itemize}
+  \item 若对一切可测子集 $E\subset A$ 均有 $\nu(E)\ge 0$，称 $A$ 为 $\nu$ 的\textbf{正集}；
+  \item 若对一切可测子集 $E\subset A$ 均有 $\nu(E)\le 0$，称 $A$ 为 $\nu$ 的\textbf{负集}；
+  \item 若对一切可测子集 $E\subset A$ 均有 $\nu(E)=0$，称 $A$ 为 $\nu$ 的\textbf{零集}（注意比单纯 $\nu(A)=0$ 更强）。
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[哈恩（Hahn）分解定理]
+\label{thm:hahn-decomposition}
+设 $\nu$ 是 $(S,\mathcal{F})$ 上的符号测度，则存在互不相容的 $P,N\in\mathcal{F}$ 满足 $P\cup N=S$，使得 $P$ 为 $\nu$ 的正集、$N$ 为 $\nu$ 的负集（称为 $\nu$ 的一个\textbf{哈恩分解}）。且该分解在相差一个 $\nu$-零集的意义下唯一：若 $(P',N')$ 为另一哈恩分解，则 $P\triangle P'=N\triangle N'$ 为 $\nu$-零集。
+\end{theorem}
+\begin{proof}
+不妨设 $\nu$ 不取 $+\infty$（否则对 $-\nu$ 证明后互换 $P,N$）。我们分两步构造最大正集 $P$：
+
+\emph{第一步（任意有限正测度集合必含可观的正子集）}：设 $A\in\mathcal{F}$ 满足 $0<\nu(A)<+\infty$，我们证存在正集 $B\subset A$ 使 $\nu(B)\ge\nu(A)$。若 $A$ 本身已是正集，取 $B=A$ 即可。否则，$A$ 含负测度子集，可取最小正整数 $k_1$ 使存在 $E_1\subset A$ 满足 $\nu(E_1)<-1/k_1$。从 $A$ 中挖去 $E_1$，记 $A_1=A\setminus E_1$，则 $\nu(A_1)=\nu(A)-\nu(E_1)>\nu(A)+1/k_1$。若 $A_1$ 仍非正集，取最小正整数 $k_2$ 使存在 $E_2\subset A_1$ 满足 $\nu(E_2)<-1/k_2$，令 $A_2=A_1\setminus E_2$。若此过程在有限步终止，最后的 $A_m$ 即为所求正集；若无穷进行，令 $B=A\setminus\bigcup_{j=1}^{\infty}E_j$。因各 $E_j$ 两两互斥且 $\nu$ 不取 $+\infty$，有
+\[
+  \nu(A)=\nu(B)+\sum_{j=1}^{\infty}\nu(E_j)
+  \le\nu(B)-\sum_{j=1}^{\infty}\frac{1}{k_j}.
+\]
+因 $\nu(B)<+\infty$，级数 $\sum_{j=1}^{\infty}1/k_j$ 必收敛，从而 $k_j\to\infty$。验证 $B$ 是正集：若存在 $E\subset B$ 使 $\nu(E)<0$，取正整数 $m$ 使 $\nu(E)<-1/m$；因 $k_j\to\infty$，存在 $j$ 使 $k_j>m$，但 $E\subset B\subset A_{j-1}$ 且 $\nu(E)<-1/m$，这与 $k_j$ 的最小性矛盾！同时由 $\nu(E_j)<0$ 立知 $\nu(B)\ge\nu(A)$。
+
+\emph{第二步（取上确界构造全局分解）}：记 $\alpha=\sup\set{\nu(P):P\in\mathcal{F}\text{ 为正集}}\ge 0$。取正集列 $\set{P_n}$ 使 $\nu(P_n)\to\alpha$，令 $P=\bigcup_{n=1}^{\infty}P_n$。易证正集的可列并仍是正集（对任意 $E\subset P$，互不相容化 $E_n=E\cap(P_n\setminus\bigcup_{i<n}P_i)\subset P_n$ 得 $\nu(E)=\sum\nu(E_n)\ge 0$），故 $P$ 为正集且 $\nu(P)=\alpha<+\infty$。
+
+令 $N=S\setminus P$，断言 $N$ 为负集：若不然，存在 $A\subset N$ 使 $\nu(A)>0$（必有限）；由第一步存在正集 $B\subset A$ 使 $\nu(B)\ge\nu(A)>0$。此时 $P\cup B$ 仍是正集且 $\nu(P\cup B)=\nu(P)+\nu(B)=\alpha+\nu(B)>\alpha$，与 $\alpha$ 的上确界定义矛盾！故 $(P,N)$ 为哈恩分解。
+
+\emph{唯一性}：若 $(P',N')$ 为另一哈恩分解，对任意 $E\subset P\setminus P'=P\cap N'$，因 $E\subset P$ 有 $\nu(E)\ge 0$，又因 $E\subset N'$ 有 $\nu(E)\le 0$，故 $\nu(E)=0$，即 $P\setminus P'$ 为零集；同理 $P'\setminus P$ 亦为零集，故 $P\triangle P'$ 为零集。
+\end{proof}
+
+\begin{theorem}[若尔当（Jordan）分解定理]
+\label{thm:jordan-decomposition}
+设 $\nu$ 为 $(S,\mathcal{F})$ 上的符号测度，$(P,N)$ 为其哈恩分解。定义两个正测度
+\begin{equation}
+  \nu^+(E)=\nu(E\cap P),\qquad
+  \nu^-(E)=-\nu(E\cap N),\qquad E\in\mathcal{F},
+  \label{eq:jordan-pos-neg}
+\end{equation}
+则 $\nu^+$ 与 $\nu^-$ 相互奇异（即 $\nu^+(N)=0$ 且 $\nu^-(P)=0$），至少其一为有限测度，且 $\nu=\nu^+-\nu^-$。该分解与哈恩分解的选取无关，是唯一的。称 $\abs{\nu}:=\nu^++\nu^-$ 为 $\nu$ 的\textbf{全变差测度}。
+\end{theorem}
+\begin{proof}
+显然 $\nu^+,\nu^-$ 为正测度，$\nu^+(N)=\nu(\varnothing)=0$，$\nu^-(P)=-\nu(\varnothing)=0$，且对任意 $E\in\mathcal{F}$ 有 $\nu(E)=\nu(E\cap P)+\nu(E\cap N)=\nu^+(E)-\nu^-(E)$。由哈恩分解唯一性，若换用 $(P',N')$，因 $P\triangle P'$ 为零集，对任意 $E$ 有 $\nu(E\cap P)=\nu(E\cap P')$，故 $\nu^+,\nu^-$ 唯一。
+\end{proof}
+
+\section{绝对连续性、奇异测度与勒贝格分解}
+\label{sec:abs-cont-singular}
+
+现在我们在同一可测空间 $(S,\mathcal{F})$ 上比较两个正测度（或符号测度）$\nu$ 与 $\mu$ 之间的“绝对连续”与“相互奇异”两种极端关系。
+
+\begin{definition}[绝对连续与相互奇异]
+\label{def:abs-cont-singular}
+设 $\mu$ 为 $(S,\mathcal{F})$ 上的正测度，$\nu$ 为正测度（或符号测度）：
+\begin{enumerate}
+  \item 称 $\nu$ 关于 $\mu$ \textbf{绝对连续}，记作 $\nu\ll\mu$，如果对一切 $E\in\mathcal{F}$，只要 $\mu(E)=0$ 就有 $\nu(E)=0$；
+  \item 称 $\nu$ 与 $\mu$ \textbf{相互奇异}，记作 $\nu\perp\mu$，如果存在可测集 $A\in\mathcal{F}$ 使得 $\mu(A)=0$ 且 $\abs{\nu}(\overline{A})=0$（直观上，两测度把全部质量集中在互不相交的两块区域上）。
+\end{enumerate}
+\end{definition}
+
+例如，在 $(\R,\mathcal{B}(\R))$ 上对照勒贝格测度 $m$：
+\begin{itemize}
+  \item 任意具有概率密度 $f$ 的连续分布 $P(B)=\int_B f\dd m$ 满足 $P\ll m$；
+  \item 集中在原点的狄拉克测度 $\delta_0$ 满足 $\delta_0\perp m$（取 $A=\set{0}$，有 $m(\set{0})=0$ 且 $\delta_0(\R\setminus\set{0})=0$）；
+  \item 康托尔三分集 $C$ 上构造的康托尔分布 $P_C$ 没有单点跳跃（分布函数连续），却把全部概率 $1$ 集中在零测集 $C$ 上，故 $P_C\perp m$（称为\textbf{奇异连续分布}）。
+\end{itemize}
+
+对于有限测度，绝对连续性还有一个等价的 $\varepsilon$--$\delta$ 刻画（回扣第 10 章习题 7 中可积函数积分的绝对连续性）：
+
+\begin{proposition}[有限测度绝对连续性的 $\varepsilon$--$\delta$ 刻画]
+\label{prop:abs-cont-eps-delta}
+设 $\nu$ 为有限正测度，$\mu$ 为正测度，则 $\nu\ll\mu$ 当且仅当对任意 $\varepsilon>0$，存在 $\delta>0$，使得对一切 $E\in\mathcal{F}$，只要 $\mu(E)<\delta$ 就有 $\nu(E)<\varepsilon$。
+\end{proposition}
+\begin{proof}
+充分性显然：若 $\mu(E)=0$，则对一切 $\varepsilon>0$ 有 $\nu(E)<\varepsilon$，故 $\nu(E)=0$。
+
+下证必要性（反证法）：假设存在 $\varepsilon_0>0$，对每个正整数 $n$ 都存在 $E_n\in\mathcal{F}$ 使得 $\mu(E_n)<2^{-n}$ 但 $\nu(E_n)\ge\varepsilon_0$。令 $E=\limsup_{n\to\infty}E_n=\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}E_n$。由 $\sum_{n=1}^{\infty}\mu(E_n)<\sum_{n=1}^{\infty}2^{-n}=1<+\infty$，类似第一博雷尔—坎泰利引理得 $\mu(E)\le\lim_{m\to\infty}\sum_{n=m}^{\infty}\mu(E_n)=0$。另一方面，因 $\nu$ 是有限测度，由上连续性得 $\nu(E)=\lim_{m\to\infty}\nu\bigl(\bigcup_{n=m}^{\infty}E_n\bigr)\ge\limsup_{n\to\infty}\nu(E_n)\ge\varepsilon_0>0$，与 $\nu\ll\mu$ 矛盾！
+\end{proof}
+
+\section{拉东—尼科迪姆定理与分布测度分解}
+\label{sec:radon-nikodym}
+
+第十章已经证明：给定非负可测函数 $f$，集函数 $\nu(E)=\int_E f\dd\mu$ 必是关于 $\mu$ 绝对连续的正测度。反过来，是否每一个满足 $\nu\ll\mu$ 的测度都一定能写成某个密度函数 $f$ 的积分？下面这条测度论的巅峰定理给出了肯定的回答，并顺带给出任意测度关于 $\mu$ 的\textbf{勒贝格分解}。
+
+\begin{theorem}[勒贝格分解与拉东—尼科迪姆（Radon--Nikodym）定理]
+\label{thm:radon-nikodym}
+设 $(S,\mathcal{F})$ 上有两个 $\sigma$-有限正测度 $\mu$ 与 $\nu$，则：
+\begin{enumerate}
+  \item \textbf{勒贝格分解}：存在唯一的 $\sigma$-有限正测度 $\nu_{\mathrm{ac}}$ 与 $\nu_{\mathrm{s}}$ 使得
+  \[
+    \nu=\nu_{\mathrm{ac}}+\nu_{\mathrm{s}},\qquad \nu_{\mathrm{ac}}\ll\mu,\qquad \nu_{\mathrm{s}}\perp\mu;
+  \]
+  \item \textbf{拉东—尼科迪姆表示}：存在非负可测函数 $f:S\to[0,+\infty)$ 使得对一切 $E\in\mathcal{F}$ 有
+  \begin{equation}
+    \nu_{\mathrm{ac}}(E)=\int_{E}f\dd\mu,
+    \label{eq:radon-nikodym-ac}
+  \end{equation}
+  且 $f$ 在 $\mu$-几乎处处意义下唯一。特别地，若 $\nu\ll\mu$，则 $\nu_{\mathrm{s}}\equiv 0$，从而对一切 $E\in\mathcal{F}$ 成立
+  \begin{equation}
+    \nu(E)=\int_{E}f\dd\mu,
+    \label{eq:radon-nikodym}
+  \end{equation}
+  此时称 $f$ 为 $\nu$ 关于 $\mu$ 的\textbf{拉东—尼科迪姆导数}（或\textbf{密度函数}），记作 $f=\dfrac{\dd\nu}{\dd\mu}$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+采用完全自包含的极大函数与哈恩分解构造法，先证\textbf{有限测度情形}（$\mu(S),\nu(S)<+\infty$）：
+
+\emph{第一步（构造极大密度函数 $g$）}：考察非负可测函数族
+\[
+  \mathcal{C}=\set[\Big]{h:S\to[0,+\infty)\text{ 可测} : \forall\,E\in\mathcal{F},\;\int_{E}h\dd\mu\le\nu(E)}.
+\]
+显然 $0\in\mathcal{C}$，且 $\alpha:=\sup_{h\in\mathcal{C}}\int_{S}h\dd\mu\le\nu(S)<+\infty$。验证 $\mathcal{C}$ 对两函数取极大值封闭：若 $h_1,h_2\in\mathcal{C}$，对任意 $E\in\mathcal{F}$，令 $E_1=E\cap\set{h_1\ge h_2}$、$E_2=E\cap\set{h_1<h_2}$，则
+\[
+  \int_{E}\max\set{h_1,h_2}\dd\mu=\int_{E_1}h_1\dd\mu+\int_{E_2}h_2\dd\mu\le\nu(E_1)+\nu(E_2)=\nu(E),
+\]
+故 $\max\set{h_1,h_2}\in\mathcal{C}$。取序列 $\set{h_n}\subset\mathcal{C}$ 使 $\int_S h_n\dd\mu\to\alpha$，令 $g_n=\max\set{h_1,\ldots,h_n}\in\mathcal{C}$，则 $g_n$ 单调递增至某非负可测函数 $f$。由单调收敛定理，对一切 $E\in\mathcal{F}$ 有 $\int_E f\dd\mu=\lim\int_E g_n\dd\mu\le\nu(E)$，且 $\int_S f\dd\mu=\alpha<+\infty$（故可修改零测集使 $f$ 处处有限，且 $f\in\mathcal{C}$）。
+
+\emph{第二步（证明余项测度 $\nu_{\mathrm{s}}\perp\mu$）}：定义有限正测度 $\nu_{\mathrm{ac}}(E):=\int_E f\dd\mu$（显然 $\nu_{\mathrm{ac}}\ll\mu$）与余项正测度 $\nu_{\mathrm{s}}(E):=\nu(E)-\nu_{\mathrm{ac}}(E)\ge 0$。对每个正整数 $k\ge 1$，对有限符号测度 $\nu_{\mathrm{s}}-\frac{1}{k}\mu$ 应用哈恩分解定理（\cref{thm:hahn-decomposition}），得正集 $P_k$ 与负集 $N_k=S\setminus P_k$。
+
+断言对每个 $k\ge 1$ 必有 $\mu(P_k)=0$：否则若 $\mu(P_k)>0$，则对任意 $E\in\mathcal{F}$，因 $E\cap P_k\subset P_k$ 为正集的子集，有 $\frac{1}{k}\mu(E\cap P_k)\le\nu_{\mathrm{s}}(E\cap P_k)\le\nu_{\mathrm{s}}(E)$，于是
+\[
+  \int_{E}\left(f+\frac{1}{k}\mathbf{1}_{P_k}\right)\dd\mu
+  =\nu_{\mathrm{ac}}(E)+\frac{1}{k}\mu(E\cap P_k)
+  \le\nu_{\mathrm{ac}}(E)+\nu_{\mathrm{s}}(E)=\nu(E),
+\]
+表明 $f+\frac{1}{k}\mathbf{1}_{P_k}\in\mathcal{C}$，但其总积分 $\alpha+\frac{1}{k}\mu(P_k)>\alpha$，与 $\alpha$ 的极大性矛盾！
+
+由此知对一切 $k\ge 1$ 均有 $\mu(P_k)=0$。令 $P=\bigcup_{k=1}^{\infty}P_k$、$N=S\setminus P=\bigcap_{k=1}^{\infty}N_k$，则 $\mu(P)\le\sum_{k=1}^{\infty}\mu(P_k)=0$；同时对每个 $k\ge 1$，因 $N\subset N_k$ 为负集的子集，有
+\[
+  0\le\nu_{\mathrm{s}}(N)\le\nu_{\mathrm{s}}(N_k)\le\frac{1}{k}\mu(N_k)\le\frac{1}{k}\mu(S)\xrightarrow{k\to\infty}0,
+\]
+故 $\nu_{\mathrm{s}}(N)=0$，即 $\nu_{\mathrm{s}}\perp\mu$！
+
+\emph{第三步（唯一性与 $\nu\ll\mu$ 特例）}：若 $\nu=\tilde{\nu}_{\mathrm{ac}}+\tilde{\nu}_{\mathrm{s}}$ 为另一勒贝格分解，则 $\nu_{\mathrm{ac}}-\tilde{\nu}_{\mathrm{ac}}=\tilde{\nu}_{\mathrm{s}}-\nu_{\mathrm{s}}$ 既关于 $\mu$ 绝对连续又与 $\mu$ 奇异，从而恒为零（若 $\lambda\ll\mu$ 且 $\lambda\perp\mu$，取 $\mu(A)=0$ 与 $\abs{\lambda}(\overline{A})=0$，则 $\abs{\lambda}(A)=0$，故 $\lambda\equiv 0$）。若 $\int_E f_1\dd\mu=\int_E f_2\dd\mu$ 对一切 $E$ 成立，取 $E=\set{f_1>f_2}$ 与 $\set{f_1<f_2}$ 结合\cref{cor:mct-consequences}(3)即得 $f_1=f_2\ \mu\text{-a.e.}$。当 $\nu\ll\mu$ 时，$\nu_{\mathrm{s}}=\nu-\nu_{\mathrm{ac}}$ 既绝对连续又奇异于 $\mu$，故 $\nu_{\mathrm{s}}\equiv 0$。
+
+\emph{第四步（推广至 $\sigma$-有限情形）}：因 $\mu,\nu$ 均 $\sigma$-有限，存在两两互不相容的可测划分 $S=\bigcup_{n=1}^{\infty}S_n$ 使每个 $S_n$ 上均有 $\mu(S_n)<+\infty$ 且 $\nu(S_n)<+\infty$。在每个 $S_n$ 上应用前三步得 $f_n$ 与 $\nu_{\mathrm{s},n}$，令 $f=\sum_{n=1}^{\infty}f_n\mathbf{1}_{S_n}$、$\nu_{\mathrm{s}}(E)=\sum_{n=1}^{\infty}\nu_{\mathrm{s},n}(E\cap S_n)$，由非负级数逐项积分立得全部结论。
+\end{proof}
+
+\begin{remark}[拉东—尼科迪姆导数与概率论的三重联系]
+\begin{enumerate}
+  \item \textbf{概率密度的本质}：连续型随机变量 $X$ 存在概率密度 $f_X$，当且仅当其分布测度 $P_X\ll m$，此时 $f_X=\frac{\dd P_X}{\dd m}$；一般实轴上任意概率分布测度 $P_X$ 经勒贝格分解均可唯一拆为三部分之和：绝对连续部分（有密度）$+$ 离散跳跃部分（可列个狄拉克测度）$+$ 奇异连续部分（如康托尔分布）。
+  \item \textbf{换底公式（似然比）}：若两个概率测度满足 $Q\ll P$，记 $Z=\frac{\dd Q}{\dd P}$，则对任意非负或 $Q$-可积随机变量 $H$，按标准机器立得期望换测度公式
+  \begin{equation}
+    \mathbb{E}_{Q}[H]=\mathbb{E}_{P}\!\left[H\frac{\dd Q}{\dd P}\right]=\mathbb{E}_{P}[HZ].
+    \label{eq:rn-change-measure}
+  \end{equation}
+  \item \textbf{链式法则}：若 $\lambda\ll\nu\ll\mu$（均 $\sigma$-有限），则 $\lambda\ll\mu$ 且 $\frac{\dd\lambda}{\dd\mu}=\frac{\dd\lambda}{\dd\nu}\cdot\frac{\dd\nu}{\dd\mu}\ \mu\text{-a.e.}$。
+\end{enumerate}
+\end{remark}
+
+\begin{example}[title={单期金融市场中的拉东—尼科迪姆导数与换测度定价}]
+\label{eg:rn-derivative-finance}
+续第十章习题中的单期市场：样本空间 $S=\set{\mathrm{u},\mathrm{d}}$，真实概率测度 $P(\set{\mathrm{u}})=0.6,\,P(\set{\mathrm{d}})=0.4$，风险中性测度 $Q(\set{\mathrm{u}})=0.5,\,Q(\set{\mathrm{d}})=0.5$。求拉东—尼科迪姆导数 $Z=\frac{\dd Q}{\dd P}$，并验证对期末收益 $H(\mathrm{u})=15,\,H(\mathrm{d})=0$ 成立 $\mathbb{E}_Q[H]=\mathbb{E}_P[HZ]$。
+\begin{solution}
+由于 $P$ 与 $Q$ 在每个单点上均取正值，两者相互绝对连续（称为\textbf{等价概率测度}，$Q\sim P$）。对每个基本事件 $\omega\in S$，拉东—尼科迪姆导数恰为概率之比（似然比）：
+\[
+  Z(\mathrm{u})=\frac{Q(\set{\mathrm{u}})}{P(\set{\mathrm{u}})}=\frac{0.5}{0.6}=\frac{5}{6},\qquad
+  Z(\mathrm{d})=\frac{Q(\set{\mathrm{d}})}{P(\set{\mathrm{d}})}=\frac{0.5}{0.4}=\frac{5}{4}.
+\]
+首先验证 $\mathbb{E}_P[Z]=0.6\times\frac{5}{6}+0.4\times\frac{5}{4}=0.5+0.5=1$；再计算
+\[
+  \mathbb{E}_{P}[HZ]=15\times\frac{5}{6}\times 0.6+0\times\frac{5}{4}\times 0.4=7.5=\mathbb{E}_{Q}[H].
+\]
+可见拉东—尼科迪姆导数 $Z$ 正是连接真实概率测度与风险中性测度的“权重因子”，也是数理统计中似然比检验的测度论原型。
+\end{solution}
+\end{example}
+
+\begin{method}[本章定理的实战选型]
+\begin{enumerate}
+  \item \textbf{交换二重积分次序}：始终先对 $\abs{f}$ 应用\textbf{托内利定理}检验二重积分是否有限；一旦有限，立刻放心套用\textbf{富比尼定理}交换积分次序。
+  \item \textbf{证明测度分解或存在密度}：验证 $\sigma$-有限性与绝对连续性 $\nu\ll\mu$，直接调用\textbf{拉东—尼科迪姆定理}；计算两测度间的期望换算时，直接套用换测度公式\eqref{eq:rn-change-measure}。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[乘积测度与测度分解中的常见误区]
+\begin{itemize}
+  \item \textbf{遗漏 $\sigma$-有限性前提}：若其中一个测度不是 $\sigma$-有限（例如 $[0,1]$ 上的计数测度与勒贝格测度相乘），富比尼—托内利定理与拉东—尼科迪姆定理均可能失效（见本章习题）。
+  \item \textbf{未经检验 $\int\abs{f}<\infty$ 直接套富比尼定理}：两个累次积分各自有限并不能保证它们相等（\cref{eg:fubini-counterexample}），必须先验证绝对可积性。
+  \item \textbf{混淆“分布函数连续”与“分布测度绝对连续”}：康托尔分布的分布函数处处连续（无单点跳跃），但它集中于零测集 $C$ 上，与勒贝格测度相互奇异，不存在概率密度函数！
+\end{itemize}
+\end{pitfall}
+
+\begin{summary}[第十一章核心脉络]
+本章完成了多维测度与测度结构分解的理论闭环：在 $\sigma$-有限乘积空间上借助 $\pi$-$\lambda$ 定理建立唯一乘积测度，证毕富比尼—托内利定理并严格推导了独立乘积期望与尾积分公式；引入符号测度并完整证明哈恩分解与若尔当分解定理；定义绝对连续与相互奇异，以极大函数与哈恩分解的统一构造法同时证毕勒贝格分解与拉东—尼科迪姆定理，揭示了概率密度与换测度公式的深刻本质。
+\end{summary}
