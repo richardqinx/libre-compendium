@@ -1,0 +1,69 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,scale=1.15]
+  % Axes
+  \draw[->,thick,draw=lc-ink] (0,0) -- (5.5,0) node[right] {$V$};
+  \draw[->,thick,draw=lc-ink] (0,0) -- (0,4.2) node[above] {$p$};
+  \node[below left] at (0,0) {$O$};
+
+  % Carnot cycle vertices (exact ideal gas with gamma=1.4):
+  % High isotherm T1: p*V = 4.5 -> A=(1.35, 3.333), B=(2.50, 1.800)
+  % Adiabat B->C (p*V^1.4 = 1.800 * 2.5^1.4 = 6.4945) to low isotherm T2: p*V = 2.7
+  % Intersection C: V_C = (6.4945/2.7)^2.5 = 8.96? Too wide; use gamma=1.5 & T1/T2=1.45:
+  % High isotherm p*V = 4.6 -> A=(1.35, 3.407), B=(2.45, 1.878)
+  % Low isotherm p*V = 3.1 -> Adiabat p*V^1.6:
+  % At B: 1.878 * 2.45^1.6 = 7.878 -> C: V_C = (7.878/3.1)^(1/0.6) = 4.74, p_C = 0.654
+  % At A: 3.407 * 1.35^1.6 = 5.507 -> D: V_D = (5.507/3.1)^(1/0.6) = 2.61, p_D = 1.188
+  \coordinate (A) at (1.35,3.407);
+  \coordinate (B) at (2.45,1.878);
+  \coordinate (C) at (4.74,0.654);
+  \coordinate (D) at (2.61,1.188);
+
+  % Shaded cycle area (net work W)
+  \fill[lc-vector!12]
+    plot[domain=1.35:2.45,samples=40] (\x,{4.6/\x}) --
+    plot[domain=2.45:4.74,samples=40] (\x,{7.878/(\x^1.6)}) --
+    plot[domain=4.74:2.61,samples=40] (\x,{3.1/\x}) --
+    plot[domain=2.61:1.35,samples=40] (\x,{5.507/(\x^1.6)}) -- cycle;
+
+  % Four cycle branches
+  \draw[very thick,draw=lc-curve2,domain=1.35:2.45,samples=60,smooth]
+    plot (\x,{4.6/\x});
+  \draw[very thick,draw=lc-curve1,domain=2.45:4.74,samples=60,smooth]
+    plot (\x,{7.878/(\x^1.6)});
+  \draw[very thick,draw=lc-def,domain=2.61:4.74,samples=60,smooth]
+    plot (\x,{3.1/\x});
+  \draw[very thick,draw=lc-curve1,domain=1.35:2.61,samples=60,smooth]
+    plot (\x,{5.507/(\x^1.6)});
+
+  % Direction arrows on each branch (clockwise positive cycle)
+  \draw[->,very thick,draw=lc-curve2] (1.82,{4.6/1.82}) -- (1.92,{4.6/1.92});
+  \draw[->,very thick,draw=lc-curve1] (3.42,{7.878/(3.42^1.6)}) -- (3.54,{7.878/(3.54^1.6)});
+  \draw[->,very thick,draw=lc-def] (3.70,{3.1/3.70}) -- (3.58,{3.1/3.58});
+  \draw[->,very thick,draw=lc-curve1] (1.92,{5.507/(1.92^1.6)}) -- (1.84,{5.507/(1.84^1.6)});
+
+  % Heat transfer arrows Q1 (in) and Q2 (out)
+  \draw[->,thick,draw=lc-curve2] (2.25,3.25) -- (1.95,2.52);
+  \node[color=lc-curve2,above right] at (2.18,3.12) {吸热 $Q_1$（等温 $T_1$）};
+  \draw[->,thick,draw=lc-def] (3.65,0.82) -- (3.35,0.22);
+  \node[color=lc-def,below] at (3.35,0.22) {放热 $Q_2$（等温 $T_2$）};
+
+  % Labels for adiabatic branches & net work
+  \node[color=lc-curve1,fill=white,inner sep=1pt,anchor=west] at (3.68,1.38) {绝热膨胀};
+  \node[color=lc-curve1,fill=white,inner sep=1pt,anchor=east] at (1.58,1.95) {绝热压缩};
+  \node[color=lc-ink] at (2.68,1.42) {$W=Q_1-Q_2$};
+
+  % Vertices
+  \fill[lc-ink] (A) circle (1.8pt) node[above left] {$A$};
+  \fill[lc-ink] (B) circle (1.8pt) node[above right] {$B$};
+  \fill[lc-ink] (C) circle (1.8pt) node[right] {$C$};
+  \fill[lc-ink] (D) circle (1.8pt) node[below left] {$D$};
+\end{tikzpicture}

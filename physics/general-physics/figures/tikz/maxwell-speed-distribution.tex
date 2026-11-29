@@ -1,0 +1,46 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,xscale=1.35,yscale=3.4]
+  % Axes
+  \draw[->,thick,draw=lc-ink] (0,0) -- (5.2,0) node[right] {$v$};
+  \draw[->,thick,draw=lc-ink] (0,0) -- (0,1.08) node[above] {$f(v)$};
+
+  % Low temperature curve T1 (scaled so v_p1 = 1.0): f1(x) = (4/sqrt(pi)) * x^2 * exp(-x^2) * 0.92
+  % Peak at x=1: (4/1.77245)*e^-1 * 0.92 ~ 0.764
+  \draw[very thick,draw=lc-curve1,domain=0:4.8,samples=120,smooth]
+    plot (\x,{2.08*\x*\x*exp(-\x*\x)});
+  % High temperature curve T2 = 2.25 T1 (v_p2 = 1.5): f2(x) = (1/1.5) * f1(x/1.5)
+  \draw[very thick,draw=lc-curve2,domain=0:4.9,samples=120,smooth]
+    plot (\x,{2.08*((\x/1.5)^2)*exp(-(\x/1.5)^2)/1.5});
+
+  % Characteristic speeds on T1 curve: v_p = 1.0, v_bar = 1.128, v_rms = 1.225
+  \draw[dashed,draw=lc-curve1] (1.00,0) -- (1.00,{2.08*exp(-1)});
+  \draw[dotted,thick,draw=lc-def] (1.13,0) -- (1.13,{2.08*1.13*1.13*exp(-1.13*1.13)});
+  \draw[dotted,thick,draw=lc-note] (1.23,0) -- (1.23,{2.08*1.23*1.23*exp(-1.23*1.23)});
+
+  % Peak marker on T2 curve: v_p2 = 1.5
+  \draw[dashed,draw=lc-curve2] (1.50,0) -- (1.50,{2.08*exp(-1)/1.5});
+
+  % Labels on x-axis
+  \node[below,color=lc-curve1] at (0.95,-0.02) {$v_{p1}$};
+  \node[below,color=lc-def] at (1.16,-0.09) {$\overline{v}_1$};
+  \node[below,color=lc-note] at (1.36,-0.02) {$v_{\mathrm{rms},1}$};
+  \node[below,color=lc-curve2] at (1.72,-0.09) {$v_{p2}$};
+
+  % Curve annotations
+  \node[color=lc-curve1,fill=white,inner sep=1.2pt,anchor=west] at (1.45,0.82) {$T_1$（较低温度）};
+  \node[color=lc-curve2,fill=white,inner sep=1.2pt,anchor=west] at (2.45,0.44) {$T_2>T_1$（较高温度）};
+
+  % Small area element illustration around x=2.6 on T2
+  \fill[lc-vector!25] (2.55,0) -- (2.55,{2.08*((2.55/1.5)^2)*exp(-(2.55/1.5)^2)/1.5})
+    -- (2.78,{2.08*((2.78/1.5)^2)*exp(-(2.78/1.5)^2)/1.5}) -- (2.78,0) -- cycle;
+  \node[below,color=lc-def] at (2.67,-0.02) {$\dd v$};
+\end{tikzpicture}

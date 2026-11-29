@@ -1,0 +1,201 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{热力学第二定律与统计基础}
+\label{ch:thermodynamics-second-law}
+
+热力学第一定律规定了能量转化中的数量守恒，却无法回答为什么热量总是自发从高温流向低温、气体只能自发向真空膨胀、机械功可以完全摩擦生热而内能却不能无代价地全部变回机械功。自然界一切宏观热现象都具有鲜明的方向性。本章先从宏观上建立热力学第二定律的经典表述、卡诺定理、克劳修斯熵与熵增加原理，再深入微观统计视角，阐明等概率原理、玻尔兹曼熵公式、统计涨落以及麦克斯韦妖与信息熵之间的深刻联系。
+
+\section{热力学第二定律的宏观表述与卡诺定理}
+\label{sec:second-law-carnot}
+
+\begin{theorem}[热力学第二定律的两种经典表述]\label{thm:second-law-statements}
+\begin{enumerate}
+  \item \textbf{开尔文（Kelvin）表述}：不可能制成一种循环动作的热机，只从单一热源吸收热量使之完全变为有用功，而不产生其他影响（即\textbf{第二类永动机}不可能制成）。
+  \item \textbf{克劳修斯（Clausius）表述}：不可能把热量从低温物体传到高温物体而不引起其他变化。
+\end{enumerate}
+上述两种表述在逻辑上完全等价。
+\end{theorem}
+\begin{proof}
+用反证法证明等价性。
+\begin{itemize}
+  \item \emph{若克劳修斯表述不成立，则开尔文表述不成立}：设存在违背克劳修斯表述的装置，能将热量 $Q_2$ 无代价地从低温热源 $T_2$ 传回高温热源 $T_1$。再配一台在 $T_1,T_2$ 间正常工作的热机，从 $T_1$ 吸热 $Q_1$、对外做功 $W=Q_1-Q_2$ 并向 $T_2$ 放热 $Q_2$。将两者合并，低温热源净换热为零，复合机器的唯一净效果是从单一高温热源 $T_1$ 净吸热 $Q_1-Q_2$ 并全部化为功 $W$，违背开尔文表述。
+  \item \emph{若开尔文表述不成立，则克劳修斯表述不成立}：设某机器从单一高温热源 $T_1$ 吸热 $Q$ 并全部做功 $W=Q$，用该功驱动一台在 $T_1,T_2$ 间运行的制冷机，从低温热源 $T_2$ 吸热 $Q_2$ 并向高温热源 $T_1$ 放热 $Q_2+W$。合并后外界无净功输入，唯一净效果是将热量 $Q_2$ 从 $T_2$ 传至 $T_1$，违背克劳修斯表述。
+\end{itemize}
+\end{proof}
+
+若系统由态 $A$ 经某过程到态 $B$ 后，存在方法能使\textbf{系统与外界同时完全复原}而不留任何痕迹，则称原过程为\textbf{可逆过程}，否则为\textbf{不可逆过程}。无摩擦、无黏滞、无温差传热的准静态过程才是理想的可逆过程；自然界一切自发宏观过程都是不可逆的。
+
+\begin{theorem}[卡诺定理]\label{thm:carnot-theorem}
+在相同的高温热源 $T_1$ 与低温热源 $T_2$ 之间工作的一切\textbf{可逆热机}，其效率均相等（与工作物质种类无关），恒等于 $\eta_c=1-T_2/T_1$；在相同两热源间工作的一切\textbf{不可逆热机}，其效率均严格小于 $\eta_c$。
+\end{theorem}
+\begin{proof}
+反证：若某热机 $E$ 的效率 $\eta>\eta_c$，让它从 $T_1$ 吸热 $Q_1$、对外做功 $W=\eta Q_1$，并用此功驱动一台逆向运行的可逆卡诺制冷机 $R$。由于 $\eta>\eta_c$，逆卡诺机向高温热源 $T_1$ 放出的热量 $Q_1'=W/\eta_c=(\eta/\eta_c)Q_1>Q_1$。两者联合成的复合系统无需外界做功，却净地将热量 $Q_1'-Q_1>0$ 从低温热源 $T_2$ 搬运至高温热源 $T_1$，违背克劳修斯表述。故一切热机均满足 $\eta\le\eta_c$；若 $E$ 本身可逆，互换角色得 $\eta_c\le\eta$，从而一切可逆热机效率必相等。
+\end{proof}
+
+\section{克劳修斯熵与典型过程熵变计算}
+\label{sec:clausius-entropy}
+
+对任意可逆卡诺循环，约定系统吸热为正、放热为负，则\eqref{eq:carnot-efficiency}等价于 $\frac{Q_1}{T_1}+\frac{Q_2}{T_2}=0$。将任意可逆循环用无数个微元卡诺循环拼接逼近（相邻微元循环的公共绝热边界方向相反、相互抵消），取极限即得\textbf{克劳修斯等式}：
+\[
+  \oint_{\text{可逆}}\frac{\delta Q_{\mathrm{rev}}}{T}=0.
+\]
+环路积分恒为零意味着被积量 $\delta Q_{\mathrm{rev}}/T$ 是某个状态函数的全微分。
+
+\begin{definition}[克劳修斯熵]\label{def:clausius-entropy}
+定义状态函数\textbf{熵（entropy）} $S$，其微元增量由连接两平衡态的可逆过程给出：
+\begin{equation}
+  \dd S=\frac{\delta Q_{\mathrm{rev}}}{T},\qquad
+  \Delta S=S_B-S_A=\int_A^B\frac{\delta Q_{\mathrm{rev}}}{T}.
+  \label{eq:clausius-entropy}
+\end{equation}
+\end{definition}
+
+对 $\nu\,\mathrm{mol}$ 理想气体，将 $\delta Q_{\mathrm{rev}}=\nu C_{V,m}\dd T+p\dd V$ 与 $p=\nu RT/V$ 代入\eqref{eq:clausius-entropy}并积分，即得理想气体在任意两个平衡态之间的普遍熵变公式：
+\begin{equation}
+  \Delta S=\nu C_{V,m}\ln\frac{T_2}{T_1}+\nu R\ln\frac{V_2}{V_1}
+  =\nu C_{p,m}\ln\frac{T_2}{T_1}-\nu R\ln\frac{p_2}{p_1}.
+  \label{eq:ideal-gas-entropy}
+\end{equation}
+由此立见：等体过程 $\Delta S=\nu C_{V,m}\ln(T_2/T_1)$，等压过程 $\Delta S=\nu C_{p,m}\ln(T_2/T_1)$，等温过程 $\Delta S=\nu R\ln(V_2/V_1)$，而\textbf{可逆绝热过程}满足 $\Delta S=0$（又称\textbf{等熵过程}）。
+
+由于熵是状态函数，计算\textbf{不可逆过程}的熵变时，只需在相同的初末平衡态之间构造一条虚拟的\textbf{可逆路径}，沿该可逆路径积分 $\int\delta Q_{\mathrm{rev}}/T$ 即可。
+
+\begin{example}[title={典型不可逆过程的熵变计算}]\label{eg:irreversible-entropy}
+(1) $\nu\,\mathrm{mol}$ 理想气体在绝热刚性容器内自由膨胀，体积由 $V_1$ 增至 $2V_1$，求气体、环境及孤立系统的总熵变。
+(2) 两块质量均为 $m$、比热容均为 $c$ 的相同金属块，初温分别为 $T_1,T_2\,(T_1>T_2)$，置于绝热容器内直接接触直至热平衡。求系统总熵变并证明其恒大于零。
+\begin{solution}
+(1) 自由膨胀虽绝热（$Q=0$），但高度不可逆，切不可误以为 $\Delta S=0$。因自由膨胀初末态温度相等（$T_2=T_1$），在两态间构造可逆等温膨胀路径，由\eqref{eq:ideal-gas-entropy}得
+\[
+  \Delta S_{\mathrm{sys}}=\nu R\ln\frac{2V_1}{V_1}=\nu R\ln 2>0.
+\]
+容器绝热刚性，环境未发生任何变化，故 $\Delta S_{\mathrm{env}}=0$，总熵变 $\Delta S_{\mathrm{tot}}=\nu R\ln 2>0$。
+
+(2) 绝热平衡末温为 $T_f=\frac{T_1+T_2}{2}$。分别为两块金属设计准静态连续热源的可逆降温与升温路径，得
+\[
+  \Delta S_1=\int_{T_1}^{T_f}mc\frac{\dd T}{T}=mc\ln\frac{T_f}{T_1},\qquad
+  \Delta S_2=\int_{T_2}^{T_f}mc\frac{\dd T}{T}=mc\ln\frac{T_f}{T_2}.
+\]
+总熵变为
+\[
+  \Delta S_{\mathrm{tot}}=\Delta S_1+\Delta S_2=mc\ln\frac{T_f^2}{T_1T_2}
+  =mc\ln\frac{(T_1+T_2)^2}{4T_1T_2}.
+\]
+因 $T_1\neq T_2$，由算术—几何平均不等式 $\frac{T_1+T_2}{2}>\sqrt{T_1T_2}$，真数严格大于 $1$，故 $\Delta S_{\mathrm{tot}}>0$。
+\end{solution}
+\end{example}
+
+\section{克劳修斯不等式、熵增加原理与能量退化}
+\label{sec:entropy-increase-degradation}
+
+结合卡诺定理中不可逆热机效率严格小于可逆热机效率，可对任意循环（含不可逆阶段）导出\textbf{克劳修斯不等式} $\oint\frac{\delta Q}{T}\le 0$，进而对任意连接 $A,B$ 两平衡态的实际过程有
+\begin{equation}
+  \Delta S=S_B-S_A\ge\int_A^B\frac{\delta Q}{T},
+  \label{eq:clausius-ineq}
+\end{equation}
+当且仅当过程完全可逆时取等号。
+
+\begin{theorem}[熵增加原理]\label{thm:entropy-increase}
+对于孤立系统（或绝热系统，$\delta Q=0$），\eqref{eq:clausius-ineq}退化为
+\begin{equation}
+  \Delta S\ge 0.
+  \label{eq:entropy-increase}
+\end{equation}
+即孤立系统内发生的一切自发过程总是朝着总熵增加的方向进行，直至熵达到约束条件下的极大值（热平衡态）；总熵永不自发减少。
+\end{theorem}
+
+熵增不仅刻画过程的方向性，还直接对应做功能力的不可逆损失。设环境（低温热库）温度为 $T_0$，孤立系统在不可逆过程中总熵增加 $\Delta S$，则原本可转化为有用机械功却因耗散而永久丧失的能量（\textbf{退化能量}）为
+\[
+  E_d=T_0\Delta S.
+\]
+这正是能源利用与节能工程的核心热力学实质：化石燃料燃烧并未消灭总能量，而是通过剧烈不可逆过程使总熵骤增，把高品质有序能量退化为与环境接近热平衡的低品质热能。
+
+\section{微观态、等概率原理与玻尔兹曼熵}
+\label{sec:boltzmann-entropy}
+
+单个微观粒子的牛顿方程或麦克斯韦方程在时间反演 $t\to -t$ 下完全对称，为何由 $10^{23}$ 个粒子组成的宏观系统却呈现不可逆的“时间箭头”？答案在于宏观不可逆性本质上是海量粒子的\textbf{统计概率规律}。
+
+\begin{definition}[宏观态、微观态与等概率原理]\label{def:microstate-equal-prob}
+\begin{enumerate}
+  \item \textbf{宏观态}由 $(p,V,T,N)$ 等宏观参量确定；\textbf{微观态}由系统内每一个粒子在特定时刻的位置与速度（相空间点）精确确定。
+  \item \textbf{等概率原理}：处于平衡态的孤立系统，在总能量 $U$、体积 $V$ 和粒子数 $N$ 确定的条件下，每一个允许的微观态出现的概率完全相等。
+  \item 某一宏观态所包含的微观态总数称为该宏观态的\textbf{热力学概率}（或微观状态数），记作 $W$（或 $\Omega$）。
+\end{enumerate}
+\end{definition}
+
+考察一个被均分为左右两室的容器，内有 $N$ 个可分辨粒子。左侧有 $n$ 个、右侧有 $N-n$ 个粒子的宏观态所包含的微观态数为 $W(n)=\frac{N!}{n!(N-n)!}$。对 $N=4$ 的四粒子模型，总微观态数为 $2^4=16$，各宏观态 $(n,4-n)$ 对应的微观态数依次为 $1,4,6,4,1$，均匀分布 $(2,2)$ 概率最大（$6/16$）。随着粒子数 $N$ 增大至宏观量级（可用斯特林近似 $\ln(N!)\approx N\ln N-N$ 处理），分布在均匀态 $n=N/2$ 附近的峰值变得极其尖锐——这正是统计物理的三大基本认识：微观态数越多的宏观态出现概率越大；宏观体系观测到的几乎必然是\textbf{最概然分布}；最概然分布即对应\textbf{热力学平衡态}。
+
+\begin{theorem}[玻尔兹曼熵公式]\label{thm:boltzmann-entropy}
+设系统熵 $S=f(W)$ 是热力学概率 $W$ 的连续单值函数。对两个相互独立的子系统，宏观熵满足可加性 $S=S_1+S_2$，而微观状态数满足可乘性 $W=W_1W_2$，故 $f$ 满足泛函方程
+\[
+  f(W_1W_2)=f(W_1)+f(W_2).
+\]
+其连续解必为对数函数，由此得到\textbf{玻尔兹曼（Boltzmann）熵公式}：
+\begin{equation}
+  S=k\ln W,
+  \label{eq:boltzmann-entropy}
+\end{equation}
+其中 $k$ 为玻尔兹曼常量。公式\eqref{eq:boltzmann-entropy}表明，熵在微观上是系统无序度（混乱程度）的定量量度。
+\end{theorem}
+
+\begin{example}[title={用玻尔兹曼公式微观推导自由膨胀与理想气体混合熵变}]\label{eg:boltzmann-micro-apps}
+(1) $N$ 个理想气体分子由体积 $V_1$ 绝热自由膨胀至 $V_2$，由玻尔兹曼公式求熵变 $\Delta S$；
+(2) 两种不同理想气体（物质的量分别为 $\nu_1,\nu_2$，初体积为 $V_1,V_2$）在等温条件下混合后共同占据体积 $V=V_1+V_2$，求混合熵变。
+\begin{solution}
+(1) 单个分子可活动空间之比为 $V_2/V_1$；$N$ 个独立分子的微观态数之比为 $W_2/W_1=(V_2/V_1)^N$。代入\eqref{eq:boltzmann-entropy}得
+\[
+  \Delta S=k\ln\frac{W_2}{W_1}=k\ln\!\left(\frac{V_2}{V_1}\right)^N=Nk\ln\frac{V_2}{V_1}=\nu R\ln\frac{V_2}{V_1},
+\]
+与宏观克劳修斯公式结果完全一致。
+
+(2) 两种不同气体互不干扰，各自等价于独立自由膨胀至总体积 $V$，由熵的可加性得混合熵变
+\[
+  \Delta S_{\mathrm{mix}}=\nu_1 R\ln\frac{V}{V_1}+\nu_2 R\ln\frac{V}{V_2}>0.
+\]
+\end{solution}
+\end{example}
+
+\section{涨落现象、麦克斯韦妖与信息熵}
+\label{sec:fluctuation-maxwell-demon}
+
+既然热力学第二定律是统计规律，宏观参量就会在平衡平均值附近出现微小的自发偏离，称为\textbf{涨落（fluctuation）}。对包含 $N$ 个粒子的局域体积，粒子数的相对涨落满足标度律
+\[
+  \frac{\Delta N}{N}\propto\frac{1}{\sqrt{N}}.
+\]
+在宏观尺度下 $N\sim 10^{23}$，相对涨落仅约 $10^{-11.5}$，在常规实验中完全不可察觉；但在纳米微腔（例如 $N=100$）中，相对涨落高达 $10\%$，此时随机涨落成为不可忽略的主导物理效应。
+
+\begin{attention}[香农信息熵、麦克斯韦妖与兰道尔原理]
+借鉴玻尔兹曼熵的思想，香农（Claude Shannon）将离散概率分布 $\set{p_i}$ 的不确定度定义为\textbf{信息熵} $H=-\sum_i p_i\ln p_i$（等概率 $p_i=1/W$ 时恰退化为 $\ln W$）。在著名的\textbf{麦克斯韦妖}思想实验中，设想一名把守绝热隔板阀门的微观“妖精”只放快分子向右、慢分子向左，似乎能无功制造温差并降低气体熵。现代热力学借\textbf{兰道尔（Landauer）原理}彻底化解了这一悖论：为了持续循环分拣，妖精必须不断擦除存储器中记录的旧测量信息；每擦除 $1\,\mathrm{bit}$ 信息都是不可逆耗散过程，至少向环境排放 $kT\ln 2$ 的热量、使环境熵至少增加 $k\ln 2$，从而保证了包含存储器在内的总系统依然严格遵守热力学第二定律。
+\end{attention}
+
+\begin{method}[熵变计算与第二定律解题要点]
+\begin{enumerate}
+  \item \textbf{认清“系统”与“孤立系统”}：开放或非绝热子系统的熵完全可以减少（如水结冰、制冷机低温端），熵增加原理 $\Delta S\ge 0$ 只适用于\textbf{系统与环境合并后的孤立系统}；
+  \item \textbf{不可逆熵变一律“换路计算”}：先确定初末平衡态的 $(p,V,T)$，再选一条最简单的可逆路径（理想气体直接套用\eqref{eq:ideal-gas-entropy}，相变或恒热源用 $\Delta S=Q/T$）；
+  \item \textbf{宏微互验}：对自由膨胀与混合问题，宏观克劳修斯积分与微观玻尔兹曼公式 $k\ln(W_2/W_1)$ 应当给出完全一致的结果。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{看到“绝热”就直接写 $\Delta S=0$}：只有\textbf{可逆绝热}过程才满足 $\Delta S=0$；不可逆绝热过程（如绝热自由膨胀、绝热搅拌）必有 $\Delta S>0$；
+  \item \textbf{把可逆路径当成实际路径的功与热}：虚构可逆路径只能用来计算状态函数增量（$\Delta U,\Delta S$），不能用来替代不可逆过程的实际功 $W$ 与实际热量 $Q$；
+  \item \textbf{混淆同种气体与不同气体的混合}：同温同压下两种\emph{相同}气体抽去隔板混合，宏观状态不变，$\Delta S=0$（吉布斯佯谬提醒微观上同种粒子具有全同不可分辨性）。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{热力学第二定律}：开尔文表述与克劳修斯表述等价；卡诺定理确立同温限可逆热机的最高效率 $\eta_c=1-T_2/T_1$。
+  \item \textbf{宏观熵与熵增}：$\dd S=\delta Q_{\mathrm{rev}}/T$，理想气体 $\Delta S=\nu C_{V,m}\ln\frac{T_2}{T_1}+\nu R\ln\frac{V_2}{V_1}$；克劳修斯不等式给出孤立系统 $\Delta S\ge 0$ 及退化能量 $E_d=T_0\Delta S$。
+  \item \textbf{微观统计基础}：等概率原理与玻尔兹曼熵 $S=k\ln W$ 揭示熵增即向最概然平衡态演化；相对涨落 $\propto 1/\sqrt{N}$，兰道尔原理以信息擦除熵增 $\Delta S\ge k\ln 2$ 化解麦克斯韦妖悖论。
+\end{itemize}
+\end{summary}

@@ -1,0 +1,143 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+简要比较功（$W$）、热量（$Q$）与内能（$U$）在热力学属性（过程量还是状态函数）及微观机制上的区别。
+\begin{answer}
+内能是状态函数；功与热量均为过程量，微观上功对应有规则运动与无规则热运动的转化，热量对应温差驱动下的无规则热运动直接传递。
+\end{answer}
+\begin{solution}
+内能 $U$ 是系统所有分子热运动动能与分子间势能的总和，仅由系统状态决定，是状态函数。功 $W$ 与热量 $Q$ 均是系统状态变化时能量传递的量度，依赖于具体路径，属于过程量；微观上，做功是有规则运动（如活塞运动、定向电流）与分子无规则热运动之间的能量转化，而传热是存在温差时两体系分子在边界碰撞导致的无规则热运动能量直接交换。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+$2.0\,\mathrm{mol}$ 常温刚性双原子理想气体在等压条件下温度升高 $\Delta T=50\,\mathrm{K}$。求气体吸收的热量 $Q$、内能增量 $\Delta U$ 与对外做的功 $W$。
+\begin{answer}
+$Q\approx 2.91\times 10^3\,\mathrm{J}$，$\Delta U\approx 2.08\times 10^3\,\mathrm{J}$，$W\approx 8.31\times 10^2\,\mathrm{J}$。
+\end{answer}
+\begin{solution}
+刚性双原子分子自由度 $i=5$，故 $C_{V,m}=\frac{5}{2}R$，$C_{p,m}=\frac{7}{2}R$。等压过程中：
+\[
+  Q=\nu C_{p,m}\Delta T=2.0\times 3.5\times 8.314\times 50\approx 2.91\times 10^3\,\mathrm{J},
+\]
+\[
+  \Delta U=\nu C_{V,m}\Delta T=2.0\times 2.5\times 8.314\times 50\approx 2.08\times 10^3\,\mathrm{J},
+\]
+\[
+  W=\nu R\Delta T=2.0\times 8.314\times 50\approx 8.31\times 10^2\,\mathrm{J}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+$1.0\,\mathrm{mol}$ 理想气体在温度 $T=300\,\mathrm{K}$ 下经准静态等温膨胀，体积由 $V_1$ 增至 $3V_1$。求气体内能变化 $\Delta U$、对外做功 $W$ 与吸收的热量 $Q$。
+\begin{answer}
+$\Delta U=0$，$Q=W\approx 2.74\times 10^3\,\mathrm{J}$。
+\end{answer}
+\begin{solution}
+理想气体等温过程温度不变，故 $\Delta U=0$。由等温做功公式得
+\[
+  Q=W=\nu RT\ln\frac{V_2}{V_1}=1.0\times 8.314\times 300\times\ln 3\approx 2.74\times 10^3\,\mathrm{J}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一台理想卡诺热机工作在高温热源 $t_1=327\,^\circ\mathrm{C}$ 与低温热源 $t_2=27\,^\circ\mathrm{C}$ 之间。求其热机效率 $\eta_c$；若每循环从高温热源吸热 $2000\,\mathrm{J}$，求对外净功与向低温热源放出的热量。
+\begin{answer}
+$\eta_c=50\%$，$W=1000\,\mathrm{J}$，$Q_2=1000\,\mathrm{J}$。
+\end{answer}
+\begin{solution}
+换算为绝对温度：$T_1=327+273=600\,\mathrm{K}$，$T_2=27+273=300\,\mathrm{K}$。卡诺效率为
+\[
+  \eta_c=1-\frac{T_2}{T_1}=1-\frac{300}{600}=0.50=50\%.
+\]
+每循环对外做功 $W=\eta_c Q_1=0.50\times 2000=1000\,\mathrm{J}$，向低温热源放热 $Q_2=Q_1-W=1000\,\mathrm{J}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+$1.0\,\mathrm{mol}$ 单原子理想气体（$\gamma=5/3$）初态温度 $T_1=300\,\mathrm{K}$，经准静态绝热压缩使体积变为原来的 $1/8$。求末态温度 $T_2$、压强之比 $p_2/p_1$ 及外界对气体做的功。
+\begin{answer}
+$T_2=1200\,\mathrm{K}$，$p_2/p_1=32$，外界做功约 $1.12\times 10^4\,\mathrm{J}$。
+\end{answer}
+\begin{solution}
+由绝热方程 $T_1V_1^{\gamma-1}=T_2V_2^{\gamma-1}$ 与 $\gamma-1=2/3$ 得
+\[
+  T_2=T_1\left(\frac{V_1}{V_2}\right)^{2/3}=300\times 8^{2/3}=300\times 4=1200\,\mathrm{K}.
+\]
+压强之比为 $p_2/p_1=(V_1/V_2)^{\gamma}=8^{5/3}=32$。绝热过程 $Q=0$，外界对气体做功等于内能增加：
+\[
+  W'=-W=\Delta U=\nu C_{V,m}(T_2-T_1)=1.0\times\frac{3}{2}\times 8.314\times(1200-300)\approx 1.12\times 10^4\,\mathrm{J}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一定量理想气体在 $p$-$V$ 图上经历矩形正循环：$(p_0,V_0)\xrightarrow{\text{等压}}(p_0,2V_0)\xrightarrow{\text{等体}}(2p_0,2V_0)\xrightarrow{\text{等压}}(2p_0,V_0)\xrightarrow{\text{等体}}(p_0,V_0)$。设气体为单原子理想气体（$C_{V,m}=\frac{3}{2}R$），注意先判断循环方向，再求正循环方向的效率（若将上述路径反向为顺时针正循环，求其效率）。
+\begin{answer}
+题给路径为逆时针（逆循环）；顺时针正循环的效率为 $\eta=\frac{2}{13}\approx 15.4\%$。
+\end{answer}
+\begin{solution}
+按题给顺序在 $p$-$V$ 图上追踪可知路径为逆时针，属于逆循环。将其反向为顺时针正循环：$A(p_0,V_0)\xrightarrow{\text{等体}}B(2p_0,V_0)\xrightarrow{\text{等压}}C(2p_0,2V_0)\xrightarrow{\text{等体}}D(p_0,2V_0)\xrightarrow{\text{等压}}A(p_0,V_0)$。
+每循环净功为矩形面积 $W=p_0V_0$。吸热发生在 $A\to B$（等体升温）与 $B\to C$（等压膨胀）：
+\[
+  Q_{AB}=\frac{3}{2}\nu R(T_B-T_A)=\frac{3}{2}(2p_0V_0-p_0V_0)=\frac{3}{2}p_0V_0,
+\]
+\[
+  Q_{BC}=\frac{5}{2}\nu R(T_C-T_B)=\frac{5}{2}(4p_0V_0-2p_0V_0)=5p_0V_0.
+\]
+总吸热 $Q_1=Q_{AB}+Q_{BC}=\frac{13}{2}p_0V_0$，故效率 $\eta=\frac{W}{Q_1}=\frac{p_0V_0}{\frac{13}{2}p_0V_0}=\frac{2}{13}\approx 15.4\%$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+$1.0\,\mathrm{mol}$ 单原子理想气体（$\gamma=5/3$）经历如下正循环：$A\to B$ 为温度 $T_1$ 的等温膨胀，体积由 $V_1$ 增至 $2V_1$；$B\to C$ 为等体降压冷却；$C\to A$ 为准静态绝热压缩回到初态 $A$。求该循环的效率 $\eta$，并与工作在相同最高与最低温度间的卡诺循环效率 $\eta_c$ 比较。
+\begin{answer}
+$\eta=1-\frac{3(1-2^{-2/3})}{2\ln 2}\approx 20.0\%$，严格小于同温限卡诺效率 $\eta_c=1-2^{-2/3}\approx 37.0\%$。
+\end{answer}
+\begin{solution}
+由绝热线 $C\to A$ 得 $T_C(2V_1)^{\gamma-1}=T_1V_1^{\gamma-1}\implies T_C=T_1\cdot 2^{-2/3}$。
+\begin{itemize}
+  \item $A\to B$ 等温吸热：$Q_1=RT_1\ln 2$；
+  \item $B\to C$ 等体放热绝对值：$Q_2=\frac{3}{2}R(T_1-T_C)=\frac{3}{2}RT_1(1-2^{-2/3})$；
+  \item $C\to A$ 绝热：$Q_{CA}=0$。
+\end{itemize}
+故循环效率为
+\[
+  \eta=1-\frac{Q_2}{Q_1}=1-\frac{3(1-2^{-2/3})}{2\ln 2}\approx 1-0.800=20.0\%.
+\]
+同温限卡诺效率为 $\eta_c=1-\frac{T_C}{T_1}=1-2^{-2/3}\approx 37.0\%$，显然 $\eta<\eta_c$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+推导奥托（Otto）循环（由绝热压缩 $1\to 2$、等体吸热 $2\to 3$、绝热膨胀 $3\to 4$ 与等体放热 $4\to 1$ 构成）的热机效率公式 $\eta=1-r^{-(\gamma-1)}$，其中压缩比 $r=V_1/V_2$，并计算当双原子空气 $\gamma=1.4$、压缩比 $r=9$ 时的理论效率。
+\begin{answer}
+$\eta=1-r^{-(\gamma-1)}$；当 $\gamma=1.4,\,r=9$ 时 $\eta\approx 58.5\%$。
+\end{answer}
+\begin{solution}
+吸热仅发生在等体段 $2\to 3$：$Q_1=\nu C_{V,m}(T_3-T_2)$；放热绝对值仅发生在等体段 $4\to 1$：$Q_2=\nu C_{V,m}(T_4-T_1)$。故
+\[
+  \eta=1-\frac{Q_2}{Q_1}=1-\frac{T_4-T_1}{T_3-T_2}.
+\]
+对两条绝热线分别应用 $TV^{\gamma-1}=\text{常量}$（注意到 $V_4=V_1$、$V_3=V_2$）：
+\[
+  T_2=T_1 r^{\gamma-1},\qquad T_3=T_4 r^{\gamma-1}.
+\]
+两式相减得 $T_3-T_2=(T_4-T_1)r^{\gamma-1}$，代入效率式即得
+\[
+  \eta=1-\frac{1}{r^{\gamma-1}}.
+\]
+代入 $\gamma=1.4$、$r=9$，得 $\eta=1-9^{-0.4}\approx 1-0.415=58.5\%$。
+\end{solution}
+\end{exercise}

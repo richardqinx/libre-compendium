@@ -1,0 +1,241 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{热力学第一定律}
+\label{ch:thermodynamics-first-law}
+
+如果说气体动理论是从微观分子出发自下而上地搭建热学大厦，那么热力学则是从能量守恒与实验事实出发、自上而下地把握宏观状态演化的普遍规律。本章首先厘清功、热量与内能的物理本质，建立热力学第一定律与准静态过程框架，继而结合能量均分定理阐明理想气体的热容与焓，系统分析等体、等压、等温与绝热四大典型过程，并以卡诺循环与奥托循环收束热机与制冷机的能量转化规律。
+
+\section{热的本质、功、热量与内能}
+\label{sec:work-heat-internal-energy}
+
+历史上曾长期盛行“热质说”，认为热是一种无质量、守恒的流体。18 世纪末至 19 世纪初，伦福德（Count Rumford）在钻镗铜炮时发现只要持续摩擦便可源源不断地生热，戴维（Humphry Davy）在真空绝热容器中通过两块冰相互摩擦使其熔化，彻底否定了热质守恒观念，确立了“热是大量微观粒子无规则运动”的现代认识。
+
+改变系统热力学状态有两种基本方式——\textbf{做功}与\textbf{传热}：
+\begin{itemize}
+  \item \textbf{做功（$W$）}：微观上是有规则宏观运动（或外场力作用，如电流通过电阻丝）与系统内部微观无规则热运动之间的能量转化；
+  \item \textbf{传热（$Q$）}：在不做功的条件下，仅因系统与外界存在温度差，通过边界处分子的微观碰撞直接传递无规则热运动能量。
+\end{itemize}
+功与热量具有相同的量纲（焦耳 $\mathrm{J}$），但二者都是\textbf{过程量}，依赖于状态变化的具体路径；谈论某一状态“拥有多少功或多少热量”毫无意义。
+
+\begin{definition}[内能]\label{def:internal-energy}
+系统内所有分子无规则热运动的动能与分子间相互作用势能之和称为系统的\textbf{内能}，记作 $U$。内能是\textbf{状态函数}：只要系统的初态 $1$ 与终态 $2$ 确定，内能增量 $\Delta U=U_2-U_1$ 就完全确定，与中间经历的路径无关。
+\end{definition}
+
+\section{热力学第一定律与准静态过程}
+\label{sec:first-law-quasistatic}
+
+\begin{theorem}[热力学第一定律]\label{thm:first-law}
+约定 $Q$ 为系统从外界吸收的热量（吸热为正、放热为负），$W$ 为系统对外界所做的功（对外做功为正、外界对系统做功为负），则系统从状态 $1$ 变化到状态 $2$ 时满足能量守恒：
+\begin{equation}
+  Q=\Delta U+W=(U_2-U_1)+W,
+  \label{eq:first-law-int}
+\end{equation}
+其微元形式为
+\begin{equation}
+  \delta Q=\dd U+\delta W.
+  \label{eq:first-law-diff}
+\end{equation}
+其中 $\dd U$ 表示状态函数的全微分，而 $\delta Q$、$\delta W$ 表示与路径有关的微小过程量。
+\end{theorem}
+
+对任意循环过程，系统回到初态故 $\Delta U=0$，由\eqref{eq:first-law-int}必有 $W=Q$：热力学第一定律直接宣告，不消耗能量却能持续对外做功的\textbf{第一类永动机}是不可能制成的。
+
+\begin{definition}[准静态过程与体积膨胀功]\label{def:quasistatic-work}
+当系统的状态参量（$p,V,T$）空间均匀且不随时间变化时，系统处于\textbf{热力学平衡态}。若状态变化经历的时间尺度远大于系统恢复平衡所需的\textbf{弛豫时间}，使得过程中的每一个中间态都无限接近于平衡态，则称该过程为\textbf{准静态过程}。
+
+在 $p$-$V$ 状态图上，每个点代表一个平衡态，每条连续曲线代表一个准静态过程。对于准静态体积变化，系统对外做的微元功为 $\delta W=p\dd V$，有限过程的总功为
+\begin{equation}
+  W=\int_{V_1}^{V_2}p\dd V,
+  \label{eq:pv-work}
+\end{equation}
+在数值上等于 $p$-$V$ 图上过程曲线下方与横轴围成的有向面积（膨胀 $V_2>V_1$ 时为正，压缩时为负）。
+\end{definition}
+
+\begin{example}[title={多路径过程的内能守恒与直线过程分析}]\label{eg:first-law-paths}
+(1) 某热力学系统沿路径 $A\to B\to C$ 吸热 $350\,\mathrm{J}$ 并对外做功 $126\,\mathrm{J}$。若沿另一路径 $A\to D\to C$ 对外做功 $42\,\mathrm{J}$，求吸热量 $Q_{ADC}$；若沿曲线 $C\to A$ 返回初态时外界对系统做功 $84\,\mathrm{J}$，求系统吸放热情况。
+(2) 一定量理想气体在 $p$-$V$ 图上沿直线段从状态 $a\,(p_a=1\,\mathrm{atm},\,V_a=3\,\mathrm{L})$ 经中点 $b$ 变至状态 $c\,(p_c=3\,\mathrm{atm},\,V_c=1\,\mathrm{L})$（取 $1\,\mathrm{atm}=1.013\times 10^5\,\mathrm{Pa}$）。比较 $a,b,c$ 三态温度高低，并求气体对外做功 $W$、内能增量 $\Delta U$ 与吸热量 $Q$。
+\begin{solution}
+(1) 由路径 $ABC$ 得状态函数内能增量 $\Delta U_{AC}=Q_{ABC}-W_{ABC}=350-126=224\,\mathrm{J}$。沿 $ADC$ 的内能增量相同，故 $Q_{ADC}=\Delta U_{AC}+W_{ADC}=224+42=266\,\mathrm{J}$。返回过程 $CA$ 中 $\Delta U_{CA}=-224\,\mathrm{J}$ 且 $W_{CA}=-84\,\mathrm{J}$，于是 $Q_{CA}=\Delta U_{CA}+W_{CA}=-308\,\mathrm{J}$，即系统向外界放热 $308\,\mathrm{J}$。
+
+(2) 由 $pV=\nu RT$，三态的 $pV$ 乘积分别为 $p_aV_a=3\,\mathrm{atm\cdot L}$、中点 $b\,(2\,\mathrm{atm},2\,\mathrm{L})$ 处 $p_bV_b=4\,\mathrm{atm\cdot L}$、$p_cV_c=3\,\mathrm{atm\cdot L}$，故 $T_a=T_c<T_b$。气体被压缩，对外做功为直线下梯形面积取负值：
+\[
+  W=-\frac{1}{2}(p_a+p_c)(V_a-V_c)=-\frac{1}{2}\times 4\times 2\times 1.013\times 10^2\,\mathrm{J}=-405.2\,\mathrm{J}.
+\]
+因 $T_a=T_c$，理想气体内能增量 $\Delta U=0$，由第一定律得 $Q=\Delta U+W=-405.2\,\mathrm{J}$（向外放热 $405.2\,\mathrm{J}$）。
+\end{solution}
+\end{example}
+
+\section{热容、焓与能量均分定理}
+\label{sec:heat-capacity-equipartition}
+
+系统在某过程中吸收微元热量 $\delta Q$、温度升高 $\dd T$，其热容量定义为 $C=\delta Q/\dd T$；$1\,\mathrm{mol}$ 物质的热容称为摩尔热容 $C_m$。
+\begin{itemize}
+  \item \textbf{等体过程}：$\dd V=0\implies\delta W=0$，故 $(\delta Q)_V=\dd U$，定义\textbf{等体热容}
+  \[
+    C_V=\left(\frac{\partial U}{\partial T}\right)_V;
+  \]
+  \item \textbf{等压过程}：引入新状态函数\textbf{焓（enthalpy）} $H:=U+pV$，其全微分为 $\dd H=\dd U+p\dd V+V\dd p$。等压时 $\dd p=0$，故 $(\delta Q)_p=\dd U+p\dd V=\dd H$，定义\textbf{等压热容}
+  \[
+    C_p=\left(\frac{\partial H}{\partial T}\right)_p.
+  \]
+\end{itemize}
+
+焦耳（James Joule）的气体向真空自由膨胀实验表明：理想气体既不做功也不吸热时温度不变，因而\textbf{理想气体的内能只是温度的函数}，$U=U(T)$（微观上因分子间势能为零）。因此对理想气体的\emph{任意}过程均有 $\dd U=\nu C_{V,m}\dd T$；同理 $H=U+\nu RT$ 也仅是温度函数，两边对 $T$ 求导即得\textbf{迈耶（Mayer）公式}：
+\begin{equation}
+  C_{p,m}=C_{V,m}+R.
+  \label{eq:mayer}
+\end{equation}
+
+\begin{theorem}[能量均分定理]\label{thm:equipartition}
+在温度为 $T$ 的平衡态经典系统中，分子运动哈密顿量里每一个平方项（平动、转动自由度各含 $1$ 个动能平方项，简谐振动自由度含 $1$ 个动能平方项与 $1$ 个势能平方项）对应的平均能量均为 $\frac{1}{2}kT$。设分子有 $t$ 个平动自由度、$r$ 个转动自由度、$s$ 个振动自由度，记有效总自由度 $i=t+r+2s$，则
+\begin{equation}
+  \overline{\varepsilon}=\frac{i}{2}kT,\qquad
+  U=\frac{i}{2}\nu RT,\qquad
+  C_{V,m}=\frac{i}{2}R,\qquad
+  C_{p,m}=\frac{i+2}{2}R,\qquad
+  \gamma:=\frac{C_{p,m}}{C_{V,m}}=1+\frac{2}{i}.
+  \label{eq:equipartition-summary}
+\end{equation}
+\end{theorem}
+常温下常见理想气体的典型取值为：单原子分子（如 $\mathrm{He},\mathrm{Ar}$）$i=3$，$C_{V,m}=\frac{3}{2}R$，$\gamma=\frac{5}{3}$；刚性双原子分子（如常温 $\mathrm{N}_2,\mathrm{O}_2$）$i=5$，$C_{V,m}=\frac{5}{2}R$，$\gamma=\frac{7}{5}=1.4$；非刚性双原子分子（高温下振动激发）$i=7$，$C_{V,m}=\frac{7}{2}R$，$\gamma=\frac{9}{7}$。
+
+\begin{attention}[经典理论的局限：自由度冻结]
+实验测得双原子气体（如 $\mathrm{H}_2$）的 $C_{V,m}$ 随温度呈阶梯式上升，而非经典均分定理预言的常数。量子力学指出，转动与振动能级是分立的：极低温时热运动能量 $kT$ 不足以激发转动能级，转动自由度被“冻结”，$C_{V,m}\approx\frac{3}{2}R$；常温下转动激发而振动仍被冻结，$C_{V,m}\approx\frac{5}{2}R$；仅在数千开尔文高温下振动自由度才充分激发，$C_{V,m}\to\frac{7}{2}R$。
+\end{attention}
+
+\section{理想气体的等值过程与绝热过程}
+\label{sec:typical-processes}
+
+对 $\nu\,\mathrm{mol}$ 理想气体的准静态过程，热力学第一定律写为 $\delta Q=\nu C_{V,m}\dd T+p\dd V$。据此可直接导出四种典型过程的能量关系（设 $C_{V,m}$ 为常量）：
+\begin{enumerate}
+  \item \textbf{等体过程}（$\dd V=0$）：$W=0$，$Q=\Delta U=\nu C_{V,m}(T_2-T_1)$；
+  \item \textbf{等压过程}（$\dd p=0$）：$W=p(V_2-V_1)=\nu R(T_2-T_1)$，$\Delta U=\nu C_{V,m}(T_2-T_1)$，$Q=\nu C_{p,m}(T_2-T_1)$；
+  \item \textbf{等温过程}（$\dd T=0$）：$\Delta U=0$，$Q=W=\int_{V_1}^{V_2}\frac{\nu RT}{V}\dd V=\nu RT\ln\frac{V_2}{V_1}=\nu RT\ln\frac{p_1}{p_2}$；
+  \item \textbf{准静态绝热过程}（$\delta Q=0$）：$W=-\Delta U=-\nu C_{V,m}(T_2-T_1)=\frac{p_1V_1-p_2V_2}{\gamma-1}$。
+\end{enumerate}
+
+\begin{theorem}[理想气体准静态绝热方程（泊松方程）]\label{thm:adiabatic-eq}
+对摩尔热容比 $\gamma=C_{p,m}/C_{V,m}$ 为常量的理想气体，准静态绝热过程满足以下三个等价方程：
+\begin{equation}
+  pV^\gamma=\text{常量},\qquad
+  TV^{\gamma-1}=\text{常量},\qquad
+  p^{1-\gamma}T^\gamma=\text{常量}.
+  \label{eq:adiabatic-eq}
+\end{equation}
+\end{theorem}
+\begin{proof}
+由 $\delta Q=0$ 得 $\nu C_{V,m}\dd T+p\dd V=0$。对状态方程 $pV=\nu RT$ 全微分得 $\nu R\dd T=p\dd V+V\dd p$。将 $\dd T$ 代入第一式并利用迈耶公式 $R/C_{V,m}=\gamma-1$，得
+\[
+  \frac{p\dd V+V\dd p}{\gamma-1}+p\dd V=0\implies V\dd p+\gamma p\dd V=0\implies \frac{\dd p}{p}+\gamma\frac{\dd V}{V}=0.
+\]
+积分即得 $\ln p+\gamma\ln V=\text{常量}$，即 $pV^\gamma=\text{常量}$。结合 $pV=\nu RT$ 消去 $p$ 或 $V$ 即得其余两式。
+\end{proof}
+
+在 $p$-$V$ 图上，过同一点 $(V_1,p_1)$ 的等温线与绝热线斜率分别为
+\[
+  \left(\frac{\dd p}{\dd V}\right)_T=-\frac{p_1}{V_1},\qquad
+  \left(\frac{\dd p}{\dd V}\right)_Q=-\gamma\frac{p_1}{V_1}.
+\]
+因 $\gamma>1$，\textbf{交点处绝热线总是比等温线更陡峭}（见图~\ref{fig:isotherm-adiabat}）。物理上，绝热膨胀既增大体积又消耗内能导致温度下降，因而压强跌落比等温膨胀更剧烈；从相同初态膨胀到同一体积 $V_2$ 时，等温膨胀对外做功大于绝热膨胀。
+
+\lcfigure[caption={过同一点 $A$ 的等温线与绝热线斜率对比：由于 $\gamma>1$，绝热线比等温线更陡峭，膨胀至相同体积 $V_2$ 时绝热末态压强 $p_Q<p_T$ 且做功更少。},label={fig:isotherm-adiabat}]{isotherm-adiabat}
+
+\begin{example}[title={双原子理想气体的三阶段综合循环计算}]\label{eg:diatomic-three-step}
+$\nu=0.42\,\mathrm{mol}$ 双原子理想气体（$\gamma=1.4$，$C_{V,m}=2.5R$，$C_{p,m}=3.5R$）初始处于态 $1$：$p_1=10\,\mathrm{atm}$、$T_1=290\,\mathrm{K}$。先经等体加热至 $p_2=20\,\mathrm{atm}$（态 $2$），再经准静态绝热膨胀至 $p_3=10\,\mathrm{atm}$（态 $3$），最后经等压压缩回到态 $1$。求各阶段的 $Q$ 与 $W$。
+\begin{solution}
+\textbf{过程 $1\to 2$（等体）}：压强加倍故 $T_2=2T_1=580\,\mathrm{K}$，$W_{12}=0$，
+\[
+  Q_{12}=\Delta U_{12}=\nu C_{V,m}(T_2-T_1)=0.42\times 2.5\times 8.314\times 290\approx 2.53\times 10^3\,\mathrm{J}.
+\]
+\textbf{过程 $2\to 3$（绝热）}：$Q_{23}=0$。由 $p_2^{1-\gamma}T_2^\gamma=p_3^{1-\gamma}T_3^\gamma$ 得
+\[
+  T_3=T_2\left(\frac{p_3}{p_2}\right)^{(\gamma-1)/\gamma}=580\times 2^{-0.4/1.4}\approx 476\,\mathrm{K},
+\]
+\[
+  W_{23}=-\Delta U_{23}=-\nu C_{V,m}(T_3-T_2)\approx 0.42\times 2.5\times 8.314\times 104\approx 9.08\times 10^2\,\mathrm{J}.
+\]
+\textbf{过程 $3\to 1$（等压）}：
+\[
+  Q_{31}=\nu C_{p,m}(T_1-T_3)\approx 0.42\times 3.5\times 8.314\times(-186)\approx -2.27\times 10^3\,\mathrm{J},
+\]
+\[
+  W_{31}=\nu R(T_1-T_3)\approx 0.42\times 8.314\times(-186)\approx -6.49\times 10^2\,\mathrm{J}.
+\]
+校验整周循环：净吸热 $Q_{\mathrm{net}}=Q_{12}+Q_{31}\approx 2.6\times 10^2\,\mathrm{J}$，净做功 $W_{\mathrm{net}}=W_{23}+W_{31}\approx 2.6\times 10^2\,\mathrm{J}$，吻合能量守恒。
+\end{solution}
+\end{example}
+
+\section{循环过程、卡诺循环与奥托循环}
+\label{sec:cycles-carnot}
+
+系统经历一系列变化回到初态的过程称为\textbf{循环过程}（$\Delta U=0\implies W_{\mathrm{net}}=Q_{\mathrm{net}}$）。
+\begin{itemize}
+  \item \textbf{正循环（热机）}：$p$-$V$ 图上顺时针进行，对外输出净功 $W=Q_1-Q_2>0$（$Q_1$ 为吸热总量，$Q_2$ 为放热绝对值），\textbf{热机效率}定义为
+  \[
+    \eta=\frac{W}{Q_1}=1-\frac{Q_2}{Q_1};
+  \]
+  \item \textbf{逆循环（制冷机）}：$p$-$V$ 图上逆时针进行，外界输入净功 $W=Q_1-Q_2>0$ 将热量 $Q_2$ 从低温热源搬运至高温热源，\textbf{制冷系数}定义为
+  \[
+    e=\frac{Q_2}{W}=\frac{Q_2}{Q_1-Q_2}.
+  \]
+\end{itemize}
+
+\begin{theorem}[理想气体卡诺循环效率]\label{thm:carnot-efficiency}
+由高温 $T_1$ 等温膨胀（$A\to B$）、绝热膨胀（$B\to C$）、低温 $T_2$ 等温压缩（$C\to D$）和绝热压缩（$D\to A$）构成的\textbf{卡诺（Carnot）正循环}（见图~\ref{fig:carnot-cycle}），其热机效率仅取决于两热源绝对温度：
+\begin{equation}
+  \eta_c=1-\frac{T_2}{T_1},
+  \label{eq:carnot-efficiency}
+\end{equation}
+相应卡诺逆循环的制冷系数为 $e_c=\dfrac{T_2}{T_1-T_2}$。
+\end{theorem}
+\begin{proof}
+高温等温吸热 $Q_1=\nu RT_1\ln(V_B/V_A)$，低温等温放热绝对值 $Q_2=\nu RT_2\ln(V_C/V_D)$。由两条绝热线 $B\to C$ 与 $D\to A$ 分别有
+\[
+  T_1V_B^{\gamma-1}=T_2V_C^{\gamma-1},\qquad T_1V_A^{\gamma-1}=T_2V_D^{\gamma-1}.
+\]
+两式相除得 $(V_B/V_A)^{\gamma-1}=(V_C/V_D)^{\gamma-1}\implies V_B/V_A=V_C/V_D$。代入热机效率定义并消去对数因子，立即得到
+\[
+  \frac{Q_2}{Q_1}=\frac{T_2}{T_1}\implies \eta_c=1-\frac{Q_2}{Q_1}=1-\frac{T_2}{T_1}.
+\]
+\end{proof}
+
+\lcfigure[caption={理想气体卡诺正循环 $p$-$V$ 图：由两条等温线（$T_1,T_2$）与两条绝热线围成，阴影面积等于每循环输出的净功 $W=Q_1-Q_2$。},label={fig:carnot-cycle}]{carnot-cycle}
+
+实际汽油机常用\textbf{奥托（Otto）循环}（两次绝热过程与两次等体过程交替构成）建模。若定义压缩比 $r=V_{\max}/V_{\min}$，利用绝热方程 $T_2/T_1=T_3/T_4=r^{\gamma-1}$，可直接推得奥托循环效率为
+\[
+  \eta_{\mathrm{Otto}}=1-\frac{Q_2}{Q_1}=1-\frac{T_4-T_1}{T_3-T_2}=1-\frac{1}{r^{\gamma-1}}.
+\]
+这正是提高内燃机压缩比能有效提升热效率的理论依据。
+
+\begin{method}[第一定律与循环效率计算步骤]
+\begin{enumerate}
+  \item 先根据理想气体状态方程与过程方程（等值/绝热）标出各关键节点的 $(p,V,T)$；
+  \item 对每一分段分别计算 $\Delta U=\nu C_{V,m}\Delta T$、$W=\int p\dd V$ 与 $Q=\Delta U+W$；
+  \item 计算循环效率时，将\textbf{所有吸热段（$Q_i>0$）求和}作为 $Q_1$，将所有放热段绝对值求和作为 $Q_2$，再用 $\eta=W_{\mathrm{net}}/Q_1=1-Q_2/Q_1$ 校验。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{把自由膨胀当成准静态过程}：理想气体向真空自由膨胀虽然 $Q=0$ 且初末态 $T_1=T_2$，但中间态极度非平衡，既不能套用 $pV^\gamma=\text{常量}$，也不能用 $\int p\dd V$ 计算做功（实际 $W=0$）；
+  \item \textbf{循环效率分母误用净热量 $Q_{\mathrm{net}}$}：效率定义中的分母 $Q_1$ 是循环中从外界\textbf{吸收}的总热量，而不是净热量 $Q_1-Q_2$；
+  \item \textbf{遗漏自由度对 $C_{V,m}$ 与 $\gamma$ 的影响}：审题时务必分清单原子（$i=3$）与常温双原子（$i=5$）气体。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{热力学第一定律}：$Q=\Delta U+W$，$\delta Q=\dd U+\delta W$；内能 $U$ 与焓 $H=U+pV$ 是状态函数，功与热量是过程量。
+  \item \textbf{理想气体热容与过程}：$C_{p,m}-C_{V,m}=R$，$C_{V,m}=\frac{i}{2}R$；准静态绝热过程满足 $pV^\gamma=\text{常量}$，且绝热线比等温线陡峭。
+  \item \textbf{循环效率}：卡诺热机效率 $\eta_c=1-T_2/T_1$，卡诺制冷系数 $e_c=T_2/(T_1-T_2)$，奥托循环效率 $\eta=1-r^{-(\gamma-1)}$。
+\end{itemize}
+\end{summary}
