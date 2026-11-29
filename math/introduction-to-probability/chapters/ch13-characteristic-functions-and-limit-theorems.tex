@@ -1,0 +1,458 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{特征函数与经典极限定理证明}
+\label{ch:characteristic-functions-and-limit-theorems}
+
+在第一部分第五章，我们陈述了辛钦弱大数定律、林德伯格—莱维中心极限定理与李雅普诺夫中心极限定理，并将其严格证明留待第三部分完成。如今借助前几章建立的控制收敛定理、富比尼定理与收敛模式体系，我们可以彻底闭合全部经典极限定理的证明链条：先引入傅里叶分析工具——\textbf{特征函数}——建立反演公式与莱维连续性定理，一举证明辛钦弱大数定律；再通过柯尔莫哥洛夫极大值不等式、克罗内克引理与截断法完成\textbf{柯尔莫哥洛夫强大数定律}的完整证明；最后给出\textbf{林德伯格—费勒}与\textbf{李雅普诺夫中心极限定理}的严格推导。
+
+\section{特征函数的定义、基本性质与反演公式}
+\label{sec:app-characteristic-clt}
+
+在微积分中，矩母函数 $M_X(t)=\mathbb{E}[\e^{tX}]$ 虽然形式简洁，但对重尾分布（如柯西分布或 $t$ 分布）可能在 $t\ne 0$ 处发散。将实指数 $\e^{tX}$ 替换为复平面单位圆上的振荡因子 $\e^{\ii tX}=\cos(tX)+\ii\sin(tX)$，便得到对\textbf{任意}随机变量恒存在且处处有界的分析工具。
+
+\begin{definition}[特征函数]
+\label{def:characteristic-function}
+设 $X$ 为随机变量，对任意实数 $t\in\R$，称复值函数
+\begin{equation}
+  \varphi_X(t)=\mathbb{E}\bigl[\e^{\ii tX}\bigr]
+  =\mathbb{E}[\cos(tX)]+\ii\,\mathbb{E}[\sin(tX)]
+  =\int_{\R}\e^{\ii tx}\dd P_X(x)
+  \label{eq:char-func-def}
+\end{equation}
+为 $X$ 的\textbf{特征函数}（即分布测度 $P_X$ 的傅里叶变换）。
+\end{definition}
+
+由于 $\abs{\e^{\ii tX}}=1$，实部 $\cos(tX)$ 与虚部 $\sin(tX)$ 均有界于 $1$，故 $\varphi_X(t)$ 对一切随机变量和一切 $t\in\R$ 均有定义。
+
+\begin{proposition}[特征函数的基本性质与泰勒展开]
+\label{prop:char-func-properties}
+设 $X,Y$ 为随机变量，则：
+\begin{enumerate}
+  \item $\varphi_X(0)=1$，且对一切 $t\in\R$ 有 $\abs{\varphi_X(t)}\le 1$ 及 $\varphi_X(-t)=\overline{\varphi_X(t)}$；
+  \item \textbf{一致连续性}：$\varphi_X(t)$ 在 $\R$ 上一致连续；
+  \item \textbf{线性变换}：对任意实常数 $a,b$，$\varphi_{aX+b}(t)=\e^{\ii bt}\varphi_X(at)$；
+  \item \textbf{独立和的乘积性}：若 $X$ 与 $Y$ 相互独立，则 $\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)$；推广到有限个独立变量 $X_1,\ldots,X_n$，有 $\varphi_{X_1+\cdots+X_n}(t)=\prod_{k=1}^{n}\varphi_{X_k}(t)$；
+  \item \textbf{高阶矩与求导}：若 $\mathbb{E}[\abs{X}^k]<+\infty\,(k\in\N^+)$，则 $\varphi_X(t)$ 具有 $k$ 阶连续导数，满足 $\varphi_X^{(k)}(t)=\ii^k\mathbb{E}[X^k\e^{\ii tX}]$，特别地 $\varphi_X^{(k)}(0)=\ii^k\mathbb{E}(X^k)$。由此当 $t\to 0$ 时成立泰勒展开：
+  \begin{itemize}
+    \item 若 $\mathbb{E}\abs{X}<+\infty$ 且 $\mathbb{E}(X)=\mu$，则
+    \begin{equation}
+      \varphi_X(t)=1+\ii\mu t+o(t);
+      \label{eq:cf-taylor-1}
+    \end{equation}
+    \item 若 $\mathbb{E}(X^2)<+\infty$ 且 $\mathbb{E}(X)=\mu,\,D(X)=\sigma^2$，则
+    \begin{equation}
+      \varphi_X(t)=1+\ii\mu t-\frac{\mu^2+\sigma^2}{2}t^2+o(t^2).
+      \label{eq:cf-taylor-2}
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 与 (3) 直接由定义立得；(4) 由独立随机变量函数的乘积期望性质（\cref{cor:fubini-prob-apps}(1)）分别应用于实部与虚部即得。
+
+(2) 对任意 $t,h\in\R$，
+\[
+  \abs{\varphi_X(t+h)-\varphi_X(t)}
+  =\abs[\big]{\mathbb{E}\bigl[\e^{\ii tX}(\e^{\ii hX}-1)\bigr]}
+  \le\mathbb{E}\bigl[\abs{\e^{\ii hX}-1}\bigr].
+\]
+因 $\abs{\e^{\ii hX}-1}\le 2$（受常数 $2\in L^1(P)$ 控制）且当 $h\to 0$ 时 $\e^{\ii hX}-1\to 0$，由控制收敛定理（\cref{thm:dct}）知右端与 $t$ 无关地趋于 $0$，故 $\varphi_X$ 一致连续。
+
+(5) 对 $\mathbb{E}[\abs{X}^k]<+\infty$，因 $\abs{\frac{\partial^j}{\partial t^j}\e^{\ii tX}}=\abs{X}^j\le 1+\abs{X}^k\in L^1(P)\,(1\le j\le k)$，对实部与虚部分别反复应用积分号下求导定理（\cref{thm:parametric-integral}(2)）即得 $\varphi_X^{(k)}(t)=\ii^k\mathbb{E}[X^k\e^{\ii tX}]$，进而由皮亚诺余项泰勒公式立得\eqref{eq:cf-taylor-1}与\eqref{eq:cf-taylor-2}。
+\end{proof}
+
+\begin{proposition}[标准正态分布的特征函数]
+\label{prop:normal-cf}
+若 $Z\sim N(0,1)$，则其特征函数为
+\begin{equation}
+  \varphi_Z(t)=\e^{-t^2/2},\qquad t\in\R.
+  \label{eq:std-normal-cf}
+\end{equation}
+从而对一般正态随机变量 $X=\mu+\sigma Z\sim N(\mu,\sigma^2)$，有 $\varphi_X(t)=\exp\bigl(\ii\mu t-\frac{1}{2}\sigma^2 t^2\bigr)$。
+\end{proposition}
+\begin{proof}
+因 $\mathbb{E}\abs{Z}<+\infty$，由\cref{prop:char-func-properties}(5)与分部积分得
+\[
+\begin{aligned}
+  \varphi_Z'(t)
+  &=\int_{-\infty}^{+\infty}\ii z\,\e^{\ii tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z
+  =\int_{-\infty}^{+\infty}\ii\,\e^{\ii tz}\dd\!\left(-\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\right)\\
+  &=\int_{-\infty}^{+\infty}\ii(\ii t)\e^{\ii tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z
+  =-t\varphi_Z(t).
+\end{aligned}
+\]
+解微分方程 $\varphi_Z'(t)=-t\varphi_Z(t)$ 并代入初值 $\varphi_Z(0)=1$，立得 $\varphi_Z(t)=\e^{-t^2/2}$。再由线性变换性质得一般正态分布的特征函数。
+\end{proof}
+
+\begin{example}[title={若干典型分布的特征函数}]
+\label{eg:typical-cfs}
+计算以下三种分布的特征函数：(1) 泊松分布 $X\sim\pi(\lambda)$；(2) 指数分布 $Y\sim\operatorname{Exp}(\theta)$（密度 $\frac{1}{\theta}\e^{-x/\theta},\,x>0$）；(3) 标准柯西分布 $W$（密度 $\frac{1}{\pi(1+x^2)},\,x\in\R$）。
+\begin{solution}
+(1) $\varphi_X(t)=\sum_{k=0}^{\infty}\e^{\ii tk}\frac{\lambda^k\e^{-\lambda}}{k!}=\exp\bigl(\lambda(\e^{\ii t}-1)\bigr)$。
+
+(2) $\varphi_Y(t)=\int_{0}^{+\infty}\e^{\ii tx}\frac{1}{\theta}\e^{-x/\theta}\dd x=\frac{1}{\theta}\int_{0}^{+\infty}\e^{-(1/\theta-\ii t)x}\dd x=\frac{1}{1-\ii\theta t}$。
+
+(3) 由实轴留数计算（或对照双边指数分布 $\frac{1}{2}\e^{-\abs{x}}$ 的傅里叶变换及反演公式），得 $\varphi_W(t)=\e^{-\abs{t}}$。注意 $\varphi_W(t)$ 在 $t=0$ 处有尖角、不可导，恰好印证了柯西分布的数学期望不存在！
+\end{solution}
+\end{example}
+
+特征函数之所以称为“特征”函数，是因为它\textbf{唯一决定}随机变量的概率分布，并且可以通过积分公式显式反演出分布函数。
+
+\begin{theorem}[莱维（Lévy）反演公式与唯一性定理]
+\label{thm:levy-inversion}
+设 $X$ 为随机变量，分布函数为 $F_X$，特征函数为 $\varphi_X$。
+\begin{enumerate}
+  \item 对 $F_X$ 的任意两个连续点 $a<b$，成立\textbf{莱维反演公式}：
+  \begin{equation}
+    F_X(b)-F_X(a)=\lim_{T\to+\infty}\frac{1}{2\pi}\int_{-T}^{T}\frac{\e^{-\ii ta}-\e^{-\ii tb}}{\ii t}\varphi_X(t)\dd t;
+    \label{eq:levy-inversion}
+  \end{equation}
+  \item \textbf{唯一性定理}：若两个随机变量 $X,Y$ 满足 $\varphi_X(t)=\varphi_Y(t)\,(\forall t\in\R)$，则 $P_X=P_Y$（$X$ 与 $Y$ 同分布）；
+  \item \textbf{密度反演公式}：若 $\int_{-\infty}^{+\infty}\abs{\varphi_X(t)}\dd t<+\infty$，则 $X$ 具有连续有界概率密度
+  \begin{equation}
+    f_X(x)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}\e^{-\ii tx}\varphi_X(t)\dd t,\qquad x\in\R.
+    \label{eq:density-inversion}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 记 $I_T=\frac{1}{2\pi}\int_{-T}^{T}\frac{\e^{-\ii ta}-\e^{-\ii tb}}{\ii t}\varphi_X(t)\dd t$。因被积核 $\abs[\big]{\frac{\e^{-\ii ta}-\e^{-\ii tb}}{\ii t}}=\abs[\big]{\int_a^b\e^{-\ii tu}\dd u}\le b-a$ 有界，在 $[-T,T]\times\R$ 上绝对可积。代入\eqref{eq:char-func-def}并应用富比尼定理（\cref{thm:fubini-tonelli}(2)）交换积分次序：
+\[
+  I_T=\int_{\R}\left(\frac{1}{2\pi}\int_{-T}^{T}\frac{\e^{\ii t(x-a)}-\e^{\ii t(x-b)}}{\ii t}\dd t\right)\dd P_X(x)
+  =\int_{\R}\psi_T(x)\dd P_X(x),
+\]
+其中利用奇偶性消去余弦虚部后，
+\[
+  \psi_T(x)=\frac{1}{\pi}\int_{0}^{T}\frac{\sin\bigl(t(x-a)\bigr)-\sin\bigl(t(x-b)\bigr)}{t}\dd t
+  =\frac{1}{\pi}\int_{0}^{T(x-a)}\frac{\sin u}{u}\dd u-\frac{1}{\pi}\int_{0}^{T(x-b)}\frac{\sin u}{u}\dd u.
+\]
+利用狄利克雷积分 $\lim_{A\to+\infty}\int_0^A\frac{\sin u}{u}\dd u=\frac{\pi}{2}$ 及其部分积分一致有界性（存在常数 $C$ 使 $\abs{\psi_T(x)}\le C$ 对一切 $T,x$ 成立），当 $T\to+\infty$ 时：
+\[
+  \lim_{T\to+\infty}\psi_T(x)=
+  \begin{cases}
+    1, & a<x<b,\\
+    \frac{1}{2}, & x=a\text{ 或 }x=b,\\
+    0, & x<a\text{ 或 }x>b.
+  \end{cases}
+\]
+由控制收敛定理得 $\lim_{T\to+\infty}I_T=P(a<X<b)+\frac{1}{2}P(X=a)+\frac{1}{2}P(X=b)$。当 $a,b$ 均为 $F_X$ 的连续点时，$P(X=a)=P(X=b)=0$，右端恰好等于 $F_X(b)-F_X(a)$。
+
+(2) 由 (1)，$\varphi_X=\varphi_Y$ 推出 $F_X(b)-F_X(a)=F_Y(b)-F_Y(a)$ 对一切共同连续点 $a<b$ 成立；令 $a\to-\infty$ 得 $F_X(b)=F_Y(b)$ 在稠密连续点集上成立，由右连续性得 $F_X\equiv F_Y$，从而 $P_X=P_Y$。
+
+(3) 当 $\varphi_X\in L^1(\R)$ 时，对任意 $a<b$，由控制收敛定理与富比尼定理，\eqref{eq:levy-inversion}右端可写为
+\[
+  \frac{1}{2\pi}\int_{-\infty}^{+\infty}\left(\int_{a}^{b}\e^{-\ii tx}\dd x\right)\varphi_X(t)\dd t
+  =\int_{a}^{b}\left(\frac{1}{2\pi}\int_{-\infty}^{+\infty}\e^{-\ii tx}\varphi_X(t)\dd t\right)\dd x
+  =\int_{a}^{b}f_X(x)\dd x.
+\]
+又由含参积分连续性定理（\cref{thm:parametric-integral}(1)）知 $f_X(x)$ 处处连续且有界于 $\frac{1}{2\pi}\int\abs{\varphi_X}\dd t$，故 $f_X$ 即 $X$ 的概率密度。
+\end{proof}
+
+\section{莱维连续性定理与弱大数定律证明}
+\label{sec:levy-continuity-wlln}
+
+唯一性定理指出“特征函数相等 $\iff$ 分布相等”。进一步，当一列随机变量的分布发生弱收敛时，特征函数也呈现完美的逐点收敛对应。
+
+\begin{theorem}[莱维（Lévy）连续性定理]
+\label{thm:levy-continuity}
+设 $\set{X_n}_{n=1}^{\infty}$ 为随机变量列，对应的分布函数与特征函数分别为 $F_n(x)$ 与 $\varphi_n(t)$。
+\begin{enumerate}
+  \item 若 $X_n\xrightarrow{d}X$，则对一切 $t\in\R$ 均有 $\lim_{n\to\infty}\varphi_n(t)=\varphi_X(t)$；
+  \item 反之，若对一切 $t\in\R$ 极限 $\varphi(t)=\lim_{n\to\infty}\varphi_n(t)$ 存在，且\textbf{$\varphi(t)$ 在原点 $t=0$ 处连续}，则 $\varphi(t)$ 必是某个随机变量 $X$ 的特征函数，且 $X_n\xrightarrow{d}X$。
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[关于“$t=0$ 处连续”的必要性与证明机制]
+在\cref{thm:levy-continuity}(2)中，原点连续性是防止概率质量“逃逸至无穷远”的关键条件：例如取 $X_n\sim N(0,n)$，则 $\varphi_n(t)=\e^{-nt^2/2}$ 在 $t=0$ 处恒为 $1$、在 $t\ne 0$ 处趋于 $0$，极限函数在 $t=0$ 处间断，此时 $X_n$ 的质量全部逸散至 $\pm\infty$，并不依分布收敛于任何实值随机变量。其严格证明依赖测度论中的\textbf{胎紧性（tightness）}估计（用 $\frac{1}{u}\int_{-u}^{u}(1-\varphi_n(t))\dd t$ 控制尾部概率 $P(\abs{X_n}>2/u)$）与\textbf{赫利（Helly）选择定理}，确保任意子列都存在依分布收敛的进一步子列，再结合唯一性定理（\cref{thm:levy-inversion}(2)）锁定唯一极限分布。
+\end{remark}
+
+借助莱维连续性定理与第十二章\cref{thm:convergence-implications}(4)，可以极简地补上第五章\textbf{辛钦弱大数定律}（仅需一阶矩有限，无需方差存在）的严格证明：
+
+\begin{proof}[辛钦弱大数定律（\cref{thm:khinchin-lln}）的证明]
+设 $X_1,X_2,\ldots$ 独立同分布且 $\mathbb{E}\abs{X_1}<+\infty$，$\mathbb{E}(X_1)=\mu$，记共同特征函数为 $\varphi(t)$。由\cref{prop:char-func-properties}(3)--(4)，样本均值 $\bar{X}_n=\frac{1}{n}\sum_{k=1}^{n}X_k$ 的特征函数为
+\[
+  \varphi_{\bar{X}_n}(t)=\left[\varphi\!\left(\frac{t}{n}\right)\right]^n.
+\]
+由一阶泰勒展开\eqref{eq:cf-taylor-1}，对任意固定 $t\in\R$，当 $n\to\infty$ 时有
+\[
+  \varphi\!\left(\frac{t}{n}\right)=1+\frac{\ii\mu t}{n}+o\!\left(\frac{1}{n}\right).
+\]
+利用复数极限 $\lim_{n\to\infty}\bigl(1+\frac{z_n}{n}\bigr)^n=\e^{z}$（当 $z_n\to z$），立得
+\[
+  \lim_{n\to\infty}\varphi_{\bar{X}_n}(t)=\lim_{n\to\infty}\left[1+\frac{\ii\mu t+o(1)}{n}\right]^n=\e^{\ii\mu t}.
+\]
+右端 $\e^{\ii\mu t}$ 恰好是退化在常数 $\mu$ 处的随机变量的特征函数，且在 $t=0$ 处连续。由\cref{thm:levy-continuity}(2)知 $\bar{X}_n\xrightarrow{d}\mu$，再由\cref{thm:convergence-implications}(4)即得 $\bar{X}_n\xrightarrow{P}\mu$。
+\end{proof}
+
+\section{柯尔莫哥洛夫强大数定律的完整证明}
+\label{sec:app-slln}
+
+弱大数定律保证了在足够大的固定 $n$ 处 $\bar{X}_n$ 偏离 $\mu$ 的概率很小，但并不排除个别轨道在无穷远处反复大幅波动。更强的\textbf{柯尔莫哥洛夫强大数定律}断言：几乎每一条样本轨道 $\bar{X}_n(\omega)$ 自身都收敛于 $\mu$（见\cref{fig:slln-trajectory}）。下面通过三个基本引理与截断法，一步不漏地完成独立不同分布及独立同分布强大数定律的完整证明。
+
+\lcfigure[caption={伯努利试验（$p=0.5$）下三条独立样本均值轨道 $\bar{X}_n(\omega)$ 的演化示意图。柯尔莫哥洛夫强大数定律保证：对任意 $\varepsilon>0$，几乎每条轨道在有限步之后都会永久留在带状区域 $(\mu-\varepsilon,\mu+\varepsilon)$ 内并收敛于 $\mu$。},label=fig:slln-trajectory]{ch13-slln-trajectory}
+
+\begin{lemma}[柯尔莫哥洛夫（Kolmogorov）极大值不等式]
+\label{lem:kolmogorov-maximal}
+设 $X_1,\ldots,X_n$ 相互独立，满足 $\mathbb{E}(X_k)=0$ 且 $D(X_k)=\sigma_k^2<+\infty\,(k=1,\ldots,n)$。记部分和 $S_k=\sum_{j=1}^{k}X_j$，则对任意 $\varepsilon>0$ 有
+\begin{equation}
+  P\!\left(\max_{1\le k\le n}\abs{S_k}\ge\varepsilon\right)
+  \le\frac{1}{\varepsilon^2}\sum_{k=1}^{n}D(X_k).
+  \label{eq:kolmogorov-maximal}
+\end{equation}
+\end{lemma}
+\begin{proof}
+按首次达到阈值 $\varepsilon$ 的时刻将事件 $A=\set{\max_{1\le k\le n}\abs{S_k}\ge\varepsilon}$ 划分为两两互不相容的事件：
+\[
+  A_1=\set{\abs{S_1}\ge\varepsilon},\qquad
+  A_k=\set{\abs{S_1}<\varepsilon,\ldots,\abs{S_{k-1}}<\varepsilon,\,\abs{S_k}\ge\varepsilon}\quad(2\le k\le n),
+\]
+则 $A=\bigcup_{k=1}^{n}A_k$。记 $I_k=\mathbf{1}_{A_k}$，由 $S_n=S_k+(S_n-S_k)$ 得
+\[
+  \mathbb{E}(S_n^2)\ge\mathbb{E}\bigl[S_n^2\mathbf{1}_A\bigr]
+  =\sum_{k=1}^{n}\mathbb{E}\bigl[S_n^2 I_k\bigr]
+  =\sum_{k=1}^{n}\mathbb{E}\Bigl[\bigl(S_k^2+2S_k(S_n-S_k)+(S_n-S_k)^2\bigr)I_k\Bigr].
+\]
+注意到 $S_k I_k$ 仅依赖于 $X_1,\ldots,X_k$，而 $S_n-S_k=\sum_{j=k+1}^{n}X_j$ 仅依赖于 $X_{k+1},\ldots,X_n$，由分组独立性（\cref{prop:indep-equivalence-and-functions}(3)）及 $\mathbb{E}(S_n-S_k)=0$ 得
+\[
+  \mathbb{E}\bigl[S_k I_k(S_n-S_k)\bigr]=\mathbb{E}[S_k I_k]\cdot\mathbb{E}(S_n-S_k)=0.
+\]
+又 $(S_n-S_k)^2 I_k\ge 0$，且在事件 $A_k$ 上有 $S_k^2\ge\varepsilon^2$，于是
+\[
+  \sum_{k=1}^{n}D(X_k)=\mathbb{E}(S_n^2)\ge\sum_{k=1}^{n}\mathbb{E}[S_k^2 I_k]
+  \ge\sum_{k=1}^{n}\varepsilon^2 P(A_k)=\varepsilon^2 P(A).
+\]
+两边同除以 $\varepsilon^2$ 即得\eqref{eq:kolmogorov-maximal}。
+\end{proof}
+
+\begin{lemma}[柯尔莫哥洛夫级数收敛引理]
+\label{lem:kolmogorov-series}
+设 $X_1,X_2,\ldots$ 相互独立，满足 $\mathbb{E}(X_k)=0$ 且 $\sum_{k=1}^{\infty}D(X_k)<+\infty$，则级数 $\sum_{k=1}^{\infty}X_k$ 几乎必然收敛。
+\end{lemma}
+\begin{proof}
+记 $S_m=\sum_{k=1}^{m}X_k$。对任意 $\varepsilon>0$ 与正整数 $m$，因 $\set{\sup_{r\ge 1}\abs{S_{m+r}-S_m}>\varepsilon}=\bigcup_{N=1}^{\infty}\set{\max_{1\le r\le N}\abs{S_{m+r}-S_m}>\varepsilon}$，由概率下连续性与\cref{lem:kolmogorov-maximal}得
+\[
+\begin{aligned}
+  P\!\left(\sup_{r\ge 1}\abs{S_{m+r}-S_m}>\varepsilon\right)
+  &=\lim_{N\to\infty}P\!\left(\max_{1\le r\le N}\abs{S_{m+r}-S_m}>\varepsilon\right)\\
+  &\le\lim_{N\to\infty}P\!\left(\max_{1\le r\le N}\abs{S_{m+r}-S_m}\ge\varepsilon\right)\\
+  &\le\lim_{N\to\infty}\frac{1}{\varepsilon^2}\sum_{k=m+1}^{m+N}D(X_k)
+  =\frac{1}{\varepsilon^2}\sum_{k=m+1}^{\infty}D(X_k).
+\end{aligned}
+\]
+令 $B_m(\varepsilon)=\set{\sup_{r\ge 1}\abs{S_{m+r}-S_m}>\varepsilon}$，则 $B_1(\varepsilon)\supset B_2(\varepsilon)\supset\cdots$，由上连续性与收敛级数余项趋零得
+\[
+  P\!\left(\bigcap_{m=1}^{\infty}B_m(\varepsilon)\right)=\lim_{m\to\infty}P\bigl(B_m(\varepsilon)\bigr)=0.
+\]
+取 $\varepsilon=1/j\,(j=1,2,\ldots)$ 并对 $j$ 取可列并，知以概率 $1$ 成立 $\lim_{m\to\infty}\sup_{r\ge 1}\abs{S_{m+r}-S_m}=0$；由实数柯西收敛准则，级数 $\sum_{k=1}^{\infty}X_k$ 几乎必然收敛。
+\end{proof}
+
+\begin{lemma}[克罗内克（Kronecker）引理]
+\label{lem:kronecker}
+设 $\set{a_n}_{n=1}^{\infty}$ 为实数列，$\set{b_n}_{n=1}^{\infty}$ 为严格递增趋于 $+\infty$ 的正实数列（$0<b_1<b_2<\cdots,\,b_n\to+\infty$）。若级数 $\sum_{k=1}^{\infty}\frac{a_k}{b_k}$ 收敛，则
+\[
+  \lim_{n\to\infty}\frac{1}{b_n}\sum_{k=1}^{n}a_k=0.
+\]
+\end{lemma}
+\begin{proof}
+记级数部分和 $s_n=\sum_{k=1}^{n}\frac{a_k}{b_k}$（约定 $s_0=0,\,b_0=0$），设 $\lim_{n\to\infty}s_n=s\in\R$。由 $a_k=b_k(s_k-s_{k-1})$ 与阿贝尔分部求和公式，
+\[
+  \frac{1}{b_n}\sum_{k=1}^{n}a_k
+  =\frac{1}{b_n}\sum_{k=1}^{n}b_k(s_k-s_{k-1})
+  =s_n-\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)s_k.
+\]
+任取 $\varepsilon>0$，存在 $N$ 使对一切 $k\ge N$ 有 $\abs{s_k-s}<\varepsilon$。将求和拆为 $k<N$ 与 $k\ge N$ 两段：
+\[
+\begin{aligned}
+  \left|\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)s_k-s\right|
+  &=\left|\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)(s_k-s)-\frac{b_1}{b_n}s\right|\\
+  &\le\frac{1}{b_n}\sum_{k=1}^{N-1}(b_{k+1}-b_k)\abs{s_k-s}+\frac{b_n-b_N}{b_n}\varepsilon+\frac{b_1}{b_n}\abs{s}.
+\end{aligned}
+\]
+当 $n\to\infty$ 时，因 $b_n\to+\infty$，首末两项均趋于 $0$，中间项不超过 $\varepsilon$，故 $\lim_{n\to\infty}\frac{1}{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)s_k=s$。代回分部求和式即得 $\lim_{n\to\infty}\frac{1}{b_n}\sum_{k=1}^{n}a_k=s-s=0$。
+\end{proof}
+
+\begin{theorem}[独立不同分布的柯尔莫哥洛夫强大数定律]
+\label{thm:kolmogorov-slln-non-iid}
+设 $X_1,X_2,\ldots$ 相互独立，具有有限数学期望 $\mu_k=\mathbb{E}(X_k)$ 与方差 $\sigma_k^2=D(X_k)$，且满足\textbf{柯尔莫哥洛夫方差条件}：
+\begin{equation}
+  \sum_{k=1}^{\infty}\frac{\sigma_k^2}{k^2}<+\infty,
+  \label{eq:kolmogorov-var-cond}
+\end{equation}
+则 $\displaystyle\frac{1}{n}\sum_{k=1}^{n}(X_k-\mu_k)\xrightarrow{\text{a.s.}} 0$。
+\end{theorem}
+\begin{proof}
+令 $Z_k=\frac{X_k-\mu_k}{k}$。各 $Z_k$ 相互独立，满足 $\mathbb{E}(Z_k)=0$ 且 $\sum_{k=1}^{\infty}D(Z_k)=\sum_{k=1}^{\infty}\frac{\sigma_k^2}{k^2}<+\infty$。由\cref{lem:kolmogorov-series}知级数 $\sum_{k=1}^{\infty}\frac{X_k-\mu_k}{k}$ 几乎必然收敛。在收敛样本点集（概率为 $1$）上，取 $a_k=X_k-\mu_k$、$b_k=k$ 逐点应用\cref{lem:kronecker}，即得 $\frac{1}{n}\sum_{k=1}^{n}(X_k-\mu_k)\xrightarrow{\text{a.s.}} 0$。
+\end{proof}
+
+当变量独立同分布且方差有限时，\eqref{eq:kolmogorov-var-cond}自动满足；通过\textbf{截断法}，可以将条件放宽至仅需一阶矩有限。
+
+\begin{theorem}[独立同分布的柯尔莫哥洛夫强大数定律]
+\label{thm:kolmogorov-slln}
+设 $X_1,X_2,\ldots$ 独立同分布且 $\mathbb{E}\abs{X_1}<+\infty$，记 $\mu=\mathbb{E}(X_1)$，则
+\begin{equation}
+  \bar{X}_n=\frac{1}{n}\sum_{k=1}^{n}X_k\xrightarrow{\text{a.s.}}\mu.
+  \label{eq:kolmogorov-slln}
+\end{equation}
+\end{theorem}
+\begin{proof}
+分四步完成截断证明：
+
+\emph{第一步（构造截断变量）}：对每个 $k\ge 1$，定义 $Y_k=X_k\mathbf{1}_{\set{\abs{X_k}\le k}}$。各 $Y_k$ 相互独立且有界，方差有限。
+
+\emph{第二步（证明 $\set{X_k\ne Y_k}$ 仅发生有限次）}：由同分布性与托内利尾积分思想，
+\[
+  \sum_{k=1}^{\infty}P(X_k\ne Y_k)
+  =\sum_{k=1}^{\infty}P(\abs{X_1}>k)
+  =\sum_{k=1}^{\infty}\sum_{m=k}^{\infty}P(m<\abs{X_1}\le m+1)
+  =\sum_{m=1}^{\infty}m\,P(m<\abs{X_1}\le m+1)
+  \le\mathbb{E}\abs{X_1}<+\infty.
+\]
+由第一博雷尔—坎泰利引理（\cref{thm:borel-cantelli}(1)）知 $P(X_k\ne Y_k\ \text{i.o.})=0$，即以概率 $1$，对每条轨道仅存在有限个 $k$ 使 $X_k\ne Y_k$，从而 $\frac{1}{n}\sum_{k=1}^{n}(X_k-Y_k)\xrightarrow{\text{a.s.}} 0$。
+
+\emph{第三步（验证截断列的柯尔莫哥洛夫方差条件）}：利用 $D(Y_k)\le\mathbb{E}(Y_k^2)$ 及非负级数换序，
+\[
+\begin{aligned}
+  \sum_{k=1}^{\infty}\frac{D(Y_k)}{k^2}
+  &\le\sum_{k=1}^{\infty}\frac{1}{k^2}\mathbb{E}\bigl[X_1^2\mathbf{1}_{\set{\abs{X_1}\le k}}\bigr]
+  =\sum_{k=1}^{\infty}\frac{1}{k^2}\sum_{m=1}^{k}\mathbb{E}\bigl[X_1^2\mathbf{1}_{\set{m-1<\abs{X_1}\le m}}\bigr]\\
+  &=\sum_{m=1}^{\infty}\left(\sum_{k=m}^{\infty}\frac{1}{k^2}\right)\mathbb{E}\bigl[X_1^2\mathbf{1}_{\set{m-1<\abs{X_1}\le m}}\bigr].
+\end{aligned}
+\]
+注意到对 $m=1$ 有 $\sum_{k=1}^{\infty}\frac{1}{k^2}=\frac{\pi^2}{6}\le 2$，对 $m\ge 2$ 有 $\sum_{k=m}^{\infty}\frac{1}{k^2}\le\frac{1}{m^2}+\int_{m}^{+\infty}\frac{\dd x}{x^2}=\frac{1}{m^2}+\frac{1}{m}\le\frac{2}{m}$。又在事件 $\set{m-1<\abs{X_1}\le m}$ 上有 $X_1^2\le m\abs{X_1}$，代入得
+\[
+  \sum_{k=1}^{\infty}\frac{D(Y_k)}{k^2}
+  \le\sum_{m=1}^{\infty}\frac{2}{m}\cdot m\,\mathbb{E}\bigl[\abs{X_1}\mathbf{1}_{\set{m-1<\abs{X_1}\le m}}\bigr]
+  =2\,\mathbb{E}\abs{X_1}<+\infty.
+\]
+由\cref{thm:kolmogorov-slln-non-iid}立得 $\frac{1}{n}\sum_{k=1}^{n}\bigl(Y_k-\mathbb{E}(Y_k)\bigr)\xrightarrow{\text{a.s.}} 0$。
+
+\emph{第四步（均值收敛收口）}：由同分布性，$\mathbb{E}(Y_k)=\mathbb{E}\bigl[X_1\mathbf{1}_{\set{\abs{X_1}\le k}}\bigr]$。因 $\abs{X_1\mathbf{1}_{\set{\abs{X_1}\le k}}}\le\abs{X_1}\in L^1(P)$ 且逐点收敛于 $X_1$，由控制收敛定理得 $\lim_{k\to\infty}\mathbb{E}(Y_k)=\mathbb{E}(X_1)=\mu$；再由切萨罗（Cesàro）均值定理得 $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\mathbb{E}(Y_k)=\mu$。将三部分相加即得
+\[
+  \frac{1}{n}\sum_{k=1}^{n}X_k
+  =\frac{1}{n}\sum_{k=1}^{n}(X_k-Y_k)+\frac{1}{n}\sum_{k=1}^{n}\bigl(Y_k-\mathbb{E}(Y_k)\bigr)+\frac{1}{n}\sum_{k=1}^{n}\mathbb{E}(Y_k)
+  \xrightarrow{\text{a.s.}} 0+0+\mu=\mu.
+\]
+\end{proof}
+
+\section{林德伯格—费勒与李雅普诺夫中心极限定理}
+\label{sec:lindeberg-feller-lyapunov}
+
+最后，我们用特征函数与莱维连续性定理给出第一部分第五章中\textbf{林德伯格—莱维定理}与\textbf{李雅普诺夫定理}的完整证明，并介绍更一般的\textbf{林德伯格—费勒中心极限定理}。
+
+\begin{proof}[林德伯格—莱维中心极限定理（\cref{thm:lindeberg-levy}）的证明]
+令 $\tilde{X}_k=\frac{X_k-\mu}{\sigma}$，则 $\tilde{X}_1,\tilde{X}_2,\ldots$ 独立同分布，满足 $\mathbb{E}(\tilde{X}_1)=0$、$D(\tilde{X}_1)=1$，记共同特征函数为 $\tilde{\varphi}(t)$。标准化和 $Y_n=\frac{1}{\sqrt{n}}\sum_{k=1}^{n}\tilde{X}_k$ 的特征函数为 $\varphi_{Y_n}(t)=\bigl[\tilde{\varphi}(t/\sqrt{n})\bigr]^n$。
+
+由二阶泰勒展开\eqref{eq:cf-taylor-2}，对任意固定 $t\in\R$，当 $n\to\infty$ 时有
+\[
+  \tilde{\varphi}\!\left(\frac{t}{\sqrt{n}}\right)=1-\frac{t^2}{2n}+o\!\left(\frac{1}{n}\right),
+\]
+从而 $\lim_{n\to\infty}\varphi_{Y_n}(t)=\e^{-t^2/2}=\varphi_Z(t)$（\cref{prop:normal-cf}）。由莱维连续性定理（\cref{thm:levy-continuity}(2)），$Y_n\xrightarrow{d}N(0,1)$。
+\end{proof}
+
+在独立不同分布情形下，只要每个加项的尾部二阶矩受到一致控制、不出现个别项主导总方差，正态极限仍然成立。
+
+\begin{theorem}[林德伯格—费勒（Lindeberg--Feller）中心极限定理]
+\label{thm:lindeberg-feller}
+设 $X_1,X_2,\ldots$ 相互独立，具有有限期望 $\mu_k=\mathbb{E}(X_k)$ 与有限正方差 $\sigma_k^2=D(X_k)>0$，记 $B_n^2=\sum_{k=1}^{n}\sigma_k^2$ 与 $Z_n=\frac{1}{B_n}\sum_{k=1}^{n}(X_k-\mu_k)$。若对一切 $\varepsilon>0$ 成立\textbf{林德伯格条件}：
+\begin{equation}
+  \lim_{n\to\infty}\frac{1}{B_n^2}\sum_{k=1}^{n}\mathbb{E}\!\left[(X_k-\mu_k)^2\mathbf{1}_{\set{\abs{X_k-\mu_k}>\varepsilon B_n}}\right]=0,
+  \label{eq:lindeberg-cond}
+\end{equation}
+则 $Z_n\xrightarrow{d}N(0,1)$，且成立一致渐近可忽略性 $\lim_{n\to\infty}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}=0$。（反之，费勒证明若 $Z_n\xrightarrow{d}N(0,1)$ 且最大方差占比趋于 $0$，则林德伯格条件\eqref{eq:lindeberg-cond}必然成立。）
+\end{theorem}
+
+容易验证，\textbf{李雅普诺夫条件蕴含林德伯格条件}：若存在 $\delta>0$ 使 $L_n(\delta):=\frac{1}{B_n^{2+\delta}}\sum_{k=1}^{n}\mathbb{E}[\abs{X_k-\mu_k}^{2+\delta}]\to 0$，则对任意 $\varepsilon>0$，在事件 $\set{\abs{X_k-\mu_k}>\varepsilon B_n}$ 上有 $(X_k-\mu_k)^2<\frac{\abs{X_k-\mu_k}^{2+\delta}}{(\varepsilon B_n)^\delta}$，两端取期望求和立得
+\[
+  \frac{1}{B_n^2}\sum_{k=1}^{n}\mathbb{E}\!\left[(X_k-\mu_k)^2\mathbf{1}_{\set{\abs{X_k-\mu_k}>\varepsilon B_n}}\right]
+  \le\frac{1}{\varepsilon^\delta}L_n(\delta)\xrightarrow{n\to\infty}0.
+\]
+下面我们直接给出李雅普诺夫中心极限定理的完整四步证明：
+
+\begin{proof}[李雅普诺夫中心极限定理（\cref{thm:lyapunov-clt}）的证明]
+令 $\tilde{X}_k=X_k-\mu_k$，则 $\mathbb{E}(\tilde{X}_k)=0$、$\mathbb{E}(\tilde{X}_k^2)=\sigma_k^2$，且 $Z_n=\frac{1}{B_n}\sum_{k=1}^{n}\tilde{X}_k$。
+
+\emph{第一步（将 $\delta$ 归约至 $(0,1]$）}：若 $\delta>1$，令 $r=\frac{3}{2+\delta}\in(0,1)$，由赫尔德不等式（\cref{thm:holder-minkowski}(1)）得 $\mathbb{E}[\abs{\tilde{X}_k}^3]\le\sigma_k^{2(1-r)}\bigl(\mathbb{E}[\abs{\tilde{X}_k}^{2+\delta}]\bigr)^r$，再对求和套用离散赫尔德不等式（指标 $\frac{1}{1-r}$ 与 $\frac{1}{r}$）得 $L_n(1)\le [L_n(\delta)]^{1/\delta}\to 0$。故不妨设 $\delta\in(0,1]$。
+
+\emph{第二步（最大方差占比趋于零）}：由李雅普诺夫矩不等式 $\sigma_k^{2+\delta}\le\mathbb{E}[\abs{\tilde{X}_k}^{2+\delta}]$，有
+\[
+  \max_{1\le k\le n}\left(\frac{\sigma_k}{B_n}\right)^{2+\delta}
+  \le\frac{1}{B_n^{2+\delta}}\sum_{k=1}^{n}\mathbb{E}\bigl[\abs{\tilde{X}_k}^{2+\delta}\bigr]
+  =L_n(\delta)\xrightarrow{n\to\infty} 0,
+\]
+故 $\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}\to 0$。
+
+\emph{第三步（精细复泰勒余项估计）}：对任意实数 $u$，由分部积分与均值不等式易验 $\abs{\e^{\ii u}-1-\ii u+\frac{1}{2}u^2}\le\min\set{u^2,\frac{1}{6}\abs{u}^3}$；对 $\delta\in(0,1]$，插值不等式 $\min\set{u^2,\abs{u}^3}\le\abs{u}^{2+\delta}$ 恒成立，故
+\[
+  \left|\e^{\ii u}-1-\ii u+\frac{u^2}{2}\right|\le\abs{u}^{2+\delta},\qquad \forall\,u\in\R.
+\]
+固定 $t\in\R$，取 $u=\frac{t\tilde{X}_k}{B_n}$ 代入并取期望（利用 $\mathbb{E}(\tilde{X}_k)=0$ 与 $\mathbb{E}(\tilde{X}_k^2)=\sigma_k^2$），得
+\[
+  \left|\varphi_{\tilde{X}_k}\!\left(\frac{t}{B_n}\right)-\left(1-\frac{t^2\sigma_k^2}{2B_n^2}\right)\right|
+  \le\frac{\abs{t}^{2+\delta}}{B_n^{2+\delta}}\,\mathbb{E}\bigl[\abs{\tilde{X}_k}^{2+\delta}\bigr].
+\]
+另一方面，对一切 $y\ge 0$ 有 $0\le\e^{-y}-(1-y)\le\frac{1}{2}y^2$，取 $y=\frac{t^2\sigma_k^2}{2B_n^2}$ 与上式合并（三角不等式），得
+\[
+  \left|\varphi_{\tilde{X}_k}\!\left(\frac{t}{B_n}\right)-\exp\!\left(-\frac{t^2\sigma_k^2}{2B_n^2}\right)\right|
+  \le\frac{\abs{t}^{2+\delta}}{B_n^{2+\delta}}\,\mathbb{E}\bigl[\abs{\tilde{X}_k}^{2+\delta}\bigr]
+   +\frac{t^4\sigma_k^4}{8B_n^4}.
+\]
+
+\emph{第四步（复数乘积伸缩估计）}：对任意满足 $\abs{z_k}\le 1$ 与 $\abs{w_k}\le 1$ 的复数，由归纳法易证 $\abs[\big]{\prod_{k=1}^{n}z_k-\prod_{k=1}^{n}w_k}\le\sum_{k=1}^{n}\abs{z_k-w_k}$。取 $z_k=\varphi_{\tilde{X}_k}(t/B_n)$ 与 $w_k=\exp\bigl(-\frac{t^2\sigma_k^2}{2B_n^2}\bigr)$，注意到 $\prod_{k=1}^{n}z_k=\varphi_{Z_n}(t)$ 且 $\prod_{k=1}^{n}w_k=\e^{-t^2/2}$，立得
+\[
+\begin{aligned}
+  \left|\varphi_{Z_n}(t)-\e^{-t^2/2}\right|
+  &\le\sum_{k=1}^{n}\left[\frac{\abs{t}^{2+\delta}}{B_n^{2+\delta}}\,\mathbb{E}\bigl[\abs{\tilde{X}_k}^{2+\delta}\bigr]+\frac{t^4\sigma_k^4}{8B_n^4}\right]\\
+  &\le\abs{t}^{2+\delta}L_n(\delta)+\frac{t^4}{8}\left(\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}\right)\sum_{k=1}^{n}\frac{\sigma_k^2}{B_n^2}\\
+  &=\abs{t}^{2+\delta}L_n(\delta)+\frac{t^4}{8}\max_{1\le k\le n}\frac{\sigma_k^2}{B_n^2}
+  \xrightarrow{n\to\infty} 0.
+\end{aligned}
+\]
+由莱维连续性定理（\cref{thm:levy-continuity}(2)），即得 $Z_n\xrightarrow{d}N(0,1)$。
+\end{proof}
+
+\begin{example}[title={独立不同分布随机变量之和验证李雅普诺夫条件}]
+\label{eg:lyapunov-verify}
+设 $X_1,X_2,\ldots$ 相互独立，且对每个 $k\ge 1$ 有 $P(X_k=k^\alpha)=P(X_k=-k^\alpha)=\frac{1}{2}$，其中常数 $\alpha\ge 0$。验证当 $\delta=1$ 时满足李雅普诺夫条件，从而标准化和依分布收敛于 $N(0,1)$。
+\begin{solution}
+显然 $\mathbb{E}(X_k)=0$，$\sigma_k^2=\mathbb{E}(X_k^2)=k^{2\alpha}$，且三阶绝对矩 $\mathbb{E}[\abs{X_k}^3]=k^{3\alpha}$。利用定积分阶估计 $\sum_{k=1}^{n}k^\beta\sim\frac{n^{\beta+1}}{\beta+1}\,(\beta\ge 0)$，有
+\[
+  B_n^2=\sum_{k=1}^{n}k^{2\alpha}\sim\frac{n^{2\alpha+1}}{2\alpha+1},\qquad
+  \sum_{k=1}^{n}\mathbb{E}[\abs{X_k}^3]=\sum_{k=1}^{n}k^{3\alpha}\sim\frac{n^{3\alpha+1}}{3\alpha+1}.
+\]
+代入 $\delta=1$ 的李雅普诺夫比值：
+\[
+  L_n(1)=\frac{\sum_{k=1}^{n}\mathbb{E}[\abs{X_k}^3]}{B_n^3}
+  \sim\frac{(2\alpha+1)^{3/2}}{3\alpha+1}\cdot\frac{n^{3\alpha+1}}{n^{3\alpha+3/2}}
+  =\frac{(2\alpha+1)^{3/2}}{3\alpha+1}\cdot\frac{1}{\sqrt{n}}\xrightarrow{n\to\infty} 0.
+\]
+故对一切 $\alpha\ge 0$ 均满足李雅普诺夫条件，从而 $\frac{1}{B_n}\sum_{k=1}^{n}X_k\xrightarrow{d}N(0,1)$。
+\end{solution}
+\end{example}
+
+\begin{method}[极限定理证明的核心工具选型]
+\begin{enumerate}
+  \item \textbf{证明依分布收敛（或唯一识别分布）}：优先计算特征函数 $\varphi_{X_n}(t)$，利用泰勒展开与复数乘积伸缩估计求逐点极限，再调用\textbf{莱维连续性定理}。
+  \item \textbf{证明几乎必然收敛（强大数定律）}：先对重尾变量做\textbf{截断} $Y_k=X_k\mathbf{1}_{\set{\abs{X_k}\le k}}$，用第一博雷尔—坎泰利引理控制截断误差，再用\textbf{柯尔莫哥洛夫级数引理 + 克罗内克引理}证明加权均值趋于零。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[特征函数与极限定理中的常见误区]
+\begin{itemize}
+  \item \textbf{误以为特征函数逐点收敛就一定依分布收敛}：必须验证极限函数 $\varphi(t)$ 在 $t=0$ 处连续，否则质量可能逃逸到无穷远（如 $N(0,n)$）。
+  \item \textbf{混淆特征函数与矩母函数的存在性}：任意分布都有特征函数，但许多分布（如柯西分布、对数正态分布）不存在矩母函数，且即使存在各阶矩也未必唯一决定分布；特征函数则永远存在且唯一决定分布。
+  \item \textbf{忽略独立不同分布 CLT 的一致可忽略性}：若某一项方差占比不趋于零（例如 $X_1\sim U(-1,1)$ 而 $X_k\,(k\ge 2)$ 方差呈几何衰减 $2^{-k}$），则总和极限分布受 $X_1$ 支配，不再是正态分布。
+\end{itemize}
+\end{pitfall}
+
+\begin{summary}[第十三章核心脉络]
+本章彻底补齐了第一部分经典极限定理的全部严格证明：以特征函数、莱维反演公式与莱维连续性定理为傅里叶分析主轴，依次证明了辛钦弱大数定律、林德伯格—莱维中心极限定理与李雅普诺夫中心极限定理，并厘清了林德伯格—费勒条件的充分性与必要性；在轨道收敛一侧，则通过柯尔莫哥洛夫极大值不等式、级数引理、克罗内克引理与截断法完整证毕独立不同分布与独立同分布柯尔莫哥洛夫强大数定律。
+\end{summary}

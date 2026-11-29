@@ -1,0 +1,173 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{特征函数与经典极限定理证明}
+
+\begin{exercise}[title={常见离散与连续分布的特征函数},level=basic,points=6,tags={特征函数,独立和}]
+分别求以下分布的特征函数，并利用特征函数唯一性验证相应可加性：
+(1) $X\sim b(n,p)$；
+(2) $Y\sim\Gamma(\alpha,\theta)$（密度 $\frac{x^{\alpha-1}\e^{-x/\theta}}{\Gamma(\alpha)\theta^\alpha},\,x>0$）；
+(3) 若 $X_1\sim\pi(\lambda_1)$ 与 $X_2\sim\pi(\lambda_2)$ 独立，证明 $X_1+X_2\sim\pi(\lambda_1+\lambda_2)$。
+\begin{answer}
+(1) $(1-p+p\e^{\ii t})^n$；(2) $(1-\ii\theta t)^{-\alpha}$；(3) 见解答。
+\end{answer}
+\begin{solution}
+(1) 将 $X=\sum_{k=1}^{n}I_k$ 写为 $n$ 个独立 $b(1,p)$ 变量之和。单个两点分布的特征函数为 $\varphi_{I_1}(t)=(1-p)+p\e^{\ii t}$，由独立和乘积性得 $\varphi_X(t)=(1-p+p\e^{\ii t})^n$。
+
+(2) 对 $\alpha>0,\theta>0$，由复参数 Gamma 积分（可先对实部验证再用解析延拓或对 $\alpha\in\N^+$ 用独立指数和乘积）得 $\varphi_Y(t)=(1-\ii\theta t)^{-\alpha}$。
+
+(3) 泊松分布 $\pi(\lambda)$ 的特征函数为 $\exp\bigl(\lambda(\e^{\ii t}-1)\bigr)$。由独立性得
+\[
+  \varphi_{X_1+X_2}(t)=\varphi_{X_1}(t)\varphi_{X_2}(t)
+  =\exp\bigl((\lambda_1+\lambda_2)(\e^{\ii t}-1)\bigr),
+\]
+这正是 $\pi(\lambda_1+\lambda_2)$ 的特征函数，由唯一性定理即得 $X_1+X_2\sim\pi(\lambda_1+\lambda_2)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={对称分布与实值特征函数的等价性},level=basic,points=6,tags={特征函数,对称分布}]
+证明随机变量 $X$ 关于原点对称（即 $X$ 与 $-X$ 同分布）的充要条件是其特征函数 $\varphi_X(t)$ 对一切 $t\in\R$ 恒取实值。
+\begin{answer}
+利用 $\varphi_{-X}(t)=\varphi_X(-t)=\overline{\varphi_X(t)}$ 与特征函数唯一性定理。
+\end{answer}
+\begin{solution}
+注意到 $\varphi_{-X}(t)=\mathbb{E}[\e^{-\ii tX}]=\overline{\mathbb{E}[\e^{\ii tX}]}=\overline{\varphi_X(t)}$。由特征函数唯一性定理，
+\[
+  X\text{ 与 }-X\text{ 同分布}
+  \iff \varphi_X(t)=\varphi_{-X}(t)\ (\forall t\in\R)
+  \iff \varphi_X(t)=\overline{\varphi_X(t)}\ (\forall t\in\R),
+\]
+即 $\varphi_X(t)$ 处处取实值。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={用特征函数证明泊松极限定理},level=basic,points=6,tags={莱维连续性定理,泊松定理}]
+设 $X_n\sim b(n,p_n)$，其中 $\lim_{n\to\infty}np_n=\lambda>0$。用特征函数与莱维连续性定理证明 $X_n\xrightarrow{d}\pi(\lambda)$。
+\begin{answer}
+计算 $\varphi_{X_n}(t)=\bigl(1+\frac{np_n(\e^{\ii t}-1)}{n}\bigr)^n\to\exp\bigl(\lambda(\e^{\ii t}-1)\bigr)$。
+\end{answer}
+\begin{solution}
+$X_n$ 的特征函数为
+\[
+  \varphi_{X_n}(t)=\bigl(1-p_n+p_n\e^{\ii t}\bigr)^n
+  =\left(1+\frac{np_n(\e^{\ii t}-1)}{n}\right)^n.
+\]
+当 $n\to\infty$ 时，因 $np_n(\e^{\ii t}-1)\to\lambda(\e^{\ii t}-1)$，立得
+\[
+  \lim_{n\to\infty}\varphi_{X_n}(t)=\exp\bigl(\lambda(\e^{\ii t}-1)\bigr),
+\]
+后者恰为 $\pi(\lambda)$ 的特征函数且在 $t=0$ 处连续。由莱维连续性定理即得 $X_n\xrightarrow{d}\pi(\lambda)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={柯西分布样本均值不满足大数定律},level=basic,points=6,tags={特征函数,柯西分布,大数定律}]
+设 $X_1,X_2,\ldots$ 独立同分布，均服从标准柯西分布（特征函数 $\varphi(t)=\e^{-\abs{t}}$）。求样本均值 $\bar{X}_n=\frac{1}{n}\sum_{k=1}^{n}X_k$ 的分布，并说明为何大数定律失效。
+\begin{answer}
+对一切 $n\ge 1$ 恒有 $\bar{X}_n$ 服从标准柯西分布，故不收敛于任何常数。
+\end{answer}
+\begin{solution}
+由独立和与线性变换性质，$\bar{X}_n$ 的特征函数为
+\[
+  \varphi_{\bar{X}_n}(t)=\left[\varphi\!\left(\frac{t}{n}\right)\right]^n
+  =\bigl(\e^{-\abs{t}/n}\bigr)^n=\e^{-\abs{t}},
+\]
+与单个标准柯西分布的特征函数完全相同！由唯一性定理，$\bar{X}_n$ 对一切 $n$ 都服从标准柯西分布，样本量再大也不会向任何常数集中。根源在于标准柯西分布不满足 $\mathbb{E}\abs{X_1}<+\infty$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={由特征函数反演计算拉普拉斯分布的密度},level=standard,points=8,tags={反演公式,特征函数}]
+已知随机变量 $X$ 的特征函数为 $\varphi_X(t)=\dfrac{1}{1+t^2}\,(t\in\R)$。验证 $\varphi_X\in L^1(\R)$ 并利用密度反演公式说明 $X$ 具有双边指数（拉普拉斯）密度 $f_X(x)=\frac{1}{2}\e^{-\abs{x}}$（可先反算 $f_X$ 的特征函数再结合唯一性定理）。
+\begin{answer}
+$\int_{-\infty}^{+\infty}\frac{\dd t}{1+t^2}=\pi<+\infty$；反算 $\int_{-\infty}^{+\infty}\e^{\ii tx}\frac{1}{2}\e^{-\abs{x}}\dd x=\frac{1}{1+t^2}$。
+\end{answer}
+\begin{solution}
+因 $\int_{-\infty}^{+\infty}\abs{\varphi_X(t)}\dd t=\int_{-\infty}^{+\infty}\frac{\dd t}{1+t^2}=\pi<+\infty$，由密度反演公式知 $X$ 必有连续有界密度。直接计算双边指数密度 $f(x)=\frac{1}{2}\e^{-\abs{x}}$ 的特征函数：
+\[
+  \int_{-\infty}^{+\infty}\e^{\ii tx}\cdot\frac{1}{2}\e^{-\abs{x}}\dd x
+  =\frac{1}{2}\int_{0}^{+\infty}\e^{-(1-\ii t)x}\dd x+\frac{1}{2}\int_{0}^{+\infty}\e^{-(1+\ii t)x}\dd x
+  =\frac{1}{2}\left(\frac{1}{1-\ii t}+\frac{1}{1+\ii t}\right)=\frac{1}{1+t^2}.
+\]
+由特征函数唯一性定理，即得 $f_X(x)=\frac{1}{2}\e^{-\abs{x}}\,(x\in\R)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={独立不同分布随机变量的强大数定律验证},level=standard,points=8,tags={强大数定律,柯尔莫哥洛夫条件}]
+设 $X_1,X_2,\ldots$ 相互独立，满足 $\mathbb{E}(X_k)=0$ 且 $D(X_k)=k^\beta$（$\beta\in\R$）。求使柯尔莫哥洛夫方差条件 $\sum_{k=1}^{\infty}\frac{D(X_k)}{k^2}<+\infty$ 成立的 $\beta$ 的取值范围，并写出此时 $\frac{1}{n}\sum_{k=1}^{n}X_k$ 的几乎必然极限。
+\begin{answer}
+$\beta<1$；此时 $\frac{1}{n}\sum_{k=1}^{n}X_k\xrightarrow{\text{a.s.}}0$。
+\end{answer}
+\begin{solution}
+级数 $\sum_{k=1}^{\infty}\frac{D(X_k)}{k^2}=\sum_{k=1}^{\infty}\frac{1}{k^{2-\beta}}$ 为 $p$-级数，其收敛的充要条件是 $2-\beta>1$，即 $\beta<1$。当 $\beta<1$ 时，由独立不同分布的柯尔莫哥洛夫强大数定律立得 $\frac{1}{n}\sum_{k=1}^{n}X_k\xrightarrow{\text{a.s.}}0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={利用强大数定律证明格里汶科定理的逐点强化与蒙特卡洛收敛},level=standard,points=8,tags={强大数定律,经验分布函数}]
+设 $X_1,X_2,\ldots$ 独立同分布，分布函数为 $F(x)$，经验分布函数为 $F_n(x)=\frac{1}{n}\sum_{k=1}^{n}\mathbf{1}_{\set{X_k\le x}}$。
+(1) 证明对任意固定 $x\in\R$，$F_n(x)\xrightarrow{\text{a.s.}}F(x)$；
+(2) 设 $U_1,U_2,\ldots$ 独立同服从 $U(0,1)$，$g:[0,1]\to\R$ 为勒贝格可积函数，证明蒙特卡洛估计量 $\frac{1}{n}\sum_{k=1}^{n}g(U_k)\xrightarrow{\text{a.s.}}\int_0^1 g(u)\dd u$。
+\begin{answer}
+(1) 对独立同分布指示变量 $\mathbf{1}_{\set{X_k\le x}}$ 用柯尔莫哥洛夫 SLLN；(2) 对 $g(U_k)$ 用柯尔莫哥洛夫 SLLN。
+\end{answer}
+\begin{solution}
+(1) 固定 $x\in\R$，令 $I_k=\mathbf{1}_{\set{X_k\le x}}$。各 $I_k$ 独立同分布且 $\mathbb{E}\abs{I_1}=\mathbb{E}(I_1)=F(x)\le 1<+\infty$，由独立同分布柯尔莫哥洛夫强大数定律直接得 $F_n(x)=\frac{1}{n}\sum_{k=1}^{n}I_k\xrightarrow{\text{a.s.}}F(x)$。
+
+(2) 因 $U_k\sim U(0,1)$ 独立同分布，故 $Y_k=g(U_k)$ 独立同分布，且由测度变换公式 $\mathbb{E}\abs{Y_1}=\int_0^1\abs{g(u)}\dd u<+\infty$、$\mathbb{E}(Y_1)=\int_0^1 g(u)\dd u$。由独立同分布柯尔莫哥洛夫强大数定律即得 $\frac{1}{n}\sum_{k=1}^{n}g(U_k)\xrightarrow{\text{a.s.}}\int_0^1 g(u)\dd u$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={不满足林德伯格条件导致中心极限定理失效的反例},level=standard,points=8,tags={林德伯格条件,中心极限定理}]
+设 $X_1,X_2,\ldots$ 相互独立，其中 $X_k\sim U(-2^{-k},2^{-k})\,(k\ge 1)$。
+(1) 计算总方差 $B_n^2=\sum_{k=1}^{n}D(X_k)$ 及其极限；
+(2) 说明为何不满足林德伯格条件，并判断标准化和 $Z_n=\frac{1}{B_n}\sum_{k=1}^{n}X_k$ 是否依分布收敛于 $N(0,1)$。
+\begin{answer}
+(1) $B_n^2=\frac{1}{9}(1-4^{-n})\to\frac{1}{9}$；(2) $\max\frac{\sigma_k^2}{B_n^2}=\frac{3}{4(1-4^{-n})}\to\frac{3}{4}\ne 0$，不收敛于正态分布。
+\end{answer}
+\begin{solution}
+(1) 因 $X_k\sim U(-2^{-k},2^{-k})$，其期望为 $0$，方差为 $\sigma_k^2=\frac{(2\cdot 2^{-k})^2}{12}=\frac{1}{3\cdot 4^k}$。故
+\[
+  B_n^2=\sum_{k=1}^{n}\frac{1}{3\cdot 4^k}=\frac{1}{9}(1-4^{-n})\xrightarrow{n\to\infty}\frac{1}{9}.
+\]
+
+(2) 第 $1$ 项方差占比为 $\frac{\sigma_1^2}{B_n^2}=\frac{1/12}{(1-4^{-n})/9}=\frac{3}{4(1-4^{-n})}\to\frac{3}{4}\ne 0$，违反一致渐近可忽略性，故不满足林德伯格条件。而且每个 $\abs{X_k}\le 2^{-k}$，故 $\abs{\sum_{k=1}^{n}X_k}\le\sum_{k=1}^{n}2^{-k}<1$，从而 $\abs{Z_n}<3$ 几乎必然有界，其极限分布支集有界，绝不可能是支集为全实轴的正态分布 $N(0,1)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={满足林德伯格条件但不满足李雅普诺夫条件的构造},level=advanced,points=10,tags={林德伯格-费勒,李雅普诺夫}]
+设 $X_1,X_2,\ldots$ 独立同分布，均值为 $0$、方差为 $1$，且对任意 $\delta>0$ 均有 $\mathbb{E}[\abs{X_1}^{2+\delta}]=+\infty$（例如密度 $f(x)=c\abs{x}^{-3}(\ln\abs{x})^{-2}\mathbf{1}_{\set{\abs{x}\ge \e}}$ 经归一化）。证明该序列满足林德伯格条件，但不满足任何 $\delta>0$ 的李雅普诺夫条件。
+\begin{answer}
+独立同分布且方差有限时林德伯格条件化为 $\mathbb{E}[X_1^2\mathbf{1}_{\set{\abs{X_1}>\varepsilon\sqrt{n}}}]\to 0$，由控制收敛定理成立；但 $2+\delta$ 阶矩发散，故李雅普诺夫条件无定义/不成立。
+\end{answer}
+\begin{solution}
+因 $X_k$ 独立同分布且 $\mathbb{E}(X_1)=0,\,D(X_1)=1$，有 $B_n^2=n$。对任意 $\varepsilon>0$，林德伯格条件左端化为
+\[
+  \frac{1}{n}\sum_{k=1}^{n}\mathbb{E}\bigl[X_k^2\mathbf{1}_{\set{\abs{X_k}>\varepsilon\sqrt{n}}}\bigr]
+  =\mathbb{E}\bigl[X_1^2\mathbf{1}_{\set{\abs{X_1}>\varepsilon\sqrt{n}}}\bigr].
+\]
+因 $X_1^2\mathbf{1}_{\set{\abs{X_1}>\varepsilon\sqrt{n}}}\le X_1^2\in L^1(P)$ 且随 $n\to\infty$ 逐点趋于 $0$，由控制收敛定理知其极限为 $0$，故林德伯格条件成立（从而中心极限定理成立）。然而对任意 $\delta>0$，$\int_{\e}^{+\infty}x^{2+\delta}\cdot x^{-3}(\ln x)^{-2}\dd x=\int_{\e}^{+\infty}x^{\delta-1}(\ln x)^{-2}\dd x=+\infty$，故 $\mathbb{E}[\abs{X_1}^{2+\delta}]=+\infty$，李雅普诺夫条件不成立。这说明林德伯格条件严格弱于李雅普诺夫条件。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={柯尔莫哥洛夫强大数定律的必要性},level=advanced,points=10,tags={强大数定律,博雷尔-坎泰利引理}]
+设 $X_1,X_2,\ldots$ 独立同分布，且 $\mathbb{E}\abs{X_1}=+\infty$。利用第二博雷尔—坎泰利引理证明：对任意实常数 $c\in\R$，均有 $P\bigl(\limsup_{n\to\infty}\abs{\bar{X}_n-c}=+\infty\bigr)=1$（从而 $\bar{X}_n$ 几乎必然不收敛于任何有限常数）。
+\begin{answer}
+由 $\mathbb{E}\abs{X_1}=+\infty$ 推出 $\sum_{n=1}^{\infty}P(\abs{X_n}\ge Mn)=+\infty$，再用第二博雷尔—坎泰利引理与 $\frac{X_n}{n}=\bar{X}_n-\frac{n-1}{n}\bar{X}_{n-1}$。
+\end{answer}
+\begin{solution}
+任取正实数 $M>0$。因 $\mathbb{E}\abs{X_1}=+\infty$，有 $\mathbb{E}[\abs{X_1}/M]=+\infty$，从而
+\[
+  \sum_{n=1}^{\infty}P(\abs{X_n}\ge Mn)
+  =\sum_{n=1}^{\infty}P\!\left(\frac{\abs{X_1}}{M}\ge n\right)
+  \ge\int_{1}^{+\infty}P\!\left(\frac{\abs{X_1}}{M}\ge t\right)\dd t=+\infty.
+\]
+因 $X_n$ 相互独立，由第二博雷尔—坎泰利引理得 $P\bigl(\abs{X_n}\ge Mn\ \text{i.o.}\bigr)=1$，即 $P\bigl(\limsup_{n\to\infty}\frac{\abs{X_n}}{n}\ge M\bigr)=1$。取 $M=1,2,\ldots$ 对可列个概率为 $1$ 的事件取交，得 $P\bigl(\limsup_{n\to\infty}\frac{\abs{X_n}}{n}=+\infty\bigr)=1$。
+
+另一方面，由恒等式 $\frac{X_n}{n}=\bar{X}_n-\frac{n-1}{n}\bar{X}_{n-1}$，若在某样本点 $\omega$ 上 $\bar{X}_n(\omega)$ 收敛于有限数 $c$，则必有 $\frac{X_n(\omega)}{n}\to c-c=0$，与 $\limsup\frac{\abs{X_n}}{n}=+\infty$ 矛盾。进一步由 $\abs{\frac{X_n}{n}}\le\abs{\bar{X}_n-c}+\abs{\bar{X}_{n-1}-c}+\frac{\abs{c}}{n}$ 立得 $P\bigl(\limsup_{n\to\infty}\abs{\bar{X}_n-c}=+\infty\bigr)=1$。
+\end{solution}
+\end{exercise}
