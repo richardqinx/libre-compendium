@@ -160,6 +160,20 @@
 
 \lcfigure[caption={横波在某一时刻的波形图。相邻同相点间距为 $\lambda$，最大位移为 $A$。},label={fig:transverse-wave-snapshot}]{transverse-wave-snapshot}
 
+\begin{attention}[波速与介质的弹性及惯性性质]
+机械波的波速 $u$ 完全由介质本身的弹性模量与惯性密度决定，与振源频率无关。常见弹性介质中的波速公式如下：
+\begin{itemize}
+  \item \textbf{张紧细绳上的横波}：$u=\sqrt{\dfrac{T}{\mu}}$（$T$ 为绳中张力，$\mu$ 为线密度）；
+  \item \textbf{固体细棒中的纵波}：$u=\sqrt{\dfrac{E}{\rho}}$（$E$ 为杨氏模量，$\rho$ 为体密度）；
+  \item \textbf{理想气体中的纵波（声波）}：因声波压缩与膨胀极快可视为准静态绝热过程，故
+  \[
+    u=\sqrt{\frac{\gamma p}{\rho}}=\sqrt{\frac{\gamma RT}{M}},
+  \]
+  其中 $\gamma=C_{p,m}/C_{V,m}$ 为热学中的摩尔热容比。
+\end{itemize}
+\end{attention}
+
+
 \subsection*{波函数的三种读法}
 
 对
@@ -393,6 +407,26 @@ $t=0$ 时 $y=0$，且
 \]
 波能量是理解能量传递的重要组成部分，也是区分波动传播与介质质元运动的关键。
 \end{definition}
+
+
+\begin{attention}[行波中质元的动能与势能同相变化]
+对平面简谐波 $y(x,t)=A\cos(\omega t-kx)$，质量为 $\Delta m=\rho\Delta V$ 的介质元在时刻 $t$ 的动能与弹性势能分别为
+\[
+  \Delta E_k=\frac{1}{2}\rho\Delta V\left(\frac{\partial y}{\partial t}\right)^2=\frac{1}{2}\rho\Delta V\,\omega^2 A^2\sin^2(\omega t-kx),
+\]
+\[
+  \Delta E_p=\frac{1}{2}G\Delta V\left(\frac{\partial y}{\partial x}\right)^2=\frac{1}{2}\rho u^2\Delta V\,k^2 A^2\sin^2(\omega t-kx)=\Delta E_k.
+\]
+与孤立简谐振子“动能最大时势能为零”截然不同，\textbf{行波中同一介质元的动能与势能处处相等、同相变化}：在平衡位置（$y=0$）形变斜率最大且速度最大，动能和势能同时达到极大；在最大位移处两者同时为零。这正是波动不断向外传播能量的微观机制。
+\end{attention}
+
+\begin{attention}[声强级（分贝）与惠更斯原理]
+人耳对声强 $I$ 的主观响度近似与 $\lg I$ 成正比，故以基准听阈声强 $I_0=1.0\times 10^{-12}\,\mathrm{W/m}^2$ 定义\textbf{声强级}：
+\[
+  L=10\lg\frac{I}{I_0}\qquad(\text{单位：分贝 }\mathrm{dB}).
+\]
+声强每增大 $10$ 倍，声强级增加 $10\,\mathrm{dB}$；声强加倍，声强级约增加 $3\,\mathrm{dB}$。此外，\textbf{惠更斯（Huygens）原理}指出，波阵面上每一点都可视为发射次级球面子波的波源，新波阵面即为所有子波波阵面的包络面，据此可直接从几何上推出波的反射定律与折射定律（$\sin i/\sin r=u_1/u_2$）。
+\end{attention}
 
 \begin{theorem}[驻波的形成]\label{thm:standing-wave-note}
 两列等振幅、同频、反向传播的相干波叠加可形成驻波。设

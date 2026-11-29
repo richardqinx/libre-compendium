@@ -491,7 +491,58 @@ x_1+x_2
 \end{solution}
 \end{example}
 
+\subsection*{相互垂直同频率简谐振动的合成}
+
+若质点同时参与两个相互垂直的同频率简谐振动：
+\[
+  x=A_1\cos(\omega t+\varphi_1),\qquad y=A_2\cos(\omega t+\varphi_2),
+\]
+记相位差 $\Delta\varphi=\varphi_2-\varphi_1$。消去时间 $t$ 即得质点轨迹方程（一般为斜椭圆）：
+\begin{equation}
+  \frac{x^2}{A_1^2}+\frac{y^2}{A_2^2}-\frac{2xy}{A_1A_2}\cos\Delta\varphi=\sin^2\Delta\varphi.
+  \label{eq:perp-shm-ellipse}
+\end{equation}
+典型特例：
+\begin{itemize}
+  \item $\Delta\varphi=0$：退化为一、三象限直线 $y=\frac{A_2}{A_1}x$；
+  \item $\Delta\varphi=\pi$：退化为二、四象限直线 $y=-\frac{A_2}{A_1}x$；
+  \item $\Delta\varphi=\pm\frac{\pi}{2}$：化为正椭圆 $\frac{x^2}{A_1^2}+\frac{y^2}{A_2^2}=1$；若再有 $A_1=A_2$，则质点作匀速圆周运动（顺时针或逆时针取决于 $\Delta\varphi$ 符号）。当两垂直振动频率成简单整数比时，轨迹形成封闭的\textbf{李萨如（Lissajous）图形}，常用于示波器测频。
+\end{itemize}
+
 \section{阻尼、受迫振动与共振}
+
+\begin{theorem}[线性阻尼振动的运动方程与三种状态]\label{thm:damped-oscillation}
+质量为 $m$ 的弹簧振子受到与速度成正比的线性阻力 $F_r=-\gamma v$ 时，运动方程为
+\begin{equation}
+  \ddot{x}+2\beta\dot{x}+\omega_0^2 x=0,
+  \label{eq:damped-ode}
+\end{equation}
+其中 $\omega_0=\sqrt{k/m}$ 为固有角频率，$\beta=\gamma/(2m)$ 称为\textbf{阻尼系数}。按 $\beta$ 与 $\omega_0$ 的大小关系分为三种情形：
+\begin{enumerate}
+  \item \textbf{欠阻尼（$\beta<\omega_0$）}：系统作振幅指数衰减的准周期振动，
+  \[
+    x(t)=A_0\e^{-\beta t}\cos(\omega_d t+\varphi_0),\qquad \omega_d=\sqrt{\omega_0^2-\beta^2}<\omega_0;
+  \]
+  \item \textbf{临界阻尼（$\beta=\omega_0$）}：无往复振荡，以最快速度单调回到平衡位置；
+  \item \textbf{过阻尼（$\beta>\omega_0$）}：阻力过大，系统缓慢单调地趋向平衡位置而不发生振荡。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[受迫振动的稳态解与振幅共振]\label{thm:forced-resonance}
+若阻尼振子再受到周期性策动力 $F(t)=F_0\cos\omega t$ 作用，运动方程为 $\ddot{x}+2\beta\dot{x}+\omega_0^2 x=f_0\cos\omega t$（$f_0=F_0/m$）。经足够长时间待暂态衰减后，系统以策动力频率 $\omega$ 作等幅稳态受迫振动 $x=A(\omega)\cos(\omega t+\varphi)$，其稳态振幅为
+\begin{equation}
+  A(\omega)=\frac{f_0}{\sqrt{(\omega_0^2-\omega^2)^2+4\beta^2\omega^2}}.
+  \label{eq:forced-amplitude}
+\end{equation}
+当阻尼较小（$\omega_0^2>2\beta^2$）时，令 $\frac{\dd A}{\dd\omega}=0$ 解得\textbf{振幅共振角频率}
+\[
+  \omega_r=\sqrt{\omega_0^2-2\beta^2}<\omega_0,
+\]
+此时振幅达到极大值 $A_{\max}=\dfrac{f_0}{2\beta\sqrt{\omega_0^2-\beta^2}}$（见图~\ref{fig:resonance-curve}）；而当 $\omega=\omega_0$ 时达到\textbf{速度共振（能量吸收功率最大）}。
+\end{theorem}
+
+\lcfigure[caption={受迫振动稳态振幅随驱动频率 $\omega/\omega_0$ 的变化曲线（$A_0=f_0/\omega_0^2$ 为静响应）：阻尼越小，共振峰越尖锐，且共振频率 $\omega_r=\sqrt{\omega_0^2-2\beta^2}$ 略低于固有频率 $\omega_0$。},label={fig:resonance-curve}]{resonance-curve}
+
 
 \begin{attention}[不同频率合成与拍]
 同方向不同频率的两个简谐振动相加后，一般不再是严格简谐振动。当两频率很接近、振幅相等且初相相同，

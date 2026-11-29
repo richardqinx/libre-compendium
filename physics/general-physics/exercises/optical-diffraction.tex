@@ -83,3 +83,53 @@
 \]
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=basic]
+一透射光栅每毫米有 $500$ 条刻痕，用波长 $\lambda=500\,\mathrm{nm}$ 的单色光垂直入射。求光栅常量 $d$、第 $1$ 级主极大的衍射角 $\theta_1$ 以及理论上能观测到的最高级次。
+\begin{answer}
+$d=2.0\times 10^{-6}\,\mathrm{m}$，$\theta_1\approx 14.5^\circ$，最高级次 $k_{\max}=3$。
+\end{answer}
+\begin{solution}
+光栅常量 $d=\frac{1.0\times 10^{-3}}{500}=2.0\times 10^{-6}\,\mathrm{m}=2000\,\mathrm{nm}$。由光栅方程 $d\sin\theta_1=1\cdot\lambda$ 得 $\sin\theta_1=500/2000=0.25\implies\theta_1=\arcsin 0.25\approx 14.5^\circ$。因 $\abs{\sin\theta}<1$，有 $k<d/\lambda=4$，故最高级次为 $k_{\max}=3$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+某衍射光栅的光栅常量 $d=4.0\times 10^{-6}\,\mathrm{m}$，缝宽 $a=1.0\times 10^{-6}\,\mathrm{m}$，用波长 $\lambda=500\,\mathrm{nm}$ 的单色光垂直照射。求发生缺级的级次，以及屏上实际能看到的主极大总条数。
+\begin{answer}
+缺级为 $k=\pm 4$；屏上共可见 $13$ 条主极大。
+\end{answer}
+\begin{solution}
+由 $\abs{k}<d/\lambda=4000/500=8$ 知理论级次为 $k=0,\pm 1,\ldots,\pm 7$。由缺级条件 $k=\frac{d}{a}k'=4k'$，在 $\abs{k}\le 7$ 内仅有 $k=\pm 4$ 缺级。因此实际可见级次为 $k=0,\pm 1,\pm 2,\pm 3,\pm 5,\pm 6,\pm 7$，总条数为 $1+2\times 6=13$ 条。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+钠黄光双线波长分别为 $\lambda_1=589.0\,\mathrm{nm}$ 与 $\lambda_2=589.6\,\mathrm{nm}$。欲在光栅的第 $2$ 级光谱中刚好分辨这两条谱线，求光栅至少需要包含的总缝数 $N$。
+\begin{answer}
+$N\ge 491$ 条。
+\end{answer}
+\begin{solution}
+平均波长 $\lambda\approx 589.3\,\mathrm{nm}$，波长差 $\Delta\lambda=0.6\,\mathrm{nm}$。由光栅分辨本领 $R=\frac{\lambda}{\Delta\lambda}=kN$ 得
+\[
+  N=\frac{\lambda}{k\Delta\lambda}=\frac{589.3}{2\times 0.6}\approx 491.1,
+\]
+故至少需要 $N=492$ 条（约 $491$ 条以上）狭缝。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+波长 $\lambda=0.154\,\mathrm{nm}$ 的单色 X 射线照射岩盐晶体（晶面间距 $d=0.282\,\mathrm{nm}$），求第 $1$ 级与第 $2$ 级布拉格衍射极大对应的掠射角 $\theta_1,\theta_2$。
+\begin{answer}
+$\theta_1\approx 15.8^\circ$，$\theta_2\approx 33.1^\circ$。
+\end{answer}
+\begin{solution}
+由布拉格公式 $2d\sin\theta_k=k\lambda$ 得：
+\[
+  \sin\theta_1=\frac{0.154}{2\times 0.282}\approx 0.273\implies\theta_1\approx 15.8^\circ,
+\]
+\[
+  \sin\theta_2=\frac{2\times 0.154}{2\times 0.282}\approx 0.546\implies\theta_2\approx 33.1^\circ.
+\]
+\end{solution}
+\end{exercise}

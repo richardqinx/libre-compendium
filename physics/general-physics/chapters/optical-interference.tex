@@ -12,6 +12,8 @@
 \chapter{光的干涉}
 \label{ch:optical-interference}
 
+光在本质上是高频电磁波。当两束或多束满足相干条件的光波在空间相遇叠加时，会形成稳定的明暗干涉条纹。本章先回顾光程与几何光学基础，继而系统建立相干条件、杨氏双缝干涉、薄膜干涉与半波损失，以及劈尖、牛顿环、增透膜和迈克耳逊干涉仪等典型干涉装置。
+
 \section{光波基础与几何光学必要结论}
 
 光在传播中主要表现为电磁波；在与物质微观相互作用时又表现出粒子性。普通物理学习中的光学主要使用波动模型：光是横向电磁波，光矢量通常指电场强度 $\bm E$，干涉、衍射和偏振都直接反映其波动性。
@@ -404,3 +406,26 @@
   2\Delta d=N\lambda,\qquad \Delta d=\frac{N\lambda}{2}.
 \]
 这是干涉测长、测波长和精密位移测量的基本公式。
+
+\begin{example}[title={空气劈尖测细丝直径与增透膜最小厚度}]\label{eg:wedge-antireflect}
+(1) 用波长 $\lambda=589\,\mathrm{nm}$ 的钠黄光垂直照射长 $L=10\,\mathrm{cm}$ 的空气劈尖（一端夹入一根细丝），测得相邻暗纹间距 $b=0.50\,\mathrm{mm}$，求细丝直径 $D$；
+(2) 在折射率 $n_2=1.52$ 的玻璃镜片上镀折射率 $n_1=1.38$ 的 $\mathrm{MgF}_2$ 增透膜，求对波长 $\lambda=550\,\mathrm{nm}$ 绿光垂直入射时反射最弱的最小膜厚 $e_{\min}$。
+\begin{solution}
+(1) 空气劈尖 $n=1$，相邻暗纹间距 $b=\frac{\lambda}{2\theta}$，而劈尖角 $\theta\approx\frac{D}{L}$，故
+\[
+  D=\frac{\lambda L}{2b}=\frac{589\times 10^{-9}\times 0.10}{2\times 0.50\times 10^{-3}}=5.89\times 10^{-5}\,\mathrm{m}=58.9\,\mu\mathrm{m}.
+\]
+(2) 折射率满足 $n_0=1<n_1=1.38<n_2=1.52$，上下两界面反射均发生半波损失，附加光程差抵消，总光程差 $\Delta=2n_1e$。反射相消条件为 $2n_1e=(k+\frac{1}{2})\lambda$，取 $k=0$ 得最小膜厚
+\[
+  e_{\min}=\frac{\lambda}{4n_1}=\frac{550}{4\times 1.38}\approx 99.6\,\mathrm{nm}.
+\]
+\end{solution}
+\end{example}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{相干与光程}：光程 $L=\int n\,\dd s$，相位差 $\Delta\varphi=2\pi\Delta/\lambda_0$；同频率、振动方向相同、相位差恒定是稳定干涉的三大条件。
+  \item \textbf{双缝与薄膜}：杨氏双缝条纹间距 $\Delta x=D\lambda/d$；薄膜反射干涉须根据相邻介质折射率大小判断是否存在半波损失。
+  \item \textbf{等厚与精密测量}：劈尖相邻条纹间距 $b=\lambda/(2n\theta)$；牛顿环明暗环半径 $r_k\propto\sqrt{kR\lambda}$；迈克耳逊干涉仪动镜移动 $\Delta d$ 对应条纹移动 $N=2\Delta d/\lambda$。
+\end{itemize}
+\end{summary}

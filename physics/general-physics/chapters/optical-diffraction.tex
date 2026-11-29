@@ -12,6 +12,8 @@
 \chapter{光的衍射}
 \label{ch:optical-diffraction}
 
+光在传播途中遇到尺寸与波长可比拟的障碍物或孔径时，会偏离直线传播而绕入几何阴影区，并在屏上形成明暗相间的衍射图样。本章以惠更斯—菲涅耳原理为基础，依次讨论夫琅禾费单缝衍射、圆孔衍射与光学仪器分辨率、夫琅禾费衍射光栅与缺级现象，以及 X 射线晶体衍射的布拉格定律。
+
 \section{光的衍射}
 
 \begin{definition}[衍射]\label{def:diffraction}
@@ -170,3 +172,61 @@
 \text{实际关系} & \text{实际双缝也受单缝衍射包络调制} & \text{可看成更精细的干涉}
 \end{array}
 \]
+
+\section{夫琅禾费光栅衍射与缺级}
+\label{sec:diffraction-grating}
+
+由大量等宽（缝宽 $a$）、等间距（不透光宽 $b$）平行狭缝构成的高精度光学元件称为\textbf{衍射光栅}，记\textbf{光栅常量} $d:=a+b$。光栅衍射图样是\textbf{多缝相干干涉}与\textbf{单缝衍射包络}共同作用的结果。
+
+\begin{theorem}[光栅方程与缺级条件]\label{thm:grating-equation}
+波长为 $\lambda$ 的单色平行光垂直入射到光栅常量为 $d=a+b$、总缝数为 $N$ 的透射光栅上：
+\begin{enumerate}
+  \item \textbf{主极大（明纹）位置（光栅方程）}：相邻两缝对应光线的光程差为波长的整数倍时出现极其明亮尖锐的主极大，
+  \begin{equation}
+    (a+b)\sin\theta=k\lambda\qquad(k=0,\pm 1,\pm 2,\ldots).
+    \label{eq:grating-eq}
+  \end{equation}
+  因 $\abs{\sin\theta}<1$，所能观察到的最高级次满足 $\abs{k}<d/\lambda$；相邻主极大之间分布着 $N-1$ 条暗纹与 $N-2$ 个微弱次极大。
+  \item \textbf{缺级条件}：若某级多缝干涉主极大恰好落在单缝衍射暗纹位置（$a\sin\theta=k'\lambda,\,k'=\pm 1,\pm 2,\ldots$），该级主极大强度为零而消失，联立两式得\textbf{缺级条件}：
+  \begin{equation}
+    k=\frac{a+b}{a}k'\qquad(k'=\pm 1,\pm 2,\ldots).
+    \label{eq:missing-order}
+  \end{equation}
+  \item \textbf{光栅分辨本领}：由瑞利判据，在第 $k$ 级光谱中光栅能分辨的两相近波长 $\lambda$ 与 $\lambda+\Delta\lambda$ 满足
+  \[
+    R:=\frac{\lambda}{\Delta\lambda}=kN.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\lcfigure[caption={夫琅禾费光栅衍射光强分布示意图（$N=4$，$d/a=3$）：尖锐的多缝主极大受到虚线所示的单缝衍射包络调制，凡满足 $k=3k'$ 的主极大（$k=\pm 3$）恰好与单缝暗纹重合而发生缺级。},label={fig:grating-diffraction}]{grating-diffraction-envelope}
+
+\begin{example}[title={光栅最高级次、缺级与可见明纹总数}]\label{eg:grating-missing-order}
+一透射光栅的缝宽 $a=0.0010\,\mathrm{mm}$，不透光宽度 $b=0.0020\,\mathrm{mm}$，用波长 $\lambda=600\,\mathrm{nm}$ 的单色光垂直照射。求：(1) 理论上能出现的最高级次；(2) 发生缺级的级次；(3) 屏上实际可见的主极大总条数。
+\begin{solution}
+(1) 光栅常量 $d=a+b=0.0030\,\mathrm{mm}=3000\,\mathrm{nm}$。由 $\abs{\sin\theta}<1$ 得
+\[
+  \abs{k}<\frac{d}{\lambda}=\frac{3000}{600}=5\implies \text{理论级次为 }k=0,\pm 1,\pm 2,\pm 3,\pm 4.
+\]
+(2) 由缺级条件 $k=\frac{a+b}{a}k'=3k'$，在 $\abs{k}\le 4$ 范围内，$k=\pm 3$ 两级缺级。
+(3) 实际可见的主极大为 $k=0,\pm 1,\pm 2,\pm 4$，共计 $1+2\times 3=7$ 条。
+\end{solution}
+\end{example}
+
+\section{X 射线晶体衍射与布拉格公式}
+\label{sec:bragg-diffraction}
+
+X 射线的波长在 $10^{-11}\text{--}10^{-9}\,\mathrm{m}$ 量级，与晶体中原子面间距 $d$ 相当，因此周期性排列的晶体天然充当了 X 射线的三维衍射光栅。1913 年，布拉格（William Henry Bragg 与 William Lawrence Bragg）父子导出了晶体掠射反射加强的\textbf{布拉格（Bragg）公式}：
+\begin{equation}
+  2d\sin\theta=k\lambda\qquad(k=1,2,3,\ldots),
+  \label{eq:bragg-law}
+\end{equation}
+其中 $d$ 为相邻晶面间距，$\theta$ 为入射 X 射线与晶面之间的\textbf{掠射角}（注意不是法线入射角）。布拉格公式既是测定晶体点阵结构的利器，也是测定 X 射线波长的标准方法。
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{单缝与圆孔衍射}：单缝暗纹 $a\sin\theta=k\lambda$，中央明纹半角宽度 $\Delta\theta_0/2\approx\lambda/a$；圆孔艾里斑与瑞利最小分辨角 $\theta_0=1.22\lambda/D$。
+  \item \textbf{光栅衍射}：光栅方程 $(a+b)\sin\theta=k\lambda$，缺级 $k=\frac{a+b}{a}k'$，光谱分辨本领 $R=kN$。
+  \item \textbf{X 射线衍射}：布拉格公式 $2d\sin\theta=k\lambda$（$\theta$ 为掠射角）。
+\end{itemize}
+\end{summary}

@@ -303,3 +303,26 @@ $n$ 个同方向同频简谐振动振幅均为 $a$，初相依次相差 $\vareps
 \end{solution}
 \end{exercise}
 
+
+\begin{exercise}[level=standard]
+一阻尼弹簧振子固有角频率 $\omega_0=10\,\mathrm{rad/s}$，阻尼系数 $\beta=2.0\,\mathrm{s}^{-1}$。
+(1) 判断其阻尼类型，并求欠阻尼准圆频率 $\omega_d$ 及振幅衰减为初值 $1/\e$ 所需的时间；
+(2) 若施加周期性简谐策动力，求发生振幅共振时的驱动角频率 $\omega_r$。
+\begin{answer}
+(1) 欠阻尼，$\omega_d=\sqrt{96}\approx 9.80\,\mathrm{rad/s}$，衰减时间 $\tau=1/\beta=0.50\,\mathrm{s}$；(2) $\omega_r=\sqrt{92}\approx 9.59\,\mathrm{rad/s}$。
+\end{answer}
+\begin{solution}
+(1) 因 $\beta=2.0<\omega_0=10$，为欠阻尼振动。准圆频率 $\omega_d=\sqrt{\omega_0^2-\beta^2}=\sqrt{100-4}\approx 9.80\,\mathrm{rad/s}$。由 $A(t)=A_0\e^{-\beta t}=A_0/\e$ 得 $\beta t=1\implies t=1/\beta=0.50\,\mathrm{s}$。
+(2) 振幅共振角频率 $\omega_r=\sqrt{\omega_0^2-2\beta^2}=\sqrt{100-8}=\sqrt{92}\approx 9.59\,\mathrm{rad/s}<\omega_0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一质点同时参与两个相互垂直的同频率简谐振动：$x=3\cos(\omega t+\frac{\pi}{6})$、$y=4\cos(\omega t+\frac{2\pi}{3})$（单位：$\mathrm{cm}$）。写出质点的运动轨迹方程，并判断质点沿轨迹绕行的方向（顺时针还是逆时针）。
+\begin{answer}
+正椭圆 $\dfrac{x^2}{9}+\dfrac{y^2}{16}=1$，沿顺时针方向绕行。
+\end{answer}
+\begin{solution}
+相位差 $\Delta\varphi=\varphi_2-\varphi_1=\frac{2\pi}{3}-\frac{\pi}{6}=\frac{\pi}{2}$，故 $\cos\Delta\varphi=0,\,\sin\Delta\varphi=1$，轨迹为正椭圆 $\frac{x^2}{9}+\frac{y^2}{16}=1$。令 $\omega t+\frac{\pi}{6}=0$，此时 $x=3>0,\,y=4\cos\frac{\pi}{2}=0$；紧接着 $\omega t+\frac{\pi}{6}$ 略微增大为正小角 $\delta$，$y=4\cos(\frac{\pi}{2}+\delta)=-4\sin\delta<0$，故质点从右端点 $(3,0)$ 向下运动，沿\textbf{顺时针}方向绕行。
+\end{solution}
+\end{exercise}

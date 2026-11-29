@@ -1,0 +1,48 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,xscale=1.12,yscale=2.85]
+  % x = d*sin(theta)/lambda from -4.2 to 4.2, with d/a = 3 (missing orders at k = +-3)
+  % Single-slit envelope: sinc^2(pi*x/3)
+  % N=4 grating factor: (sin(4*pi*x)/(4*sin(pi*x)))^2 -> approximated smoothly via cosine sum
+  % Exact identity for N=4: [(cos(pi*x) + cos(3*pi*x))/2]^2
+  \draw[->,thick,draw=lc-ink] (-4.4,0) -- (4.5,0) node[right] {$\dfrac{d\sin\theta}{\lambda}$};
+  \draw[->,thick,draw=lc-ink] (0,0) -- (0,1.18) node[above] {$I/I_0$};
+
+  % Dashed single-slit diffraction envelope: (sin(pi*x/3)/(pi*x/3))^2
+  \draw[thick,dashed,draw=lc-curve2,domain=-4.15:-0.04,samples=120,smooth]
+    plot (\x,{((sin(deg(pi*\x/3)))/(pi*\x/3))^2});
+  \draw[thick,dashed,draw=lc-curve2,domain=0.04:4.15,samples=120,smooth]
+    plot (\x,{((sin(deg(pi*\x/3)))/(pi*\x/3))^2});
+  \draw[thick,dashed,draw=lc-curve2] (-0.04,0.999) -- (0,1) -- (0.04,0.999);
+
+  % Solid grating intensity I(x) = envelope * [0.5*(cos(pi*x)+cos(3*pi*x))]^2
+  \draw[very thick,draw=lc-curve1,domain=-4.15:-0.04,samples=260,smooth]
+    plot (\x,{(((sin(deg(pi*\x/3)))/(pi*\x/3))^2) * (0.5*(cos(deg(pi*\x))+cos(deg(3*pi*\x))))^2});
+  \draw[very thick,draw=lc-curve1,domain=0.04:4.15,samples=260,smooth]
+    plot (\x,{(((sin(deg(pi*\x/3)))/(pi*\x/3))^2) * (0.5*(cos(deg(pi*\x))+cos(deg(3*pi*\x))))^2});
+  \draw[very thick,draw=lc-curve1] (-0.04,0.98) -- (0,1) -- (0.04,0.98);
+
+  % Order ticks
+  \foreach \k in {-4,-3,-2,-1,0,1,2,3,4}{
+    \draw[draw=lc-ink] (\k,0) -- (\k,-0.03);
+    \node[below,font=\footnotesize] at (\k,-0.03) {$\k$};
+  }
+
+  % Highlight missing orders at k = +-3
+  \draw[->,thick,draw=lc-curve2] (3.0,0.34) -- (3.0,0.04);
+  \node[color=lc-curve2,fill=white,inner sep=1pt,above] at (3.0,0.35) {缺级（$k=3$）};
+  \draw[->,thick,draw=lc-curve2] (-3.0,0.34) -- (-3.0,0.04);
+  \node[color=lc-curve2,fill=white,inner sep=1pt,above] at (-3.0,0.35) {缺级（$k=-3$）};
+
+  % Legend notes
+  \node[color=lc-curve2,fill=white,inner sep=1.2pt,anchor=west] at (0.85,0.96) {单缝衍射包络（$d/a=3$）};
+  \node[color=lc-curve1,fill=white,inner sep=1.2pt,anchor=west] at (0.85,0.78) {光栅多缝主极大（$N=4$）};
+\end{tikzpicture}

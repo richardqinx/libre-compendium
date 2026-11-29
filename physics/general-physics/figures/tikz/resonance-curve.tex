@@ -1,0 +1,42 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,xscale=2.1,yscale=0.95]
+  % Axes: x = omega / omega_0 (0 to 2.4), y = A / A_st (0 to 3.8)
+  \draw[->,thick,draw=lc-ink] (0,0) -- (2.55,0) node[right] {$\omega/\omega_0$};
+  \draw[->,thick,draw=lc-ink] (0,0) -- (0,3.95) node[above] {$A(\omega)/A_0$};
+  \node[below left] at (0,0) {$0$};
+
+  % Reference lines x = 1 (omega = omega_0) and y = 1 (static response A_0 = f_0/omega_0^2)
+  \draw[dashed,draw=lc-note] (1,0) -- (1,3.65);
+  \node[below] at (1,0) {$1$};
+  \node[below] at (2,0) {$2$};
+  \draw[dotted,draw=lc-note] (0,1) -- (2.4,1);
+  \node[left] at (0,1) {$1$};
+
+  % Three damping ratios zeta = beta / omega_0:
+  % zeta = 0.15 -> peak ~ 3.37 at x = sqrt(1 - 2*0.0225) = 0.977
+  \draw[very thick,draw=lc-curve2,domain=0:2.35,samples=160,smooth]
+    plot (\x,{1/sqrt((1-\x*\x)^2 + (2*0.15*\x)^2)});
+  % zeta = 0.30 -> peak ~ 1.75 at x = sqrt(1 - 2*0.09) = 0.906
+  \draw[very thick,draw=lc-curve1,domain=0:2.35,samples=140,smooth]
+    plot (\x,{1/sqrt((1-\x*\x)^2 + (2*0.30*\x)^2)});
+  % zeta = 0.60 -> peak ~ 1.04 at x = sqrt(1 - 2*0.36) = 0.529
+  \draw[very thick,draw=lc-def,domain=0:2.35,samples=120,smooth]
+    plot (\x,{1/sqrt((1-\x*\x)^2 + (2*0.60*\x)^2)});
+
+  % Mark resonance peak of low-damping curve
+  \fill[lc-curve2] (0.977,3.37) circle (1.4pt);
+
+  % Curve annotations
+  \node[color=lc-curve2,fill=white,inner sep=1.2pt,anchor=west] at (1.12,3.15) {$\beta/\omega_0=0.15$（小阻尼，尖锐共振）};
+  \node[color=lc-curve1,fill=white,inner sep=1.2pt,anchor=west] at (1.22,1.72) {$\beta/\omega_0=0.30$（中等阻尼）};
+  \node[color=lc-def,fill=white,inner sep=1.2pt,anchor=west] at (1.28,0.88) {$\beta/\omega_0=0.60$（较大阻尼）};
+\end{tikzpicture}

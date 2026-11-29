@@ -69,3 +69,70 @@
 \]
 \end{solution}
 \end{exercise}
+
+\begin{exercise}[level=basic]
+方解石晶体对波长 $\lambda=589.3\,\mathrm{nm}$ 的光具有主折射率 $n_o=1.6584$、$n_e=1.4864$。求制作该波长 $\lambda/4$ 波片与 $\lambda/2$ 波片的最小厚度。
+\begin{answer}
+$\lambda/4$ 波片最小厚度约 $0.857\,\mu\mathrm{m}$；$\lambda/2$ 波片最小厚度约 $1.71\,\mu\mathrm{m}$。
+\end{answer}
+\begin{solution}
+双折射率差 $\abs{n_o-n_e}=0.1720$。代入波片最小厚度公式：
+\[
+  d_{\lambda/4}=\frac{\lambda}{4\abs{n_o-n_e}}=\frac{589.3\times 10^{-9}}{4\times 0.1720}\approx 8.57\times 10^{-7}\,\mathrm{m}=0.857\,\mu\mathrm{m},
+\]
+\[
+  d_{\lambda/2}=2d_{\lambda/4}\approx 1.71\,\mu\mathrm{m}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一束线偏振光垂直入射一块半波片（$\lambda/2$ 波片），其入射光矢量方向与波片光轴夹角为 $30^\circ$。说明出射光的偏振态及其振动方向相对于原入射方向转过的角度。
+\begin{answer}
+出射光仍为线偏振光，偏振面相对于原入射方向旋转了 $60^\circ$。
+\end{answer}
+\begin{solution}
+半波片使 $o$ 光与 $e$ 光产生 $\pi$ 的相位差，等效于将垂直于光轴的电场分量反号、平行于光轴的分量不变，故出射仍为线偏振光，且其振动方向位于光轴另一侧成 $30^\circ$ 角，相对原方向共旋转了 $2\times 30^\circ=60^\circ$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一束光强为 $I_0$ 的线偏振光，其光矢量方向与一块 $\lambda/4$ 波片的光轴成 $45^\circ$ 角垂直入射。
+(1) 说明透过 $\lambda/4$ 波片后出射光的偏振态；
+(2) 若在波片后放置一块理想检偏片并绕传播方向旋转一周，求透射光强 $I$ 随转角的变化规律。
+\begin{answer}
+(1) 圆偏振光；(2) 透射光强恒定不变，始终为 $I=I_0/2$。
+\end{answer}
+\begin{solution}
+(1) 入射光分解为沿光轴与垂直光轴的两束等振幅（$E_0/\sqrt{2}$）线偏振分量，经 $\lambda/4$ 波片引入 $\pi/2$ 相位差，合成为\textbf{圆偏振光}。
+(2) 圆偏振光在垂直传播平面内各方向的光强分量均相等，故旋转检偏片时透射光强恒为 $I=I_0/2$，不随转角变化。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+现有两束单色光 $A$ 与 $B$，分别直接通过旋转检偏片时，两束光的透射光强均保持恒定不变。请设计利用一块 $\lambda/4$ 波片与一块检偏片区分自然光与圆偏振光的实验步骤，并写出判定依据。
+\begin{answer}
+在检偏片前插入 $\lambda/4$ 波片再旋转检偏片：出现消光的是圆偏振光，光强仍恒定不变的是自然光。
+\end{answer}
+\begin{solution}
+在光路中检偏片前方放入 $\lambda/4$ 波片（光轴任意取向），然后旋转检偏片：
+\begin{itemize}
+  \item 圆偏振光的两正交等幅分量原本有 $\pi/2$ 相位差，再经 $\lambda/4$ 波片后相位差变为 $0$ 或 $\pi$，转化为\textbf{线偏振光}，因此旋转检偏片必会出现完全消光位置；
+  \item 自然光经 $\lambda/4$ 波片后各方向振动仍互不相干且等强，仍为自然光，旋转检偏片时透射光强保持恒定不变。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+在旋光仪中，某浓度为 $c=0.10\,\mathrm{g/cm}^3$ 的蔗糖溶液盛于长 $l=20\,\mathrm{cm}$ 的玻璃管中，测得钠黄光线偏振面旋转了 $\alpha=13.3^\circ$。求蔗糖溶液对钠黄光的旋光率 $[\alpha]$；若换用未知浓度溶液在同管中测得旋光角为 $20.0^\circ$，求该溶液浓度。
+\begin{answer}
+$[\alpha]=66.5^\circ\cdot\mathrm{cm}^2/\mathrm{g}$（按分米计为 $66.5^\circ/(\mathrm{dm\cdot g/cm}^3)$），未知浓度约为 $0.15\,\mathrm{g/cm}^3$。
+\end{answer}
+\begin{solution}
+按比奥旋光定律 $\alpha=[\alpha]lc$（工业惯例液层长度以 $\mathrm{dm}$ 计，$l=2.0\,\mathrm{dm}$）：
+\[
+  [\alpha]=\frac{\alpha}{lc}=\frac{13.3^\circ}{2.0\times 0.10}=66.5^\circ/(\mathrm{dm\cdot g/cm}^3).
+\]
+同管中旋光角正比于浓度，故未知浓度为 $c'=c\cdot\frac{20.0^\circ}{13.3^\circ}\approx 0.15\,\mathrm{g/cm}^3$。
+\end{solution}
+\end{exercise}

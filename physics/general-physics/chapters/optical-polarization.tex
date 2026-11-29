@@ -12,6 +12,8 @@
 \chapter{光的偏振}
 \label{ch:optical-polarization}
 
+干涉与衍射揭示了光的波动性，而偏振现象则直接证明光是横波（光矢量 $\bm E$ 垂直于传播方向振动）。本章系统介绍偏振态分类、马吕斯定律、布儒斯特定律与部分偏振光检偏，继而深入讨论晶体双折射、$\lambda/4$ 与 $\lambda/2$ 波片的偏振态调控及旋光现象。
+
 
 \begin{definition}[偏振现象]\label{def:polarization}
 光矢量 $\bm E$ 的振动方向相对于传播方向不再具有轴对称性，称为偏振。只有横波才有偏振现象，因此光的偏振证明光是横波。
@@ -94,8 +96,46 @@
 \]
 这类题的关键是自然光通过任意方向理想偏振片后总剩一半，而线偏振光要按马吕斯定律投影。
 
-\begin{attention}[双折射]
-各向异性晶体中，一束入射光可能分成寻常光和非常光两束折射光，二者通常都是线偏振光。寻常光简称 $o$ 光，在晶体中各方向折射率相同，遵守通常的折射定律；非常光简称 $e$ 光，折射率随传播方向改变，一般不按通常折射定律确定方向。晶体中存在特殊方向称为光轴，光沿光轴传播时不发生双折射。本节建立双折射的现象、$o/e$ 光差别和偏振检验的基本认识。
+\section{双折射、波片与偏振态检验}
+\label{sec:birefringence-waveplates}
+
+一束光入射到各向异性单轴晶体（如方解石、石英）时，通常会分解为两束振动方向相互垂直的线偏振折射光：
+\begin{itemize}
+  \item \textbf{寻常光（$o$ 光）}：在晶体中各方向传播速度相同，主折射率 $n_o$ 为常量，遵守通常的折射定律，光矢量垂直于主平面；
+  \item \textbf{非常光（$e$ 光）}：传播速度随方向变化，主折射率记为 $n_e$，一般不遵守通常折射定律，光矢量位于主平面内。
+\end{itemize}
+晶体中存在特殊方向称为\textbf{光轴}，光沿光轴传播时 $v_o=v_e$，不发生双折射。
+
+\begin{definition}[波片（相位延迟片）]\label{def:waveplate}
+将单轴晶体沿平行于光轴的方向切成厚度为 $d$ 的平行薄片。单色线偏振光垂直入射波片时，$o$ 光与 $e$ 光沿同一方向传播但速度不同，出射时产生光程差 $\Delta=\abs{n_o-n_e}d$ 与相位差 $\Delta\varphi=\frac{2\pi}{\lambda}\abs{n_o-n_e}d$：
+\begin{enumerate}
+  \item \textbf{四分之一波片（$\lambda/4$ 波片）}：满足 $\abs{n_o-n_e}d=(k+\frac{1}{4})\lambda$（最小厚度 $d=\dfrac{\lambda}{4\abs{n_o-n_e}}$），引入 $\Delta\varphi=\frac{\pi}{2}$ 相位差。当线偏振光振动方向与光轴成 $\theta$ 角入射时，出射为\textbf{椭圆偏振光}；特别地，当 $\theta=45^\circ$ 时出射为\textbf{圆偏振光}；反之，圆偏振光通过 $\lambda/4$ 波片必还原为线偏振光。
+  \item \textbf{半波片（$\lambda/2$ 波片）}：满足 $\abs{n_o-n_e}d=(k+\frac{1}{2})\lambda$（最小厚度 $d=\dfrac{\lambda}{2\abs{n_o-n_e}}$），引入 $\Delta\varphi=\pi$ 相位差。当线偏振光振动方向与光轴成 $\theta$ 角入射时，出射仍为线偏振光，但振动方向关于光轴对称翻转，偏振面共旋转 $2\theta$。
+\end{enumerate}
+\end{definition}
+
+\begin{method}[五种常见偏振态的完整实验鉴别]
+对一束未知偏振态的单色光，先单独旋转检偏片 $P$ 观察透射光强 $I$：
+\begin{enumerate}
+  \item 若出现\textbf{消光（$I_{\min}=0$）}，则必为\textbf{线偏振光}；
+  \item 若光强\textbf{强弱变化但不消光}（$0<I_{\min}<I_{\max}$），则为\textbf{部分偏振光}或\textbf{椭圆偏振光}：在检偏片前加放一块 $\lambda/4$ 波片，使其光轴与最大光强方向重合，再旋转检偏片——若出现消光则为\textbf{椭圆偏振光}，仍不消光则为\textbf{部分偏振光}；
+  \item 若光强\textbf{恒定不变}，则为\textbf{自然光}或\textbf{圆偏振光}：在检偏片前加放 $\lambda/4$ 波片再旋转检偏片——若出现消光则为\textbf{圆偏振光}，仍恒定不变则为\textbf{自然光}。
+\end{enumerate}
+\end{method}
+
+\begin{example}[title={石英 $\lambda/4$ 波片的最小厚度计算}]\label{eg:quarter-waveplate}
+对波长 $\lambda=589.3\,\mathrm{nm}$ 的钠黄光，石英晶体的主折射率为 $n_o=1.5442$、$n_e=1.5533$。求制作该波长 $\lambda/4$ 波片的最小厚度 $d_{\min}$。
+\begin{solution}
+代入四分之一波片最小厚度公式：
+\[
+  d_{\min}=\frac{\lambda}{4\abs{n_o-n_e}}=\frac{589.3\times 10^{-9}}{4\times\abs{1.5442-1.5533}}
+  =\frac{589.3\times 10^{-9}}{4\times 0.0091}\approx 1.62\times 10^{-5}\,\mathrm{m}=16.2\,\mu\mathrm{m}.
+\]
+\end{solution}
+\end{example}
+
+\begin{attention}[旋光现象]
+线偏振光通过某些透明晶体（如沿光轴传播的石英）或手性分子溶液（如蔗糖溶液）时，其偏振面会绕传播方向旋转一定角度 $\alpha$，称为\textbf{旋光现象}。对溶液，旋光角遵循比奥定律 $\alpha=[\alpha]lc$（$[\alpha]$ 为旋光率，$l$ 为液层厚度，$c$ 为溶液浓度），广泛应用于制糖工业与医药化学中的浓度测定。
 \end{attention}
 
 \section*{光学部分核心公式清单}
@@ -115,6 +155,17 @@
 \text{单缝中央宽度} & \Delta\theta_0\simeq2\lambda/a,\quad \Delta x_0\simeq2f\lambda/a\\
 \text{圆孔分辨} & \theta_0=1.22\lambda/D\\
 \text{马吕斯定律} & I=I_0\cos^2\theta\\
-\text{布儒斯特定律} & \tan i_B=n_2/n_1
+\text{光栅与缺级} & (a+b)\sin\theta=k\lambda,\quad k=\frac{a+b}{a}k',\quad R=kN\\
+\text{布拉格公式} & 2d\sin\theta=k\lambda\\
+\text{布儒斯特定律} & \tan i_B=n_2/n_1\\
+\text{$\lambda/4$ 与 $\lambda/2$ 波片} & \abs{n_o-n_e}d=(k+\tfrac{1}{4})\lambda,\;(k+\tfrac{1}{2})\lambda
 \end{array}
 \]
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{起偏与检偏}：偏振证明光是横波；自然光过偏振片光强减半，线偏振光服从马吕斯定律 $I=I_0\cos^2\theta$；布儒斯特角 $\tan i_B=n_2/n_1$ 时反射光为完全线偏振光。
+  \item \textbf{双折射与波片}：单轴晶体分解出 $o$ 光与 $e$ 光；$\lambda/4$ 波片实现线偏振光与圆/椭圆偏振光互变，$\lambda/2$ 波片使线偏振面旋转 $2\theta$。
+  \item \textbf{偏振态鉴别}：组合使用检偏片与 $\lambda/4$ 波片可唯一区分自然光、部分偏振光、线偏振光、圆偏振光与椭圆偏振光。
+\end{itemize}
+\end{summary}
