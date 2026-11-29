@@ -1,0 +1,191 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{勒贝格积分与数学期望}
+
+\begin{exercise}[title={修正狄利克雷函数的勒贝格积分},level=basic,points=6,tags={勒贝格积分,几乎处处相等}]
+在 $[0,2]$ 上定义函数
+\[
+  f(x)=
+  \begin{cases}
+    x^2, & x\in[0,2]\setminus\Q,\\
+    7, & x\in[0,2]\cap\Q.
+  \end{cases}
+\]
+判断 $f$ 在 $[0,2]$ 上是否黎曼可积、是否勒贝格可积，若勒贝格可积则求 $\int_{[0,2]}f\dd m$。
+\begin{answer}
+非黎曼可积，但是勒贝格可积，且 $\int_{[0,2]}f\dd m=\frac{8}{3}$。
+\end{answer}
+\begin{solution}
+在 $[0,2]$ 上除单点外 $x^2\ne 7$，由有理数与无理数的稠密性知 $f$ 在 $[0,2]$ 上处处不连续，故非黎曼可积。然而 $\set{x\in[0,2]:f(x)\ne x^2}\subset\Q\cap[0,2]$ 是零测集，即 $f(x)=x^2\text{ a.e.}$。由几乎处处相等函数积分相同及黎曼—勒贝格相容性，
+\[
+  \int_{[0,2]}f\dd m=\int_{[0,2]}x^2\dd m=\int_{0}^{2}x^2\dd x=\frac{8}{3}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={非负可测函数列的递减收敛条件},level=basic,points=6,tags={单调收敛定理,控制收敛定理}]
+设 $f_1\ge f_2\ge\cdots\ge 0$ 为非负可测函数列且 $f_n\downarrow f$，并且满足 $\int_{S}f_1\dd\mu<+\infty$。证明 $\lim_{n\to\infty}\int_{S}f_n\dd\mu=\int_{S}f\dd\mu$；并举例说明若去掉 $\int_{S}f_1\dd\mu<+\infty$，结论可能不成立。
+\begin{answer}
+对 $g_n=f_1-f_n\ge 0$ 应用单调收敛定理（或以 $f_1$ 为控制函数用 DCT）；反例取 $f_n=\mathbf{1}_{[n,+\infty)}$。
+\end{answer}
+\begin{solution}
+因 $0\le f_n\le f_1$ 且 $f_1\in\mathcal{L}^1(\mu)$，直接以 $f_1$ 为控制函数应用控制收敛定理（或对非负递增列 $f_1-f_n\uparrow f_1-f$ 应用单调收敛定理后两边消去有限数 $\int f_1\dd\mu$），立得 $\lim_{n\to\infty}\int_{S}f_n\dd\mu=\int_{S}f\dd\mu$。
+
+反例：在 $(\R,\mathcal{M},m)$ 上取 $f_n=\mathbf{1}_{[n,+\infty)}$，则 $f_n\downarrow 0$，但对一切 $n$ 有 $\int_{\R}f_n\dd m=+\infty\ne 0=\int_{\R}0\dd m$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={非负级数逐项积分计算},level=basic,points=6,tags={逐项积分,单调收敛定理}]
+证明
+\[
+  \int_{0}^{1}\frac{\ln x}{x-1}\dd x=\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}.
+\]
+\begin{answer}
+将 $\frac{1}{1-x}$ 展开为非负幂级数 $\sum_{k=0}^{\infty}x^k$ 后用非负级数逐项积分定理。
+\end{answer}
+\begin{solution}
+在 $(0,1)$ 上，$-\ln x>0$ 且 $\frac{1}{1-x}=\sum_{k=0}^{\infty}x^k$，故被积函数可写为非负可测函数项级数
+\[
+  \frac{\ln x}{x-1}=\frac{-\ln x}{1-x}=\sum_{k=0}^{\infty}(-\ln x)x^k.
+\]
+由非负级数逐项积分定理及分部积分 $\int_0^1(-\ln x)x^k\dd x=\frac{1}{(k+1)^2}$，得
+\[
+  \int_{0}^{1}\frac{\ln x}{x-1}\dd x
+  =\sum_{k=0}^{\infty}\int_{0}^{1}(-\ln x)x^k\dd x
+  =\sum_{k=0}^{\infty}\frac{1}{(k+1)^2}=\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={控制收敛定理的直接应用},level=basic,points=6,tags={控制收敛定理,极限交换}]
+计算极限：
+(1) $\displaystyle\lim_{n\to\infty}\int_{0}^{1}\frac{nx}{1+n^2 x^2}\dd x$；
+(2) $\displaystyle\lim_{n\to\infty}\int_{0}^{+\infty}\frac{\e^{-x}}{1+x/n}\dd x$。
+\begin{answer}
+(1) $0$；(2) $1$。
+\end{answer}
+\begin{solution}
+(1) 记 $f_n(x)=\frac{nx}{1+n^2x^2}\,(x\in[0,1])$。对每个 $x\in[0,1]$，显然 $\lim_{n\to\infty}f_n(x)=0$；又由均值不等式 $1+n^2x^2\ge 2nx$，有 $0\le f_n(x)\le\frac{1}{2}$ 对一切 $n,x$ 成立，常数 $\frac{1}{2}$ 在 $[0,1]$ 上可积。由控制收敛定理得极限为 $\int_0^1 0\dd x=0$。
+
+(2) 对 $x\ge 0$，$0\le\frac{\e^{-x}}{1+x/n}\le\e^{-x}$，且 $\int_0^{+\infty}\e^{-x}\dd x=1<+\infty$。逐点极限为 $\e^{-x}$，由控制收敛定理得极限为 $\int_0^{+\infty}\e^{-x}\dd x=1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={单期无套利模型中的风险中性测度与贴现期望},level=standard,points=8,tags={数学期望,测度变换}]
+考虑一个单期金融市场，样本空间仅含两个状态 $S=\set{\mathrm{u},\mathrm{d}}$（对应真实概率 $P(\set{\mathrm{u}})=0.6,\,P(\set{\mathrm{d}})=0.4$）。无风险债券初始价格 $B_0=1$，期末价格 $B_1=1.05$；某股票初始价格 $S_0=100$，期末价格 $S_1(\mathrm{u})=120$、$S_1(\mathrm{d})=90$。
+(1) 求 $S$ 上唯一的概率测度 $Q$（称为\textbf{风险中性测度}），使得贴现股票价格的 $Q$-期望等于初始价格：$\mathbb{E}_Q[S_1/B_1]=S_0$；
+(2) 设一份执行价为 $K=105$ 的欧式看涨期权期末收益为 $H=\max\set{S_1-K,0}$，计算其在风险中性测度下的贴现期望 $\mathbb{E}_Q[H/B_1]$，并与真实测度下的贴现期望 $\mathbb{E}_P[H/B_1]$ 比较。
+\begin{answer}
+(1) $Q(\set{\mathrm{u}})=\frac{1}{2},\,Q(\set{\mathrm{d}})=\frac{1}{2}$；(2) $\mathbb{E}_Q[H/B_1]=\frac{50}{7}\approx 7.143$，$\mathbb{E}_P[H/B_1]=\frac{60}{7}\approx 8.571$。
+\end{answer}
+\begin{solution}
+(1) 设 $Q(\set{\mathrm{u}})=q\in(0,1)$，则 $Q(\set{\mathrm{d}})=1-q$。由 $\mathbb{E}_Q[S_1]=S_0 B_1=105$ 得
+\[
+  120q+90(1-q)=105 \implies 30q=15 \implies q=\frac{1}{2}.
+\]
+故风险中性测度唯一，为 $Q(\set{\mathrm{u}})=Q(\set{\mathrm{d}})=\frac{1}{2}$。
+
+(2) 期权期末收益为 $H(\mathrm{u})=\max\set{120-105,0}=15$、$H(\mathrm{d})=\max\set{90-105,0}=0$。于是
+\[
+  \mathbb{E}_Q\!\left[\frac{H}{B_1}\right]=\frac{1}{1.05}\left(15\times\frac{1}{2}+0\times\frac{1}{2}\right)=\frac{50}{7}\approx 7.143,
+\]
+而在真实概率测度 $P$ 下 $\mathbb{E}_P[H/B_1]=\frac{1}{1.05}(15\times 0.6)=\frac{60}{7}\approx 8.571$。可见在同一个可测空间上更换概率测度会直接改变随机变量的期望值。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={马尔可夫不等式的测度论证明与尾积分公式},level=standard,points=8,tags={勒贝格积分,马尔可夫不等式}]
+设 $(S,\mathcal{F},\mu)$ 为测度空间，$f:S\to[0,+\infty]$ 为非负可测函数。
+(1) 证明对任意 $a>0$，成立广义马尔可夫不等式 $\mu(\set{f\ge a})\le\dfrac{1}{a}\int_{S}f\dd\mu$；
+(2) 若 $f\in\mathcal{L}^1(\mu)$，证明 $\lim_{a\to+\infty}a\,\mu(\set{f\ge a})=0$。
+\begin{answer}
+(1) 利用 $a\mathbf{1}_{\set{f\ge a}}\le f$ 两端积分；(2) 用控制收敛定理证明 $\int_{\set{f\ge a}}f\dd\mu\to 0$。
+\end{answer}
+\begin{solution}
+(1) 显然 $a\mathbf{1}_{\set{f\ge a}}\le f\mathbf{1}_{\set{f\ge a}}\le f$ 处处成立，两端关于 $\mu$ 积分即得 $a\,\mu(\set{f\ge a})\le\int_{\set{f\ge a}}f\dd\mu\le\int_S f\dd\mu$，同除以 $a$ 即证。
+
+(2) 因 $f\in\mathcal{L}^1(\mu)$，集合 $\set{f=+\infty}$ 为零测集，故当 $a\to+\infty$ 时 $f\mathbf{1}_{\set{f\ge a}}\to 0\text{ a.e.}$，且始终受可积函数 $f$ 控制。由控制收敛定理得
+\[
+  0\le a\,\mu(\set{f\ge a})\le\int_{\set{f\ge a}}f\dd\mu\xrightarrow{a\to+\infty}0,
+\]
+故 $\lim_{a\to+\infty}a\,\mu(\set{f\ge a})=0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={可积函数积分的绝对连续性},level=standard,points=8,tags={控制收敛定理,绝对连续}]
+设 $f\in\mathcal{L}^1(S,\mathcal{F},\mu)$，证明：对任意 $\varepsilon>0$，存在 $\delta>0$，使得对任意可测集 $E\in\mathcal{F}$，只要 $\mu(E)<\delta$，就有 $\int_{E}\abs{f}\dd\mu<\varepsilon$。
+\begin{answer}
+先用截断函数 $g_n=\min\set{\abs{f},n}$ 配合单调收敛定理逼近 $\int_S\abs{f}\dd\mu$。
+\end{answer}
+\begin{solution}
+记 $g_n=\min\set{\abs{f},n}\,(n\ge 1)$，则 $0\le g_n\uparrow\abs{f}$ 且 $\int_S\abs{f}\dd\mu<+\infty$。由单调收敛定理知 $\int_S(\abs{f}-g_n)\dd\mu\to 0$，故对任意 $\varepsilon>0$，存在正整数 $N$ 使得 $\int_S(\abs{f}-g_N)\dd\mu<\frac{\varepsilon}{2}$。取 $\delta=\frac{\varepsilon}{2N}>0$，则对任意满足 $\mu(E)<\delta$ 的可测集 $E\in\mathcal{F}$，有
+\[
+  \int_{E}\abs{f}\dd\mu=\int_{E}(\abs{f}-g_N)\dd\mu+\int_{E}g_N\dd\mu
+  \le\int_{S}(\abs{f}-g_N)\dd\mu+N\mu(E)
+  <\frac{\varepsilon}{2}+N\cdot\frac{\varepsilon}{2N}=\varepsilon.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={积分号下求导计算含参积分},level=standard,points=8,tags={含参积分,控制收敛定理}]
+设 $H(t)=\int_{0}^{+\infty}\e^{-tx}\frac{\sin x}{x}\dd x\,(t>0)$。
+(1) 验证对任意 $a>0$，在 $(a,+\infty)$ 上满足积分号下求导条件，并求 $H'(t)$；
+(2) 结合 $\lim_{t\to+\infty}H(t)=0$ 求出 $H(t)$ 的显式表达式。
+\begin{answer}
+(1) $H'(t)=-\frac{1}{1+t^2}$；(2) $H(t)=\frac{\pi}{2}-\arctan t$。
+\end{answer}
+\begin{solution}
+(1) 记 $f(x,t)=\e^{-tx}\frac{\sin x}{x}\,(x>0)$。对任意固定 $a>0$ 与 $t\in(a,+\infty)$，偏导数 $\frac{\partial f}{\partial t}(x,t)=-\e^{-tx}\sin x$ 满足一致控制 $\abs{\frac{\partial f}{\partial t}(x,t)}\le\e^{-ax}\in\mathcal{L}^1((0,+\infty),m)$。由积分号下求导定理得
+\[
+  H'(t)=-\int_{0}^{+\infty}\e^{-tx}\sin x\dd x=-\frac{1}{1+t^2}.
+\]
+
+(2) 积分得 $H(t)=C-\arctan t$。又对 $t>1$ 有 $\abs{f(x,t)}\le\e^{-tx}\le\e^{-x}\in\mathcal{L}^1((0,+\infty),m)$ 且 $t\to+\infty$ 时 $f(x,t)\to 0$，由控制收敛定理得 $\lim_{t\to+\infty}H(t)=0$，故 $C=\frac{\pi}{2}$，即 $H(t)=\frac{\pi}{2}-\arctan t\,(t>0)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={反常黎曼可积但非勒贝格可积的经典反例},level=advanced,points=10,tags={勒贝格可积,反常黎曼积分}]
+证明函数 $f(x)=\dfrac{\sin x}{x}$ 在 $(0,+\infty)$ 上\textbf{不是}勒贝格可积的，即 $\int_{(0,+\infty)}\abs[\Big]{\dfrac{\sin x}{x}}\dd m(x)=+\infty$。
+\begin{answer}
+将 $(0,+\infty)$ 划分为区间 $[k\pi,(k+1)\pi]$，利用非负级数逐项积分与调和级数发散证明。
+\end{answer}
+\begin{solution}
+将 $(0,+\infty)$ 拆分为两两仅差端点的区间 $I_k=[k\pi,(k+1)\pi]\,(k=0,1,2,\ldots)$。在每个 $I_k\,(k\ge 1)$ 上有 $\frac{1}{x}\ge\frac{1}{(k+1)\pi}$，且 $\int_{k\pi}^{(k+1)\pi}\abs{\sin x}\dd x=2$。由非负级数逐项积分得
+\[
+  \int_{(0,+\infty)}\frac{\abs{\sin x}}{x}\dd m(x)
+  =\sum_{k=0}^{\infty}\int_{k\pi}^{(k+1)\pi}\frac{\abs{\sin x}}{x}\dd x
+  \ge\sum_{k=1}^{\infty}\frac{2}{(k+1)\pi}=+\infty.
+\]
+由于 $\int\abs{f}\dd m=+\infty$，$f(x)=\frac{\sin x}{x}$ 不属于 $\mathcal{L}^1((0,+\infty),m)$（尽管其广义黎曼积分 $\lim_{A\to+\infty}\int_0^A\frac{\sin x}{x}\dd x=\frac{\pi}{2}$ 条件收敛）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={谢菲（Scheffé）引理},level=advanced,points=10,tags={法图引理,L1收敛}]
+设 $\set{f_n}_{n=1}^{\infty}$ 与 $f$ 均为测度空间 $(S,\mathcal{F},\mu)$ 上的非负可积函数，满足 $f_n\to f\text{ a.e.}$ 且 $\lim_{n\to\infty}\int_{S}f_n\dd\mu=\int_{S}f\dd\mu$。证明：
+\[
+  \lim_{n\to\infty}\int_{S}\abs{f_n-f}\dd\mu=0.
+\]
+（在概率论中，该引理说明：若概率密度列 $f_n$ 几乎处处收敛于概率密度 $f$，则自动成立 $\int_{\R}\abs{f_n-f}\dd x\to 0$。）
+\begin{answer}
+对非负函数 $(f-f_n)^+\le f$ 应用控制收敛定理，再结合 $\abs{f_n-f}=(f_n-f)+2(f-f_n)^+$。
+\end{answer}
+\begin{solution}
+注意到恒等式 $\abs{f_n-f}=(f_n-f)+2(f-f_n)^+$，其中 $(f-f_n)^+=\max\set{f-f_n,0}$。因 $f_n\ge 0$ 与 $f\ge 0$，恒有
+\[
+  0\le(f-f_n)^+\le f\in\mathcal{L}^1(\mu),
+\]
+且由 $f_n\to f\text{ a.e.}$ 知 $(f-f_n)^+\to 0\text{ a.e.}$。由控制收敛定理得 $\lim_{n\to\infty}\int_S(f-f_n)^+\dd\mu=0$。对前述恒等式两端积分并令 $n\to\infty$：
+\[
+  \int_{S}\abs{f_n-f}\dd\mu
+  =\left(\int_{S}f_n\dd\mu-\int_{S}f\dd\mu\right)+2\int_{S}(f-f_n)^+\dd\mu
+  \xrightarrow{n\to\infty}0+0=0.
+\]
+\end{solution}
+\end{exercise}

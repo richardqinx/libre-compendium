@@ -1,0 +1,422 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{勒贝格积分与数学期望}
+\label{ch:lebesgue-integral-and-expectation}
+
+有了第八章的测度空间 $(S,\mathcal{F},\mu)$ 和第九章的可测函数与简单函数逼近定理，现在可以正式构造现代分析与概率论的核心工具——\textbf{勒贝格（Lebesgue）积分}。与黎曼积分在定义域上竖向分割不同，勒贝格积分在值域上横向分割，将“取相近函数值的点”归为一类并用测度计量其大小，从而不仅轻松越过高度震荡函数（如狄利克雷函数）的障碍，还获得了单调收敛定理、法图引理与控制收敛定理三大极限交换利器。回到概率空间上，数学期望正是关于概率测度 $P$ 的勒贝格积分，而测度变换公式则彻底打通了抽象样本空间与实轴分布测度之间的桥梁。
+
+\section{非负可测函数积分、单调收敛定理与法图引理}
+\label{sec:nonneg-integral-mct-fatou}
+
+设 $(S,\mathcal{F},\mu)$ 为任意测度空间。勒贝格积分的构造遵循经典的“三步台阶”：先对非负简单函数直接求和，再通过上确界推广到一般非负可测函数，最后借助正负部分解推广到一般实值可测函数。
+
+\lcfigure[caption={黎曼积分与勒贝格积分的几何思想对比。左图在定义域 $[a,b]$ 上竖向划分小区间 $\Delta x_k$；右图在值域上横向划分高度层，用原像集合的测度 $\mu(\set{y_k\le f<y_{k+1}})$ 乘以层高求和。},label=fig:riemann-vs-lebesgue]{ch10-riemann-vs-lebesgue}
+
+\begin{definition}[非负简单函数的勒贝格积分]
+\label{def:simple-integral}
+设 $\varphi:S\to[0,+\infty)$ 为非负简单函数，其标准表示为 $\varphi=\sum_{i=1}^{k}a_i\mathbf{1}_{A_i}$（$a_i\ge 0$ 互异，$A_1,\ldots,A_k\in\mathcal{F}$ 构成 $S$ 的两两互不相容划分）。定义 $\varphi$ 关于测度 $\mu$ 的\textbf{勒贝格积分}为
+\begin{equation}
+  \int_{S}\varphi\dd\mu=\sum_{i=1}^{k}a_i\,\mu(A_i)\in[0,+\infty],
+  \label{eq:simple-integral}
+\end{equation}
+其中遵循测度论约定 $0\cdot(+\infty)=0$。对任意可测集 $E\in\mathcal{F}$，定义 $\int_{E}\varphi\dd\mu:=\int_{S}\varphi\mathbf{1}_{E}\dd\mu$。
+\end{definition}
+
+在把\eqref{eq:simple-integral}推广到任意非标准线性组合之前，需先确认它不依赖于表示方式。
+
+\begin{proposition}[非负简单函数积分的良定义与基本性质]
+\label{prop:simple-integral-props}
+设 $\varphi,\psi$ 为 $(S,\mathcal{F},\mu)$ 上的非负简单函数，$c\ge 0$ 为常数：
+\begin{enumerate}
+  \item \textbf{与表示方式无关}：若 $\varphi=\sum_{j=1}^{m}b_j\mathbf{1}_{B_j}$（其中 $b_j\ge 0$，$B_j\in\mathcal{F}$ 两两互不相容且 $\bigcup_{j=1}^{m}B_j=S$，但不要求 $b_j$ 互异），则 $\int_{S}\varphi\dd\mu=\sum_{j=1}^{m}b_j\mu(B_j)$；
+  \item \textbf{线性性}：$\int_{S}(c\varphi+\psi)\dd\mu=c\int_{S}\varphi\dd\mu+\int_{S}\psi\dd\mu$；
+  \item \textbf{单调性}：若 $\varphi\le\psi$ 处处成立，则 $\int_{S}\varphi\dd\mu\le\int_{S}\psi\dd\mu$；
+  \item \textbf{集函数的可列可加性}：记 $\nu(E)=\int_{E}\varphi\dd\mu\,(E\in\mathcal{F})$，则 $\nu$ 是 $(S,\mathcal{F})$ 上的一个测度。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 设 $\varphi=\sum_{i=1}^{k}a_i\mathbf{1}_{A_i}$ 为标准表示，令 $C_{ij}=A_i\cap B_j\in\mathcal{F}$。对任意 $i,j$，若 $C_{ij}\ne\varnothing$ 则在其上必有 $a_i=\varphi=b_j$；若 $C_{ij}=\varnothing$ 则 $\mu(C_{ij})=0$，故恒有 $a_i\mu(C_{ij})=b_j\mu(C_{ij})$。利用 $\mu$ 的有限可加性，
+\[
+  \sum_{i=1}^{k}a_i\mu(A_i)
+  =\sum_{i=1}^{k}\sum_{j=1}^{m}a_i\mu(C_{ij})
+  =\sum_{j=1}^{m}\sum_{i=1}^{k}b_j\mu(C_{ij})
+  =\sum_{j=1}^{m}b_j\mu(B_j).
+\]
+
+(2)--(3) 设 $\varphi=\sum_{i}a_i\mathbf{1}_{A_i}$、$\psi=\sum_{j}b_j\mathbf{1}_{B_j}$ 为各自的标准表示，则细化划分 $C_{ij}=A_i\cap B_j$ 上 $c\varphi+\psi$ 取常值 $ca_i+b_j$，由 (1) 立得 $\int_S(c\varphi+\psi)\dd\mu=\sum_{i,j}(ca_i+b_j)\mu(C_{ij})=c\int_S\varphi\dd\mu+\int_S\psi\dd\mu$；若 $\varphi\le\psi$，则在每个非空 $C_{ij}$ 上有 $a_i\le b_j$，立得单调性。
+
+(4) 显然 $\nu(\varnothing)=0$。对两两互不相容的 $E_1,E_2,\ldots\in\mathcal{F}$，令 $E=\bigcup_{n=1}^{\infty}E_n$，由 $\mu$ 的可列可加性及非负级数换序得
+\[
+  \nu(E)=\sum_{i=1}^{k}a_i\,\mu\!\left(\bigcup_{n=1}^{\infty}(A_i\cap E_n)\right)
+  =\sum_{i=1}^{k}\sum_{n=1}^{\infty}a_i\,\mu(A_i\cap E_n)
+  =\sum_{n=1}^{\infty}\nu(E_n).
+\]
+\end{proof}
+
+\begin{definition}[一般非负可测函数的勒贝格积分]
+\label{def:nonneg-integral}
+设 $f:S\to[0,+\infty]$ 为非负可测函数，定义其关于测度 $\mu$ 的\textbf{勒贝格积分}为
+\begin{equation}
+  \int_{S}f\dd\mu=\sup\set[\Big]{\int_{S}\varphi\dd\mu : 0\le\varphi\le f,\;\varphi\text{ 为非负简单函数}}\in[0,+\infty].
+  \label{eq:nonneg-integral}
+\end{equation}
+对任意 $E\in\mathcal{F}$，仍记 $\int_{E}f\dd\mu:=\int_{S}f\mathbf{1}_{E}\dd\mu$。
+\end{definition}
+
+由\cref{prop:simple-integral-props}(3)立知，当 $f$ 本身是非负简单函数时，\eqref{eq:nonneg-integral}与\eqref{eq:simple-integral}完全一致；且对任意非负可测函数 $f\le g$，显然有 $\int_{S}f\dd\mu\le\int_{S}g\dd\mu$；若 $\mu(E)=0$，则 $\int_{E}f\dd\mu=0$。
+
+下面这条定理是勒贝格积分理论的第一块基石，它允许单调递增的非负函数列无条件交换极限与积分。
+
+\begin{theorem}[单调收敛定理（Monotone Convergence Theorem，简称 MCT）]
+\label{thm:mct}
+设 $\set{f_n}_{n=1}^{\infty}$ 为 $(S,\mathcal{F},\mu)$ 上的非负可测函数列，满足 $0\le f_1\le f_2\le\cdots$，且对一切 $e\in S$ 有 $\lim_{n\to\infty}f_n(e)=f(e)$。则
+\begin{equation}
+  \lim_{n\to\infty}\int_{S}f_n\dd\mu=\int_{S}f\dd\mu.
+  \label{eq:mct}
+\end{equation}
+\end{theorem}
+\begin{proof}
+由\cref{prop:measurable-closure}(2)知 $f$ 非负可测。由单调性，数列 $\set{\int_{S}f_n\dd\mu}$ 单调不减且每一项均不超过 $\int_{S}f\dd\mu$，故极限 $L:=\lim_{n\to\infty}\int_{S}f_n\dd\mu$ 在 $[0,+\infty]$ 中存在，且 $L\le\int_{S}f\dd\mu$。
+
+下证反向不等式 $L\ge\int_{S}f\dd\mu$。任取非负简单函数 $\varphi$ 满足 $0\le\varphi\le f$，再任取常数 $\alpha\in(0,1)$，构造可测集列
+\[
+  E_n=\set{e\in S : f_n(e)\ge\alpha\varphi(e)}\in\mathcal{F},\qquad n=1,2,\ldots.
+\]
+因 $f_n$ 单调不减，有 $E_1\subset E_2\subset\cdots$。我们验证 $\bigcup_{n=1}^{\infty}E_n=S$：对任意 $e\in S$，若 $f(e)=0$ 则 $\varphi(e)=0\le f_1(e)$，故 $e\in E_1$；若 $f(e)>0$，则 $\alpha\varphi(e)\le\alpha f(e)<f(e)=\lim_{n\to\infty}f_n(e)$，必存在某个 $n$ 使 $f_n(e)\ge\alpha\varphi(e)$，即 $e\in E_n$。
+
+对每个 $n$，由单调性与齐次性有
+\[
+  \int_{S}f_n\dd\mu\ge\int_{E_n}f_n\dd\mu\ge\int_{E_n}\alpha\varphi\dd\mu=\alpha\int_{E_n}\varphi\dd\mu.
+\]
+由\cref{prop:simple-integral-props}(4)知 $E\mapsto\int_{E}\varphi\dd\mu$ 是测度，按测度的下连续性，令 $n\to\infty$ 得
+\[
+  L=\lim_{n\to\infty}\int_{S}f_n\dd\mu\ge\alpha\lim_{n\to\infty}\int_{E_n}\varphi\dd\mu=\alpha\int_{S}\varphi\dd\mu.
+\]
+令 $\alpha\uparrow 1$ 得 $L\ge\int_{S}\varphi\dd\mu$；再对所有满足 $0\le\varphi\le f$ 的简单函数取上确界，即得 $L\ge\int_{S}f\dd\mu$。证毕。
+\end{proof}
+
+\begin{corollary}[非负可测函数积分的线性性、逐项积分与零积分判别]
+\label{cor:mct-consequences}
+设 $f,g$ 及 $\set{f_n}_{n=1}^{\infty}$ 为非负可测函数，$c\ge 0$ 为常数，则：
+\begin{enumerate}
+  \item $\int_{S}(cf+g)\dd\mu=c\int_{S}f\dd\mu+\int_{S}g\dd\mu$；
+  \item \textbf{非负级数逐项积分}：$\displaystyle\int_{S}\left(\sum_{n=1}^{\infty}f_n\right)\dd\mu=\sum_{n=1}^{\infty}\int_{S}f_n\dd\mu$；
+  \item \textbf{零积分判别}：$\int_{S}f\dd\mu=0$ 当且仅当 $\mu(\set{f>0})=0$（即 $f=0\text{ a.e.}$）。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) 由\cref{thm:simple-approx}取非负简单函数列 $\varphi_n\uparrow f$ 与 $\psi_n\uparrow g$，则 $c\varphi_n+\psi_n\uparrow cf+g$。对等式 $\int_S(c\varphi_n+\psi_n)\dd\mu=c\int_S\varphi_n\dd\mu+\int_S\psi_n\dd\mu$ 两端令 $n\to\infty$ 并应用\cref{thm:mct}即得。
+
+(2) 令部分和 $S_N=\sum_{n=1}^{N}f_n$，则 $S_N\uparrow\sum_{n=1}^{\infty}f_n$；由 (1) 的有限可加性与\cref{thm:mct}立得。
+
+(3) 若 $\mu(\set{f>0})=0$，对任意 $0\le\varphi\le f$ 均有 $\varphi=0$ 在 $\set{f=0}$ 上，故 $\int_S\varphi\dd\mu=0$，取上确界得 $\int_S f\dd\mu=0$。反之，记 $E_n=\set{f\ge 1/n}\in\mathcal{F}$，则 $\set{f>0}=\bigcup_{n=1}^{\infty}E_n$。对每个 $n$ 有 $\frac{1}{n}\mu(E_n)=\int_{E_n}\frac{1}{n}\dd\mu\le\int_S f\dd\mu=0$，故 $\mu(E_n)=0$；由可列次可加性得 $\mu(\set{f>0})\le\sum_{n=1}^{\infty}\mu(E_n)=0$。
+\end{proof}
+
+若非负函数列 $\set{f_n}$ \textbf{并不单调}，极限与积分未必相等，但仍成立单侧不等式。
+
+\begin{theorem}[法图（Fatou）引理]
+\label{thm:fatou}
+对任意非负可测函数列 $\set{f_n}_{n=1}^{\infty}$，恒有
+\begin{equation}
+  \int_{S}\left(\liminf_{n\to\infty}f_n\right)\dd\mu\le\liminf_{n\to\infty}\int_{S}f_n\dd\mu.
+  \label{eq:fatou}
+\end{equation}
+\end{theorem}
+\begin{proof}
+对每个正整数 $m$，令 $g_m=\inf_{n\ge m}f_n$。则 $0\le g_1\le g_2\le\cdots$ 为非负可测函数列，且 $g_m\uparrow\liminf_{n\to\infty}f_n$。因对一切 $n\ge m$ 有 $g_m\le f_n$，故 $\int_{S}g_m\dd\mu\le\inf_{n\ge m}\int_{S}f_n\dd\mu$。两端令 $m\to\infty$ 并对左端应用\cref{thm:mct}，即得
+\[
+  \int_{S}\left(\liminf_{n\to\infty}f_n\right)\dd\mu
+  =\lim_{m\to\infty}\int_{S}g_m\dd\mu
+  \le\lim_{m\to\infty}\inf_{n\ge m}\int_{S}f_n\dd\mu
+  =\liminf_{n\to\infty}\int_{S}f_n\dd\mu.
+\]
+\end{proof}
+
+\begin{example}[title={法图引理中严格不等号的两类典型机制}]
+\label{eg:fatou-strict}
+在 $(\R,\mathcal{M},m)$ 上考察两列非负可测函数：
+(1) $f_n(x)=\mathbf{1}_{[n,n+1]}(x)$（质量逃逸至无穷远）；
+(2) $h_n(x)=n\mathbf{1}_{(0,1/n)}(x)$（质量向单点集中且高度发散）。
+计算两者的 $\int_{\R}(\liminf f_n)\dd m$ 与 $\liminf\int_{\R}f_n\dd m$。
+\begin{solution}
+(1) 对任意固定 $x\in\R$，当 $n>x$ 时 $f_n(x)=0$，故 $\lim_{n\to\infty}f_n(x)=0$，左端积分 $\int_{\R}0\dd m=0$；然而对每个 $n$ 有 $\int_{\R}f_n\dd m=m([n,n+1])=1$，故右端下极限为 $1$，呈现 $0<1$。
+
+(2) 对任意固定 $x\in\R$，若 $x\le 0$ 则 $h_n(x)=0$，若 $x>0$ 则当 $n>1/x$ 时 $h_n(x)=0$，故处处有 $\lim_{n\to\infty}h_n(x)=0$，左端积分为 $0$；但对每个 $n$ 有 $\int_{\R}h_n\dd m=n\cdot\frac{1}{n}=1$，右端仍为 $1$，同样呈现 $0<1$。
+\end{solution}
+\end{example}
+
+\section{一般可积函数、控制收敛定理与黎曼积分的关系}
+\label{sec:integrable-dct-riemann}
+
+对一般带符号的扩展实值可测函数 $f:S\to\overline{\R}$，利用正负部分解 $f=f^+-f^-$（其中 $f^+=\max\set{f,0}\ge 0$、$f^-=\max\set{-f,0}\ge 0$ 且 $\abs{f}=f^++f^-$）即可将勒贝格积分推广到任意可测函数。
+
+\begin{definition}[勒贝格可积函数]
+\label{def:lebesgue-integrable}
+设 $f:S\to\overline{\R}$ 为可测函数。若 $\int_{S}f^+\dd\mu<+\infty$ 且 $\int_{S}f^-\dd\mu<+\infty$（等价于 $\int_{S}\abs{f}\dd\mu<+\infty$），则称 $f$ 是\textbf{$\mu$-可积}的（记作 $f\in\mathcal{L}^1(S,\mathcal{F},\mu)$），并定义其勒贝格积分为
+\begin{equation}
+  \int_{S}f\dd\mu=\int_{S}f^+\dd\mu-\int_{S}f^-\dd\mu\in\R.
+  \label{eq:general-integral}
+\end{equation}
+\end{definition}
+
+注意：若 $f\in\mathcal{L}^1(S,\mathcal{F},\mu)$，则 $\int_S\abs{f}\dd\mu<+\infty$ 自动保证 $\mu(\set{\abs{f}=+\infty})=0$（即 $f$ 几乎处处取有限实值）。此外，若 $\int_S f^+\dd\mu$ 与 $\int_S f^-\dd\mu$ 中仅有一个为 $+\infty$，积分仍可记作 $+\infty$ 或 $-\infty$；但若两者皆为 $+\infty$，则积分无定义。
+
+\begin{proposition}[一般勒贝格积分的基本性质]
+\label{prop:general-integral-props}
+设 $f,g\in\mathcal{L}^1(S,\mathcal{F},\mu)$，$a,b\in\R$ 为常数，则：
+\begin{enumerate}
+  \item \textbf{线性性}：$af+bg\in\mathcal{L}^1$，且 $\int_{S}(af+bg)\dd\mu=a\int_{S}f\dd\mu+b\int_{S}g\dd\mu$；
+  \item \textbf{单调性}：若 $f\le g\text{ a.e.}$，则 $\int_{S}f\dd\mu\le\int_{S}g\dd\mu$；特别地，若 $f=g\text{ a.e.}$，则 $\int_{S}f\dd\mu=\int_{S}g\dd\mu$；
+  \item \textbf{三角不等式}：$\abs[\Big]{\int_{S}f\dd\mu}\le\int_{S}\abs{f}\dd\mu$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 由 $\abs{af+bg}\le\abs{a}\abs{f}+\abs{b}\abs{g}$ 知 $af+bg\in\mathcal{L}^1$。先证 $a\int f\dd\mu=\int af\dd\mu$：当 $a\ge 0$ 时 $(af)^\pm=af^\pm$，当 $a<0$ 时 $(af)^+=(-a)f^-$、$(af)^-=(-a)f^+$，相减即得。再证可加性：由 $(f+g)^+-(f+g)^-=f+g=(f^++g^+)-(f^-+g^-)$ 移项得 $(f+g)^++f^-+g^-=(f+g)^-+f^++g^+$（两侧皆为非负可积函数），两端积分并利用\cref{cor:mct-consequences}(1)后移项即得 $\int(f+g)\dd\mu=\int f\dd\mu+\int g\dd\mu$。
+
+(2) 若 $f\le g\text{ a.e.}$，记 $h=g-f$，则 $h^-=0\text{ a.e.}$，由\cref{cor:mct-consequences}(3)得 $\int h^-\dd\mu=0$，故 $\int g\dd\mu-\int f\dd\mu=\int h^+\dd\mu\ge 0$。
+
+(3) 由 $-\abs{f}\le f\le\abs{f}$ 及 (2) 立得 $-\int\abs{f}\dd\mu\le\int f\dd\mu\le\int\abs{f}\dd\mu$。
+\end{proof}
+
+在\cref{eg:fatou-strict}中，之所以出现极限与积分不能交换，是因为脉冲的能量没有被一个统一的“天花板”压住。一旦存在与 $n$ 无关的可积控制函数，勒贝格积分就允许任意收敛函数列交换极限与积分。
+
+\begin{theorem}[勒贝格控制收敛定理（Dominated Convergence Theorem，简称 DCT）]
+\label{thm:dct}
+设 $\set{f_n}_{n=1}^{\infty}$ 为 $(S,\mathcal{F},\mu)$ 上的可测函数列，满足：
+\begin{enumerate}
+  \item 存在可测函数 $f$ 使 $\lim_{n\to\infty}f_n(e)=f(e)$ 对 $\mu$-几乎处处的 $e\in S$ 成立；
+  \item 存在\textbf{与 $n$ 无关}的非负可积函数 $g\in\mathcal{L}^1(S,\mathcal{F},\mu)$ 使得对一切 $n\ge 1$ 有 $\abs{f_n}\le g\text{ a.e.}$。
+\end{enumerate}
+则 $f\in\mathcal{L}^1(S,\mathcal{F},\mu)$，且
+\begin{equation}
+  \lim_{n\to\infty}\int_{S}\abs{f_n-f}\dd\mu=0,\qquad
+  \lim_{n\to\infty}\int_{S}f_n\dd\mu=\int_{S}f\dd\mu.
+  \label{eq:dct}
+\end{equation}
+\end{theorem}
+\begin{proof}
+去掉至多可列个零测集的并集后，不妨设 $f_n\to f$ 与 $\abs{f_n}\le g$ 处处成立（因零测集不影响积分值）。取极限知 $\abs{f}\le g$，故 $f\in\mathcal{L}^1$，且对一切 $n$ 有 $\abs{f_n-f}\le\abs{f_n}+\abs{f}\le 2g$，即非负可测函数列 $h_n:=2g-\abs{f_n-f}\ge 0$ 逐点收敛于 $2g$。
+
+对 $\set{h_n}$ 应用法图引理（\cref{thm:fatou}），得
+\[
+  \int_{S}2g\dd\mu
+  =\int_{S}\left(\liminf_{n\to\infty}h_n\right)\dd\mu
+  \le\liminf_{n\to\infty}\int_{S}\bigl(2g-\abs{f_n-f}\bigr)\dd\mu
+  =\int_{S}2g\dd\mu-\limsup_{n\to\infty}\int_{S}\abs{f_n-f}\dd\mu.
+\]
+由于 $\int_S 2g\dd\mu<+\infty$，两端消去该有限数得 $\limsup_{n\to\infty}\int_{S}\abs{f_n-f}\dd\mu\le 0$，从而 $\lim_{n\to\infty}\int_{S}\abs{f_n-f}\dd\mu=0$。再由三角不等式 $\abs[\big]{\int f_n\dd\mu-\int f\dd\mu}\le\int\abs{f_n-f}\dd\mu\to 0$，立得 $\lim_{n\to\infty}\int_S f_n\dd\mu=\int_S f\dd\mu$。
+\end{proof}
+
+\begin{example}[title={用控制收敛定理计算含参积分极限}]
+\label{eg:dct-limit}
+计算极限
+\[
+  \lim_{n\to\infty}\int_{0}^{+\infty}\frac{n\sin(x/n)}{x(1+x^2)}\dd x.
+\]
+\begin{solution}
+记 $f_n(x)=\frac{n\sin(x/n)}{x(1+x^2)}\,(x>0)$。
+\begin{itemize}
+  \item \textbf{逐点极限}：对每个固定 $x>0$，由 $\lim_{u\to 0}\frac{\sin u}{u}=1$ 得 $\lim_{n\to\infty}f_n(x)=\frac{1}{1+x^2}$；
+  \item \textbf{寻找控制函数}：利用初等不等式 $\abs{\sin u}\le\abs{u}\,(u\in\R)$，对一切 $n\ge 1$ 与 $x>0$ 有
+  \[
+    \abs{f_n(x)}=\frac{\abs{\sin(x/n)}}{x/n}\cdot\frac{1}{1+x^2}\le\frac{1}{1+x^2}=:g(x),
+  \]
+  且 $\int_{0}^{+\infty}g(x)\dd x=\left.\arctan x\right|_{0}^{+\infty}=\frac{\pi}{2}<+\infty$。
+\end{itemize}
+由控制收敛定理（\cref{thm:dct}），极限与积分可交换，得
+\[
+  \lim_{n\to\infty}\int_{0}^{+\infty}\frac{n\sin(x/n)}{x(1+x^2)}\dd x
+  =\int_{0}^{+\infty}\frac{1}{1+x^2}\dd x=\frac{\pi}{2}.
+\]
+\end{solution}
+\end{example}
+
+现在我们可以彻底回答第 8.1 节的问题：勒贝格积分究竟是如何严格推广黎曼积分的？
+
+\begin{theorem}[黎曼积分与勒贝格积分的相容性]
+\label{thm:riemann-lebesgue}
+设 $f:[a,b]\to\R$ 为有界函数。若 $f$ 在 $[a,b]$ 上黎曼可积，则 $f$ 必为勒贝格可测且勒贝格可积，且其勒贝格积分等于黎曼积分：
+\[
+  \int_{[a,b]}f\dd m=(R)\int_{a}^{b}f(x)\dd x.
+\]
+\end{theorem}
+\begin{proof}
+对每个正整数 $n$，将 $[a,b]$ 作 $2^n$ 等分（记分点 $a=t_{n,0}<t_{n,1}<\cdots<t_{n,2^n}=b$）。在每个小区间 $I_{n,k}=[t_{n,k-1},t_{n,k})$ 上分别取 $f$ 的下确界 $m_{n,k}$ 与上确界 $M_{n,k}$，构造下、上达布阶梯函数
+\[
+  l_n=\sum_{k=1}^{2^n}m_{n,k}\mathbf{1}_{I_{n,k}}+f(b)\mathbf{1}_{\set{b}},\qquad
+  u_n=\sum_{k=1}^{2^n}M_{n,k}\mathbf{1}_{I_{n,k}}+f(b)\mathbf{1}_{\set{b}}.
+\]
+由于分割逐次加密，有 $l_1\le l_2\le\cdots\le f\le\cdots\le u_2\le u_1$，且 $l_n,u_n$ 皆为有界简单函数，其勒贝格积分恰分别等于下达布和 $L_n$ 与上达布和 $U_n$。
+
+令 $l=\lim_{n\to\infty}l_n$ 与 $u=\lim_{n\to\infty}u_n$，则 $l,u$ 为博雷尔可测函数且 $l\le f\le u$。因 $f$ 有界（设 $\abs{f}\le M$），$l_n,u_n$ 一致受常数 $M$ 控制，由控制收敛定理（\cref{thm:dct}）及 $f$ 黎曼可积（$L_n,U_n$ 均收敛于黎曼积分 $I:=(R)\int_a^b f(x)\dd x$）得
+\[
+  \int_{[a,b]}l\dd m=\lim_{n\to\infty}L_n=I=\lim_{n\to\infty}U_n=\int_{[a,b]}u\dd m.
+\]
+于是 $\int_{[a,b]}(u-l)\dd m=0$。因 $u-l\ge 0$，由\cref{cor:mct-consequences}(3)知 $u=l\text{ a.e.}$，结合 $l\le f\le u$ 立得 $f=l\text{ a.e.}$。由于勒贝格测度空间 $(\R,\mathcal{M},m)$ 完备，故 $f$ 勒贝格可测且 $\int_{[a,b]}f\dd m=\int_{[a,b]}l\dd m=I$。
+\end{proof}
+
+反之，勒贝格可积的函数未必黎曼可积：第 8.1 节中的狄利克雷函数 $\mathbf{1}_{\Q\cap[0,1]}$ 在零测集 $\Q\cap[0,1]$ 外恒为 $0$，因此其勒贝格积分直接等于 $m(\Q\cap[0,1])=0$。
+
+\section{数学期望与测度变换公式}
+\label{sec:expectation-change-of-measure}
+
+在概率空间 $(S,\mathcal{F},P)$ 上，数学期望不再需要按“离散型用级数、连续型用积分”分案定义，而是统一为关于概率测度 $P$ 的勒贝格积分。
+
+\begin{definition}[数学期望的测度论定义]
+\label{def:expectation-measure}
+设 $X$ 是概率空间 $(S,\mathcal{F},P)$ 上的随机变量。
+\begin{enumerate}
+  \item 若 $X\ge 0$，定义其数学期望为 $\mathbb{E}(X)=\int_{S}X\dd P\in[0,+\infty]$；
+  \item 对一般实值随机变量 $X$，若 $X\in\mathcal{L}^1(S,\mathcal{F},P)$（即 $\mathbb{E}\abs{X}=\int_{S}\abs{X}\dd P<+\infty$），则称 $X$ 的数学期望存在（有限），并定义为
+  \begin{equation}
+    \mathbb{E}(X)=\int_{S}X\dd P=\int_{S}X^+\dd P-\int_{S}X^-\dd P.
+    \label{eq:expectation-lebesgue}
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+由此，第四章中数学期望的线性性、单调性、三角不等式以及单调收敛、法图、控制收敛三大极限定理全部直接作为勒贝格积分的性质成立。特别地，第四章提及的“有界收敛定理”正是控制收敛定理在概率空间上取常数控制函数 $g\equiv M$（因 $\int_S M\dd P=M<+\infty$）的特例。
+
+实际计算 $\mathbb{E}[g(X)]$ 时，我们几乎从不直接在抽象样本空间 $S$ 上积分，而是在实轴 $\R$ 上对分布测度 $P_X$ 积分。下面这条核心定理严格证明了两者完全等价，从而彻底闭合了第四章“随机变量函数期望公式”留下的证明缺口。
+
+\begin{theorem}[测度变换公式（期望的分布表达）]
+\label{thm:change-of-measure}
+设 $X$ 是 $(S,\mathcal{F},P)$ 上的随机变量，$P_X$ 为其在 $(\R,\mathcal{B}(\R))$ 上的分布测度，且 $g:\R\to\R$ 为博雷尔可测函数。
+\begin{enumerate}
+  \item 若 $g\ge 0$，则恒有
+  \begin{equation}
+    \mathbb{E}\bigl[g(X)\bigr]=\int_{S}g\bigl(X(e)\bigr)\dd P(e)=\int_{\R}g(x)\dd P_X(x)\in[0,+\infty];
+    \label{eq:change-of-measure}
+  \end{equation}
+  \item 对一般博雷尔函数 $g$，$g(X)\in\mathcal{L}^1(S,\mathcal{F},P)$ 当且仅当 $g\in\mathcal{L}^1(\R,\mathcal{B}(\R),P_X)$，且此时\eqref{eq:change-of-measure}成立。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+严格按“标准机器”四步展开：
+
+\emph{第一步（示性函数）}：设 $g=\mathbf{1}_B\,(B\in\mathcal{B}(\R))$。因 $\mathbf{1}_B(X(e))=\mathbf{1}_{X^{-1}(B)}(e)$，由分布测度定义\eqref{eq:pushforward-measure}直接得
+\[
+  \int_{S}\mathbf{1}_B(X)\dd P=P\bigl(X^{-1}(B)\bigr)=P_X(B)=\int_{\R}\mathbf{1}_B\dd P_X.
+\]
+
+\emph{第二步（非负简单函数）}：设 $g=\sum_{i=1}^{k}a_i\mathbf{1}_{B_i}\,(a_i\ge 0,\,B_i\in\mathcal{B}(\R))$，由积分线性性与第一步立得
+\[
+  \int_{S}g(X)\dd P=\sum_{i=1}^{k}a_i\int_{S}\mathbf{1}_{B_i}(X)\dd P
+  =\sum_{i=1}^{k}a_i\int_{\R}\mathbf{1}_{B_i}\dd P_X=\int_{\R}g\dd P_X.
+\]
+
+\emph{第三步（一般非负博雷尔函数）}：对任意 $g\ge 0$，由\cref{thm:simple-approx}取非负简单函数列 $\varphi_n\uparrow g$。复合后有 $\varphi_n(X)\uparrow g(X)$。对等式 $\int_S\varphi_n(X)\dd P=\int_{\R}\varphi_n\dd P_X$ 两端令 $n\to\infty$，分别应用单调收敛定理（\cref{thm:mct}）即证 (1)。
+
+\emph{第四步（一般博雷尔函数）}：将 $g$ 分解为 $g=g^+-g^-$，则 $[g(X)]^\pm=g^\pm(X)$ 且 $\abs{g(X)}=\abs{g}(X)$。由第三步得 $\int_S\abs{g(X)}\dd P=\int_{\R}\abs{g}\dd P_X$，故两侧可积性完全等价；可积时对 $g^+$ 与 $g^-$ 分别应用第三步相减即得\eqref{eq:change-of-measure}。
+\end{proof}
+
+\begin{corollary}[离散型与连续型期望公式的统一]
+\label{cor:unified-expectation}
+\begin{enumerate}
+  \item 若 $P_X$ 集中在至多可列集 $\set{x_k}$ 上且 $P_X(\set{x_k})=p_k$，则 $\mathbb{E}[g(X)]=\sum_{k}g(x_k)p_k$（要求绝对收敛）；
+  \item 若 $P_X$ 具有非负博雷尔密度函数 $f_X$（即对一切 $B\in\mathcal{B}(\R)$ 有 $P_X(B)=\int_{B}f_X\dd m$），则对任意非负或 $P_X$-可积博雷尔函数 $g$，均有
+  \[
+    \mathbb{E}\bigl[g(X)\bigr]=\int_{\R}g(x)\dd P_X(x)=\int_{\R}g(x)f_X(x)\dd m(x).
+  \]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) 令 $S_0=\set{x_1,x_2,\ldots}$，则 $P_X(\R\setminus S_0)=0$，由非负级数逐项积分及正负部分解立得。
+(2) 与\cref{thm:change-of-measure}证明完全平行：对示性函数 $g=\mathbf{1}_B$，左端为 $P_X(B)$，右端为 $\int_B f_X\dd m$，按密度定义恰好相等；随后经非负简单函数、MCT 与正负部分解即证一般情形。
+\end{proof}
+
+\begin{example}[title={混合型随机变量的期望与二阶矩}]
+\label{eg:mixed-rv-expectation}
+设随机变量 $X$ 具有\cref{eg:ls-measure-mixed}中的混合型分布函数 $F(x)=0\,(x<0)$、$F(x)=1-\frac{1}{2}\e^{-x}\,(x\ge 0)$，计算 $\mathbb{E}(X)$ 与 $\mathbb{E}(X^2)$。
+\begin{solution}
+由\cref{eg:ls-measure-mixed}，分布测度 $P_X=\mu_F$ 可分解为集中在零点的离散测度 $\frac{1}{2}\delta_0$ 与 $(0,+\infty)$ 上的连续测度 $\frac{1}{2}\e^{-x}\dd m(x)$ 之和。按\cref{thm:change-of-measure}与\cref{cor:unified-expectation}：
+\[
+\begin{aligned}
+  \mathbb{E}(X)&=\int_{\R}x\dd P_X(x)
+  =0\cdot\frac{1}{2}+\int_{0}^{+\infty}x\cdot\frac{1}{2}\e^{-x}\dd x=\frac{1}{2},\\
+  \mathbb{E}(X^2)&=\int_{\R}x^2\dd P_X(x)
+  =0^2\cdot\frac{1}{2}+\int_{0}^{+\infty}x^2\cdot\frac{1}{2}\e^{-x}\dd x=\frac{1}{2}\cdot 2!=1.
+\end{aligned}
+\]
+由此顺便立得方差 $D(X)=\mathbb{E}(X^2)-[\mathbb{E}(X)]^2=1-\frac{1}{4}=\frac{3}{4}$。
+\end{solution}
+\end{example}
+
+\section{含参积分的连续性与可微性}
+\label{sec:parametric-integrals}
+
+在概率论中，矩母函数 $M_X(t)=\mathbb{E}[\e^{tX}]$ 与特征函数 $\varphi_X(t)=\mathbb{E}[\e^{\ii tX}]$ 都是含参变量的勒贝格积分。利用控制收敛定理，可以给出“积分号下取极限与求导”的简洁充分条件。
+
+\begin{theorem}[含参勒贝格积分的连续性与可微性]
+\label{thm:parametric-integral}
+设 $(S,\mathcal{F},\mu)$ 为测度空间，$I\subset\R$ 为开区间，$f:S\times I\to\R$ 满足对每个 $t\in I$，函数 $e\mapsto f(e,t)$ 均属于 $\mathcal{L}^1(S,\mathcal{F},\mu)$，记 $H(t)=\int_{S}f(e,t)\dd\mu(e)$。
+\begin{enumerate}
+  \item \textbf{连续性}：若对固定 $t_0\in I$，$\lim_{t\to t_0}f(e,t)=f(e,t_0)$ 对 $\mu$-几乎处处的 $e$ 成立，且存在 $t_0$ 的邻域 $U\subset I$ 与可积函数 $g\in\mathcal{L}^1(\mu)$ 使对一切 $t\in U$ 有 $\abs{f(e,t)}\le g(e)\text{ a.e.}$，则 $H(t)$ 在 $t_0$ 处连续。
+  \item \textbf{可微性（积分号下求导）}：若对 $\mu$-几乎处处的 $e$，偏导数 $\frac{\partial f}{\partial t}(e,t)$ 在 $I$ 上存在，且存在可积函数 $g\in\mathcal{L}^1(\mu)$ 使对一切 $t\in I$ 有 $\abs[\big]{\frac{\partial f}{\partial t}(e,t)}\le g(e)\text{ a.e.}$，则 $H(t)$ 在 $I$ 上可微，且
+  \begin{equation}
+    H'(t)=\frac{\dd}{\dd t}\int_{S}f(e,t)\dd\mu(e)=\int_{S}\frac{\partial f}{\partial t}(e,t)\dd\mu(e).
+    \label{eq:diff-under-integral}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 任取收敛于 $t_0$ 的数列 $t_n\in U$，令 $f_n(e)=f(e,t_n)$，则 $f_n\to f(\cdot,t_0)\text{ a.e.}$ 且 $\abs{f_n}\le g\in\mathcal{L}^1$。由控制收敛定理（\cref{thm:dct}）得 $\lim_{n\to\infty}H(t_n)=H(t_0)$；由海涅归结原理知 $H$ 在 $t_0$ 处连续。
+
+(2) 固定 $t\in I$，任取趋于 $0$ 的非零数列 $h_n$ 使 $t+h_n\in I$，考察差商函数列
+\[
+  q_n(e)=\frac{f(e,t+h_n)-f(e,t)}{h_n}.
+\]
+对 $\mu$-几乎处处的 $e$，显然 $\lim_{n\to\infty}q_n(e)=\frac{\partial f}{\partial t}(e,t)$；同时由微分中值定理，存在介于 $t$ 与 $t+h_n$ 之间的 $\xi_n(e)\in I$ 使得
+\[
+  \abs{q_n(e)}=\abs[\Big]{\frac{\partial f}{\partial t}\bigl(e,\xi_n(e)\bigr)}\le g(e)\in\mathcal{L}^1(\mu).
+\]
+再次应用控制收敛定理即得 $\lim_{n\to\infty}\frac{H(t+h_n)-H(t)}{h_n}=\int_S\frac{\partial f}{\partial t}(e,t)\dd\mu(e)$，从而\eqref{eq:diff-under-integral}成立。
+\end{proof}
+
+\begin{example}[title={用积分号下求导计算标准正态矩母函数}]
+\label{eg:normal-mgf-diff}
+设 $Z\sim N(0,1)$，利用\cref{thm:parametric-integral}(2)严格证明对一切 $t\in\R$ 有 $M_Z(t)=\mathbb{E}[\e^{tZ}]=\e^{t^2/2}$。
+\begin{solution}
+对任意 $R>0$，在开区间 $(-R,R)$ 上考察被积函数 $f(z,t)=\e^{tz}\cdot\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}$。其关于 $t$ 的偏导数为 $\frac{\partial f}{\partial t}(z,t)=z\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}$，对一切 $t\in(-R,R)$ 满足一致控制估计：
+\[
+  \abs[\Big]{\frac{\partial f}{\partial t}(z,t)}\le\abs{z}\e^{R\abs{z}}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}=:g_R(z).
+\]
+因二次指数衰减 $\e^{-z^2/2}$ 远快于 $\abs{z}\e^{R\abs{z}}$，故 $g_R\in\mathcal{L}^1(\R,m)$。由\cref{thm:parametric-integral}(2)与分部积分，
+\[
+  M_Z'(t)=\int_{-\infty}^{+\infty}z\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z
+  =\int_{-\infty}^{+\infty}\e^{tz}\dd\!\left(-\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\right)
+  =t\int_{-\infty}^{+\infty}\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z=tM_Z(t).
+\]
+解微分方程 $M_Z'(t)=tM_Z(t)$ 并代入初值 $M_Z(0)=\mathbb{E}[1]=1$，立得 $M_Z(t)=\e^{t^2/2}$；因 $R>0$ 任意，结论对全体 $t\in\R$ 成立。
+\end{solution}
+\end{example}
+
+\begin{method}[极限与积分交换的决策路径]
+遇到需要判断 $\lim_{n\to\infty}\int f_n\dd\mu\stackrel{?}{=}\int(\lim_{n\to\infty}f_n)\dd\mu$ 时，按如下顺序检索工具：
+\begin{enumerate}
+  \item 若 $f_n\ge 0$ 且\textbf{单调递增}（或求非负级数之和的积分）：直接用\textbf{单调收敛定理（MCT）}，完全不需要检验可积性；
+  \item 若 $f_n$ 不单调（或可正可负）：寻找一个\textbf{与 $n$ 无关}的非负可积函数 $g\in\mathcal{L}^1$ 使 $\abs{f_n}\le g\text{ a.e.}$，用\textbf{控制收敛定理（DCT）}；
+  \item 若找不到控制函数但 $f_n\ge 0$：退而求其次使用\textbf{法图引理}获取单侧下界估计。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[勒贝格积分中的常见误区]
+\begin{itemize}
+  \item \textbf{误将反常黎曼积分等同于勒贝格可积}：\cref{thm:riemann-lebesgue}仅针对有界闭区间 $[a,b]$ 上的有界函数。在无穷区间上，广义黎曼积分 $\lim_{A\to+\infty}\int_0^A\frac{\sin x}{x}\dd x=\frac{\pi}{2}$ 收敛（条件收敛），但 $\int_0^{+\infty}\frac{\abs{\sin x}}{x}\dd x=+\infty$，因此 $\frac{\sin x}{x}$ 在 $(0,+\infty)$ 上\textbf{不是勒贝格可积的}（见本章习题）。
+  \item \textbf{在控制收敛定理中用了依赖 $n$ 的上界}：每项 $f_n$ 都可积远不足以保证极限可交换（如\cref{eg:fatou-strict}），控制函数 $g$ 必须\textbf{同时压住所有 $n$} 且自身可积。
+  \item \textbf{对递减非负函数列无条件套用 MCT}：若 $f_n\downarrow f\ge 0$，仅当存在某个 $k$ 使 $\int f_k\dd\mu<+\infty$ 时才成立 $\int f_n\dd\mu\downarrow\int f\dd\mu$（否则可取 $f_n=\mathbf{1}_{[n,+\infty)}$ 作为反例）。
+\end{itemize}
+\end{pitfall}
+
+\begin{summary}[第十章核心脉络]
+本章自底向上完成了勒贝格积分的严格构造：从非负简单函数出发，经上确界定义非负可测函数积分，建立单调收敛定理（MCT）与法图引理；再通过正负部分解定义一般可积空间 $\mathcal{L}^1$，证毕控制收敛定理（DCT）与黎曼积分相容性；最后将数学期望统一为勒贝格积分，用标准机器证毕测度变换公式，并建立含参积分的连续性与求导定理，为下一章乘积测度与拉东—尼科迪姆定理做好全面准备。
+\end{summary}
