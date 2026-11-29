@@ -237,21 +237,7 @@
 
 \subsection{几乎必然收敛与基本引理}
 
-\begin{definition}[几乎必然收敛]
-\label{def:as-convergence}
-设 $Y,Y_1,Y_2,\ldots$ 是同一概率空间 $(S,\mathcal{F},P)$ 上的随机变量。若事件 $\set{e\in S:\lim_{n\to\infty}Y_n(e)=Y(e)}$ 的概率为 $1$，即
-\[
-  P\!\left(\lim_{n\to\infty}Y_n=Y\right)=1,
-\]
-则称序列 $\set{Y_n}$ \textbf{几乎必然收敛}（或以概率 $1$ 收敛）于 $Y$，记作 $Y_n\xrightarrow{\text{a.s.}} Y$。
-\end{definition}
-
-按极限定义，$\set{\lim_{n\to\infty}Y_n=Y}=\bigcap_{m=1}^{\infty}\bigcup_{N=1}^{\infty}\bigcap_{n=N}^{\infty}\set{\abs{Y_n-Y}<\frac{1}{m}}$；取补集并利用概率测度的上连续性（单调递减事件列极限），可得几乎必然收敛的等价判别准则：
-\[
-  Y_n\xrightarrow{\text{a.s.}} Y
-  \iff \forall\,\varepsilon>0,\quad \lim_{N\to\infty}P\!\left(\sup_{n\ge N}\abs{Y_n-Y}\ge\varepsilon\right)=0.
-\]
-由此立知 $P(\abs{Y_N-Y}\ge\varepsilon)\le P\bigl(\sup_{n\ge N}\abs{Y_n-Y}\ge\varepsilon\bigr)\to 0$，即\textbf{几乎必然收敛必蕴含依概率收敛}。
+几乎必然收敛的定义与等价判别准则见\cref{def:as-convergence}与\eqref{eq:as-conv-criterion}。
 
 \begin{lemma}[Borel--Cantelli 第一引理]
 \label{lem:borel-cantelli-1}

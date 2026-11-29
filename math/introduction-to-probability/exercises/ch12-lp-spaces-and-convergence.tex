@@ -1,0 +1,184 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\section{\texorpdfstring{$L^p$}{Lp} 空间与随机变量列的收敛模式}
+
+\begin{exercise}[title={无限测度空间上 $L^1$ 与 $L^2$ 互不包含},level=basic,points=6,tags={Lp空间,反例}]
+在 $(\R,\mathcal{M},m)$ 上分别构造可测函数 $f\in L^1(\R)\setminus L^2(\R)$ 与 $g\in L^2(\R)\setminus L^1(\R)$，并验证其可积性。
+\begin{answer}
+取 $f(x)=x^{-1/2}\mathbf{1}_{(0,1)}(x)$ 与 $g(x)=x^{-1}\mathbf{1}_{[1,+\infty)}(x)$。
+\end{answer}
+\begin{solution}
+取 $f(x)=x^{-1/2}\mathbf{1}_{(0,1)}(x)$，则 $\int_{\R}\abs{f}\dd m=\int_0^1 x^{-1/2}\dd x=2<+\infty$，但 $\int_{\R}\abs{f}^2\dd m=\int_0^1 x^{-1}\dd x=+\infty$，故 $f\in L^1\setminus L^2$。
+
+取 $g(x)=x^{-1}\mathbf{1}_{[1,+\infty)}(x)$，则 $\int_{\R}\abs{g}^2\dd m=\int_1^{+\infty}x^{-2}\dd x=1<+\infty$，但 $\int_{\R}\abs{g}\dd m=\int_1^{+\infty}x^{-1}\dd x=+\infty$，故 $g\in L^2\setminus L^1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={琴生不等式的两则经典推论},level=basic,points=6,tags={琴生不等式,凸函数}]
+设随机变量 $X>0$ 且满足相应期望存在有限，利用琴生不等式证明：
+(1) $\mathbb{E}(1/X)\ge 1/\mathbb{E}(X)$；
+(2) $\mathbb{E}(\ln X)\le\ln\mathbb{E}(X)$（并由此说明若 $X\sim\operatorname{Exp}(1)$，则 $\mathbb{E}(\ln X)\le 0$）。
+\begin{answer}
+(1) 取凸函数 $\varphi(t)=1/t\,(t>0)$；(2) 取凸函数 $\varphi(t)=-\ln t\,(t>0)$。
+\end{answer}
+\begin{solution}
+(1) 函数 $\varphi(t)=1/t$ 在 $(0,+\infty)$ 上满足 $\varphi''(t)=2/t^3>0$，为严格凸函数。由琴生不等式立得 $\mathbb{E}(1/X)\ge 1/\mathbb{E}(X)$。
+
+(2) 函数 $\psi(t)=-\ln t$ 在 $(0,+\infty)$ 上满足 $\psi''(t)=1/t^2>0$，为凸函数。由琴生不等式得 $-\mathbb{E}(\ln X)\ge-\ln\mathbb{E}(X)$，即 $\mathbb{E}(\ln X)\le\ln\mathbb{E}(X)$。当 $X\sim\operatorname{Exp}(1)$ 时 $\mathbb{E}(X)=1$，故 $\mathbb{E}(\ln X)\le\ln 1=0$（精确值为 $-\gamma\approx -0.5772$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={李雅普诺夫不等式与对数凸性},level=basic,points=6,tags={赫尔德不等式,矩不等式}]
+设 $X$ 为随机变量，$0<r<s<t$ 且 $\mathbb{E}[\abs{X}^t]<+\infty$。利用赫尔德不等式证明
+\[
+  \mathbb{E}[\abs{X}^s]\le\bigl(\mathbb{E}[\abs{X}^r]\bigr)^{\frac{t-s}{t-r}}\bigl(\mathbb{E}[\abs{X}^t]\bigr)^{\frac{s-r}{t-r}}.
+\]
+\begin{answer}
+令 $\theta=\frac{t-s}{t-r}\in(0,1)$，将 $\abs{X}^s$ 写为 $\abs{X}^{\theta r}\cdot\abs{X}^{(1-\theta)t}$ 后对共轭指标 $p=1/\theta,\,q=1/(1-\theta)$ 用赫尔德不等式。
+\end{answer}
+\begin{solution}
+令 $\theta=\frac{t-s}{t-r}\in(0,1)$，则 $1-\theta=\frac{s-r}{t-r}$ 且 $\theta r+(1-\theta)t=s$。对共轭指标 $p=\frac{1}{\theta}>1$ 与 $q=\frac{1}{1-\theta}>1$ 应用赫尔德不等式：
+\[
+  \mathbb{E}[\abs{X}^s]=\mathbb{E}\bigl[\abs{X}^{\theta r}\cdot\abs{X}^{(1-\theta)t}\bigr]
+  \le\bigl(\mathbb{E}[(\abs{X}^{\theta r})^{1/\theta}]\bigr)^{\theta}\bigl(\mathbb{E}[(\abs{X}^{(1-\theta)t})^{1/(1-\theta)}]\bigr)^{1-\theta}
+  =\bigl(\mathbb{E}[\abs{X}^r]\bigr)^{\theta}\bigl(\mathbb{E}[\abs{X}^t]\bigr)^{1-\theta}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={常数子空间上的 $L^2$ 正交投影},level=basic,points=6,tags={希尔伯特空间,正交投影}]
+在 $H=L^2(S,\mathcal{F},P)$ 中，设 $K=\set{c\mathbf{1}_S : c\in\R}$ 为全体常数随机变量构成的闭线性子空间。用正交投影定理求任意 $X\in L^2(P)$ 在 $K$ 上的正交投影及最小均方距离。
+\begin{answer}
+正交投影为 $Y^*\equiv\mathbb{E}(X)$，最小均方距离平方为 $D(X)$。
+\end{answer}
+\begin{solution}
+设投影为常数 $c^*\in\R$，由正交条件 $\langle X-c^*,1\rangle=\mathbb{E}(X-c^*)=0$ 立得 $c^*=\mathbb{E}(X)$。最小均方距离平方为 $\norm{X-c^*}_2^2=\mathbb{E}[(X-\mathbb{E}X)^2]=D(X)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={依概率收敛的等价有界期望刻画},level=standard,points=8,tags={依概率收敛,有界函数}]
+证明随机变量列 $\set{Y_n}$ 依概率收敛于 $Y$（$Y_n\xrightarrow{P}Y$），当且仅当
+\[
+  \lim_{n\to\infty}\mathbb{E}\!\left[\frac{\abs{Y_n-Y}}{1+\abs{Y_n-Y}}\right]=0.
+\]
+\begin{answer}
+利用 $t\mapsto\frac{t}{1+t}$ 在 $[0,+\infty)$ 上单调递增且有界于 $1$，双向夹逼证明。
+\end{answer}
+\begin{solution}
+记 $Z_n=\abs{Y_n-Y}\ge 0$ 与 $\psi(t)=\frac{t}{1+t}$，显然 $\psi$ 在 $[0,+\infty)$ 上严格递增且 $0\le\psi(t)<1$。
+
+\emph{必要性}：设 $Y_n\xrightarrow{P}Y$。对任意 $\varepsilon>0$，将样本空间拆为 $\set{Z_n<\varepsilon}$ 与 $\set{Z_n\ge\varepsilon}$，得
+\[
+  \mathbb{E}[\psi(Z_n)]\le\psi(\varepsilon)+1\cdot P(Z_n\ge\varepsilon)<\varepsilon+P(Z_n\ge\varepsilon).
+\]
+令 $n\to\infty$ 得 $\limsup_{n\to\infty}\mathbb{E}[\psi(Z_n)]\le\varepsilon$，由 $\varepsilon$ 任意性知极限为 $0$。
+
+\emph{充分性}：对任意 $\varepsilon>0$，在事件 $\set{Z_n\ge\varepsilon}$ 上有 $\psi(Z_n)\ge\psi(\varepsilon)=\frac{\varepsilon}{1+\varepsilon}$，故
+\[
+  P(Z_n\ge\varepsilon)\le\frac{1+\varepsilon}{\varepsilon}\mathbb{E}[\psi(Z_n)]\xrightarrow{n\to\infty}0,
+\]
+即 $Y_n\xrightarrow{P}Y$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={依概率收敛在连续映射下的保持性},level=standard,points=8,tags={依概率收敛,里斯子列定理}]
+设 $Y_n\xrightarrow{P}Y$，且 $g:\R\to\R$ 为连续函数。证明 $g(Y_n)\xrightarrow{P}g(Y)$。
+\begin{answer}
+用“子列的子列”判别法结合里斯子列定理证明。
+\end{answer}
+\begin{solution}
+欲证 $g(Y_n)\xrightarrow{P}g(Y)$，只需证对任意子列 $\set{n_k}$，均存在进一步的子列 $\set{n_{k_j}}$ 使 $g(Y_{n_{k_j}})\xrightarrow{\text{a.s.}}g(Y)$（若不然，存在 $\varepsilon_0,\delta_0>0$ 及子列 $\set{n_k}$ 使 $P(\abs{g(Y_{n_k})-g(Y)}\ge\varepsilon_0)\ge\delta_0$，则该子列不可能再含依概率或几乎必然收敛于 $g(Y)$ 的子列）。
+
+任取子列 $\set{n_k}$，因 $Y_{n_k}\xrightarrow{P}Y$，由里斯子列定理存在进一步的子列 $\set{n_{k_j}}$ 使得 $Y_{n_{k_j}}\xrightarrow{\text{a.s.}}Y$。因 $g$ 连续，立得 $g(Y_{n_{k_j}})\xrightarrow{\text{a.s.}}g(Y)$，从而 $g(Y_n)\xrightarrow{P}g(Y)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={参数脉冲序列的四种收敛与一致可积性判定},level=standard,points=8,tags={四种收敛,一致可积}]
+在 $((0,1),\mathcal{B}(0,1),\lambda)$ 上，设 $\alpha>0$ 为常数，考虑随机变量列 $Y_n=n^{\alpha}\mathbf{1}_{(0,1/n)}\,(n\ge 1)$。分别讨论 $\alpha$ 取何值时：
+(1) $Y_n\xrightarrow{\text{a.s.}}0$；(2) $Y_n\xrightarrow{L^1}0$；(3) $Y_n\xrightarrow{L^2}0$；(4) $\set{Y_n}$ 一致可积。
+\begin{answer}
+(1) 一切 $\alpha>0$；(2) $0<\alpha<1$；(3) $0<\alpha<\frac{1}{2}$；(4) $0<\alpha<1$。
+\end{answer}
+\begin{solution}
+(1) 对任意 $\omega\in(0,1)$，当 $n>1/\omega$ 时 $Y_n(\omega)=0$，故对一切 $\alpha>0$ 均有 $Y_n\xrightarrow{\text{a.s.}}0$（从而 $Y_n\xrightarrow{P}0$）。
+
+(2) $\mathbb{E}\abs{Y_n}=n^{\alpha}\cdot\frac{1}{n}=n^{\alpha-1}$，故 $Y_n\xrightarrow{L^1}0\iff\alpha-1<0\iff 0<\alpha<1$。
+
+(3) $\mathbb{E}[Y_n^2]=n^{2\alpha}\cdot\frac{1}{n}=n^{2\alpha-1}$，故 $Y_n\xrightarrow{L^2}0\iff 2\alpha-1<0\iff 0<\alpha<\frac{1}{2}$。
+
+(4) 因 $Y_n\xrightarrow{P}0$，由维塔利收敛定理，$\set{Y_n}$ 一致可积当且仅当 $Y_n\xrightarrow{L^1}0$，即 $0<\alpha<1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={依分布收敛的斯卢茨基（Slutsky）定理},level=standard,points=8,tags={依分布收敛,依概率收敛}]
+设 $X_n\xrightarrow{d}X$ 且 $Y_n\xrightarrow{P}c$（$c\in\R$ 为常数）。证明：
+(1) $X_n+Y_n\xrightarrow{d}X+c$；
+(2) 若 $c=0$，则 $X_n Y_n\xrightarrow{P}0$。
+\begin{answer}
+(1) 在 $F_{X+c}$ 连续点 $x$ 处用 $\set{X_n+Y_n\le x}\subset\set{X_n\le x-c+\varepsilon}\cup\set{\abs{Y_n-c}>\varepsilon}$ 夹逼；(2) 利用紧性截断 $\abs{X_n}\le M$。
+\end{answer}
+\begin{solution}
+(1) 设 $x$ 为 $F_{X+c}(x)=F_X(x-c)$ 的连续点。对任意 $\varepsilon>0$（可微调使 $x-c\pm\varepsilon$ 均为 $F_X$ 连续点），有
+\[
+  P(X_n+Y_n\le x)\le P(X_n\le x-c+\varepsilon)+P(\abs{Y_n-c}>\varepsilon).
+\]
+令 $n\to\infty$ 得 $\limsup_{n\to\infty}F_{X_n+Y_n}(x)\le F_X(x-c+\varepsilon)$；对称地 $\liminf_{n\to\infty}F_{X_n+Y_n}(x)\ge F_X(x-c-\varepsilon)$。再令 $\varepsilon\to 0^+$，由 $F_X$ 在 $x-c$ 处连续即得 $F_{X_n+Y_n}(x)\to F_X(x-c)$。
+
+(2) 任取 $\varepsilon,\eta>0$。取 $M>0$ 使 $\pm M$ 为 $F_X$ 连续点且 $P(\abs{X}>M)<\eta/2$。由 $X_n\xrightarrow{d}X$，当 $n$ 充分大时 $P(\abs{X_n}>M)<\eta$。于是
+\[
+  P(\abs{X_n Y_n}\ge\varepsilon)
+  \le P(\abs{X_n}>M)+P(\abs{Y_n}\ge\varepsilon/M)
+  <\eta+P(\abs{Y_n}\ge\varepsilon/M).
+\]
+因 $Y_n\xrightarrow{P}0$，令 $n\to\infty$ 得 $\limsup P(\abs{X_n Y_n}\ge\varepsilon)\le\eta$；由 $\eta$ 任意性知 $X_n Y_n\xrightarrow{P}0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={一致可积性的等价两条件刻画},level=advanced,points=10,tags={一致可积,绝对连续}]
+证明随机变量族 $\mathcal{C}\subset L^1(P)$ 一致可积，当且仅当同时满足：
+(1) \textbf{$L^1$ 一致有界}：$\sup_{X\in\mathcal{C}}\mathbb{E}\abs{X}<+\infty$；
+(2) \textbf{一致绝对连续}：对任意 $\varepsilon>0$，存在 $\delta>0$，使对一切 $E\in\mathcal{F}$ 只要 $P(E)<\delta$，就有 $\sup_{X\in\mathcal{C}}\mathbb{E}[\abs{X}\mathbf{1}_E]<\varepsilon$。
+\begin{answer}
+必要性用 $\mathbb{E}[\abs{X}\mathbf{1}_E]\le M P(E)+\mathbb{E}[\abs{X}\mathbf{1}_{\set{\abs{X}>M}}]$；充分性用马尔可夫不等式控制 $P(\abs{X}>M)$。
+\end{answer}
+\begin{solution}
+\emph{必要性}：设 $\mathcal{C}$ 一致可积。取 $M_0$ 使 $\sup_{X\in\mathcal{C}}\mathbb{E}[\abs{X}\mathbf{1}_{\set{\abs{X}>M_0}}]\le 1$，则 $\sup_{X\in\mathcal{C}}\mathbb{E}\abs{X}\le M_0+1<+\infty$，得 (1)。对任意 $\varepsilon>0$，取 $M$ 使 $\sup_{X\in\mathcal{C}}\mathbb{E}[\abs{X}\mathbf{1}_{\set{\abs{X}>M}}]<\frac{\varepsilon}{2}$，再令 $\delta=\frac{\varepsilon}{2M}$。对任意 $P(E)<\delta$ 的事件 $E$ 及任意 $X\in\mathcal{C}$，
+\[
+  \mathbb{E}[\abs{X}\mathbf{1}_E]\le M P(E)+\mathbb{E}[\abs{X}\mathbf{1}_{\set{\abs{X}>M}}]<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon,
+\]
+得 (2)。
+
+\emph{充分性}：记 $K=\sup_{X\in\mathcal{C}}\mathbb{E}\abs{X}<+\infty$。对任意 $\varepsilon>0$，由 (2) 取相应 $\delta>0$，再取 $M>K/\delta$。由马尔可夫不等式，对一切 $X\in\mathcal{C}$ 有 $P(\abs{X}>M)\le\frac{\mathbb{E}\abs{X}}{M}\le\frac{K}{M}<\delta$，代入 (2) 立得 $\sup_{X\in\mathcal{C}}\mathbb{E}[\abs{X}\mathbf{1}_{\set{\abs{X}>M}}]<\varepsilon$，即 $\mathcal{C}$ 一致可积。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={闭子空间上正交投影的线性性与压缩性},level=advanced,points=10,tags={希尔伯特空间,正交投影}]
+设 $K$ 为希尔伯特空间 $H$ 的闭线性子空间，记 $\Pi_K:H\to K$ 为将 $x\in H$ 映为其正交投影 $y^*$ 的算子。证明：
+(1) $\Pi_K$ 是线性算子且满足幂等性 $\Pi_K^2=\Pi_K$；
+(2) $\Pi_K$ 是压缩算子（$\norm{\Pi_K x}\le\norm{x}$），且具有自伴性 $\langle\Pi_K x,y\rangle=\langle x,\Pi_K y\rangle\,(\forall x,y\in H)$。
+\begin{answer}
+利用正交刻画条件 $\langle x-\Pi_K x,z\rangle=0\,(\forall z\in K)$ 与勾股定理逐条验证。
+\end{answer}
+\begin{solution}
+(1) 对任意 $a,b\in\R$ 与 $x_1,x_2\in H$，因 $a\Pi_K x_1+b\Pi_K x_2\in K$，且对一切 $z\in K$ 有
+\[
+  \langle(ax_1+bx_2)-(a\Pi_K x_1+b\Pi_K x_2),z\rangle
+  =a\langle x_1-\Pi_K x_1,z\rangle+b\langle x_2-\Pi_K x_2,z\rangle=0,
+\]
+由投影唯一性立得 $\Pi_K(ax_1+bx_2)=a\Pi_K x_1+b\Pi_K x_2$。又因 $\Pi_K x\in K$，其在 $K$ 上的投影即为自身，故 $\Pi_K^2=\Pi_K$。
+
+(2) 因 $\Pi_K x\in K$ 与 $x-\Pi_K x$ 正交，由勾股定理得 $\norm{x}^2=\norm{\Pi_K x}^2+\norm{x-\Pi_K x}^2\ge\norm{\Pi_K x}^2$，即 $\norm{\Pi_K x}\le\norm{x}$。最后，对任意 $x,y\in H$，因 $\Pi_K x,\Pi_K y\in K$，利用正交条件得
+\[
+  \langle\Pi_K x,y\rangle=\langle\Pi_K x,\Pi_K y\rangle+\langle\Pi_K x,y-\Pi_K y\rangle
+  =\langle\Pi_K x,\Pi_K y\rangle=\langle x,\Pi_K y\rangle.
+\]
+\end{solution}
+\end{exercise}
