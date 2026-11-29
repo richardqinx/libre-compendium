@@ -1,0 +1,267 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{现代条件期望理论}
+\label{ch:conditional-expectation}
+
+在第一部分第三章中，我们按“离散型直接相除、连续型用联合密度除以边缘密度”分别定义了条件分布与条件期望。然而当条件对象是一族复杂的连续随机变量、一条随机过程的全部历史信息，或事件本身概率为零时，初等除法便难以为继。柯尔莫哥洛夫将条件对象从单个事件升级为代表已知信息的\textbf{子 $\sigma$-代数 $\mathcal{G}\subset\mathcal{F}$}，通过“局部积分守恒”公理化地定义了现代条件期望 $\mathbb{E}[X\mid\mathcal{G}]$。本章将从希尔伯特空间 $L^2$ 投影与拉东—尼科迪姆定理两条路线证明其存在唯一性，系统建立塔性、提已知因子与条件琴生不等式等核心法则，阐明其最小均方最佳预测的几何意义，并最终与初等条件分布完全统一。
+
+\section{条件期望的公理化定义与存在唯一性}
+\label{sec:cond-exp-def-existence}
+
+回忆第 12 章\cref{eg:l2-projection-partition}：若 $\mathcal{G}$ 由互斥正概率事件划分 $B_1,\ldots,B_k$ 生成，则条件期望 $Y=\sum_{i=1}^{k}\frac{\mathbb{E}[X\mathbf{1}_{B_i}]}{P(B_i)}\mathbf{1}_{B_i}$ 是一个\textbf{$\mathcal{G}$-可测随机变量}，它满足两条刻画性特征：在信息域 $\mathcal{G}$ 下可分辨，且在任意 $G\in\mathcal{G}$ 上与 $X$ 具有完全相同的积分 $\int_G Y\dd P=\int_G X\dd P$。将这两条特征抽离出来，就得到了适用于任意子 $\sigma$-代数的现代定义。
+
+\begin{definition}[关于子 $\sigma$-代数的条件期望]
+\label{def:cond-exp}
+设 $(S,\mathcal{F},P)$ 为概率空间，$\mathcal{G}\subset\mathcal{F}$ 为子 $\sigma$-代数，$X\in L^1(S,\mathcal{F},P)$。称随机变量 $Y\in L^1(S,\mathcal{G},P)$ 为 $X$ 给定 $\mathcal{G}$ 下的\textbf{条件期望}，记作 $Y=\mathbb{E}[X\mid\mathcal{G}]$，如果满足：
+\begin{enumerate}
+  \item \textbf{可测性}：$Y$ 是 $\mathcal{G}$-可测的；
+  \item \textbf{局部积分相等}：对任意 $G\in\mathcal{G}$，均有
+  \begin{equation}
+    \int_{G}Y\dd P=\int_{G}X\dd P\qquad\bigl(\text{即 }\mathbb{E}[Y\mathbf{1}_G]=\mathbb{E}[X\mathbf{1}_G]\bigr).
+    \label{eq:cond-exp-def}
+  \end{equation}
+\end{enumerate}
+当 $\mathcal{G}=\sigma(Z)$ 时，简记 $\mathbb{E}[X\mid Z]:=\mathbb{E}[X\mid\sigma(Z)]$；由杜布—邓肯引理（\cref{thm:doob-dynkin}），$\mathbb{E}[X\mid Z]$ 必可表为 $Z$ 的某个博雷尔可测函数 $g(Z)$。
+\end{definition}
+
+\begin{theorem}[条件期望的存在性与几乎必然唯一性]
+\label{thm:cond-exp-existence}
+对任意子 $\sigma$-代数 $\mathcal{G}\subset\mathcal{F}$ 及任意 $X\in L^1(S,\mathcal{F},P)$，条件期望 $Y=\mathbb{E}[X\mid\mathcal{G}]$ 必存在，且在 $P$-几乎必然意义下唯一（若 $Y_1,Y_2$ 均满足\cref{def:cond-exp}，则 $P(Y_1=Y_2)=1$；每个满足定义的 $Y$ 称为 $\mathbb{E}[X\mid\mathcal{G}]$ 的一个\textbf{版本}）。
+\end{theorem}
+\begin{proof}
+\emph{唯一性}：若 $Y_1,Y_2\in L^1(\mathcal{G})$ 均满足\eqref{eq:cond-exp-def}，则对一切 $G\in\mathcal{G}$ 有 $\int_G(Y_1-Y_2)\dd P=0$。因 $Y_1-Y_2$ 是 $\mathcal{G}$-可测的，取 $G=\set{Y_1-Y_2>0}\in\mathcal{G}$，由非负函数零积分判别（\cref{cor:mct-consequences}(3)）得 $P(Y_1>Y_2)=0$；对称地取 $G=\set{Y_1-Y_2<0}\in\mathcal{G}$ 得 $P(Y_1<Y_2)=0$，故 $Y_1=Y_2\text{ a.s.}$。
+
+\emph{存在性（路径一：$L^2$ 正交投影与截断推广）}：
+\begin{enumerate}
+  \item 先设 $X\in L^2(S,\mathcal{F},P)$。由里斯—费舍尔定理，$K=L^2(S,\mathcal{G},P)$ 是希尔伯特空间 $H=L^2(S,\mathcal{F},P)$ 的闭线性子空间。由正交投影定理（\cref{thm:hilbert-projection}），存在唯一的 $Y\in L^2(\mathcal{G})$ 使对一切 $Z\in L^2(\mathcal{G})$ 有 $\langle X-Y,Z\rangle=0$。对任意 $G\in\mathcal{G}$，取 $Z=\mathbf{1}_G\in L^2(\mathcal{G})$ 立得 $\int_G Y\dd P=\int_G X\dd P$。
+  \item 若 $X\in L^2(\mathcal{F})$ 且 $X\ge 0$，则其投影 $Y$ 满足 $Y\ge 0\text{ a.s.}$：否则存在 $n\ge 1$ 使 $G=\set{Y<-1/n}\in\mathcal{G}$ 有 $P(G)>0$，于是 $0\le\int_G X\dd P=\int_G Y\dd P\le-\frac{1}{n}P(G)<0$，矛盾。
+  \item 对一般非负 $X\in L^1(\mathcal{F})$，作有界截断 $X_n=\min\set{X,n}\in L^2(\mathcal{F})$，则 $0\le X_n\uparrow X$。记 $Y_n\in L^2(\mathcal{G})$ 为 $X_n$ 的正交投影。因 $X_{n+1}-X_n\ge 0$，由 (2) 及唯一性知 $Y_{n+1}-Y_n\ge 0\text{ a.s.}$，故修改一个零测集后 $\set{Y_n}$ 递增趋于某非负 $\mathcal{G}$-可测函数 $Y=\limsup_{n\to\infty}Y_n$。对任意 $G\in\mathcal{G}$，由单调收敛定理（\cref{thm:mct}），
+  \[
+    \int_{G}Y\dd P=\lim_{n\to\infty}\int_{G}Y_n\dd P=\lim_{n\to\infty}\int_{G}X_n\dd P=\int_{G}X\dd P.
+  \]
+  取 $G=S$ 得 $\int_S Y\dd P=\int_S X\dd P<+\infty$，故 $Y\in L^1(\mathcal{G})$。
+  \item 最后对一般 $X\in L^1(\mathcal{F})$，分解 $X=X^+-X^-$，对非负部分别按 (3) 构造 $Y^+,Y^-\in L^1(\mathcal{G})$，令 $Y=Y^+-Y^-\in L^1(\mathcal{G})$ 即满足\eqref{eq:cond-exp-def}。
+\end{enumerate}
+
+\emph{存在性（路径二：拉东—尼科迪姆构造对照）}：对非负 $X\in L^1(\mathcal{F})$，在可测空间 $(S,\mathcal{G})$ 上定义有限正测度 $\nu(G)=\int_G X\dd P\,(G\in\mathcal{G})$。显然 $\nu\ll P|_{\mathcal{G}}$（若 $P(G)=0$ 则 $\int_G X\dd P=0$）。直接应用拉东—尼科迪姆定理（\cref{thm:radon-nikodym}(2)），即得非负 $\mathcal{G}$-可测函数 $Y=\frac{\dd\nu}{\dd P|_{\mathcal{G}}}\in L^1(\mathcal{G})$ 满足 $\int_G Y\dd P=\nu(G)=\int_G X\dd P$。一般 $X=X^+-X^-$ 相减即毕。
+\end{proof}
+
+上述定义还可自然延拓至非负可测变量 $X\ge 0$（允许 $\mathbb{E}(X)=+\infty$，此时 $\mathbb{E}[X\mid\mathcal{G}]$ 取值于 $[0,+\infty]$）。
+
+\begin{example}[title={连续型空间上关于对称子 $\sigma$-代数的条件期望}]
+\label{eg:cond-exp-symmetric}
+在勒贝格概率空间 $((0,1),\mathcal{B}(0,1),\lambda)$ 上，设 $X(\omega)=\omega^2$。分别求 $X$ 关于以下两个子 $\sigma$-代数的条件期望：
+(1) $\mathcal{G}=\sigma\bigl((0,\frac{1}{2}]\bigr)$；
+(2) 对称子 $\sigma$-代数 $\mathcal{H}=\set{B\in\mathcal{B}(0,1) : B=1-B}$（其中 $1-B=\set{1-\omega:\omega\in B}$）。
+\begin{solution}
+(1) $\mathcal{G}$ 由两块等概率划分 $B_1=(0,\frac{1}{2}]$ 与 $B_2=(\frac{1}{2},1)$ 生成。由\cref{eg:l2-projection-partition}，在 $B_1$ 上取平均 $\frac{1}{1/2}\int_0^{1/2}\omega^2\dd\omega=\frac{1}{12}$，在 $B_2$ 上取平均 $\frac{1}{1/2}\int_{1/2}^1\omega^2\dd\omega=\frac{7}{12}$，故
+\[
+  \mathbb{E}[X\mid\mathcal{G}](\omega)=\frac{1}{12}\mathbf{1}_{(0,1/2]}(\omega)+\frac{7}{12}\mathbf{1}_{(1/2,1)}(\omega)\quad\text{a.s.}
+\]
+
+(2) 直观上，只知道“集合 $B$ 关于 $\frac{1}{2}$ 对称”等价于无法区分 $\omega$ 与 $1-\omega$，因此最佳预测应是两者的平均：猜想 $Y(\omega)=\frac{1}{2}\bigl[\omega^2+(1-\omega)^2\bigr]$。严格检验\cref{def:cond-exp}两条要求：
+\begin{itemize}
+  \item \textbf{可测性}：$Y(\omega)=Y(1-\omega)$ 关于 $\frac{1}{2}$ 对称且连续，故对任意 $x\in\R$，水平集 $\set{Y\le x}$ 必满足对称性，属于 $\mathcal{H}$；
+  \item \textbf{局部积分相等}：对任意 $B\in\mathcal{H}$，作换元 $u=1-\omega$（因 $B=1-B$ 且勒贝格测度反射不变）得 $\int_B (1-\omega)^2\dd\omega=\int_B u^2\dd u=\int_B\omega^2\dd\omega$，从而 $\int_B Y(\omega)\dd\omega=\int_B\omega^2\dd\omega$。
+\end{itemize}
+由唯一性立得 $\mathbb{E}[X\mid\mathcal{H}](\omega)=\omega^2-\omega+\frac{1}{2}\text{ a.s.}$。
+\end{solution}
+\end{example}
+
+\section{条件期望的基本性质与条件极限定理}
+\label{sec:cond-exp-properties}
+
+条件期望几乎继承了普通数学期望的全部运算律，并多出三条围绕子 $\sigma$-代数信息结构的标志性法则：\textbf{提已知因子}、\textbf{独立性消去}与\textbf{塔性}。
+
+\begin{theorem}[条件期望的基本性质]
+\label{thm:cond-exp-properties}
+设 $X,Y\in L^1(S,\mathcal{F},P)$，$a,b\in\R$，$\mathcal{H}\subset\mathcal{G}\subset\mathcal{F}$ 为子 $\sigma$-代数，则以下等式与不等式均在几乎必然（a.s.）意义下成立：
+\begin{enumerate}
+  \item \textbf{全期望公式}：$\mathbb{E}\bigl[\mathbb{E}[X\mid\mathcal{G}]\bigr]=\mathbb{E}(X)$；特别地，对平凡 $\sigma$-代数 $\mathcal{F}_0=\set{\varnothing,S}$ 有 $\mathbb{E}[X\mid\mathcal{F}_0]=\mathbb{E}(X)$；
+  \item \textbf{线性性与单调性}：$\mathbb{E}[aX+bY\mid\mathcal{G}]=a\mathbb{E}[X\mid\mathcal{G}]+b\mathbb{E}[Y\mid\mathcal{G}]$；若 $X\le Y\text{ a.s.}$，则 $\mathbb{E}[X\mid\mathcal{G}]\le\mathbb{E}[Y\mid\mathcal{G}]$；
+  \item \textbf{已知量不变性}：若 $X$ 是 $\mathcal{G}$-可测的，则 $\mathbb{E}[X\mid\mathcal{G}]=X$；
+  \item \textbf{提已知因子}：若 $Z$ 是 $\mathcal{G}$-可测的且 $ZX\in L^1(P)$，则
+  \begin{equation}
+    \mathbb{E}[ZX\mid\mathcal{G}]=Z\,\mathbb{E}[X\mid\mathcal{G}];
+    \label{eq:taking-out-known}
+  \end{equation}
+  \item \textbf{独立性消去}：若 $\sigma(X)$ 与 $\mathcal{G}$ 相互独立，则 $\mathbb{E}[X\mid\mathcal{G}]=\mathbb{E}(X)$；
+  \item \textbf{塔性（重期望法则）}：
+  \begin{equation}
+    \mathbb{E}\bigl[\mathbb{E}[X\mid\mathcal{G}]\mid\mathcal{H}\bigr]=\mathbb{E}[X\mid\mathcal{H}]=\mathbb{E}\bigl[\mathbb{E}[X\mid\mathcal{H}]\mid\mathcal{G}\bigr];
+    \label{eq:tower-property}
+  \end{equation}
+  \item \textbf{条件琴生不等式}：若 $\varphi:\R\to\R$ 为凸函数且 $\varphi(X)\in L^1(P)$，则
+  \begin{equation}
+    \varphi\bigl(\mathbb{E}[X\mid\mathcal{G}]\bigr)\le\mathbb{E}[\varphi(X)\mid\mathcal{G}].
+    \label{eq:cond-jensen}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 在\eqref{eq:cond-exp-def}中取 $G=S\in\mathcal{G}$ 即得全期望公式；常数 $\mathbb{E}(X)$ 显然 $\mathcal{F}_0$-可测且在 $\varnothing,S$ 上与 $X$ 同积分。
+
+(2) 线性性直接由积分线性性与唯一性验证；单调性：若 $X\le Y\text{ a.s.}$，对任意 $G\in\mathcal{G}$ 有 $\int_G(\mathbb{E}[Y\mid\mathcal{G}]-\mathbb{E}[X\mid\mathcal{G}])\dd P=\int_G(Y-X)\dd P\ge 0$，取 $G=\set{\mathbb{E}[Y\mid\mathcal{G}]<\mathbb{E}[X\mid\mathcal{G}]}\in\mathcal{G}$ 即得 $P(G)=0$。
+
+(3) $X$ 本身 $\mathcal{G}$-可测且在一切 $G\in\mathcal{G}$ 上满足 $\int_G X\dd P=\int_G X\dd P$，由唯一性立得。
+
+(4) 记 $W=\mathbb{E}[X\mid\mathcal{G}]$，显然 $ZW$ 是 $\mathcal{G}$-可测的。先设 $X\ge 0$ 且 $Z\ge 0$，按标准机器验证对一切 $G\in\mathcal{G}$ 有 $\int_G ZW\dd P=\int_G ZX\dd P$：
+\begin{itemize}
+  \item 若 $Z=\mathbf{1}_H\,(H\in\mathcal{G})$，则 $G\cap H\in\mathcal{G}$，由定义得 $\int_G\mathbf{1}_H W\dd P=\int_{G\cap H}W\dd P=\int_{G\cap H}X\dd P=\int_G\mathbf{1}_H X\dd P$；
+  \item 由线性性，结论对非负 $\mathcal{G}$-可测简单函数 $Z$ 成立；
+  \item 对一般非负 $\mathcal{G}$-可测函数 $Z$，取非负 $\mathcal{G}$-简单函数列 $\varphi_n\uparrow Z$，由单调收敛定理得 $\int_G ZW\dd P=\lim\int_G\varphi_n W\dd P=\lim\int_G\varphi_n X\dd P=\int_G ZX\dd P$。
+\end{itemize}
+对一般 $X,Z$，拆为 $X=X^+-X^-$、$Z=Z^+-Z^-$；因 $ZX\in L^1$，四项乘积皆可积（由 $\abs{Z}\mathbb{E}[\abs{X}\mid\mathcal{G}]=\mathbb{E}[\abs{ZX}\mid\mathcal{G}]\in L^1$ 保证 $ZW\in L^1$），分别相减即得\eqref{eq:taking-out-known}。
+
+(5) 常数 $\mathbb{E}(X)$ 是 $\mathcal{G}$-可测的；对任意 $G\in\mathcal{G}$，因 $X$ 与 $\mathbf{1}_G$ 独立，由\cref{cor:fubini-prob-apps}(1)得 $\int_G X\dd P=\mathbb{E}[X\mathbf{1}_G]=\mathbb{E}(X)\mathbb{E}(\mathbf{1}_G)=\int_G\mathbb{E}(X)\dd P$，由唯一性即得。
+
+(6) 左等式：$\mathbb{E}[X\mid\mathcal{H}]$ 本身 $\mathcal{H}$-可测，对任意 $H\in\mathcal{H}$，因 $\mathcal{H}\subset\mathcal{G}$ 故 $H\in\mathcal{G}$，于是 $\int_H\mathbb{E}[X\mid\mathcal{G}]\dd P=\int_H X\dd P=\int_H\mathbb{E}[X\mid\mathcal{H}]\dd P$，由唯一性得 $\mathbb{E}[\mathbb{E}[X\mid\mathcal{G}]\mid\mathcal{H}]=\mathbb{E}[X\mid\mathcal{H}]\text{ a.s.}$。右等式因 $\mathbb{E}[X\mid\mathcal{H}]$ 已是 $\mathcal{G}$-可测的，由 (3) 立得。
+
+(7) 任意凸函数 $\varphi:\R\to\R$ 均可表为可列条支撑直线的上确界：存在实数列 $\set{(a_n,b_n)}_{n=1}^{\infty}$ 使 $\varphi(x)=\sup_{n\ge 1}(a_n x+b_n)$ 对一切 $x\in\R$ 成立（例如取所有有理点 $q\in\Q$ 处的支撑直线 $\varphi(q)+\varphi'_+(q)(x-q)$）。对每个 $n$，因 $\varphi(X)\ge a_n X+b_n$，由单调性与线性性得
+\[
+  \mathbb{E}[\varphi(X)\mid\mathcal{G}]\ge a_n\mathbb{E}[X\mid\mathcal{G}]+b_n\quad\text{a.s.}
+\]
+去掉可列个零测集之并后，对一切 $n$ 同时取上确界即得 $\mathbb{E}[\varphi(X)\mid\mathcal{G}]\ge\varphi\bigl(\mathbb{E}[X\mid\mathcal{G}]\bigr)\text{ a.s.}$。
+\end{proof}
+
+由条件琴生不等式取凸函数 $\varphi(t)=\abs{t}^p\,(p\ge 1)$，立即得到条件期望在 $L^p$ 中的\textbf{压缩性}：
+\begin{equation}
+  \norm[\big]{\mathbb{E}[X\mid\mathcal{G}]}_p\le\norm{X}_p,\qquad \forall\,X\in L^p(P),\; p\ge 1.
+  \label{eq:cond-exp-contraction}
+\end{equation}
+
+\begin{proposition}[条件极限定理]
+\label{prop:cond-limit-theorems}
+设 $\mathcal{G}\subset\mathcal{F}$ 为子 $\sigma$-代数：
+\begin{enumerate}
+  \item \textbf{条件单调收敛定理}：若 $0\le X_n\uparrow X\text{ a.s.}$，则 $\mathbb{E}[X_n\mid\mathcal{G}]\uparrow\mathbb{E}[X\mid\mathcal{G}]\text{ a.s.}$；
+  \item \textbf{条件法图引理}：若 $X_n\ge 0$，则 $\mathbb{E}[\liminf_{n\to\infty}X_n\mid\mathcal{G}]\le\liminf_{n\to\infty}\mathbb{E}[X_n\mid\mathcal{G}]\text{ a.s.}$；
+  \item \textbf{条件控制收敛定理}：若 $X_n\to X\text{ a.s.}$ 且存在 $Z\in L^1(P)$ 使 $\abs{X_n}\le Z\text{ a.s.}$，则 $\mathbb{E}[X_n\mid\mathcal{G}]\to\mathbb{E}[X\mid\mathcal{G}]\text{ a.s.}$ 且于 $L^1(P)$ 收敛。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) 由单调性知 $Y_n:=\mathbb{E}[X_n\mid\mathcal{G}]$ 几乎必然单调不减，记 $Y=\lim_{n\to\infty}Y_n$（$\mathcal{G}$-可测）。对任意 $G\in\mathcal{G}$，由普通单调收敛定理得 $\int_G Y\dd P=\lim\int_G Y_n\dd P=\lim\int_G X_n\dd P=\int_G X\dd P$，由唯一性即得 $Y=\mathbb{E}[X\mid\mathcal{G}]\text{ a.s.}$。
+
+(2) 令 $U_m=\inf_{n\ge m}X_n\uparrow\liminf X_n$，由单调性与 (1) 立得。
+
+(3) 令 $W_m=\sup_{n\ge m}\abs{X_n-X}$，则 $0\le W_m\le 2Z\in L^1$ 且 $W_m\downarrow 0\text{ a.s.}$。对非负递增列 $2Z-W_m\uparrow 2Z$ 应用 (1) 得 $\mathbb{E}[W_m\mid\mathcal{G}]\downarrow 0\text{ a.s.}$。因 $\abs{\mathbb{E}[X_n\mid\mathcal{G}]-\mathbb{E}[X\mid\mathcal{G}]}\le\mathbb{E}[\abs{X_n-X}\mid\mathcal{G}]\le\mathbb{E}[W_m\mid\mathcal{G}]\,(n\ge m)$，故几乎必然收敛于 $0$；同时由 $L^1$ 压缩性\eqref{eq:cond-exp-contraction}及普通 DCT 得 $\mathbb{E}\abs{\mathbb{E}[X_n\mid\mathcal{G}]-\mathbb{E}[X\mid\mathcal{G}]}\le\mathbb{E}\abs{X_n-X}\to 0$。
+\end{proof}
+
+\section{几何意义与最小均方最佳预测}
+\label{sec:cond-exp-geometry}
+
+当 $X\in L^2(S,\mathcal{F},P)$ 时，条件期望 $\mathbb{E}[X\mid\mathcal{G}]$ 在希尔伯特空间 $L^2(\mathcal{F})$ 中具有极其鲜明的几何图像（见\cref{fig:cond-exp-projection}）：它就是 $X$ 向闭子空间 $L^2(\mathcal{G})$ 所作的\textbf{正交投影}，而塔性\eqref{eq:tower-property}对应的正是“先投影到大平面 $L^2(\mathcal{G})$、再投影到平面内的直线 $L^2(\mathcal{H})$，等价于一步直接投影到直线 $L^2(\mathcal{H})$”！
+
+\lcfigure[caption={条件期望在希尔伯特空间 $L^2(\mathcal{F})$ 中的正交投影几何图。误差向量 $X-\mathbb{E}[X\mid\mathcal{G}]$ 垂直于整个子空间 $L^2(\mathcal{G})$；当 $\mathcal{H}\subset\mathcal{G}$ 时，二次投影恰好落回直接投影 $\mathbb{E}[X\mid\mathcal{H}]$，直观诠释了塔性。},label=fig:cond-exp-projection]{ch14-cond-exp-projection}
+
+\begin{theorem}[最佳均方预测与全方差分解]
+\label{thm:best-predictor-total-var}
+设 $X\in L^2(S,\mathcal{F},P)$，$\mathcal{G}\subset\mathcal{F}$ 为子 $\sigma$-代数：
+\begin{enumerate}
+  \item 在全体 $\mathcal{G}$-可测平方可积随机变量 $Z\in L^2(\mathcal{G})$ 中，均方预测误差 $\mathbb{E}\bigl[(X-Z)^2\bigr]$ 当且仅当 $Z=\mathbb{E}[X\mid\mathcal{G}]\text{ a.s.}$ 时取得唯一最小值；
+  \item 定义\textbf{条件方差} $D(X\mid\mathcal{G}):=\mathbb{E}\bigl[(X-\mathbb{E}[X\mid\mathcal{G}])^2\mid\mathcal{G}\bigr]=\mathbb{E}[X^2\mid\mathcal{G}]-\bigl(\mathbb{E}[X\mid\mathcal{G}]\bigr)^2$，则成立\textbf{全方差公式（方差分解）}：
+  \begin{equation}
+    D(X)=\mathbb{E}\bigl[D(X\mid\mathcal{G})\bigr]+D\bigl(\mathbb{E}[X\mid\mathcal{G}]\bigr).
+    \label{eq:law-of-total-variance}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 直接由\cref{thm:cond-exp-existence}的 $L^2$ 构造与\cref{thm:hilbert-projection}立得。
+
+(2) 记 $Y=\mathbb{E}[X\mid\mathcal{G}]$，则 $\mathbb{E}(Y)=\mathbb{E}(X)$ 且误差 $X-Y$ 正交于 $L^2(\mathcal{G})$ 中的任意元素，特别地正交于 $Y-\mathbb{E}(X)\in L^2(\mathcal{G})$。由勾股定理：
+\[
+  D(X)=\mathbb{E}\bigl[(X-\mathbb{E}X)^2\bigr]
+  =\mathbb{E}\bigl[(X-Y)^2\bigr]+\mathbb{E}\bigl[(Y-\mathbb{E}X)^2\bigr]
+  =\mathbb{E}\bigl[\mathbb{E}[(X-Y)^2\mid\mathcal{G}]\bigr]+D(Y),
+\]
+即\eqref{eq:law-of-total-variance}。
+\end{proof}
+
+回望第一部分第四章的\cref{thm:correlation-bound}：当时求出的最佳线性预测 $\hat{Y}=a^*+b^*X$ 仅是在二维线性子空间 $\operatorname{span}\set{1,X}$ 中寻优；而条件期望 $\mathbb{E}[Y\mid X]$ 是在包含一切博雷尔函数 $g(X)$ 的无穷维空间 $L^2(\sigma(X))$ 中寻优，因此是\textbf{全局最优的非线性均方预测}（且当 $(X,Y)$ 服从二维正态分布时，条件期望恰好是 $X$ 的线性函数，两者重合）。
+
+\section{正则条件概率与初等条件分布的统一}
+\label{sec:regular-cond-prob}
+
+现在我们验证：当随机向量 $(X,Y)$ 具有联合概率密度时，第三章基于条件密度 $f_{Y\mid X}(y\mid x)$ 的初等条件期望公式，正是\cref{def:cond-exp}的特例。
+
+\begin{proposition}[连续型条件密度与公理化条件期望的统一]
+\label{prop:cond-exp-density-bridge}
+设 $(X,Y)$ 具有联合概率密度 $f(x,y)$，边缘密度为 $f_X(x)$，并在 $\set{f_X(x)>0}$ 上定义条件密度 $f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}$。若博雷尔函数 $h:\R\to\R$ 满足 $h(Y)\in L^1(P)$，定义
+\[
+  g(x)=
+  \begin{cases}
+    \displaystyle\int_{\R}h(y)f_{Y\mid X}(y\mid x)\dd y, & f_X(x)>0,\\
+    0, & f_X(x)=0,
+  \end{cases}
+\]
+则 $\mathbb{E}[h(Y)\mid X]=g(X)\text{ a.s.}$。
+\end{proposition}
+\begin{proof}
+由富比尼定理（\cref{thm:fubini-tonelli}(2)），因 $\int_{\R^2}\abs{h(y)}f(x,y)\dd x\dd y=\mathbb{E}\abs{h(Y)}<+\infty$，故 $g(x)$ 对 $P_X$-a.e. $x$ 有限且为博雷尔可测函数，从而 $g(X)$ 是 $\sigma(X)$-可测的。对任意 $B\in\mathcal{B}(\R)$，记 $G=X^{-1}(B)\in\sigma(X)$，由测度变换公式与富比尼定理：
+\[
+\begin{aligned}
+  \int_{G}g(X)\dd P
+  &=\int_{B}g(x)f_X(x)\dd x
+  =\int_{B}\!\left(\int_{\R}h(y)\frac{f(x,y)}{f_X(x)}\dd y\right)f_X(x)\dd x\\
+  &=\int_{B\times\R}h(y)f(x,y)\dd x\dd y
+  =\mathbb{E}\bigl[h(Y)\mathbf{1}_B(X)\bigr]=\int_{G}h(Y)\dd P.
+\end{aligned}
+\]
+由\cref{def:cond-exp}与唯一性即得 $\mathbb{E}[h(Y)\mid X]=g(X)\text{ a.s.}$。
+\end{proof}
+
+类似地，给定子 $\sigma$-代数 $\mathcal{G}$，对任意事件 $A\in\mathcal{F}$ 定义其\textbf{条件概率}为 $P(A\mid\mathcal{G}):=\mathbb{E}[\mathbf{1}_A\mid\mathcal{G}]$。需要留意一个微妙之处：对每个单独的 $A\in\mathcal{F}$，$P(A\mid\mathcal{G})$ 仅在几乎必然意义下唯一；当 $A$ 遍历不可列个事件时，把各自对应的零测例外集并起来未必仍是零测集。如果存在映射 $\kappa:S\times\mathcal{B}(\R)\to[0,1]$ 满足：(1) 对每个固定 $B\in\mathcal{B}(\R)$，$\omega\mapsto\kappa(\omega,B)$ 是 $P(X\in B\mid\mathcal{G})$ 的一个版本；(2) 对每个固定 $\omega\in S$，$B\mapsto\kappa(\omega,B)$ 是 $(\R,\mathcal{B}(\R))$ 上的真正概率测度，则称 $\kappa$ 为 $X$ 关于 $\mathcal{G}$ 的\textbf{正则条件分布}。可以证明，对实值随机变量 $X:S\to\R$（更一般地，取值于完备可分度量空间），正则条件分布总是存在的，且此时 $\mathbb{E}[h(X)\mid\mathcal{G}](\omega)=\int_{\R}h(x)\kappa(\omega,\dd x)\text{ a.s.}$。
+
+\begin{example}[title={两期二叉树上的向后递推条件期望定价}]
+\label{eg:binomial-tree-cond-exp}
+在两期价格树 $S=\set{\mathrm{uu},\mathrm{ud},\mathrm{du},\mathrm{dd}}$ 上，沿用\cref{eg:tree-sigma-resolution}的股价路径（$S_0=100$，每期涨 $20\%$ 或跌 $10\%$，$S_1=(120,120,90,90)$，$S_2=(144,108,108,81)$），并设每期风险中性概率均为 $Q(\mathrm{u})=Q(\mathrm{d})=\frac{1}{2}$（两期独立，四条路径等概率 $\frac{1}{4}$）。信息流为 $\mathcal{F}_0=\set{\varnothing,S}$、$\mathcal{F}_1=\sigma(S_1)$、$\mathcal{F}_2=2^S$。对期末收益 $H=\max\set{S_2-105,0}$，逐期向后计算 $\mathbb{E}_Q[H\mid\mathcal{F}_1]$ 与 $\mathbb{E}_Q[H\mid\mathcal{F}_0]$。
+\begin{solution}
+在 $t=2$ 时，$H$ 在四条路径上的取值为 $H(\mathrm{uu})=39$、$H(\mathrm{ud})=3$、$H(\mathrm{du})=3$、$H(\mathrm{dd})=0$。
+
+第一步（$t=1$）：$\mathcal{F}_1$ 将 $S$ 划分为 $U_1=\set{\mathrm{uu},\mathrm{ud}}$ 与 $D_1=\set{\mathrm{du},\mathrm{dd}}$，每块概率为 $\frac{1}{2}$。按条件期望定义：
+\[
+  \mathbb{E}_Q[H\mid\mathcal{F}_1](e)=
+  \begin{cases}
+    \dfrac{39\cdot\frac{1}{4}+3\cdot\frac{1}{4}}{\frac{1}{2}}=21, & e\in U_1,\\[8pt]
+    \dfrac{3\cdot\frac{1}{4}+0\cdot\frac{1}{4}}{\frac{1}{2}}=1.5, & e\in D_1.
+  \end{cases}
+\]
+
+第二步（$t=0$）：利用塔性（\cref{thm:cond-exp-properties}(6)）直接对 $\mathbb{E}_Q[H\mid\mathcal{F}_1]$ 取期望，
+\[
+  \mathbb{E}_Q[H\mid\mathcal{F}_0]
+  =\mathbb{E}_Q\bigl[\mathbb{E}_Q[H\mid\mathcal{F}_1]\bigr]
+  =21\times\frac{1}{2}+1.5\times\frac{1}{2}=11.25.
+\]
+若令 $M_t:=\mathbb{E}_Q[H\mid\mathcal{F}_t]\,(t=0,1,2)$，则相邻两期满足 $\mathbb{E}_Q[M_{t+1}\mid\mathcal{F}_t]=M_t$——这正是下一章\textbf{鞅（Martingale）}的核心定义！
+\end{solution}
+\end{example}
+
+\begin{method}[计算与证明条件期望的四步诀窍]
+\begin{enumerate}
+  \item \textbf{验证型问题}（证 $\mathbb{E}[X\mid\mathcal{G}]=Y$）：直接核验两件事——(1) $Y$ 是 $\mathcal{G}$-可测的；(2) 对生成 $\mathcal{G}$ 的 $\pi$-系中任意 $G$ 有 $\int_G Y\dd P=\int_G X\dd P$（由 $\pi$-$\lambda$ 定理自动推至全 $\mathcal{G}$）。
+  \item \textbf{计算型问题}：先用\textbf{线性性}拆项，再用\textbf{提已知因子}把 $\mathcal{G}$-可测部分提到外面，对与 $\mathcal{G}$ 独立的部分直接用\textbf{独立性消去}换为普通期望，多层条件则用\textbf{塔性}化简。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[条件期望中的常见误区]
+\begin{itemize}
+  \item \textbf{把 $\mathbb{E}[X\mid\mathcal{G}]$ 当成一个确定的实数}：除非 $\mathcal{G}$ 是平凡 $\sigma$-代数或 $X$ 与 $\mathcal{G}$ 独立，$\mathbb{E}[X\mid\mathcal{G}]$ 本质上是一个\textbf{随机变量}（关于 $\mathcal{G}$ 可测的函数）。
+  \item \textbf{混淆 $\mathbb{E}[X\mid\mathcal{G}]=0$ 与独立性}：若 $\sigma(X)$ 与 $\mathcal{G}$ 独立且 $\mathbb{E}(X)=0$，必有 $\mathbb{E}[X\mid\mathcal{G}]=0$；但反之不成立（例如 $X$ 在条件 $Z=z$ 下服从 $N(0,z^2)$，此时 $\mathbb{E}[X\mid Z]=0$，但 $X$ 的方差强烈依赖 $Z$，两者并不独立）。
+  \item \textbf{忽略几乎必然意义}：条件期望的所有等式（线性性、塔性、提已知因子等）都是在 $P$-a.s. 意义下成立的，修改零测集上的取值仍得到同一条件期望的合法版本。
+\end{itemize}
+\end{pitfall}
+
+\begin{summary}[第十四章核心脉络]
+本章完成了现代概率论最核心概念——条件期望 $\mathbb{E}[X\mid\mathcal{G}]$——的完整建构：以局部积分守恒给出公理化定义，通过 $L^2$ 正交投影截断与拉东—尼科迪姆定理两条路线证明其存在与几乎必然唯一性；系统证明了全期望、提已知因子、独立性消去、塔性、条件琴生不等式及三大条件极限定理；揭示了其在希尔伯特空间中的最佳均方预测几何与全方差分解，并与初等条件密度完全接轨，自然开启下一章的离散时间鞅论。
+\end{summary}
