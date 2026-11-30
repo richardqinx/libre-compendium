@@ -1,0 +1,274 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{刚体力学}
+\label{ch:rigid-body-mechanics}
+
+在实际宏观物体运动中，物体的形状与转动往往不可忽略。将任意两质点间距始终保持不变的理想化质点系称为\textbf{刚体}。本章从刚体定轴转动的角量运动学与转动惯量出发，系统建立定轴转动定律、角动量定理与打击中心、刚体功与柯尼希（König）动能定理，继而深入平面平行运动与纯滚动约束动力学，并在末节通过惯性张量与欧拉动力学方程导出著名的网球拍定理。
+
+\section{刚体运动学与角量描述}
+\label{sec:rigid-kinematics}
+
+刚体的一般空间运动可分解为随某一基点（通常取质心）的\textbf{平动}与绕该基点的\textbf{转动}。最基本的转动是\textbf{定轴转动}：刚体上所有质点都绕同一条固定直线（转轴）作圆周运动，在任意时刻具有相同的角位移 $\dd\bm\theta$、\textbf{角速度} $\bm\omega$ 与\textbf{角加速度} $\bm\alpha$：
+\[
+  \bm\omega=\frac{\dd\bm\theta}{\dd t},\qquad
+  \bm\alpha=\frac{\dd\bm\omega}{\dd t}=\frac{\dd^2\bm\theta}{\dd t^2}.
+\]
+对距转轴垂直距离为 $r_\perp$、相对转轴上原点位矢为 $\bm r$ 的任意质点，线量与角量满足矢量关系：
+\begin{equation}
+  \bm v=\bm\omega\times\bm r\;(v=r_\perp\omega),\qquad
+  \bm a=\frac{\dd\bm v}{\dd t}=\bm\alpha\times\bm r+\bm\omega\times\bm v,
+  \label{eq:rigid-v-a}
+\end{equation}
+其中切向加速度大小 $a_t=r_\perp\alpha$，法向（向心）加速度大小 $a_n=r_\perp\omega^2$，总加速度 $a=r_\perp\sqrt{\alpha^2+\omega^4}$。
+
+\section{转动惯量、平行轴定理与垂直轴定理}
+\label{sec:moment-of-inertia}
+
+\begin{definition}[转动惯量]\label{def:moment-of-inertia}
+刚体绕给定转轴的\textbf{转动惯量}（度量刚体转动惯性大小的物理量）定义为各质元质量与它到转轴垂直距离平方的加权和或积分：
+\begin{equation}
+  J=\sum_{i=1}^{n}m_i r_{\perp i}^2\qquad\text{或}\qquad J=\int_V r_\perp^2\,\dd m=\int_V r_\perp^2\rho(\bm r)\,\dd V.
+  \label{eq:moment-of-inertia}
+\end{equation}
+转动惯量不仅取决于总质量，更取决于质量相对于\textbf{指定转轴}的分布情况。
+\end{definition}
+
+\begin{example}[title={均匀细棒与均匀薄圆盘的转动惯量积分}]\label{eg:rod-disk-inertia}
+求：(1) 质量为 $M$、长为 $L$ 的均匀细棒绕过中心垂直轴及过一端垂直轴的转动惯量；(2) 质量为 $M$、半径为 $R$ 的均匀薄圆盘绕过中心垂直盘面轴的转动惯量。
+\begin{solution}
+(1) 线密度 $\lambda=M/L$，取微元 $\dd m=\frac{M}{L}\dd x$。绕中心轴：
+\[
+  J_C=\frac{M}{L}\int_{-L/2}^{L/2}x^2\dd x=\frac{1}{12}ML^2.
+\]
+绕一端轴：
+\[
+  J_{\text{端}}=\frac{M}{L}\int_{0}^{L}x^2\dd x=\frac{1}{3}ML^2.
+\]
+(2) 面密度 $\sigma=\frac{M}{\pi R^2}$，取半径 $r$、宽 $\dd r$ 的同心薄圆环 $\dd m=\sigma\cdot 2\pi r\dd r=\frac{2M}{R^2}r\dd r$，则
+\[
+  J=\int_0^R r^2\frac{2M}{R^2}r\dd r=\frac{2M}{R^2}\cdot\frac{R^4}{4}=\frac{1}{2}MR^2.
+\]
+同理可得：质量为 $M$、半径为 $R$ 的薄圆环绕中心轴 $J=MR^2$，实心均匀球绕直径 $J=\frac{2}{5}MR^2$，薄球壳绕直径 $J=\frac{2}{3}MR^2$。
+\end{solution}
+\end{example}
+
+\begin{theorem}[平行轴定理与垂直轴定理]\label{thm:parallel-perpendicular-axis}
+\begin{enumerate}
+  \item \textbf{平行轴定理}：设刚体质量为 $m$，绕过质心 $C$ 的轴转动惯量为 $J_C$，则绕与该轴平行且相距 $d$ 的任意轴 $O$ 的转动惯量为（见图~\ref{fig:parallel-axis}）：
+  \begin{equation}
+    J_O=J_C+md^2.
+    \label{eq:parallel-axis}
+  \end{equation}
+  \item \textbf{垂直轴定理（仅适用于薄平面刚体）}：若薄板位于 $xy$ 平面内，则绕垂直板面的 $z$ 轴转动惯量等于绕平面内两正交轴 $x,y$ 转动惯量之和：
+  \begin{equation}
+    J_z=J_x+J_y.
+    \label{eq:perpendicular-axis}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 在垂直于转轴的平面内，任一质元 $\dd m$ 相对轴 $O$ 的位矢可写为 $\bm r=\bm d+\bm r_C$，其中 $\bm d$ 为由 $O$ 指向 $C$ 的常矢量。则
+\[
+  J_O=\int\abs{\bm d+\bm r_C}^2\dd m
+  =d^2\int\dd m+\int r_C^2\dd m+2\bm d\cdot\int\bm r_C\dd m
+  =md^2+J_C,
+\]
+因为质心定义保证 $\int\bm r_C\dd m=\bm 0$。
+
+(2) 对 $xy$ 平面内的薄板，任一质元到 $z,x,y$ 轴的距离平方分别为 $x^2+y^2$、$y^2$ 与 $x^2$，直接积分即得 $J_z=\int(x^2+y^2)\dd m=\int y^2\dd m+\int x^2\dd m=J_x+J_y$。
+\end{proof}
+
+\lcfigure[caption={平行轴定理几何示意：质元 $\dd m$ 到平行轴 $O$ 的垂距矢量 $\bm r=\bm d+\bm r_C$，交叉项因质心定义 $\int\bm r_C\dd m=\bm 0$ 严格消去。},label={fig:parallel-axis}]{parallel-axis-theorem}
+
+\section{定轴转动定律、角动量与打击中心}
+\label{sec:rotation-law-percussion}
+
+作用在位矢 $\bm r$ 处的力 $\bm F$ 对参考点 $O$ 的\textbf{力矩}定义为 $\bm\tau=\bm r\times\bm F$；对固定转轴 $z$ 的分力矩 $\tau_z=r_\perp F_t$。对刚体上每个质元写切向牛顿方程 $\dd F_t=r_\perp\alpha\dd m$，两边同乘 $r_\perp$ 并对全刚体积分（内力矩成对抵消），立即得到\textbf{刚体定轴转动定律}：
+\begin{equation}
+  \sum\tau_z=J_z\alpha=J_z\frac{\dd\omega}{\dd t}=\frac{\dd L_z}{\dd t},
+  \label{eq:fixed-axis-law}
+\end{equation}
+其中 $L_z=J_z\omega$ 为刚体绕 $z$ 轴的角动量。对时间积分即得\textbf{定轴转动角动量定理}：合外冲量矩 $H_z=\int_{t_1}^{t_2}\sum\tau_z\dd t=J_z\omega_2-J_z\omega_1=\Delta L_z$。当合外力矩为零（$\sum\tau_z=0$）时，系统总角动量守恒（$J_z\omega=\text{常量}$）；若非刚性物体通过改变形状使 $J_z$ 减小，其角速度 $\omega$ 必相应增大。
+
+在短时碰撞问题中，对质心平动与绕质心转动分别积分即得刚体碰撞的\textbf{冲量—动量方程}：
+\[
+  \sum\bm I=m\bm v_{C2}-m\bm v_{C1},\qquad
+  \sum\bm H_C=J_C\bm\omega_2-J_C\bm\omega_1,
+\]
+其中 $\bm I=\int\bm F\dd t$ 为冲量，$\bm H=\bm r\times\bm I$ 为冲量矩；若碰撞为非完全弹性，还需结合接触点法向速度的\textbf{恢复系数} $e=\frac{v_{B2n}-v_{A2n}}{v_{A1n}-v_{B1n}}$ 与速度合成公式 $\bm v_P=\bm v_C+\bm\omega\times\bm r_{CP}$ 封闭求解。
+
+\begin{example}[title={经典应用：打击中心（Center of Percussion）}]\label{eg:center-of-percussion}
+质量为 $m$ 的刚体（如球棒或门板）可绕一端固定光滑转轴 $O$ 自由转动，质心 $C$ 距轴 $O$ 为 $d$，绕质心转动惯量为 $J_C$。现于距轴 $l$ 处施加垂直于棒的瞬时打击冲量 $I$。求使转轴 $O$ 处水平约束冲量 $R=0$（不“震手”）的打击点位置 $l$。
+\begin{solution}
+刚体由静止受击后获得质心速度 $v_C=d\omega$。写水平平动与绕定轴 $O$ 转动的冲量方程：
+\[
+  I+R=mv_C=md\omega,\qquad Il=J_O\omega.
+\]
+消去 $\omega=Il/J_O$ 得 $I+R=I\frac{mdl}{J_O}$。令转轴冲击反力 $R=0$，并利用平行轴定理 $J_O=J_C+md^2$，立得\textbf{打击中心}坐标：
+\[
+  l=\frac{J_O}{md}=d+\frac{J_C}{md}.
+\]
+显然 $l>d$，即打击中心恒位于质心外侧。例如对长为 $L$ 的均匀细杆（$d=L/2$，$J_C=\frac{1}{12}mL^2$），有 $l=\frac{2}{3}L$。
+\end{solution}
+\end{example}
+
+\section{刚体的功、转动动能与柯尼希定理}
+\label{sec:rigid-work-energy}
+
+力 $\bm F$ 使刚体绕定轴转过微元角位移 $\dd\bm\theta$ 时，作用点位移 $\dd\bm s=\dd\bm\theta\times\bm r$，微元功为
+\[
+  \dd W=\bm F\cdot(\dd\bm\theta\times\bm r)=\dd\bm\theta\cdot(\bm r\times\bm F)=\bm\tau\cdot\dd\bm\theta=\tau_z\dd\theta,
+\]
+相应瞬时功率 $P=\tau_z\omega$。将 $\tau_z=J_z\frac{\dd\omega}{\dd t}$ 代入 $\dd W=\tau_z\dd\theta=J_z\omega\dd\omega$ 并积分，立得\textbf{定轴转动动能定理}：
+\begin{equation}
+  W=\int_{\theta_1}^{\theta_2}\tau_z\dd\theta=\frac{1}{2}J_z\omega_2^2-\frac{1}{2}J_z\omega_1^2,
+  \label{eq:rot-work-energy}
+\end{equation}
+其中 $E_k=\frac{1}{2}J_z\omega^2$ 为定轴转动动能。对于同时具有平动与转动的平面刚体，其总动能由\textbf{柯尼希定理}给出。
+
+\begin{theorem}[平面运动的柯尼希（König）动能定理]\label{thm:koenig-energy}
+作平面平行运动的刚体，总动能等于全部质量集中在质心处随质心平动的动能，加上刚体绕过质心轴转动的动能：
+\begin{equation}
+  E_k=\frac{1}{2}mv_C^2+\frac{1}{2}J_C\omega^2.
+  \label{eq:koenig-energy}
+\end{equation}
+\end{theorem}
+\begin{proof}
+将第 $i$ 个质元的速度分解为 $\bm v_i=\bm v_C+\bm v_i'$（其中 $\bm v_i'=\bm\omega\times\bm r_{Ci}$ 为相对质心的速度）。展开总动能：
+\[
+  E_k=\frac{1}{2}\sum_i m_i(\bm v_C+\bm v_i')^2
+  =\frac{1}{2}\left(\sum_i m_i\right)v_C^2+\bm v_C\cdot\left(\sum_i m_i\bm v_i'\right)+\frac{1}{2}\sum_i m_i v_i'^2.
+\]
+因质心系总动量 $\sum_i m_i\bm v_i'=\frac{\dd}{\dd t}(\sum_i m_i\bm r_{Ci})=\bm 0$，且 $\sum_i m_i v_i'^2=(\sum_i m_i r_{Ci}^2)\omega^2=J_C\omega^2$，立得\eqref{eq:koenig-energy}。
+\end{proof}
+
+刚体的重力势能等价于全部质量集中在质心处的势能 $E_p=mgh_C$。由此在只有保守力和不做功的约束力作用时，刚体机械能守恒：$E=\frac{1}{2}mv_C^2+\frac{1}{2}J_C\omega^2+mgh_C=\text{常量}$。
+
+\section{刚体的平面平行运动与纯滚动约束}
+\label{sec:planar-motion-rolling}
+
+在刚体的平面平行运动中，任意两点的位矢满足 $\bm r_B=\bm r_A+\bm r_{BA}$，对时间求导即得\textbf{速度与加速度合成定理}：
+\[
+  \bm v_B=\bm v_A+\bm\omega\times\bm r_{BA},\qquad
+  \bm a_B=\bm a_A+\bm\alpha\times\bm r_{BA}+\bm\omega\times(\bm\omega\times\bm r_{BA}).
+\]
+若某瞬间刚体上存在瞬时速度为零的点 $P$（\textbf{速度瞬心}），则该瞬时刚体的速度分布完全等同于绕点 $P$ 的纯转动：$\bm v_B=\bm\omega\times\bm r_{PB}$。
+
+由质点系普遍定理，平面平行运动的动力学由两个独立的矢量/标量方程完全确定：
+\begin{equation}
+  \sum\bm F_{\mathrm{ext}}=m\bm a_C,\qquad
+  \sum\tau_C=J_C\alpha.
+  \label{eq:planar-dynamics}
+\end{equation}
+（注意：绕加速运动的质心 $C$ 写转动定律时，惯性力作用在质心本身、力臂为零，因此 $\sum\tau_C=J_C\alpha$ 无需附加惯性力矩，这是选取质心作为参考点的最大优越性。）
+
+\begin{definition}[纯滚动约束与静摩擦力的角色]\label{def:pure-rolling}
+半径为 $R$ 的圆形刚体在静止接触面上\textbf{纯滚动（无滑动滚动）}，等价于接触点 $P$ 的瞬时速度为零（$P$ 即速度瞬心），即满足运动学约束：
+\begin{equation}
+  v_C=\omega R,\qquad a_C=\alpha R.
+  \label{eq:pure-rolling-constraint}
+\end{equation}
+由于接触点瞬时速度 $\bm v_P=\bm 0$，\textbf{纯滚动中的静摩擦力 $\bm f_s$ 不做功}，不耗散机械能；它扮演“能量转换器”的角色，把部分平动动能按比例转化为转动动能。
+\end{definition}
+
+\begin{example}[title={刚体沿斜面纯滚动下落与打滑临界条件}]\label{eg:inclined-rolling}
+质量为 $m$、半径为 $R$、质心转动惯量为 $J_C=kmR^2$（形状因子 $k$：实心球 $2/5$、实心圆柱 $1/2$、薄圆环 $1$）的刚体，从倾角为 $\theta$ 的粗糙斜面上由静止开始纯滚动下落（见图~\ref{fig:inclined-rolling}）。求：(1) 质心加速度 $a_C$ 与所需静摩擦力 $f_s$；(2) 保持纯滚动不打滑的临界倾角条件（静摩擦因数 $\mu_s$）。
+\begin{solution}
+(1) 沿斜面建立动力学方程与纯滚动约束 $a_C=\alpha R$：
+\[
+  mg\sin\theta-f_s=ma_C,\qquad
+  N=mg\cos\theta,\qquad
+  f_s R=J_C\alpha=kmR^2\cdot\frac{a_C}{R}=kma_C.
+\]
+由第三式得 $f_s=kma_C$，代入第一式即解得
+\[
+  a_C=\frac{g\sin\theta}{1+k}=\frac{g\sin\theta}{1+\dfrac{J_C}{mR^2}},\qquad
+  f_s=\frac{k}{1+k}mg\sin\theta.
+\]
+可见形状因子 $k$ 越小（质量越集中于中心），沿斜面纯滚动下落越快：实心球（$k=0.4$）快于实心圆柱（$k=0.5$），更远快于空心薄圆环（$k=1$）。
+
+(2) 静摩擦力不能超过最大静摩擦力 $f_s\le\mu_s N=\mu_s mg\cos\theta$，代入 $f_s$ 化简即得纯滚动不打滑的临界条件：
+\[
+  \frac{k}{1+k}mg\sin\theta\le\mu_s mg\cos\theta\implies \tan\theta\le\mu_s\frac{1+k}{k}.
+\]
+一旦斜面倾角超过该阈值，纯滚动破缺，刚体进入边滚边滑状态（此时约束 $a_C=\alpha R$ 失效，摩擦力变为动摩擦力 $f_k=\mu_k N$）。
+\end{solution}
+\end{example}
+
+\lcfigure[caption={刚体沿斜面纯滚动受力图：重力沿斜面分力驱动质心加速，静摩擦力 $f_s$ 沿斜面向上提供绕质心的驱动力矩且因接触点 $P$ 瞬时静止而不做功。},label={fig:inclined-rolling}]{inclined-rolling}
+
+\section{三维自由刚体：惯性张量、欧拉方程与网球拍定理}
+\label{sec:euler-equations-tennis-racket}
+
+对于在三维空间自由翻滚的刚体（如卫星或抛向空中的网球拍），角动量 $\bm L$ 与角速度 $\bm\omega$ 一般不再共线。由 $\bm v=\bm\omega\times\bm r$ 展开总角动量 $\bm L=\int_V\bm r\times(\bm\omega\times\bm r)\dd m=\int_V[r^2\bm\omega-\bm r(\bm r\cdot\bm\omega)]\dd m$，可得线性映射 $\bm L=\mathbf{J}\bm\omega$，其中对称正定矩阵 $\mathbf{J}$ 称为\textbf{惯性张量}，相应三维转动动能为 $E_k=\frac{1}{2}\bm\omega\cdot\bm L=\frac{1}{2}\bm\omega^{\mathsf T}\mathbf{J}\bm\omega$。
+
+由实对称矩阵的谱定理，对任意刚体总能选定一组固定在刚体上的正交\textbf{惯量主轴}，使惯性张量对角化为 $\mathbf{J}=\operatorname{diag}(J_1,J_2,J_3)$，此时 $\bm L=(J_1\omega_1,J_2\omega_2,J_3\omega_3)$，动能 $E_k=\frac{1}{2}(J_1\omega_1^2+J_2\omega_2^2+J_3\omega_3^2)$。
+
+在惯性系中 $\mathbf{J}$ 随刚体转动不断变化，直接对 $\bm L=\mathbf{J}\bm\omega$ 求导十分困难。改在固定于刚体主轴的\textbf{随体参考系}中，利用旋转参考系矢量求导公式
+\[
+  \left(\frac{\dd\bm A}{\dd t}\right)_{\text{惯性}}=\left(\frac{\dd\bm A}{\dd t}\right)_{\text{随体}}+\bm\omega\times\bm A,
+\]
+代入角动量定理 $\bm\tau=\left(\frac{\dd\bm L}{\dd t}\right)_{\text{惯性}}$，立即得到三维刚体动力学的核心方程。
+
+\begin{theorem}[欧拉动力学方程（Euler's Equations）]\label{thm:euler-equations}
+在刚体的惯量主轴随体坐标系下，合外力矩分量 $(\tau_1,\tau_2,\tau_3)$ 与角速度分量 $(\omega_1,\omega_2,\omega_3)$ 满足
+\begin{equation}
+  \begin{cases}
+    \tau_1=J_1\dot{\omega}_1+(J_3-J_2)\omega_2\omega_3,\\
+    \tau_2=J_2\dot{\omega}_2+(J_1-J_3)\omega_3\omega_1,\\
+    \tau_3=J_3\dot{\omega}_3+(J_2-J_1)\omega_1\omega_2.
+  \end{cases}
+  \label{eq:euler-equations}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[网球拍定理（中间轴不稳定性 / 贾尼别科夫效应）]\label{thm:tennis-racket}
+设不受外力矩的自由刚体具有三个互不相等的主转动惯量 $J_1>J_2>J_3$。则刚体绕最大主轴（$J_1$）与最小主轴（$J_3$）的定轴旋转是\textbf{稳定的}，而绕中间主轴（$J_2$）的定轴旋转是\textbf{不稳定的}。
+\end{theorem}
+\begin{proof}
+令\eqref{eq:euler-equations}中 $\tau_1=\tau_2=\tau_3=0$。考察绕中间主轴 $2$ 的微小扰动旋转：$\bm\omega=(\delta\omega_1,\Omega+\delta\omega_2,\delta\omega_3)$，其中 $\abs{\delta\omega_i}\ll\Omega$。保留一阶小量，第二式给出 $\dot{\delta\omega}_2\approx 0$，第一、三式线性化为
+\[
+  \dot{\delta\omega}_1=\frac{J_2-J_3}{J_1}\Omega\,\delta\omega_3,\qquad
+  \dot{\delta\omega}_3=\frac{J_1-J_2}{J_3}\Omega\,\delta\omega_1.
+\]
+对第一式再求导并代入第二式，得
+\[
+  \ddot{\delta\omega}_1=\left[\frac{(J_2-J_3)(J_1-J_2)}{J_1J_3}\Omega^2\right]\delta\omega_1=:\lambda^2\delta\omega_1.
+\]
+因为 $J_1>J_2>J_3$，括号内两因子均严格为正，故 $\lambda^2>0$，通解 $\delta\omega_1(t)=C_1\e^{\lambda t}+C_2\e^{-\lambda t}$ 随时间呈\textbf{指数发散}——任意微小扰动都会迅速放大并导致刚体在空中周期性翻转。
+
+反之，若考察绕最大轴 $1$（或最小轴 $3$）的微扰，同理可得 $\ddot{\delta\omega}_2=-\frac{(J_1-J_3)(J_1-J_2)}{J_2J_3}\Omega^2\delta\omega_2=:-k^2\delta\omega_2$，其中系数严格为负，解为有界简谐微幅振荡 $\delta\omega_2(t)=A\cos(kt+\phi)$，故绕最大与最小主轴旋转均稳定。
+\end{proof}
+
+\begin{method}[刚体力学问题的解题通法]
+\begin{enumerate}
+  \item \textbf{优先区分运动类型}：纯定轴转动直接用 $\sum\tau_z=J_z\alpha$ 或转动动能定理；一般平面运动必须联立平动 $\sum\bm F=m\bm a_C$、绕质心转动 $\sum\tau_C=J_C\alpha$ 与运动学约束（如纯滚动 $a_C=\alpha R$）；
+  \item \textbf{守恒律优先于微分方程}：涉及速度与高度关系优先用柯尼希定理与机械能守恒；涉及短时碰撞优先用冲量—动量定理与冲量矩定理；
+  \item \textbf{纯滚动务必回检静摩擦力}：解出 $f_s$ 后必须检验 $f_s\le\mu_s N$，否则原纯滚动假设不成立。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{平行轴定理用错参考轴}：$J_O=J_C+md^2$ 中的 $J_C$ 必须是\textbf{过质心}的转动惯量，不能直接在任意两条非质心平行轴之间直接加减 $md^2$；
+  \item \textbf{纯滚动中误用 $f_s=\mu_s N$}：纯滚动时的静摩擦力属于约束反力，大小由动力学方程联立求出，一般严格小于最大静摩擦力 $\mu_s N$；
+  \item \textbf{纯滚动中误以为摩擦力耗散机械能}：因接触点瞬时速度为零，理想纯滚动中的静摩擦力不做功，机械能守恒。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{转动惯量与定轴转动}：$J=\int r_\perp^2\dd m$，平行轴定理 $J_O=J_C+md^2$，垂直轴定理 $J_z=J_x+J_y$；定轴转动定律 $\sum\tau_z=J_z\alpha$，打击中心 $l=d+J_C/(md)$。
+  \item \textbf{能量与平面运动}：柯尼希定理 $E_k=\frac{1}{2}mv_C^2+\frac{1}{2}J_C\omega^2$；平面动力学 $\sum\bm F=m\bm a_C$ 与 $\sum\tau_C=J_C\alpha$；斜面纯滚动加速度 $a_C=\frac{g\sin\theta}{1+k}$，不打滑条件 $\tan\theta\le\mu_s\frac{1+k}{k}$。
+  \item \textbf{三维自由刚体}：惯量主轴下的欧拉动力学方程揭示了网球拍定理——绕最大、最小惯量主轴旋转稳定，绕中间轴旋转不稳定。
+\end{itemize}
+\end{summary}

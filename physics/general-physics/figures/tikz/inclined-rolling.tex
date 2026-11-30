@@ -1,0 +1,56 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,scale=1.08]
+  % Inclined plane (angle 26 deg)
+  \def\ang{26}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.6,0);
+  \coordinate (D) at (0,{5.6*tan(\ang)});
+
+  \fill[lc-note!12] (A) -- (B) -- (D) -- cycle;
+  \draw[thick,draw=lc-ink] (A) -- (B) -- (D) -- cycle;
+
+  % Angle arc at B
+  \draw[draw=lc-ink] (4.7,0) arc (180:{180-\ang}:0.9);
+  \node at (4.42,0.22) {$\theta$};
+
+  % Rolling rigid disk/cylinder of radius R = 0.85 centered along incline
+  % Contact point P at 52% along hypotenuse from D to B
+  \pgfmathsetmacro{\px}{2.75}
+  \pgfmathsetmacro{\py}{(5.6-\px)*tan(\ang)}
+  \pgfmathsetmacro{\rad}{0.85}
+  \pgfmathsetmacro{\cx}{\px + \rad*sin(\ang)}
+  \pgfmathsetmacro{\cy}{\py + \rad*cos(\ang)}
+
+  \coordinate (P) at (\px,\py);
+  \coordinate (C) at (\cx,\cy);
+
+  \fill[lc-vector!16,draw=lc-def,very thick] (C) circle (\rad);
+  \fill[lc-ink] (C) circle (1.8pt) node[above right] {$C$};
+  \fill[lc-ink] (P) circle (1.6pt) node[below left] {$P$};
+
+  % Radius line C-P
+  \draw[dashed,draw=lc-def] (C) -- (P) node[midway,right,color=lc-def] {$R$};
+
+  % Forces: mg (straight down), N (perpendicular out of incline), f_s (up along incline at P)
+  \draw[->,very thick,draw=lc-curve2] (C) -- ++(0,-1.65) node[below,color=lc-curve2] {$m\bm g$};
+  \draw[->,very thick,draw=lc-curve1] (P) -- ++({1.45*sin(\ang)},{1.45*cos(\ang)})
+    node[above right,color=lc-curve1] {$\bm N$};
+  \draw[->,very thick,draw=lc-curve2] (P) -- ++({-1.15*cos(\ang)},{1.15*sin(\ang)})
+    node[above left,color=lc-curve2] {$\bm f_s$};
+
+  % Acceleration a_C down the incline and clockwise angular acceleration alpha
+  \draw[->,thick,draw=lc-def] ({\cx+0.95*cos(\ang)},{\cy-0.95*sin(\ang)+0.45})
+    -- ++({1.05*cos(\ang)},{-1.05*sin(\ang)})
+    node[midway,above right,color=lc-def] {$a_C$};
+  \draw[->,thick,draw=lc-def] (C) ++(125:0.48) arc (125:25:0.48)
+    node[midway,above,color=lc-def] {$\alpha$};
+\end{tikzpicture}

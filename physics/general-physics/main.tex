@@ -8,7 +8,7 @@
 %   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
-\ProvidesFile{main.tex}[2026/11/29 v0.4.0 普通物理学讲义]
+\ProvidesFile{main.tex}[2026/11/29 v0.5.0 普通物理学讲义]
 \documentclass[
   scope=course,
   profile=standard,
@@ -26,6 +26,10 @@
 \maketitle
 \setcounter{tocdepth}{2}
 \tableofcontents
+
+\lcpartintro{本部分建立宏观物体的经典力学分析框架。当前先收入刚体力学（定轴转动、转动惯量、打击中心、柯尼希定理、平面平行运动与纯滚动约束、惯性张量与欧拉方程），后续将逐步补齐质点运动学、动力学与三大守恒律。}
+\part{力学}
+\input{chapters/rigid-body-mechanics}
 
 \lcpartintro{本部分从微观统计与宏观热力学两条主线展开，依次建立理想气体动理论与麦克斯韦速率分布、热力学第一定律与卡诺循环，以及热力学第二定律、克劳修斯熵、玻尔兹曼熵与统计涨落基础。}
 \part{热学}

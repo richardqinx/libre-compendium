@@ -1,0 +1,166 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+将一根质量为 $m$、长为 $2r$ 的均匀细杆一端固定在垂直转轴 $O$ 上，另一端焊接一个质量同为 $m$、半径为 $r$ 的均匀薄圆盘（盘面与杆共面，圆盘中心距轴 $O$ 为 $3r$）。利用平行轴定理求该组合刚体绕轴 $O$ 的总转动惯量 $J$。
+\begin{answer}
+$J=\dfrac{65}{6}mr^2$。
+\end{answer}
+\begin{solution}
+细杆绕其一端转轴 $O$ 的转动惯量为
+\[
+  J_1=\frac{1}{3}m(2r)^2=\frac{4}{3}mr^2.
+\]
+薄圆盘绕过质心垂直盘面轴的转动惯量为 $J_C=\frac{1}{2}mr^2$，由平行轴定理得其绕轴 $O$ 的转动惯量为
+\[
+  J_2=J_C+m(3r)^2=\frac{1}{2}mr^2+9mr^2=\frac{19}{2}mr^2.
+\]
+由转动惯量的可加性得总转动惯量 $J=J_1+J_2=\left(\frac{4}{3}+\frac{19}{2}\right)mr^2=\frac{65}{6}mr^2$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+利用垂直轴定理求质量为 $M$、半径为 $R$ 的均匀薄圆盘绕其任意一条直径的转动惯量。
+\begin{answer}
+$J_{\text{直径}}=\dfrac{1}{4}MR^2$。
+\end{answer}
+\begin{solution}
+取圆盘位于 $xy$ 平面内、圆心在原点，已知绕垂直盘面中心轴 $z$ 的转动惯量 $J_z=\frac{1}{2}MR^2$。由对称性，绕两条互相垂直的直径 $x,y$ 的转动惯量相等（$J_x=J_y$）。由垂直轴定理 $J_z=J_x+J_y=2J_x$，立得 $J_x=\frac{1}{2}J_z=\frac{1}{4}MR^2$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一阿特伍德机由质量为 $m_1,m_2\,(m_1>m_2)$ 的两物块通过轻绳跨过定滑轮组成。滑轮视为质量为 $M$、半径为 $R$ 的均匀圆盘（$J=\frac{1}{2}MR^2$），绳与滑轮间无打滑且轴无摩擦。求物块的下落加速度 $a$ 及两侧绳张力 $T_1,T_2$。
+\begin{answer}
+$a=\dfrac{m_1-m_2}{m_1+m_2+\frac{1}{2}M}g$，$T_1=m_1(g-a)$，$T_2=m_2(g+a)$。
+\end{answer}
+\begin{solution}
+写两物块牛顿方程与滑轮定轴转动方程（无打滑 $a=\alpha R$）：
+\[
+  m_1g-T_1=m_1a,\qquad T_2-m_2g=m_2a,\qquad (T_1-T_2)R=J\alpha=\frac{1}{2}MR^2\cdot\frac{a}{R}=\frac{1}{2}Ma.
+\]
+将前两式相减消去 $T_1-T_2=\frac{1}{2}Ma$，即得
+\[
+  (m_1-m_2)g=\left(m_1+m_2+\frac{1}{2}M\right)a\implies a=\frac{m_1-m_2}{m_1+m_2+\frac{1}{2}M}g,
+\]
+回代即得 $T_1=m_1(g-a)$、$T_2=m_2(g+a)$（可见有质量的滑轮使两侧张力不再相等，$T_1>T_2$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+花样滑冰运动员在光滑冰面上张开双臂旋转时，绕竖直轴的转动惯量 $J_1=4.0\,\mathrm{kg\cdot m}^2$、角速度 $\omega_1=3.0\,\mathrm{rad/s}$。随后将双臂收拢使转动惯量减小为 $J_2=1.5\,\mathrm{kg\cdot m}^2$。求收臂后的角速度 $\omega_2$，并计算该过程中人体内力所做的功。
+\begin{answer}
+$\omega_2=8.0\,\mathrm{rad/s}$，内力做功 $W=30\,\mathrm{J}$。
+\end{answer}
+\begin{solution}
+竖直轴方向合外力矩为零，角动量守恒：$J_1\omega_1=J_2\omega_2\implies\omega_2=\frac{4.0\times 3.0}{1.5}=8.0\,\mathrm{rad/s}$。
+转动动能增量为
+\[
+  \Delta E_k=\frac{1}{2}J_2\omega_2^2-\frac{1}{2}J_1\omega_1^2=\frac{1}{2}\times 1.5\times 64-\frac{1}{2}\times 4.0\times 9=48-18=30\,\mathrm{J},
+\]
+即运动员收臂克服离心趋势做正功 $30\,\mathrm{J}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+长为 $L$、质量为 $m$ 的均匀细杆可绕其一端固定水平光滑轴 $O$ 在竖直平面内自由摆动。
+(1) 求该细杆相对转轴 $O$ 的打击中心位置 $l$；
+(2) 若将细杆由水平位置静止释放，求摆至最低竖直位置时的角速度 $\omega$ 及此时转轴 $O$ 对杆的竖直支撑反力 $N$。
+\begin{answer}
+(1) $l=\frac{2}{3}L$；(2) $\omega=\sqrt{\frac{3g}{L}}$，$N=\frac{5}{2}mg$。
+\end{answer}
+\begin{solution}
+(1) $d=L/2$，$J_O=\frac{1}{3}mL^2$，由打击中心公式得 $l=\frac{J_O}{md}=\frac{\frac{1}{3}mL^2}{m(L/2)}=\frac{2}{3}L$。
+
+(2) 机械能守恒：质心下降 $L/2$，故 $mg\frac{L}{2}=\frac{1}{2}J_O\omega^2=\frac{1}{6}mL^2\omega^2\implies\omega=\sqrt{\frac{3g}{L}}$。最低点处质心向心加速度向上，大小为 $a_n=\omega^2(L/2)=\frac{3}{2}g$。由质心竖直牛顿方程 $N-mg=ma_n$ 得 $N=mg+\frac{3}{2}mg=\frac{5}{2}mg$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+将质量与半径均相同的实心均匀球（$k=2/5$）、实心均匀圆柱（$k=1/2$）与空心薄圆环（$k=1$）从同一粗糙斜面的同一高度 $h$ 处由静止同时释放，三者均作纯滚动下落。
+(1) 写出三者质心加速度之比；
+(2) 利用柯尼希动能定理与机械能守恒，求三者滚至斜面底端时的质心速率 $v_C$ 之比。
+\begin{answer}
+(1) $a_{\text{球}}:a_{\text{柱}}:a_{\text{环}}=\frac{5}{7}:\frac{2}{3}:\frac{1}{2}=30:28:21$；(2) $v_{\text{球}}:v_{\text{柱}}:v_{\text{环}}=\sqrt{\frac{10}{7}}:\sqrt{\frac{4}{3}}:1$。
+\end{answer}
+\begin{solution}
+(1) 由斜面纯滚动加速度公式 $a_C=\frac{g\sin\theta}{1+k}$，三者之比为 $\frac{1}{1+2/5}:\frac{1}{1+1/2}:\frac{1}{1+1}=\frac{5}{7}:\frac{2}{3}:\frac{1}{2}=30:28:21$。
+(2) 纯滚动静摩擦力不做功，机械能守恒 $mgh=\frac{1}{2}mv_C^2+\frac{1}{2}(kmR^2)(v_C/R)^2=\frac{1+k}{2}mv_C^2$，解得 $v_C=\sqrt{\frac{2gh}{1+k}}$，故速率之比为 $\sqrt{\frac{10}{7}}:\sqrt{\frac{4}{3}}:1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一个均匀实心圆柱体置于粗糙斜面上，圆柱与斜面间的静摩擦因数为 $\mu_s=0.30$。求圆柱由静止释放后能够保持纯滚动而不发生打滑的最大斜面倾角 $\theta_{\max}$。
+\begin{answer}
+$\tan\theta_{\max}=3\mu_s=0.90$，$\theta_{\max}\approx 42.0^\circ$。
+\end{answer}
+\begin{solution}
+均匀实心圆柱的形状因子 $k=\frac{1}{2}$。代入纯滚动不打滑临界条件 $\tan\theta\le\mu_s\frac{1+k}{k}$：
+\[
+  \tan\theta_{\max}=\mu_s\frac{1+1/2}{1/2}=3\mu_s=0.90\implies\theta_{\max}=\arctan 0.90\approx 42.0^\circ.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一半径为 $R$、质量为 $m$ 的均匀实心圆盘在粗糙水平地面上以初速度 $v_0$ 无转动地滑出（初角速度 $\omega_0=0$），圆盘与地面间的动摩擦因数为 $\mu_k$。求经过多长时间 $t$ 圆盘开始进入纯滚动状态，以及进入纯滚动时的质心速度 $v_C$。
+\begin{answer}
+$t=\dfrac{v_0}{3\mu_k g}$，$v_C=\dfrac{2}{3}v_0$。
+\end{answer}
+\begin{solution}
+滑动阶段，动摩擦力 $f_k=\mu_k mg$ 向后减速质心、同时提供向前滚转的力矩：
+\[
+  a_C=-\mu_k g,\qquad \alpha=\frac{f_k R}{J_C}=\frac{\mu_k mgR}{\frac{1}{2}mR^2}=\frac{2\mu_k g}{R}.
+\]
+时刻 $t$ 时有 $v_C(t)=v_0-\mu_k gt$、$\omega(t)=\frac{2\mu_k g}{R}t$。进入纯滚动时满足 $v_C=\omega R$，即
+\[
+  v_0-\mu_k gt=2\mu_k gt\implies t=\frac{v_0}{3\mu_k g},\qquad v_C=v_0-\frac{1}{3}v_0=\frac{2}{3}v_0.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+质量为 $m$、长为 $L$ 的均匀细杆静止平放在光滑水平桌面上。现于杆的一端 $A$ 处沿水平面内垂直于杆的方向施加瞬时冲量 $I$。求撞击刚结束瞬间：
+(1) 杆的质心速度 $v_C$ 与角速度 $\omega$；
+(2) 杆上瞬时速度为零的点（速度瞬心 $P$）距离撞击端 $A$ 的距离。
+\begin{answer}
+(1) $v_C=\dfrac{I}{m}$，$\omega=\dfrac{6I}{mL}$；(2) 速度瞬心距撞击端 $A$ 为 $\dfrac{2}{3}L$。
+\end{answer}
+\begin{solution}
+(1) 桌面光滑无外约束反力，由质心平动冲量定理与绕质心冲量矩定理（$J_C=\frac{1}{12}mL^2$）：
+\[
+  v_C=\frac{I}{m},\qquad I\cdot\frac{L}{2}=J_C\omega=\frac{1}{12}mL^2\omega\implies\omega=\frac{6I}{mL}.
+\]
+(2) 设速度瞬心 $P$ 位于质心 $C$ 的另一侧（远离 $A$ 端）距质心 $x$ 处，该点合成速度 $v_P=v_C-\omega x=0$，解得
+\[
+  x=\frac{v_C}{\omega}=\frac{I/m}{6I/(mL)}=\frac{L}{6}.
+\]
+故 $P$ 距撞击端 $A$ 的距离为 $\frac{L}{2}+\frac{L}{6}=\frac{2}{3}L$（恰好与打击中心互易对应！）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+质量为 $m$ 的均匀长方体木块三边长分别为 $a>b>c$，已知绕过质心、分别平行于边 $a,b,c$ 的三个惯量主轴的主转动惯量为 $J_a=\frac{1}{12}m(b^2+c^2)$、$J_b=\frac{1}{12}m(a^2+c^2)$、$J_c=\frac{1}{12}m(a^2+b^2)$。
+(1) 排出三个主转动惯量的大小顺序，并依据网球拍定理指出绕哪一条轴抛旋时是不稳定的；
+(2) 若木块以角速度 $\Omega$ 绕该不稳定中间轴自由旋转，写出微小扰动指数增长率 $\lambda$ 关于 $a,b,c,\Omega$ 的表达式。
+\begin{answer}
+(1) $J_c>J_b>J_a$，绕平行于中等边长 $b$ 的主轴旋转不稳定；(2) $\lambda=\Omega\sqrt{\dfrac{(a^2-b^2)(b^2-c^2)}{(a^2+b^2)(b^2+c^2)}}$。
+\end{answer}
+\begin{solution}
+(1) 因 $a>b>c$，有 $a^2+b^2>a^2+c^2>b^2+c^2$，故 $J_c>J_b>J_a$。由网球拍定理，绕中间主轴（平行于边长 $b$ 的轴）的自由旋转不稳定。
+
+(2) 记 $J_1=J_c$、$J_2=J_b$、$J_3=J_a$，由线性化欧拉方程给出的不稳定增长率公式：
+\[
+  \lambda=\Omega\sqrt{\frac{(J_1-J_2)(J_2-J_3)}{J_1J_3}}
+  =\Omega\sqrt{\frac{(b^2-c^2)(a^2-b^2)}{(a^2+b^2)(b^2+c^2)}}.
+\]
+\end{solution}
+\end{exercise}
