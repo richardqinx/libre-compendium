@@ -1,0 +1,213 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{质点动力学}
+\label{ch:particle-dynamics}
+
+上一章从几何角度刻画了质点的位置、速度与加速度，但尚未追问“什么原因使质点产生加速度”。动力学正是研究物体机械运动状态变化与相互作用（力）之间定量关系的分支。本章从牛顿运动三定律与伽利略相对性原理出发，系统梳理力学中的常见力，建立多体约束系统的隔离体受力分析方法，并重点掌握变力作用下运用微积分求解动力学方程的标准流程。
+
+\section{牛顿运动三定律与惯性参考系}
+\label{sec:newton-laws}
+
+1687 年，艾萨克·牛顿（Isaac Newton）在《自然哲学的数学原理》中确立了经典力学的三条公理。
+
+\begin{theorem}[牛顿运动三定律]\label{thm:newton-laws}
+\begin{enumerate}
+  \item \textbf{牛顿第一定律（惯性定律）}：存在一类特殊的参考系，在其中任何不受外力（或所受合外力为零）的质点总保持静止或匀速直线运动状态。这类参考系称为\textbf{惯性参考系}。
+  \item \textbf{牛顿第二定律}：在惯性参考系中，质点动量 $\bm p:=m\bm v$ 随时间的变化率等于质点所受的合外力：
+  \begin{equation}
+    \bm F=\frac{\dd\bm p}{\dd t}=\frac{\dd(m\bm v)}{\dd t}.
+    \label{eq:newton-second-momentum}
+  \end{equation}
+  当质点质量 $m$ 为常量时，\eqref{eq:newton-second-momentum}化为最常用形式
+  \begin{equation}
+    \bm F=m\bm a.
+    \label{eq:newton-second-ma}
+  \end{equation}
+  \item \textbf{牛顿第三定律}：两质点之间的相互作用力 $\bm F_{12}$ 与 $\bm F_{21}$ 大小相等、方向相反、作用在同一直线上，分别作用于两个不同物体：
+  \begin{equation}
+    \bm F_{12}=-\bm F_{21}.
+    \label{eq:newton-third}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+理解牛顿定律须把握四个要点：
+\begin{itemize}
+  \item \textbf{第一定律并非第二定律的特例}：第一定律在逻辑上先于第二定律，它宣告了惯性参考系的存在性，并指出力不是维持运动的原因，而是改变运动状态的原因；
+  \item \textbf{瞬时性与矢量独立性}：加速度 $\bm a(t)$ 与合外力 $\bm F(t)$ 瞬时对应，并在任意正交坐标系中按分量独立成立（如自然坐标系下 $F_t=m\frac{\dd v}{\dd t}$、$F_n=m\frac{v^2}{\rho}$）；
+  \item \textbf{作用力与反作用力不同于平衡力}：前者性质相同、同时生灭、作用于两个不同物体且永不抵消；后者作用于同一物体，可以属于不同性质的力；
+  \item \textbf{伽利略相对性原理}：设 $S'$ 相对惯性系 $S$ 作匀速直线平动，由第 1 章伽利略加速度变换 $\bm a=\bm a'$，且经典力学中力 $\bm F$ 与质量 $m$ 均与匀速参考系无关，故在 $S'$ 系中仍有 $\bm F=m\bm a'$。一切彼此作匀速直线运动的参考系都是等价的惯性系，无法通过任何力学实验区分绝对静止与匀速直线运动。
+\end{itemize}
+
+\section{力学中的常见力}
+\label{sec:common-forces}
+
+应用牛顿第二定律前，必须准确识别研究对象所受的各类实际相互作用力：
+\begin{enumerate}
+  \item \textbf{重力}：地面附近地球对物体的引力与自转惯性离心力的合力，$\bm G=m\bm g$，方向竖直向下。
+  \item \textbf{弹性力}：物体发生弹性形变时产生的恢复力。对理想轻弹簧，在弹性限度内遵循\textbf{胡克（Hooke）定律}：
+  \[
+    \bm F=-k\Delta\bm x,
+  \]
+  其中 $k$ 为劲度系数，$\Delta\bm x$ 为相对原长的形变量。轻绳张力沿绳收缩方向，光滑接触面支持力垂直于接触面指向被支持物体，二者均为被动约束反力，大小须由动力学方程联立求出。
+  \item \textbf{干摩擦力}：两接触面有相对滑动趋势但未滑动时，存在\textbf{静摩擦力} $\bm f_s$，其方向与相对运动趋势相反，大小满足
+  \[
+    0\le f_s\le f_{s,\max}=\mu_s N;
+  \]
+  发生相对滑动时，存在\textbf{滑动摩擦力} $\bm f_k$，方向与相对滑动速度相反，大小近似满足 $f_k=\mu_k N$（一般 $\mu_k\le\mu_s$）。
+  \item \textbf{流体阻力}：物体在流体中运动时受到与速度反向的阻力。低速层流区近似与速率成正比（线性阻力 $\bm f=-b\bm v$，如斯托克斯黏滞阻力 $f=6\pi\eta Rv$）；高速湍流区近似与速率平方成正比（二次阻力 $\bm f=-cv\bm v$）。
+\end{enumerate}
+
+\begin{attention}[自然界的四种基本相互作用]
+现代物理学指出，宏观世界中形形色色的力均可归结为四种基本相互作用：\textbf{引力相互作用}、\textbf{电磁相互作用}、\textbf{强相互作用}与\textbf{弱相互作用}。日常力学中遇到的弹性力、支持力、绳张力、摩擦力与流体阻力，在微观本质上全都是原子分子间电磁相互作用的统计宏观表现。
+\end{attention}
+
+\section{隔离体受力分析与多体约束系统}
+\label{sec:free-body-constraints}
+
+求解由多个物体、滑轮、绳索或斜面组成的动力学问题，核心在于\textbf{隔离体法}与\textbf{运动学约束方程}的联立。如图~\ref{fig:wedge-block-fbd} 所示，先将每个物体从系统中“隔离”出来单独画受力图（仅画外界施加于该物体的力，切勿漏画约束反力或误画该物体施加于他物的力），再对各物体分别列牛顿第二定律分量方程，最后结合几何约束（如绳长不变、接触面不分离）封闭求解。
+
+\lcfigure[caption={斜面与滑块系统的整体示意与滑块 $m$ 的隔离体受力图：隔离体图只保留作用在研究对象自身上的全部外力，便于沿斜面与垂直斜面分解列式。},label={fig:wedge-block-fbd}]{wedge-block-fbd}
+
+\begin{example}[title={倾斜弯道的最佳倾角与无滑最大转弯速率}]\label{eg:banked-curve}
+某高速公路水平弯道半径为 $R$，路面外高内低，与水平面倾角为 $\theta$。汽车轮胎与路面间的静摩擦因数为 $\mu_s$。
+(1) 求汽车转弯时完全不依赖侧向静摩擦力（$f_s=0$）的最佳速率 $v_0$；
+(2) 当汽车以高于 $v_0$ 的速率转弯时，求不向外侧打滑的最大允许速率 $v_{\max}$（设 $\mu_s\tan\theta<1$）。
+\begin{solution}
+汽车在水平面内作圆周运动，加速度水平指向圆心（$a_n=v^2/R$），沿水平与竖直方向建立坐标系分解受力：
+\begin{itemize}
+  \item (1) 当 $f_s=0$ 时，支持力 $N$ 的竖直分量平衡重力、水平分量提供向心力：
+  \[
+    N\cos\theta=mg,\qquad N\sin\theta=m\frac{v_0^2}{R}.
+  \]
+  两式相除得 $\tan\theta=\frac{v_0^2}{gR}\implies v_0=\sqrt{gR\tan\theta}$。
+  \item (2) 当 $v>v_0$ 时，汽车有向外滑出趋势，最大静摩擦力 $f_s=\mu_s N$ 沿斜面向下指向内侧。列水平与竖直动力学方程：
+  \[
+    N\sin\theta+\mu_s N\cos\theta=m\frac{v_{\max}^2}{R},\qquad
+    N\cos\theta-\mu_s N\sin\theta=mg.
+  \]
+  两式相除消去 $N$，分子分母同除以 $\cos\theta$ 立得
+  \[
+    v_{\max}=\sqrt{gR\frac{\sin\theta+\mu_s\cos\theta}{\cos\theta-\mu_s\sin\theta}}
+    =\sqrt{gR\frac{\tan\theta+\mu_s}{1-\mu_s\tan\theta}}.
+  \]
+\end{itemize}
+\end{solution}
+\end{example}
+
+\begin{example}[title={含动滑轮连接体的运动学约束与加速度求解}]\label{eg:movable-pulley}
+质量为 $m_1$ 的物块置于光滑水平桌面上，通过一根不可伸长轻绳绕过桌边定滑轮后，又绕过悬挂质量为 $m_2$ 的物块的轻质动滑轮，绳端固定于上方天花板（动滑轮两侧绳均竖直，不计滑轮质量与摩擦）。由静止释放系统，求两物块的加速度 $a_1,a_2$ 及绳中张力 $T$。
+\begin{solution}
+\textbf{第一步：建立绳长约束。}设 $m_1$ 向右位移为 $x_1$，$m_2$ 向下位移为 $x_2$。$m_2$ 每下降 $x_2$，动滑轮两侧竖直绳共放出长度 $2x_2$，故几何约束为 $x_1=2x_2$，对时间二次求导得加速度关联：
+\[
+  a_1=2a_2.
+\]
+\textbf{第二步：列隔离体动力学方程。}对 $m_1$（水平）与 $m_2$（竖直向下，受两股绳向上拉，总拉力 $2T$）：
+\[
+  T=m_1 a_1,\qquad m_2 g-2T=m_2 a_2.
+\]
+\textbf{第三步：联立求解。}将 $T=m_1 a_1=2m_1 a_2$ 代入第二式得 $m_2 g=(4m_1+m_2)a_2$，于是
+\[
+  a_2=\frac{m_2 g}{4m_1+m_2},\qquad
+  a_1=\frac{2m_2 g}{4m_1+m_2},\qquad
+  T=\frac{2m_1 m_2 g}{4m_1+m_2}.
+\]
+\end{solution}
+\end{example}
+
+\section{变力作用下的微积分动力学求解}
+\label{sec:variable-force-dynamics}
+
+当合外力随时间、速度或位置连续变化时，牛顿第二定律成为常微分方程，须按受力函数形式选用对应积分技巧。
+
+\begin{example}[title={重力场中受线性空气阻力的下落运动}]\label{eg:linear-drag-fall}
+质量为 $m$ 的雨滴由静止在重力场中竖直下落，所受空气阻力与速度成正比：$f=bv$（$b>0$ 为常量）。求速度随时间的变化关系 $v(t)$、收尾速度 $v_t$ 与下落距离 $y(t)$。
+\begin{solution}
+取竖直向下为正方向，牛顿第二定律给出微分方程：
+\[
+  m\frac{\dd v}{\dd t}=mg-bv.
+\]
+令加速度为零立得\textbf{收尾速度} $v_t:=\frac{mg}{b}$。记特征时间 $\tau:=\frac{m}{b}$，方程改写为 $\frac{\dd v}{v_t-v}=\frac{\dd t}{\tau}$。从 $(0,0)$ 积分至 $(t,v)$：
+\[
+  \int_0^v\frac{\dd v'}{v_t-v'}=\int_0^t\frac{\dd t'}{\tau}
+  \implies -\ln\frac{v_t-v}{v_t}=\frac{t}{\tau}
+  \implies v(t)=v_t\left(1-\e^{-t/\tau}\right).
+\]
+对 $v(t)$ 再次积分得下落距离：
+\[
+  y(t)=\int_0^t v_t\left(1-\e^{-t'/\tau}\right)\dd t'=v_t t-v_t\tau\left(1-\e^{-t/\tau}\right).
+\]
+\emph{极限检验}：当 $t\ll\tau$ 时，展开 $\e^{-t/\tau}\approx 1-\frac{t}{\tau}+\frac{t^2}{2\tau^2}$，得 $v(t)\approx\frac{v_t}{\tau}t=gt$、$y(t)\approx\frac{1}{2}gt^2$，收回自由落体规律；当 $t\gg\tau$ 时，$v(t)\to v_t$，雨滴趋于匀速下落。
+\end{solution}
+\end{example}
+
+\begin{example}[title={重力场中受二次空气阻力的下落运动}]\label{eg:quadratic-drag-fall}
+质量为 $m$ 的跳伞者（未开伞前）由静止竖直下落，所受空气阻力为 $f=cv^2$（$c>0$ 为常量）。求收尾速度 $v_t$、速度随时间关系 $v(t)$ 与速度随下落高度关系 $v(y)$。
+\begin{solution}
+动力学方程为 $m\frac{\dd v}{\dd t}=mg-cv^2$，令 $\frac{\dd v}{\dd t}=0$ 得收尾速度 $v_t=\sqrt{\frac{mg}{c}}$，从而方程化为
+\[
+  \frac{\dd v}{\dd t}=g\left(1-\frac{v^2}{v_t^2}\right).
+\]
+(1) 分离变量求 $v(t)$（利用 $\int\frac{\dd u}{1-u^2}=\operatorname{artanh}u$）：
+\[
+  \int_0^{v/v_t}\frac{\dd u}{1-u^2}=\int_0^t\frac{g}{v_t}\dd t'
+  \implies \operatorname{artanh}\frac{v}{v_t}=\frac{gt}{v_t}
+  \implies v(t)=v_t\tanh\!\left(\frac{gt}{v_t}\right).
+\]
+(2) 利用 $\frac{\dd v}{\dd t}=v\frac{\dd v}{\dd y}$ 求 $v(y)$：
+\[
+  \frac{v\dd v}{1-v^2/v_t^2}=g\dd y
+  \implies -\frac{v_t^2}{2}\ln\left(1-\frac{v^2}{v_t^2}\right)=gy
+  \implies v(y)=v_t\sqrt{1-\e^{-2gy/v_t^2}}.
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[title={均匀软绳从光滑桌面边缘滑落的变力动力学}]\label{eg:chain-sliding-table}
+长为 $L$、质量为 $m$ 的均匀柔软细链条置于光滑水平桌面上，初始静止且有长度 $x_0$ 垂于桌边外。释放后链条无摩擦滑落，求垂下长度为 $x\,(x_0\le x\le L)$ 时链条的速率 $v(x)$。
+\begin{solution}
+任意时刻整条链条各处速率相同，质量恒为 $m$；驱动整条链条加速的合外力等于垂下部分的重力 $F(x)=\frac{x}{L}mg$。由牛顿第二定律与 $a=v\frac{\dd v}{\dd x}$：
+\[
+  mv\frac{\dd v}{\dd x}=\frac{mg}{L}x\implies v\dd v=\frac{g}{L}x\dd x.
+\]
+从 $(x_0,0)$ 积分至 $(x,v)$ 得 $\frac{1}{2}v^2=\frac{g}{2L}(x^2-x_0^2)$，于是
+\[
+  v(x)=\sqrt{\frac{g}{L}(x^2-x_0^2)}.
+\]
+\end{solution}
+\end{example}
+
+\begin{method}[质点动力学问题的标准五步解法]
+\begin{enumerate}
+  \item \textbf{选定研究对象与惯性系}：多体问题须分别隔离各物体；
+  \item \textbf{画隔离体受力图}：按“场力（重力）$\to$ 接触力（弹力、摩擦力）$\to$ 其他外力”顺序清点，防止漏力或凭空加力；
+  \item \textbf{选坐标系分解列式}：直线加速沿加速度方向建轴，曲线运动用自然坐标系列 $F_t=m\dot{v}$ 与 $F_n=mv^2/\rho$；
+  \item \textbf{补齐几何/绳长约束方程}：未知数多于动力学方程数时，从不可伸长绳或接触几何关系求导补方程；
+  \item \textbf{积分求解并做极限与量纲验算}：涉及静摩擦力时，解出后务必校验 $f_s\le\mu_s N$。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{把“向心力”当作独立施力物体画进受力图}：向心力不是一种新性质的力，而是重力、弹力、摩擦力等真实外力沿法向的合力；
+  \item \textbf{静摩擦力一律误代为 $\mu_s N$}：$\mu_s N$ 只是最大静摩擦力上限，实际静摩擦力必须先由平衡或牛顿方程解出，再与上限比较；
+  \item \textbf{多体滑轮系统漏掉加速度约束}：动滑轮两侧绳位移存在 2 倍关系，切勿直接假设连接在一起的两个物体加速度大小相等。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{牛顿三定律与伽利略相对性}：第一定律确立惯性系；第二定律 $\bm F=\dd\bm p/\dd t=m\bm a$ 在一切惯性系中形式不变；第三定律 $\bm F_{12}=-\bm F_{21}$ 刻画相互作用的对称性。
+  \item \textbf{受力分析与多体约束}：隔离体法配合绳长/接触面二次求导约束，可系统求解斜面、弯道与动滑轮多体系统。
+  \item \textbf{变力动力学}：对 $F(t)$、$F(v)$ 与 $F(x)$ 分别通过直接积分、分离变量及 $a=v\dd v/\dd x$ 求解，典型模型包括线性阻力与二次阻力下的收尾速度问题。
+\end{itemize}
+\end{summary}

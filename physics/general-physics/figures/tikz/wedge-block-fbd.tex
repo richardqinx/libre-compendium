@@ -1,0 +1,60 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,scale=1.02]
+  \def\ang{30}
+
+  % Left panel: Coupled block + wedge system on frictionless floor
+  \begin{scope}[xshift=0cm]
+    % Horizontal floor
+    \draw[thick,draw=lc-ink] (-0.3,0) -- (4.6,0);
+    \foreach \x in {-0.1,0.3,...,4.3}{
+      \draw[draw=lc-note] (\x,0) -- ++(-0.15,-0.18);
+    }
+
+    % Wedge M
+    \fill[lc-note!16,draw=lc-ink,thick] (0.4,0) -- (4.0,0) -- (0.4,{3.6*tan(\ang)}) -- cycle;
+    \node[color=lc-ink] at (1.5,0.65) {$M$};
+    \draw[draw=lc-ink] (3.15,0) arc (180:{180-\ang}:0.85);
+    \node at (2.88,0.22) {$\theta$};
+
+    % Block m on incline
+    \begin{scope}[shift={(2.05,{1.95*tan(\ang)})},rotate={-\ang}]
+      \fill[lc-vector!22,draw=lc-def,thick] (-0.42,0) rectangle (0.42,0.52);
+      \node[color=lc-def] at (0,0.26) {$m$};
+    \end{scope}
+
+    % Acceleration arrows
+    \draw[->,very thick,draw=lc-curve1] (0.35,1.0) -- (-0.45,1.0) node[left,color=lc-curve1] {$\bm A$};
+    \node[below,color=lc-ink] at (2.1,-0.38) {(a) 整体系统（光滑接触）};
+  \end{scope}
+
+  % Right panel: Free-body diagram of block m
+  \begin{scope}[xshift=6.4cm]
+    % Dashed incline reference
+    \draw[dashed,draw=lc-note] (-0.9,{0.9*tan(\ang)+1.2}) -- (2.1,{-2.1*tan(\ang)+1.2});
+
+    % Block m at origin (0.6, 1.2)
+    \coordinate (B) at (0.6,1.2);
+    \begin{scope}[shift={(B)},rotate={-\ang}]
+      \fill[lc-vector!22,draw=lc-def,thick] (-0.42,-0.26) rectangle (0.42,0.26);
+      \node[color=lc-def] at (0,0) {$m$};
+    \end{scope}
+
+    % Forces on m: mg straight down, N perpendicular up-right, f_s (if rough) up-left
+    \draw[->,very thick,draw=lc-curve2] (B) -- ++(0,-1.55) node[below,color=lc-curve2] {$m\bm g$};
+    \draw[->,very thick,draw=lc-curve1] (B) -- ++({1.35*sin(\ang)},{1.35*cos(\ang)})
+      node[above right,color=lc-curve1] {$\bm N$};
+    \draw[->,thick,dashed,draw=lc-def] (B) -- ++({-1.15*cos(\ang)},{1.15*sin(\ang)})
+      node[above left,color=lc-def] {$\bm f$（粗糙时）};
+
+    \node[below,color=lc-ink] at (0.6,-0.38) {(b) 滑块 $m$ 隔离体受力图};
+  \end{scope}
+\end{tikzpicture}

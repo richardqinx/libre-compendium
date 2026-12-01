@@ -1,0 +1,158 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+静止置于水平桌面上的书本受到重力 $\bm G$ 与桌面支持力 $\bm N$。说明 $\bm G$ 与 $\bm N$ 是否属于作用力与反作用力，并指出各自的真正反作用力。
+\begin{answer}
+$\bm G$ 与 $\bm N$ 是作用于同一书本的平衡力，不是作用力与反作用力；$\bm G$ 的反作用力是书本对地球的万有引力，$\bm N$ 的反作用力是书本对桌面的压力。
+\end{answer}
+\begin{solution}
+作用力与反作用力必须性质相同且分别作用于两个不同物体。$\bm G$（引力）与 $\bm N$（电磁弹力）均作用于书本且性质不同，是一对平衡力。$\bm G$ 的反作用力是书本施加于地球的向上引力；$\bm N$ 的反作用力是书本施加于桌面的向下压力。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+质量 $m=2.0\,\mathrm{kg}$ 的木块静止在倾角 $\theta=30^\circ$ 的粗糙斜面上，木块与斜面间的静摩擦因数 $\mu_s=0.70$（取 $g=9.8\,\mathrm{m/s}^2$）。判断木块是否下滑，并求斜面施加于木块的静摩擦力大小 $f_s$。
+\begin{answer}
+木块静止不下滑，$f_s=mg\sin 30^\circ=9.8\,\mathrm{N}$（而非 $\mu_s mg\cos 30^\circ$）。
+\end{answer}
+\begin{solution}
+沿斜面向下的重力分量为 $mg\sin 30^\circ=2.0\times 9.8\times 0.5=9.8\,\mathrm{N}$。最大静摩擦力为
+\[
+  f_{s,\max}=\mu_s mg\cos 30^\circ=0.70\times 2.0\times 9.8\times\frac{\sqrt{3}}{2}\approx 11.9\,\mathrm{N}>9.8\,\mathrm{N}.
+\]
+故木块保持静止，实际静摩擦力仅需平衡下滑分力：$f_s=9.8\,\mathrm{N}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+长为 $l$ 的轻绳一端固定于天花板，另一端系一质量为 $m$ 的小球，小球在水平面内作匀速圆周运动构成\textbf{圆锥摆}，摆线与竖直方向夹角恒为 $\theta$。求绳中张力 $T$、小球速率 $v$ 与运动周期 $\mathcal T$。
+\begin{answer}
+$T=\dfrac{mg}{\cos\theta}$，$v=\sqrt{gl\sin\theta\tan\theta}$，$\mathcal T=2\pi\sqrt{\dfrac{l\cos\theta}{g}}$。
+\end{answer}
+\begin{solution}
+圆周半径 $r=l\sin\theta$。竖直方向受力平衡 $T\cos\theta=mg\implies T=\frac{mg}{\cos\theta}$；水平方向提供向心力 $T\sin\theta=m\frac{v^2}{r}=m\omega^2 r$。联立得 $mg\tan\theta=m\frac{v^2}{l\sin\theta}\implies v=\sqrt{gl\sin\theta\tan\theta}$，且 $\omega=\sqrt{\frac{g}{l\cos\theta}}$，故周期 $\mathcal T=\frac{2\pi}{\omega}=2\pi\sqrt{\frac{l\cos\theta}{g}}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+质量为 $m$ 的质点初始静止于原点，从 $t=0$ 起受到沿 $x$ 轴随时间线性增大的推力 $F(t)=kt$（$k>0$ 为常量）作用。求任意时刻 $t$ 质点的速度 $v(t)$ 与位移 $x(t)$。
+\begin{answer}
+$v(t)=\dfrac{kt^2}{2m}$，$x(t)=\dfrac{kt^3}{6m}$。
+\end{answer}
+\begin{solution}
+由牛顿第二定律 $a(t)=\frac{k}{m}t$。连续两次从 $0$ 到 $t$ 积分：
+\[
+  v(t)=\int_0^t\frac{k}{m}t'\dd t'=\frac{kt^2}{2m},\qquad
+  x(t)=\int_0^t\frac{k{t'}^2}{2m}\dd t'=\frac{kt^3}{6m}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+质量分别为 $m_1,m_2$ 的两物块叠放于光滑水平地面上（$m_1$ 在上、$m_2$ 在下），两物块间静摩擦因数为 $\mu_s$。现用水平拉力 $F$ 拉动下方的 $m_2$，求两物块不发生相对滑动时允许施加的最大拉力 $F_{\max}$。
+\begin{answer}
+$F_{\max}=\mu_s(m_1+m_2)g$。
+\end{answer}
+\begin{solution}
+上方 $m_1$ 加速的唯一水平驱动力是 $m_2$ 给它的静摩擦力，故 $m_1$ 能达到的最大加速度为 $a_{\max}=\frac{\mu_s m_1 g}{m_1}=\mu_s g$。对两物块整体列水平牛顿第二定律：$F_{\max}=(m_1+m_2)a_{\max}=\mu_s(m_1+m_2)g$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一质量为 $m$ 的小球在竖直方向受线性空气阻力 $f=bv$，以初速度 $v_0>0$ 竖直向上抛出。求小球上升到最高点所需的时间 $t_1$ 及上升的最大高度 $H$（记收尾速度 $v_t=mg/b$）。
+\begin{answer}
+$t_1=\dfrac{m}{b}\ln\!\left(1+\dfrac{v_0}{v_t}\right)$，$H=\dfrac{m}{b}\left[v_0-v_t\ln\!\left(1+\dfrac{v_0}{v_t}\right)\right]$。
+\end{answer}
+\begin{solution}
+取竖直向上为正方向，上升过程中重力与阻力均向下：$m\frac{\dd v}{\dd t}=-(mg+bv)=-b(v_t+v)$。分离变量从 $(0,v_0)$ 积分至 $(t_1,0)$：
+\[
+  \int_{v_0}^{0}\frac{\dd v}{v_t+v}=-\frac{b}{m}t_1\implies t_1=\frac{m}{b}\ln\!\left(1+\frac{v_0}{v_t}\right).
+\]
+再用 $mv\frac{\dd v}{\dd y}=-b(v_t+v)$ 求最大高度 $H$：
+\[
+  H=\frac{m}{b}\int_0^{v_0}\frac{v}{v_t+v}\dd v
+  =\frac{m}{b}\int_0^{v_0}\left(1-\frac{v_t}{v_t+v}\right)\dd v
+  =\frac{m}{b}\left[v_0-v_t\ln\!\left(1+\frac{v_0}{v_t}\right)\right].
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一质量为 $m$ 的小滑块从半径为 $R$ 的固定光滑半球面最高点由静止（经微扰）开始沿球面下滑。用自然坐标系动力学方程求滑块与球面脱离接触瞬间，滑块位矢与竖直方向的夹角 $\theta_0$。
+\begin{answer}
+$\cos\theta_0=\dfrac{2}{3}$（$\theta_0\approx 48.2^\circ$）。
+\end{answer}
+\begin{solution}
+当滑块滑至偏角 $\theta$ 处，切向与法向（指向球心）动力学方程分别为：
+\[
+  mg\sin\theta=m\frac{\dd v}{\dd t}=mv\frac{\dd v}{R\dd\theta},\qquad
+  mg\cos\theta-N=m\frac{v^2}{R}.
+\]
+对第一式从 $(0,0)$ 积分至 $(\theta,v)$ 得 $\frac{1}{2}v^2=gR(1-\cos\theta)\implies\frac{v^2}{R}=2g(1-\cos\theta)$。代入法向方程并令脱离瞬间支持力 $N=0$：
+\[
+  mg\cos\theta_0=2mg(1-\cos\theta_0)\implies 3\cos\theta_0=2\implies\cos\theta_0=\frac{2}{3}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一质量为 $m$ 的小船关闭发动机后在静水中以初速率 $v_0$ 滑行，所受水阻力与速率平方成正比：$f=cv^2$。求船速降为 $v_0/2$ 时所经历的时间 $t$ 与滑行的距离 $s$。
+\begin{answer}
+$t=\dfrac{m}{cv_0}$，$s=\dfrac{m}{c}\ln 2$。
+\end{answer}
+\begin{solution}
+动力学方程 $m\frac{\dd v}{\dd t}=-cv^2$。分离变量积分求时间：
+\[
+  \int_{v_0}^{v_0/2}\frac{\dd v}{v^2}=-\frac{c}{m}t\implies -\frac{2}{v_0}+\frac{1}{v_0}=-\frac{c}{m}t\implies t=\frac{m}{cv_0}.
+\]
+由 $mv\frac{\dd v}{\dd s}=-cv^2\implies\frac{\dd v}{v}=-\frac{c}{m}\dd s$ 积分求距离：
+\[
+  \int_{v_0}^{v_0/2}\frac{\dd v}{v}=-\frac{c}{m}s\implies s=\frac{m}{c}\ln 2.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+倾角为 $\theta$、质量为 $M$ 的光滑斜面体静止置于光滑水平地面上，将质量为 $m$ 的小滑块轻放于斜面上后同时释放。利用隔离体受力分析（全部在地面惯性系中求解），求斜面体向左的加速度大小 $A$ 及滑块相对斜面的加速度大小 $a'$。
+\begin{answer}
+$A=\dfrac{m\sin\theta\cos\theta}{M+m\sin^2\theta}g$，$a'=\dfrac{(M+m)\sin\theta}{M+m\sin^2\theta}g$。
+\end{answer}
+\begin{solution}
+设斜面体向左加速度为 $A$，滑块相对斜面沿斜面向下加速度为 $a'$。在地面惯性系中，滑块的水平向右与竖直向下绝对加速度分别为 $a_x=a'\cos\theta-A$、$a_y=a'\sin\theta$。
+隔离斜面体（水平向左方向）：$N\sin\theta=MA$。
+隔离滑块（水平向右与竖直向下）：
+\[
+  N\sin\theta=m(a'\cos\theta-A),\qquad mg-N\cos\theta=ma'\sin\theta.
+\]
+由前两式得 $MA=m(a'\cos\theta-A)\implies A=\frac{m\cos\theta}{M+m}a'$，从而 $N=\frac{Mm\cos\theta}{(M+m)\sin\theta}a'$。代入第三式：
+\[
+  mg=a'\left(\frac{Mm\cos^2\theta}{(M+m)\sin\theta}+m\sin\theta\right)
+  =ma'\frac{M\cos^2\theta+(M+m)\sin^2\theta}{(M+m)\sin\theta}
+  =ma'\frac{M+m\sin^2\theta}{(M+m)\sin\theta},
+\]
+立即解得 $a'=\dfrac{(M+m)\sin\theta}{M+m\sin^2\theta}g$ 与 $A=\dfrac{m\sin\theta\cos\theta}{M+m\sin^2\theta}g$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+一质量为 $m$ 的滑块置于固定光滑半圆柱面内侧，以水平初速率 $v_0$ 经过最低点，且在水平面内沿圆柱内壁作水平圆周运动（忽略重力，但壁面动摩擦因数为 $\mu_k$）。求速率随时间的变化规律 $v(t)$（圆柱半径为 $R$）。
+\begin{answer}
+$v(t)=\dfrac{v_0}{1+\dfrac{\mu_k v_0}{R}t}$。
+\end{answer}
+\begin{solution}
+在水平圆周运动中，圆柱内壁的支持力提供向心力：$N=m\frac{v^2}{R}$。动摩擦力沿切线向后，大小为 $f_k=\mu_k N=\frac{\mu_k m}{R}v^2$。由切向牛顿第二定律：
+\[
+  m\frac{\dd v}{\dd t}=-\frac{\mu_k m}{R}v^2\implies \frac{\dd v}{v^2}=-\frac{\mu_k}{R}\dd t.
+\]
+从 $(0,v_0)$ 积分至 $(t,v)$ 得 $-\frac{1}{v}+\frac{1}{v_0}=-\frac{\mu_k}{R}t$，解得 $v(t)=\dfrac{v_0}{1+\frac{\mu_k v_0}{R}t}$。
+\end{solution}
+\end{exercise}
