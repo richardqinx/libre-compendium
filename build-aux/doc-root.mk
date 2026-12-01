@@ -24,36 +24,50 @@ DOC_ENABLE_HTML ?= yes
 DOC_ENABLE_SVG ?= yes
 DOC_ENGINE ?= xelatex
 PROJECT ?=
+V ?= 0
 
-.PHONY: all pdf html svg check list-projects logs clean-dist common-manual
+LC_MAKEFLAGS = $(if $(filter 1,$(V)),,--no-print-directory)
+SELECTED_PROJECTS = $(if $(strip $(PROJECT)),$(PROJECT),$(DOC_PROJECTS))
+UNKNOWN_PROJECTS = $(filter-out $(DOC_PROJECTS),$(SELECTED_PROJECTS))
+$(if $(strip $(UNKNOWN_PROJECTS)),$(error Unknown PROJECT=$(firstword $(UNKNOWN_PROJECTS))))
+
+PDF_TARGETS = $(addprefix pdf-,$(DOC_PROJECTS))
+HTML_TARGETS = $(addprefix html-,$(DOC_PROJECTS))
+SVG_TARGETS = $(addprefix svg-,$(DOC_PROJECTS))
+
+.PHONY: all pdf html svg check list-projects logs clean-dist common-manual \
+        $(PDF_TARGETS) $(HTML_TARGETS) $(SVG_TARGETS)
 
 all: pdf html svg
 
 list-projects:
 	@for p in $(DOC_PROJECTS); do echo $$p; done
 
-pdf:
-	@set -eu; projects='$(PROJECT)'; test -n "$$projects" || projects='$(DOC_PROJECTS)'; \
-	  for p in $$projects; do \
-	    case " $(DOC_PROJECTS) " in *" $$p "*) ;; *) echo "Unknown PROJECT=$$p" >&2; exit 2;; esac; \
-	    $(MAKE) -C "$(abs_top_srcdir)/$$p" BUILD_ROOT="$(abs_builddir)/build/$$p" DIST_ROOT="$(abs_builddir)/dist/$$p" LC_ROOT="$(abs_top_srcdir)" LC_ENGINE="$(DOC_ENGINE)" pdf; \
-	  done
+pdf: $(addprefix pdf-,$(SELECTED_PROJECTS))
 
-html:
-	@if test "$(DOC_ENABLE_HTML)" != yes; then echo 'HTML disabled at configure time'; exit 0; fi; \
-	set -eu; projects='$(PROJECT)'; test -n "$$projects" || projects='$(DOC_PROJECTS)'; \
-	  for p in $$projects; do \
-	    case " $(DOC_PROJECTS) " in *" $$p "*) ;; *) echo "Unknown PROJECT=$$p" >&2; exit 2;; esac; \
-	    $(MAKE) -C "$(abs_top_srcdir)/$$p" BUILD_ROOT="$(abs_builddir)/build/$$p" DIST_ROOT="$(abs_builddir)/dist/$$p" LC_ROOT="$(abs_top_srcdir)" LC_ENGINE="$(DOC_ENGINE)" html; \
-	  done
+html: $(addprefix html-,$(SELECTED_PROJECTS))
 
-svg:
-	@if test "$(DOC_ENABLE_SVG)" != yes; then echo 'SVG disabled at configure time'; exit 0; fi; \
-	set -eu; projects='$(PROJECT)'; test -n "$$projects" || projects='$(DOC_PROJECTS)'; \
-	  for p in $$projects; do \
-	    case " $(DOC_PROJECTS) " in *" $$p "*) ;; *) echo "Unknown PROJECT=$$p" >&2; exit 2;; esac; \
-	    $(MAKE) -C "$(abs_top_srcdir)/$$p" BUILD_ROOT="$(abs_builddir)/build/$$p" DIST_ROOT="$(abs_builddir)/dist/$$p" LC_ROOT="$(abs_top_srcdir)" LC_ENGINE="$(DOC_ENGINE)" svg; \
-	  done
+svg: $(addprefix svg-,$(SELECTED_PROJECTS))
+
+$(PDF_TARGETS): pdf-%:
+	+@$(MAKE) $(LC_MAKEFLAGS) -C "$(abs_top_srcdir)/$*" \
+	  BUILD_ROOT="$(abs_builddir)/build/$*" DIST_ROOT="$(abs_builddir)/dist/$*" \
+	  LC_ROOT="$(abs_top_srcdir)" LC_ENGINE="$(DOC_ENGINE)" \
+	  PROJECT_NAME="$*" V="$(V)" pdf
+
+$(HTML_TARGETS): html-%: svg-%
+	+@if test "$(DOC_ENABLE_HTML)" != yes; then exit 0; fi; \
+	$(MAKE) $(LC_MAKEFLAGS) -C "$(abs_top_srcdir)/$*" \
+	  BUILD_ROOT="$(abs_builddir)/build/$*" DIST_ROOT="$(abs_builddir)/dist/$*" \
+	  LC_ROOT="$(abs_top_srcdir)" LC_ENGINE="$(DOC_ENGINE)" \
+	  PROJECT_NAME="$*" V="$(V)" html
+
+$(SVG_TARGETS): svg-%:
+	+@if test "$(DOC_ENABLE_SVG)" != yes; then exit 0; fi; \
+	$(MAKE) $(LC_MAKEFLAGS) -C "$(abs_top_srcdir)/$*" \
+	  BUILD_ROOT="$(abs_builddir)/build/$*" DIST_ROOT="$(abs_builddir)/dist/$*" \
+	  LC_ROOT="$(abs_top_srcdir)" LC_ENGINE="$(DOC_ENGINE)" \
+	  PROJECT_NAME="$*" V="$(V)" svg
 
 check: pdf
 	@set -eu; test -d "$(abs_builddir)/dist"; echo 'Document build checks passed.'

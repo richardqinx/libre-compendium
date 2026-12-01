@@ -30,6 +30,8 @@ DVISVGM ?= dvisvgm
 PDFCAIRO ?= pdftocairo
 XELATEX ?= xelatex
 HTML_TEX4HT_DIR ?= $(LC_ROOT)/common/tex/tex4ht
+PROJECT_NAME ?= $(notdir $(PROJECT_SRC))
+V ?= 0
 
 # Discover top-level document entrypoints containing \documentclass; projects
 # may override DOC_TARGETS or MAIN_OUTPUT_NAME in their own Makefile.
@@ -71,26 +73,52 @@ HTML_TARGETS := $(foreach t,$(DOC_TARGETS),$(HTML_DIST)/$(call doc_out_name,$(t)
 all: pdf html svg
 
 pdf: $(PDF_TARGETS)
+	@:
 
 html: $(HTML_TARGETS)
+	@:
 
 svg: $(SVG_FILES)
+	@:
 
 define DOC_TARGET_RULES
 $(PDF_DIST)/$(2).pdf: $(PROJECT_SRC)/$(1).tex $$(PROJECT_DEPS) $$(COMMON_PDF_DEPS)
-	@set -eu; mkdir -p "$$(LATEX_BUILD)" "$$(PDF_DIST)"; \
-	  LC_ROOT="$$(LC_ROOT)" LC_ENGINE="$$(LC_ENGINE)" LC_BUILD_DIR="$$(LATEX_BUILD)" LC_OUT_DIR="$$(LATEX_BUILD)" LC_AUX_DIR="$$(LATEX_BUILD)" \
-	    "$$(LATEXMK)" -cd -r "$$(LATEX_RC)" -outdir="$$(LATEX_BUILD)" -auxdir="$$(LATEX_BUILD)" "$$<"; \
-	  cp "$$(LATEX_BUILD)/$(1).pdf" "$$@"
+	@set -eu; outdir="$$(LATEX_BUILD)/$(2)"; mkdir -p "$$$$outdir" "$$(PDF_DIST)"; \
+	  if test "$$(V)" = 1; then \
+	    LC_ROOT="$$(LC_ROOT)" LC_ENGINE="$$(LC_ENGINE)" LC_BUILD_DIR="$$$$outdir" LC_OUT_DIR="$$$$outdir" LC_AUX_DIR="$$$$outdir" \
+	      "$$(LATEXMK)" -cd -r "$$(LATEX_RC)" -outdir="$$$$outdir" -auxdir="$$$$outdir" "$$<"; \
+	  else \
+	    printf '  PDF   %s/%s.pdf\n' "$$(PROJECT_NAME)" "$(2)"; \
+	    if ! LC_ROOT="$$(LC_ROOT)" LC_ENGINE="$$(LC_ENGINE)" LC_BUILD_DIR="$$$$outdir" LC_OUT_DIR="$$$$outdir" LC_AUX_DIR="$$$$outdir" \
+	      "$$(LATEXMK)" -cd -r "$$(LATEX_RC)" -outdir="$$$$outdir" -auxdir="$$$$outdir" "$$<" >"$$$$outdir/build.log" 2>&1; then \
+	      echo "ERROR: PDF build failed for $$(PROJECT_NAME)/$(2).pdf (see $$$$outdir/build.log)" >&2; \
+	      tail -n 40 "$$$$outdir/build.log" >&2; \
+	      exit 1; \
+	    fi; \
+	  fi; \
+	  cp "$$$$outdir/$(1).pdf" "$$@"
 
 $(HTML_DIST)/$(2)/index.html: $(PROJECT_SRC)/$(1).tex $$(PROJECT_DEPS) $$(COMMON_HTML_DEPS) $$(SVG_FILES)
-	@set -eu; mkdir -p "$$(HTML_BUILD)/$(2)" "$$(HTML_DIST)/$(2)" "$$(BUILD_ROOT)/texmf-var"; \
-	  sh "$$(LC_ROOT)/common/build-aux/lc-version.sh" > "$$(HTML_BUILD)/$(2)/lc-version.tex"; \
-	  (cd "$$(HTML_BUILD)/$(2)" && \
-	    TEXMFVAR="$$(BUILD_ROOT)/texmf-var" \
-	    TEXINPUTS="$$(HTML_TEX4HT_DIR):$$(LC_ROOT)/common/tex//:$$(LC_ROOT)/common/license/:$$(PROJECT_SRC):$$(HTML_BUILD)/$(2):" \
-	    BIBINPUTS="$$(PROJECT_SRC):" \
-	    "$$(MAKE4HT)" -l -c lc-html.cfg -d "$$(HTML_DIST)/$(2)" "$$<" "" "" "" "-interaction=nonstopmode"); \
+	@set -eu; hdir="$$(HTML_BUILD)/$(2)"; mkdir -p "$$$$hdir" "$$(HTML_DIST)/$(2)" "$$$$hdir/texmf-var"; \
+	  sh "$$(LC_ROOT)/common/build-aux/lc-version.sh" > "$$$$hdir/lc-version.tex"; \
+	  if test "$$(V)" = 1; then \
+	    (cd "$$$$hdir" && \
+	      TEXMFVAR="$$$$hdir/texmf-var" \
+	      TEXINPUTS="$$(HTML_TEX4HT_DIR):$$(LC_ROOT)/common/tex//:$$(LC_ROOT)/common/license/:$$(PROJECT_SRC):$$$$hdir:" \
+	      BIBINPUTS="$$(PROJECT_SRC):" \
+	      "$$(MAKE4HT)" -l -c lc-html.cfg -d "$$(HTML_DIST)/$(2)" "$$<" "" "" "" "-interaction=nonstopmode"); \
+	  else \
+	    printf '  HTML  %s/%s\n' "$$(PROJECT_NAME)" "$(2)"; \
+	    if ! (cd "$$$$hdir" && \
+	      TEXMFVAR="$$$$hdir/texmf-var" \
+	      TEXINPUTS="$$(HTML_TEX4HT_DIR):$$(LC_ROOT)/common/tex//:$$(LC_ROOT)/common/license/:$$(PROJECT_SRC):$$$$hdir:" \
+	      BIBINPUTS="$$(PROJECT_SRC):" \
+	      "$$(MAKE4HT)" -l -c lc-html.cfg -d "$$(HTML_DIST)/$(2)" "$$<" "" "" "" "-interaction=nonstopmode") >"$$$$hdir/build.log" 2>&1; then \
+	      echo "ERROR: HTML build failed for $$(PROJECT_NAME)/$(2) (see $$$$hdir/build.log)" >&2; \
+	      tail -n 40 "$$$$hdir/build.log" >&2; \
+	      exit 1; \
+	    fi; \
+	  fi; \
 	  cp "$$(HTML_TEX4HT_DIR)/lc.css" "$$(HTML_DIST)/$(2)/lc.css"; \
 	  if test -d "$$(PROJECT_SRC)/figures/images"; then mkdir -p "$$(DIST_ROOT)/images" && cp -a "$$(PROJECT_SRC)/figures/images/." "$$(DIST_ROOT)/images/"; fi; \
 	  cp "$$(HTML_DIST)/$(2)/$(1).html" "$$@"
@@ -101,6 +129,7 @@ $(foreach t,$(DOC_TARGETS),$(eval $(call DOC_TARGET_RULES,$(t),$(call doc_out_na
 $(SVG_DIST)/%.svg: $(PROJECT_SRC)/figures/tikz/%.tex $(wildcard $(PROJECT_SRC)/settings.tex)
 	@set -eu; mkdir -p "$(SVG_BUILD)/wrappers" "$(SVG_DIST)"; \
 	  wrapper="$(SVG_BUILD)/wrappers/$*.tex"; \
+	  log="$(SVG_BUILD)/wrappers/$*.build.log"; \
 	  { \
 	    printf '%s\n' '\documentclass{lc-figure}'; \
 	    if test -f "$(PROJECT_SRC)/settings.tex"; then printf '%s\n' '\input{settings}'; fi; \
@@ -113,11 +142,23 @@ $(SVG_DIST)/%.svg: $(PROJECT_SRC)/figures/tikz/%.tex $(wildcard $(PROJECT_SRC)/s
 	    printf '\\input{%s}\n' "$<"; \
 	    printf '%s\n' '\end{document}'; \
 	  } > "$$wrapper"; \
-	  TEXINPUTS="$(LC_ROOT)/common/tex//:$(LC_ROOT)/common/license/:$(PROJECT_SRC):" "$(XELATEX)" -interaction=nonstopmode -halt-on-error -output-directory="$(SVG_BUILD)/wrappers" "$$wrapper" >/dev/null; \
-	  if command -v "$(DVISVGM)" >/dev/null 2>&1 && "$(DVISVGM)" --pdf "$(SVG_BUILD)/wrappers/$*.pdf" -o "$@" >/dev/null 2>&1; then \
-	    :; \
+	  if test "$(V)" = 1; then \
+	    TEXINPUTS="$(LC_ROOT)/common/tex//:$(LC_ROOT)/common/license/:$(PROJECT_SRC):" "$(XELATEX)" -interaction=nonstopmode -halt-on-error -output-directory="$(SVG_BUILD)/wrappers" "$$wrapper"; \
+	    if command -v "$(DVISVGM)" >/dev/null 2>&1 && "$(DVISVGM)" --pdf "$(SVG_BUILD)/wrappers/$*.pdf" -o "$@"; then \
+	      :; \
+	    else \
+	      "$(PDFCAIRO)" -svg "$(SVG_BUILD)/wrappers/$*.pdf" "$@"; \
+	    fi; \
 	  else \
-	    "$(PDFCAIRO)" -svg "$(SVG_BUILD)/wrappers/$*.pdf" "$@"; \
+	    printf '  SVG   %s/%s.svg\n' "$(PROJECT_NAME)" "$*"; \
+	    if ! ( \
+	      TEXINPUTS="$(LC_ROOT)/common/tex//:$(LC_ROOT)/common/license/:$(PROJECT_SRC):" "$(XELATEX)" -interaction=nonstopmode -halt-on-error -output-directory="$(SVG_BUILD)/wrappers" "$$wrapper" && \
+	      { (command -v "$(DVISVGM)" >/dev/null 2>&1 && "$(DVISVGM)" --pdf "$(SVG_BUILD)/wrappers/$*.pdf" -o "$@") || "$(PDFCAIRO)" -svg "$(SVG_BUILD)/wrappers/$*.pdf" "$@"; } \
+	    ) >"$$log" 2>&1; then \
+	      echo "ERROR: SVG build failed for $(PROJECT_NAME)/$*.svg (see $$log)" >&2; \
+	      tail -n 30 "$$log" >&2; \
+	      exit 1; \
+	    fi; \
 	  fi
 
 check: pdf
