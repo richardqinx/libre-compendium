@@ -20,7 +20,14 @@
 
 /* libre-compendium HTML5 + MathML stylesheet */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --lc-page-bg: #f1f5f9;
+  --lc-surface: #ffffff;
+  --lc-notice-bg: #fafafa;
+  --lc-notice-en: #64748b;
+  --lc-shadow: rgba(15, 23, 42, 0.05);
+  --lc-back-top-bg: rgba(255, 255, 255, 0.94);
+  --lc-block-title-bg: rgba(15, 23, 42, 0.025);
   --lc-ink: #1f2937;
   --lc-muted: #475569;
   --lc-subtle: #f8fafc;
@@ -36,6 +43,13 @@
   --lc-note: #475569;
   --lc-link: #1d4ed8;
   --lc-cite: #047857;
+  --lc-def-bg: #eff6ff;
+  --lc-thm-bg: #f5f3ff;
+  --lc-example-bg: #eef2ff;
+  --lc-method-bg: #f0fdfa;
+  --lc-pitfall-bg: #fef2f2;
+  --lc-hint-bg: #ecfdf5;
+  --lc-exam-bg: #fffbeb;
   --lc-font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
   --lc-font-sans: "Noto Sans CJK SC", "Source Han Sans SC", system-ui, -apple-system, sans-serif;
   --lc-font-mono: "Noto Sans Mono CJK SC", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -47,7 +61,7 @@
 html {
   font-size: 16px;
   line-height: 1.8;
-  background: #f1f5f9;
+  background: var(--lc-page-bg);
   scroll-behavior: smooth;
 }
 
@@ -56,11 +70,11 @@ body {
   margin: 1.5rem auto;
   padding: 2.5rem 3rem 4rem;
   color: var(--lc-ink);
-  background: #ffffff;
+  background: var(--lc-surface);
   font-family: var(--lc-font-serif);
   border: 1px solid var(--lc-rule);
   border-radius: 6px;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 12px var(--lc-shadow);
   overflow-wrap: break-word;
 }
 
@@ -103,7 +117,7 @@ body {
 .lc-notice {
   margin: 0 0 2rem;
   padding: 1rem 1.35rem;
-  background: #fafafa;
+  background: var(--lc-notice-bg);
   border: 1px solid var(--lc-rule);
   border-radius: 5px;
   font-size: 0.88rem;
@@ -133,7 +147,7 @@ body {
 .lc-notice-en {
   font-size: 0.83rem;
   line-height: 1.55;
-  color: #64748b;
+  color: var(--lc-notice-en);
 }
 
 .maketitle {
@@ -231,10 +245,10 @@ div.abstract {
   font-family: var(--lc-font-sans);
   font-size: 0.84rem;
   color: var(--lc-muted);
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--lc-back-top-bg);
   border: 1px solid var(--lc-border);
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px var(--lc-shadow);
   text-decoration: none;
 }
 
@@ -266,10 +280,10 @@ div.abstract {
     margin: 0;
     padding: 0.9rem 1rem 1.1rem;
     overflow-y: auto;
-    background: #ffffff;
+    background: var(--lc-surface);
     border: 1px solid var(--lc-rule);
     border-radius: 6px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 2px 10px var(--lc-shadow);
     font-size: 0.86rem;
     line-height: 1.55;
     scrollbar-width: thin;
@@ -488,7 +502,7 @@ table.equation-star td {
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--block-accent);
-  background: rgba(15, 23, 42, 0.025);
+  background: var(--lc-block-title-bg);
   border-bottom: 1px solid var(--lc-rule);
 }
 
@@ -511,16 +525,16 @@ table.equation-star td {
 }
 
 /* Color mapping aligned with common/tex/core/lc-colors.sty */
-.lc-def      { --block-accent: var(--lc-def);     --block-bg: #eff6ff; }
-.lc-thm      { --block-accent: var(--lc-thm);     --block-bg: #f5f3ff; }
-.lc-example  { --block-accent: var(--lc-example); --block-bg: #eef2ff; }
+.lc-def      { --block-accent: var(--lc-def);     --block-bg: var(--lc-def-bg); }
+.lc-thm      { --block-accent: var(--lc-thm);     --block-bg: var(--lc-thm-bg); }
+.lc-example  { --block-accent: var(--lc-example); --block-bg: var(--lc-example-bg); }
 .lc-remark   { --block-accent: var(--lc-note);    --block-bg: var(--lc-subtle); }
-.lc-method   { --block-accent: var(--lc-method);  --block-bg: #f0fdfa; }
-.lc-pitfall  { --block-accent: var(--lc-pitfall); --block-bg: #fef2f2; }
-.lc-hint     { --block-accent: var(--lc-hint);    --block-bg: #ecfdf5; }
+.lc-method   { --block-accent: var(--lc-method);  --block-bg: var(--lc-method-bg); }
+.lc-pitfall  { --block-accent: var(--lc-pitfall); --block-bg: var(--lc-pitfall-bg); }
+.lc-hint     { --block-accent: var(--lc-hint);    --block-bg: var(--lc-hint-bg); }
 .lc-attention{ --block-accent: var(--lc-note);    --block-bg: var(--lc-subtle); }
-.lc-examspot { --block-accent: var(--lc-exam);    --block-bg: #fffbeb; }
-.lc-summary  { --block-accent: var(--lc-def);     --block-bg: #eff6ff; }
+.lc-examspot { --block-accent: var(--lc-exam);    --block-bg: var(--lc-exam-bg); }
+.lc-summary  { --block-accent: var(--lc-def);     --block-bg: var(--lc-def-bg); }
 
 .lc-degraded {
   --block-accent: var(--lc-note);
@@ -542,7 +556,7 @@ table.equation-star td {
 
 .lc-exercise {
   --block-accent: var(--lc-hint);
-  --block-bg: #ffffff;
+  --block-bg: var(--lc-surface);
 }
 
 .lc-answer,
@@ -557,7 +571,7 @@ div.figure {
   margin: 1.5rem auto;
   padding: 1rem;
   text-align: center;
-  background: #ffffff;
+  background: var(--lc-surface);
   border: 1px solid var(--lc-rule);
   border-radius: 4px;
 }
@@ -670,5 +684,48 @@ table.longtable tr:last-child td {
   .lc-response-title {
     margin: -0.75rem -0.9rem 0.65rem;
     padding: 0.4rem 0.9rem;
+  }
+}
+
+/* Dark mode (pure CSS, zero JS) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lc-page-bg: #0f1216;
+    --lc-surface: #161b22;
+    --lc-notice-bg: #1c2128;
+    --lc-notice-en: #8b949e;
+    --lc-shadow: rgba(0, 0, 0, 0.35);
+    --lc-back-top-bg: rgba(22, 27, 34, 0.92);
+    --lc-block-title-bg: rgba(255, 255, 255, 0.04);
+    --lc-ink: #e6edf3;
+    --lc-muted: #9aa4b2;
+    --lc-subtle: #1c2128;
+    --lc-border: #3d444d;
+    --lc-rule: #2d333b;
+    --lc-def: #60a5fa;
+    --lc-thm: #a78bfa;
+    --lc-example: #818cf8;
+    --lc-method: #2dd4bf;
+    --lc-pitfall: #f87171;
+    --lc-hint: #34d399;
+    --lc-exam: #fbbf24;
+    --lc-note: #94a3b8;
+    --lc-link: #60a5fa;
+    --lc-cite: #34d399;
+    --lc-def-bg: rgba(59, 130, 246, 0.12);
+    --lc-thm-bg: rgba(139, 92, 246, 0.13);
+    --lc-example-bg: rgba(99, 102, 241, 0.13);
+    --lc-method-bg: rgba(20, 184, 166, 0.12);
+    --lc-pitfall-bg: rgba(239, 68, 68, 0.13);
+    --lc-hint-bg: rgba(16, 185, 129, 0.12);
+    --lc-exam-bg: rgba(245, 158, 11, 0.12);
+  }
+
+  .lc-figure-svg {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+
+  .lc-figure-img {
+    filter: brightness(0.92);
   }
 }

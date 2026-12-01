@@ -60,9 +60,9 @@ doc_label() {
 
 category_label() {
   case "$1" in
-    math) printf '数学 · Mathematics' ;;
-    physics) printf '物理学 · Physics' ;;
-    cs) printf '计算机科学 · Computer Science' ;;
+    math) printf '数学' ;;
+    physics) printf '物理学' ;;
+    cs) printf '计算机科学' ;;
     *) printf '%s' "$1" ;;
   esac
 }
@@ -79,116 +79,151 @@ fi
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Libre Compendium · 自由讲义丛书</title>
+  <title>Libre Compendium</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #fafaf8;
-      --card: #ffffff;
-      --fg: #1f2328;
-      --muted: #59636e;
-      --border: #d8dee4;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
+      --background: #f4f2ea;
+      --text: #20211f;
+      --muted: #686a64;
+      --link: #0047a5;
+      --visited: #6b356f;
+      --border: #8a8c84;
+      --heading-rule: #b1b2aa;
+      --focus: #b23a24;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1216;
-        --card: #161b22;
-        --fg: #e6edf3;
-        --muted: #8b949e;
-        --border: #30363d;
-        --accent: #60a5fa;
-        --accent-soft: #172554;
+        --background: #181916;
+        --text: #e6e7e2;
+        --muted: #a8aaa3;
+        --link: #7eb4ef;
+        --visited: #c5a0cb;
+        --border: #777a72;
+        --heading-rule: #555850;
+        --focus: #ff9b76;
       }
     }
     * { box-sizing: border-box; }
+    html {
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 100%;
+    }
     body {
       margin: 0;
-      padding: 2.5rem 1.25rem 4rem;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      min-width: 0;
       line-height: 1.65;
+      overflow-wrap: break-word;
     }
-    main { max-width: 58rem; margin: 0 auto; }
+    header, main, footer {
+      width: min(100% - 2rem, 760px);
+      margin-inline: auto;
+    }
     header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.25rem;
-      margin-bottom: 2rem;
+      padding-block: 1.75rem 1.1rem;
+      border-bottom: 2px solid var(--border);
     }
-    h1 { margin: 0 0 0.35rem; font-size: 2rem; letter-spacing: 0.02em; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 0.98rem; }
-    section { margin-bottom: 2.25rem; }
-    h2 {
-      font-size: 1.15rem;
-      margin: 0 0 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-      letter-spacing: 0.03em;
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.65rem;
+      line-height: 1.3;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-      gap: 1rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 1rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-    .card h3 { margin: 0; font-size: 1.12rem; line-height: 1.35; }
-    .card-sub { margin: 0; color: var(--muted); font-size: 0.88rem; }
-    .card-path {
+    .lead {
       margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
       color: var(--muted);
+      font-size: 0.95rem;
     }
-    .links {
-      margin-top: auto;
-      padding-top: 0.55rem;
+    main {
+      min-height: 55vh;
+      padding-block: 1.5rem 3.5rem;
+    }
+    section {
+      margin-bottom: 2.25rem;
+    }
+    h2 {
+      margin: 2rem 0 0.9rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--heading-rule);
+      font-size: 1.075rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .course-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .course-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--heading-rule);
+    }
+    .course-head {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
     }
-    .links a {
-      display: inline-block;
-      padding: 0.2rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 0.35rem;
-      text-decoration: none;
-      color: var(--accent);
-      background: var(--accent-soft);
-      font-family: system-ui, -apple-system, sans-serif;
+    .course-title {
+      font-weight: 600;
+      font-size: 1.04rem;
+    }
+    .course-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 0.82rem;
-    }
-    .links a:hover { border-color: var(--accent); }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+    }
+    .course-sub {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .course-links {
+      margin: 0.4rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88rem;
+    }
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.16em;
+    }
+    a:visited { color: var(--visited); }
+    a:hover { text-decoration-thickness: 0.14em; }
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    footer {
+      padding-block: 1.25rem 2.5rem;
+      border-top: 2px solid var(--border);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.84rem;
+    }
+    footer p {
+      margin: 0 0 0.35rem;
     }
   </style>
 </head>
 <body>
+  <header>
+    <h1>Libre Compendium</h1>
+    <p class="lead">自由讲义丛书</p>
+  </header>
   <main>
-    <header>
-      <h1>Libre Compendium</h1>
-      <p class="subtitle">自由讲义丛书 · 纯静态 HTML5 / 原生 MathML 与 PDF 离线阅读目录</p>
-    </header>
 EOF
 
   categories=$(for p in $projects; do printf '%s\n' "${p%%/*}"; done | sort -u)
   for cat in $categories; do
     cat_title=$(category_label "$cat")
-    printf '    <section>\n      <h2>%s</h2>\n      <div class="grid">\n' "$(html_escape "$cat_title")"
+    printf '    <section>\n      <h2>%s</h2>\n      <ul class="course-list">\n' "$(html_escape "$cat_title")"
     for p in $projects; do
       case "$p" in
         "$cat"/*) ;;
@@ -220,23 +255,26 @@ EOF
       fi
       test -n "$links_html" || continue
 
-      printf '        <article class="card">\n'
-      printf '          <h3>%s</h3>\n' "$(html_escape "$title")"
+      printf '        <li>\n'
+      printf '          <div class="course-head">\n'
+      printf '            <span class="course-title">%s</span>\n' "$(html_escape "$title")"
+      printf '            <span class="course-path">%s</span>\n' "$(html_escape "$p")"
+      printf '          </div>\n'
       if test -n "$subtitle"; then
-        printf '          <p class="card-sub">%s</p>\n' "$(html_escape "$subtitle")"
+        printf '          <p class="course-sub">%s</p>\n' "$(html_escape "$subtitle")"
       fi
-      printf '          <p class="card-path">%s</p>\n' "$(html_escape "$p")"
-      printf '          <div class="links">\n%s          </div>\n' "$links_html"
-      printf '        </article>\n'
+      printf '          <div class="course-links">\n%s          </div>\n' "$links_html"
+      printf '        </li>\n'
     done
-    printf '      </div>\n    </section>\n'
+    printf '      </ul>\n    </section>\n'
   done
 
-  printf '    <footer>\n'
+  printf '  </main>\n  <footer>\n'
   if test -n "$version_str"; then
-    printf '      <p>Libre Compendium · Version %s · Zero-JS Static Edition</p>\n' "$(html_escape "$version_str")"
+    printf '    <p>Libre Compendium (%s)</p>\n' "$(html_escape "$version_str")"
   else
-    printf '      <p>Libre Compendium · Zero-JS Static Edition</p>\n'
+    printf '    <p>Libre Compendium</p>\n'
   fi
-  printf '    </footer>\n  </main>\n</body>\n</html>\n'
+  printf '    <p>GFDL-1.3-or-later / CC BY-SA 4.0</p>\n'
+  printf '  </footer>\n</body>\n</html>\n'
 } > "$out"
