@@ -20,7 +20,12 @@
 \end{exercise}
 
 \begin{exercise}[level=basic]
-写出速率分布函数 $f(v)$ 的物理意义，并分别说明 $f(v)\dd v$、$Nf(v)\dd v$、$\int_{v_p}^{\infty}f(v)\dd v$ 与 $\int_{0}^{v_p}Nf(v)\dd v$ 所代表的物理量。
+写出速率分布函数 $f(v)$ 的物理意义，并说明下列四个量分别代表什么：
+\[
+  f(v)\dd v,\quad Nf(v)\dd v,\quad
+  \int_{v_p}^{\infty}f(v)\dd v,\quad
+  \int_{0}^{v_p}Nf(v)\dd v.
+\]
 \begin{answer}
 依次为：速率落在 $[v,v+\dd v]$ 内的分子数占比（概率）、该区间内的分子数、速率大于 $v_p$ 的分子占比、速率小于 $v_p$ 的分子数。
 \end{answer}
@@ -30,7 +35,10 @@ $f(v)=\frac{1}{N}\frac{\dd N}{\dd v}$ 表示速率在 $v$ 附近单位速率区�
   \item $f(v)\dd v$ 为分子速率处于 $[v,v+\dd v]$ 内的概率（占比）；
   \item $Nf(v)\dd v$ 为速率处于 $[v,v+\dd v]$ 内的分子总数；
   \item $\int_{v_p}^{\infty}f(v)\dd v$ 为分子速率大于最概然速率 $v_p$ 的概率；
-  \item $\int_{0}^{v_p}Nf(v)\dd v$ 为分子速率小于 $v_p$ 的实际分子数。
+  \item 速率小于 $v_p$ 的实际分子数为
+  \[
+    \int_{0}^{v_p}Nf(v)\dd v.
+  \]
 \end{itemize}
 \end{solution}
 \end{exercise}

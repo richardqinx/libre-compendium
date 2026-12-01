@@ -137,7 +137,11 @@
 \[
   f(v)=\lim_{\Delta v\to 0}\frac{1}{\Delta v}\frac{\Delta N}{N}=\frac{1}{N}\frac{\dd N}{\dd v},
 \]
-其中 $f(v)\dd v=\dd N/N$ 表示分子速率落在区间 $[v,v+\dd v]$ 内的概率，满足归一化条件 $\int_0^\infty f(v)\dd v=1$。
+其中 $f(v)\dd v=\dd N/N$ 表示分子速率落在区间 $[v,v+\dd v]$ 内的概率。
+它满足归一化条件
+\[
+  \int_0^\infty f(v)\dd v=1.
+\]
 
 1859 年，麦克斯韦（James Clerk Maxwell）从速度各向同性与直角坐标分量相互独立两条假设出发，严格导出了平衡态理想气体的速度与速率分布律。
 
@@ -168,7 +172,15 @@
   =\frac{1}{2v_z}\frac{\dd\ln g(v_z)}{\dd v_z}
   =\frac{\dd\ln\phi(v^2)}{\dd(v^2)}.
 \]
-前三项分别只依赖各自独立变量，故必等于同一常量。为保证 $v_i\to\pm\infty$ 时概率密度趋于零，该常量必为负，记作 $-\alpha/2\,(\alpha>0)$。积分得 $g(v_x)=A\e^{-\alpha v_x^2/2}$。由高斯积分归一化 $\int_{-\infty}^{\infty}A\e^{-\alpha v_x^2/2}\dd v_x=A\sqrt{2\pi/\alpha}=1$，得 $A=\sqrt{\alpha/(2\pi)}$。
+前三项分别只依赖各自独立变量，故必等于同一常量。为保证
+$v_i\to\pm\infty$ 时概率密度趋于零，该常量必为负，记作
+$-\alpha/2\,(\alpha>0)$。积分得 $g(v_x)=A\e^{-\alpha v_x^2/2}$。
+由高斯积分归一化
+\[
+  \int_{-\infty}^{\infty}A\e^{-\alpha v_x^2/2}\dd v_x
+  =A\sqrt{\frac{2\pi}{\alpha}}=1,
+\]
+得 $A=\sqrt{\alpha/(2\pi)}$。
 
 再由 $x$ 方向平均平动动能 $\frac{1}{2}m\overline{v_x^2}=\frac{1}{2}kT$（\eqref{eq:isotropy-avg}与\eqref{eq:temperature-micro}）确定参数 $\alpha$：
 \[
@@ -243,7 +255,12 @@
 从地面 $z=0$（压强 $p_0$）积分至高度 $z$，立即得到 $p(z)=p_0\e^{-mgz/(kT)}=p_0\e^{-Mgz/(RT)}$；两边再除以 $kT$ 即得 $n(z)=n_0\e^{-mgz/(kT)}$，其势能形式即为\eqref{eq:boltzmann-dist}。
 \end{proof}
 
-结合\eqref{eq:maxwell-velocity}与\eqref{eq:boltzmann-dist}，粒子在相空间微元 $\dd^3\bm r\,\dd^3\bm v$ 内的数密度正比于玻尔兹曼因子 $\exp\bigl(-(\frac{1}{2}mv^2+E_p(\bm r))/(kT)\bigr)$，称为\textbf{麦克斯韦—玻尔兹曼分布律}。
+结合\eqref{eq:maxwell-velocity}与\eqref{eq:boltzmann-dist}，粒子在相空间微元
+$\dd^3\bm r\,\dd^3\bm v$ 内的数密度正比于玻尔兹曼因子
+\[
+  \exp\!\left[-\frac{\frac{1}{2}mv^2+E_p(\bm r)}{kT}\right],
+\]
+称为\textbf{麦克斯韦—玻尔兹曼分布律}。
 
 \section{分子平均碰撞频率、平均自由程与输运现象}
 \label{sec:mean-free-path}
