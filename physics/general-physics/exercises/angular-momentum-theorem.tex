@@ -1,0 +1,160 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+质量为 $m$ 的质点从坐标原点 $O$ 以初速率 $v_0$、仰角 $\alpha$ 在 $xy$ 平面内斜抛出去（忽略空气阻力，重力沿 $-y$ 方向）。计算任意时刻 $t$ 质点对原点 $O$ 的角动量 $\bm L(t)$，并直接求导验证 $\frac{\dd\bm L}{\dd t}=\bm\tau$。
+\begin{answer}
+$\bm L(t)=-\frac{1}{2}mgv_0 t^2\cos\alpha\,\bm k$；求导得 $\frac{\dd\bm L}{\dd t}=-mgv_0 t\cos\alpha\,\bm k=\bm r\times(-mg\bm j)=\bm\tau$。
+\end{answer}
+\begin{solution}
+任意时刻位置与速度为 $\bm r=(v_0 t\cos\alpha)\bm i+(v_0 t\sin\alpha-\frac{1}{2}gt^2)\bm j$，$\bm v=(v_0\cos\alpha)\bm i+(v_0\sin\alpha-gt)\bm j$。计算叉乘：
+\[
+  \bm L=\bm r\times m\bm v=m\left[(v_0 t\cos\alpha)(v_0\sin\alpha-gt)-\left(v_0 t\sin\alpha-\frac{1}{2}gt^2\right)(v_0\cos\alpha)\right]\bm k
+  =-\frac{1}{2}mgv_0 t^2\cos\alpha\,\bm k.
+\]
+对时间求导得 $\frac{\dd\bm L}{\dd t}=-mgv_0 t\cos\alpha\,\bm k$；而重力对原点的力矩 $\bm\tau=\bm r\times(-mg\bm j)=-mgx\bm k=-mgv_0 t\cos\alpha\,\bm k$，两者完全相等。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+质量为 $m$ 的小球在水平面内作圆锥摆运动（摆长 $l$，摆线与竖直轴成角 $\theta$，速率 $v$）。分别分析小球对摆的\textbf{悬点 $O$} 的总角动量矢量 $\bm L_O$ 是否守恒，以及其沿竖直轴分量 $L_z$ 是否守恒，并求出 $L_z$ 的大小。
+\begin{answer}
+总角动量 $\bm L_O$ 大小不变但方向绕竖直轴进动，故不守恒；竖直分量 $L_z=mv l\sin\theta=m\sqrt{gl^3\sin^4\theta/\cos\theta}$ 守恒。
+\end{answer}
+\begin{solution}
+小球所受重力对悬点 $O$ 产生水平方向的非零力矩（大小 $mgl\sin\theta$），该力矩始终垂直于 $\bm L_O$ 的水平分量并驱使 $\bm L_O$ 绕竖直轴旋转，故矢量 $\bm L_O$ 不守恒。然而绳拉力过悬点、重力平行于竖直轴，两者对竖直轴的力矩分量均为零（$\tau_z=0$），故 $L_z=mr_\perp v=m(l\sin\theta)\sqrt{gl\sin\theta\tan\theta}$ 严格守恒。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+光滑水平桌面上有一固定竖直光滑圆柱（半径 $R$），一根长为 $l_0$ 的轻绳一端固定在圆柱侧面，另一端系一质量为 $m$ 的小球。现给小球垂直于拉直轻绳的水平初速率 $v_0$，使绳子逐渐缠绕在圆柱上。判断运动过程中小球的机械能与对圆柱轴心的角动量是否守恒，并求当自由绳长缩短为 $l$ 时绳中的张力 $T$。
+\begin{answer}
+机械能守恒（速率恒为 $v_0$），但对圆柱轴心的角动量不守恒；张力 $T=\dfrac{mv_0^2}{l}$。
+\end{answer}
+\begin{solution}
+绳拉力始终沿绳方向，垂直于小球的瞬时速度（速度方向始终垂直于当前自由绳段），故绳拉力不做功，小球速率恒定为 $v_0$（机械能守恒）。但绳拉力沿圆柱切线方向，对圆柱轴心有非零力臂 $R$ 与阻力矩 $\tau=-TR\neq 0$，故对轴心角动量不守恒（逐渐减小）。当自由绳长为 $l$ 时，瞬时曲率半径即为 $l$，故张力 $T=\frac{mv_0^2}{l}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+在某有心力场中运动的行星，近日点距太阳 $r_1$，速率为 $v_1$；远日点距太阳 $r_2$。求行星在远日点的速率 $v_2$ 及该行星的掠面速度 $\frac{\dd A}{\dd t}$。
+\begin{answer}
+$v_2=\dfrac{r_1}{r_2}v_1$，$\dfrac{\dd A}{\dd t}=\dfrac{1}{2}r_1 v_1$。
+\end{answer}
+\begin{solution}
+近日点与远日点处速度均垂直于位矢，由有心力场角动量守恒得 $mr_1 v_1=mr_2 v_2\implies v_2=\frac{r_1}{r_2}v_1$。掠面速度恒为 $\frac{\dd A}{\dd t}=\frac{L}{2m}=\frac{1}{2}r_1 v_1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一水平圆盘转台质量为 $M$、半径为 $R$（绕中心竖直轴转动惯量 $J=\frac{1}{2}MR^2$），可绕中心无摩擦自由转动，初始静止。一质量为 $m$ 的人站在转台边缘，随后沿边缘以相对转台的恒定速率 $u$ 逆时针行走。求转台相对地面的转动角速度 $\omega$（方向与大小）。
+\begin{answer}
+转台顺时针转动，角速度大小 $\omega=\dfrac{2mu}{(M+2m)R}$。
+\end{answer}
+\begin{solution}
+人与转台系统对中心竖直轴合外力矩为零，初始总角动量为零，故 $L_z=0$。设转台顺时针转动的角速度大小为 $\omega$，则人相对地面的逆时针线速率为 $v=u-\omega R$。由角动量守恒：
+\[
+  mR(u-\omega R)-J\omega=0\implies mRu=\left(mR^2+\frac{1}{2}MR^2\right)\omega,
+\]
+解得 $\omega=\dfrac{2mu}{(M+2m)R}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+质量分别为 $m_1,m_2$ 的两颗恒星在相互引力作用下构成双星系统，绕共同质心作圆周运动，两星间距恒为 $d$、公转角速度为 $\omega$。直接验证质点系对质心的角动量 $L_C=\mu d^2\omega$（其中约化质量 $\mu=\frac{m_1 m_2}{m_1+m_2}$）。
+\begin{answer}
+两星轨道半径 $r_1=\frac{m_2}{m_1+m_2}d$、$r_2=\frac{m_1}{m_1+m_2}d$，累加即得 $L_C=(m_1 r_1^2+m_2 r_2^2)\omega=\mu d^2\omega$。
+\end{answer}
+\begin{solution}
+由质心定义 $m_1 r_1=m_2 r_2$ 与 $r_1+r_2=d$，解得 $r_1=\frac{m_2}{m_1+m_2}d$、$r_2=\frac{m_1}{m_1+m_2}d$。系统对质心的总角动量为
+\[
+  L_C=m_1 r_1^2\omega+m_2 r_2^2\omega
+  =\left(m_1\frac{m_2^2}{(m_1+m_2)^2}+m_2\frac{m_1^2}{(m_1+m_2)^2}\right)d^2\omega
+  =\frac{m_1 m_2}{m_1+m_2}d^2\omega=\mu d^2\omega.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+质量为 $m$、长为 $L$ 的均匀细杆静止平放在光滑水平桌面上。一质量同为 $m$ 的小球以垂直于杆的水平速率 $v_0$ 撞击细杆的一端 $A$，并与杆粘合在一起。求碰后系统质心的速度 $v_C$ 及系统绕新质心转动的角速度 $\omega$。
+\begin{answer}
+$v_C=\dfrac{1}{2}v_0$，$\omega=\dfrac{6v_0}{5L}$。
+\end{answer}
+\begin{solution}
+系统在光滑水平面内不受外力与外力矩，总动量与对新质心的角动量均守恒。
+由动量守恒得 $mv_0=(m+m)v_C\implies v_C=\frac{1}{2}v_0$。
+碰后新质心 $C'$ 位于杆中点与端 $A$ 的中点，距端 $A$ 为 $L/4$、距杆中点为 $L/4$。系统绕 $C'$ 的总转动惯量为
+\[
+  J_{C'}=m\left(\frac{L}{4}\right)^2+\left[\frac{1}{12}mL^2+m\left(\frac{L}{4}\right)^2\right]
+  =\left(\frac{1}{16}+\frac{1}{12}+\frac{1}{16}\right)mL^2=\frac{5}{24}mL^2.
+\]
+碰前小球对 $C'$ 点的角动量（在地面惯性系中 $C'$ 静止点处计算，或由 $L_{C'}=m v_0(L/4)$ 与柯尼希分解一致：碰前相对 $C'$ 的角动量 $L_{C'}=m\frac{v_0}{2}\frac{L}{4}+m\frac{v_0}{2}\frac{L}{4}=\frac{1}{4}mv_0 L$）。由对质心角动量守恒：
+\[
+  \frac{1}{4}mv_0 L=J_{C'}\omega=\frac{5}{24}mL^2\omega\implies\omega=\frac{6v_0}{5L}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一质量为 $m$ 的太空探测器从距地球（质量 $M$）中心很远处，以初速率 $v_0$、瞄准距离 $b$ 飞近地球（纯万有引力作用，势能 $E_p=-\frac{GMm}{r}$）。求探测器飞掠地球时的最近地心距离 $r_{\min}$。
+\begin{answer}
+$r_{\min}=-\dfrac{GM}{v_0^2}+\sqrt{\left(\dfrac{GM}{v_0^2}\right)^2+b^2}$。
+\end{answer}
+\begin{solution}
+由角动量守恒得最近点速率 $v_m=\frac{b}{r_{\min}}v_0$。代入机械能守恒：
+\[
+  \frac{1}{2}m\left(\frac{b v_0}{r_{\min}}\right)^2-\frac{GMm}{r_{\min}}=\frac{1}{2}mv_0^2
+  \implies r_{\min}^2+\frac{2GM}{v_0^2}r_{\min}-b^2=0.
+\]
+取正根即得 $r_{\min}=-\dfrac{GM}{v_0^2}+\sqrt{\left(\dfrac{GM}{v_0^2}\right)^2+b^2}$（显然小于无引力时的直线最近距离 $b$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+质量为 $m$ 的粒子在光滑水平桌面上用轻绳穿过中心小孔 $O$，绳下端悬挂质量为 $M$ 的重物。初始时重物静止，小球以速率 $v_0$ 绕小孔作半径为 $r_0$ 的圆周运动（即满足 $Mg=mv_0^2/r_0$）。若将小球速率瞬时增至 $\sqrt{2}v_0$ 后放手，利用角动量守恒与机械能守恒求小球此后能达到的最大圆周半径 $r_{\max}$。
+\begin{answer}
+$r_{\max}=\dfrac{1+\sqrt{5}}{2}r_0\approx 1.618\,r_0$。
+\end{answer}
+\begin{solution}
+小球在半径 $r$ 处满足角动量守恒 $mr v_\theta=mr_0(\sqrt{2}v_0)\implies v_\theta=\frac{\sqrt{2}r_0 v_0}{r}$。在最大半径 $r_{\max}$ 处，径向速度 $\dot{r}=0$（重物此时瞬时静止），由系统机械能守恒（重物上升高度 $r_{\max}-r_0$）：
+\[
+  \frac{1}{2}m(2v_0^2)=\frac{1}{2}m\left(\frac{\sqrt{2}r_0 v_0}{r_{\max}}\right)^2+Mg(r_{\max}-r_0).
+\]
+代入已知平衡条件 $Mg=mv_0^2/r_0$ 并两边同除以 $mv_0^2$，令 $u:=r_{\max}/r_0>1$：
+\[
+  1=\frac{1}{u^2}+(u-1)\implies u^3-2u^2+1=0\implies (u-1)(u^2-u-1)=0.
+\]
+舍去初态 $u=1$ 与负根，得 $u=\frac{1+\sqrt{5}}{2}$，即 $r_{\max}=\frac{1+\sqrt{5}}{2}r_0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+证明在有心力场中，若粒子的质量为 $m$、角动量大小为 $L$，其平面极坐标轨道满足 $r(\theta)$，引入倒数变量 $u(\theta):=1/r(\theta)$，则径向动力学方程 $m(\ddot{r}-r\dot{\theta}^2)=f(r)$ 可化为仅含角度导数的\textbf{比耐（Binet）方程}：
+\[
+  -\frac{L^2 u^2}{m}\left(\frac{\dd^2 u}{\dd\theta^2}+u\right)=f\!\left(\frac{1}{u}\right).
+\]
+\begin{answer}
+利用角动量守恒 $\dot{\theta}=\frac{L}{mr^2}=\frac{L}{m}u^2$ 与链式法则两次对 $r=1/u$ 求时间导数即可直接证得。
+\end{answer}
+\begin{solution}
+由角动量守恒 $\dot{\theta}=\frac{L}{m}u^2$，算子 $\frac{\dd}{\dd t}=\dot{\theta}\frac{\dd}{\dd\theta}=\frac{L}{m}u^2\frac{\dd}{\dd\theta}$。计算 $\dot{r}$ 与 $\ddot{r}$：
+\[
+  \dot{r}=\frac{L}{m}u^2\frac{\dd}{\dd\theta}\left(\frac{1}{u}\right)=-\frac{L}{m}\frac{\dd u}{\dd\theta},
+\]
+\[
+  \ddot{r}=\frac{L}{m}u^2\frac{\dd}{\dd\theta}\left(-\frac{L}{m}\frac{\dd u}{\dd\theta}\right)=-\frac{L^2 u^2}{m^2}\frac{\dd^2 u}{\dd\theta^2}.
+\]
+又 $r\dot{\theta}^2=\frac{1}{u}\left(\frac{L}{m}u^2\right)^2=\frac{L^2 u^3}{m^2}$。将 $\ddot{r}$ 与 $r\dot{\theta}^2$ 代入径向方程 $m(\ddot{r}-r\dot{\theta}^2)=f(1/u)$，立即得到比耐方程：
+\[
+  -\frac{L^2 u^2}{m}\left(\frac{\dd^2 u}{\dd\theta^2}+u\right)=f\!\left(\frac{1}{u}\right).
+\]
+\end{solution}
+\end{exercise}

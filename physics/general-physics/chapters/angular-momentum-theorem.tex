@@ -1,0 +1,215 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{角动量定理与角动量守恒}
+\label{ch:angular-momentum-theorem}
+
+动量定理刻画平动状态的改变，而描述物体绕某定点或定轴转动状态的守恒律则是\textbf{角动量定理与角动量守恒}。本章从质点力矩与角动量定义出发，严格建立质点系对固定点及对加速质心的角动量定理，进而揭示有心力场中轨道共面性与掠面速度恒定两大普适结论，最后从时空对称性高度统合动量、机械能与角动量三大守恒定律，承前启后衔接万有引力与刚体力学。
+
+\section{力矩、质点角动量与质点角动量定理}
+\label{sec:particle-angular-momentum}
+
+\begin{definition}[力矩与质点角动量]\label{def:torque-angular-momentum}
+选定惯性系中的固定参考点 $O$，设质点相对 $O$ 的位矢为 $\bm r$、动量为 $\bm p=m\bm v$、所受合力为 $\bm F$。
+\begin{enumerate}
+  \item 力 $\bm F$ 对参考点 $O$ 的\textbf{力矩}定义为
+  \begin{equation}
+    \bm\tau:=\bm r\times\bm F;
+    \label{eq:torque-def}
+  \end{equation}
+  \item 质点对参考点 $O$ 的\textbf{角动量}（又称动量矩）定义为
+  \begin{equation}
+    \bm L:=\bm r\times\bm p=\bm r\times(m\bm v).
+    \label{eq:angular-momentum-def}
+  \end{equation}
+\end{enumerate}
+两者均按右手螺旋法则确定方向，且数值和方向均依赖于参考点 $O$ 的选择。
+\end{definition}
+
+\begin{theorem}[质点角动量定理]\label{thm:particle-angular-momentum}
+质点对固定参考点 $O$ 的角动量随时间的变化率等于合外力对同一参考点 $O$ 的力矩：
+\begin{equation}
+  \bm\tau=\frac{\dd\bm L}{\dd t},\qquad
+  \bm H:=\int_{t_1}^{t_2}\bm\tau(t)\,\dd t=\bm L_2-\bm L_1=\Delta\bm L,
+  \label{eq:particle-am-thm}
+\end{equation}
+其中 $\bm H$ 称为合外力矩的\textbf{冲量矩}。对任意通过 $O$ 的固定轴（如 $z$ 轴）投影，有标量形式 $\tau_z=\frac{\dd L_z}{\dd t}$。
+\end{theorem}
+\begin{proof}
+对 $\bm L=\bm r\times\bm p$ 关于时间求导，并代入 $\frac{\dd\bm r}{\dd t}=\bm v$ 与牛顿第二定律 $\frac{\dd\bm p}{\dd t}=\bm F$：
+\[
+  \frac{\dd\bm L}{\dd t}=\frac{\dd\bm r}{\dd t}\times\bm p+\bm r\times\frac{\dd\bm p}{\dd t}
+  =\bm v\times(m\bm v)+\bm r\times\bm F=\bm 0+\bm\tau=\bm\tau.
+\]
+两边在 $[t_1,t_2]$ 上对时间积分即得冲量矩形式。
+\end{proof}
+
+当合外力矩为零（$\bm\tau=\bm 0$）时，质点对 $O$ 的角动量保持恒定（$\bm L=\text{常矢量}$）。特别地，若某固定轴方向的分力矩为零（$\tau_z=0$），则该轴向角动量分量 $L_z$ 守恒。
+
+\begin{example}[title={光滑桌面中心小孔下拉细绳的角动量与做功分析}]\label{eg:table-hole-string}
+光滑水平桌面上有一质量为 $m$ 的小球，用轻绳穿过桌面中心光滑小孔 $O$ 后在下方拉住。初始小球以速率 $v_1$ 绕小孔作半径为 $r_1$ 的匀速圆周运动。现缓慢向下拉绳，使小球圆周半径缩小至 $r_2\,(r_2<r_1)$。求：(1) 半径缩至 $r_2$ 时小球的速率 $v_2$；(2) 下拉细绳过程中拉力所做的功 $W$。
+\begin{solution}
+(1) 重力与桌面支持力平衡，绳拉力始终沿径向指向小孔 $O$，故对 $O$ 的力矩恒为零（$\bm\tau=\bm r\times\bm T=\bm 0$），小球对 $O$ 的角动量守恒：
+\[
+  mr_1 v_1=mr_2 v_2\implies v_2=\frac{r_1}{r_2}v_1.
+\]
+(2) 由动能定理，绳拉力做的功等于小球动能的增量：
+\[
+  W=\frac{1}{2}mv_2^2-\frac{1}{2}mv_1^2=\frac{1}{2}mv_1^2\left(\frac{r_1^2}{r_2^2}-1\right)>0.
+\]
+\emph{直接积分验证}：在任意半径 $r$ 处，速率 $v=r_1 v_1/r$，拉力提供向心力 $T(r)=\frac{mv^2}{r}=\frac{mr_1^2 v_1^2}{r^3}$，故
+\[
+  W=\int_{r_1}^{r_2}\bigl(-T(r)\bigr)\dd r=\int_{r_2}^{r_1}\frac{mr_1^2 v_1^2}{r^3}\dd r
+  =\frac{1}{2}mr_1^2 v_1^2\left(\frac{1}{r_2^2}-\frac{1}{r_1^2}\right),
+\]
+与动能定理结果严丝合缝。
+\end{solution}
+\end{example}
+
+\section{质点系角动量定理与对质心的角动量定理}
+\label{sec:system-angular-momentum}
+
+考虑由 $N$ 个质点组成的质点系，对固定点 $O$ 的总角动量定义为 $\bm L_O:=\sum_{i=1}^{N}\bm r_i\times m_i\bm v_i$。
+
+\begin{theorem}[质点系角动量定理与角动量守恒定律]\label{thm:system-angular-momentum}
+若质点系内任意两质点间的相互作用内力满足\textbf{强牛顿第三定律}（大小相等、方向相反且作用线沿两质点连线），则内力矩矢量和恒为零，质点系总角动量的变化率等于\textbf{合外力矩}：
+\begin{equation}
+  \bm\tau_O^{\mathrm{ext}}:=\sum_{i=1}^{N}\bm r_i\times\bm F_i^{\mathrm{ext}}=\frac{\dd\bm L_O}{\dd t}.
+  \label{eq:system-am-thm}
+\end{equation}
+当 $\bm\tau_O^{\mathrm{ext}}=\bm 0$ 时，系统对 $O$ 的总角动量守恒（$\bm L_O=\text{常矢量}$）。
+\end{theorem}
+\begin{proof}
+对每个质点写 $\frac{\dd\bm L_i}{\dd t}=\bm r_i\times\bm F_i^{\mathrm{ext}}+\sum_{j\neq i}\bm r_i\times\bm F_{ij}$ 并累加。任取一对内力 $\bm F_{ij}$ 与 $\bm F_{ji}=-\bm F_{ij}$，它们的合力矩为
+\[
+  \bm r_i\times\bm F_{ij}+\bm r_j\times\bm F_{ji}=(\bm r_i-\bm r_j)\times\bm F_{ij}=\bm 0,
+\]
+因为 $\bm F_{ij}$ 与相对位矢 $\bm r_i-\bm r_j$ 共线。故所有内力矩成对消去，即得\eqref{eq:system-am-thm}。
+\end{proof}
+
+在实际动力学（尤其是刚体平面运动）中，质心 $C$ 往往作加速运动。令人欣喜的是，质点系相对质心 $C$ 的角动量定理具有与固定点完全相同的简洁形式。
+
+\begin{theorem}[对质心的角动量定理与柯尼希角动量分解]\label{thm:cm-angular-momentum}
+设质点系相对质心 $C$ 的位矢与速度分别为 $\bm r_i'=\bm r_i-\bm r_C$、$\bm v_i'=\bm v_i-\bm v_C$，定义质点系对质心的角动量 $\bm L_C:=\sum_{i=1}^{N}\bm r_i'\times m_i\bm v_i'$。则：
+\begin{enumerate}
+  \item \textbf{角动量分解}：对任意固定点 $O$，
+  \begin{equation}
+    \bm L_O=\bm r_C\times(M\bm v_C)+\bm L_C;
+    \label{eq:koenig-am}
+  \end{equation}
+  \item \textbf{对质心的角动量定理}：无论质心是否加速，恒有
+  \begin{equation}
+    \bm\tau_C^{\mathrm{ext}}:=\sum_{i=1}^{N}\bm r_i'\times\bm F_i^{\mathrm{ext}}=\frac{\dd\bm L_C}{\dd t}.
+    \label{eq:cm-am-thm}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 将 $\bm r_i=\bm r_C+\bm r_i'$ 与 $\bm v_i=\bm v_C+\bm v_i'$ 代入 $\bm L_O=\sum_i\bm r_i\times m_i\bm v_i$ 展开：
+\[
+  \bm L_O=\bm r_C\times\left(\sum_i m_i\right)\bm v_C+\bm r_C\times\left(\sum_i m_i\bm v_i'\right)
+  +\left(\sum_i m_i\bm r_i'\right)\times\bm v_C+\sum_i\bm r_i'\times m_i\bm v_i'.
+\]
+由质心定义 $\sum_i m_i\bm r_i'=\bm 0$ 及其导数 $\sum_i m_i\bm v_i'=\bm 0$，中间两交叉项严格为零，立即得\eqref{eq:koenig-am}。
+
+(2) 对\eqref{eq:koenig-am}求时间导数，并结合 $\bm\tau_O^{\mathrm{ext}}=\sum_i(\bm r_C+\bm r_i')\times\bm F_i^{\mathrm{ext}}=\bm r_C\times\bm F^{\mathrm{ext}}+\bm\tau_C^{\mathrm{ext}}$：
+\[
+  \bm r_C\times\bm F^{\mathrm{ext}}+\bm\tau_C^{\mathrm{ext}}
+  =\frac{\dd\bm L_O}{\dd t}
+  =\bm v_C\times(M\bm v_C)+\bm r_C\times(M\bm a_C)+\frac{\dd\bm L_C}{\dd t}.
+\]
+因 $\bm v_C\times\bm v_C=\bm 0$，且由质心运动定理 $\bm F^{\mathrm{ext}}=M\bm a_C$ 使等式两边首项完全抵消，立得 $\bm\tau_C^{\mathrm{ext}}=\frac{\dd\bm L_C}{\dd t}$。
+\end{proof}
+
+\section{有心力场的一般性质与掠面速度}
+\label{sec:central-force-properties}
+
+如果作用于质点的力始终通过某一固定点（\textbf{力心 $O$}），即 $\bm F(\bm r)=f(r)\bm e_r$，则称该力为\textbf{有心力}（万有引力、静电力与中心弹簧力均属有心力）。
+
+\begin{theorem}[有心力场中的两大普适几何定律]\label{thm:central-force-laws}
+在任意有心力场 $\bm F=f(r)\bm e_r$ 中运动的质点，对其力心 $O$ 的角动量 $\bm L$ 恒守恒，由此直接导出两条与具体力函数 $f(r)$ 无关的普遍性质（见图~\ref{fig:central-force-area}）：
+\begin{enumerate}
+  \item \textbf{轨道共面性}：质点的运动轨迹始终位于过力心 $O$ 且垂直于常矢量 $\bm L$ 的固定平面内；
+  \item \textbf{掠面速度恒定}：质点位矢 $\bm r$ 在单位时间内扫过的面积（掠面速度）保持恒定：
+  \begin{equation}
+    \frac{\dd A}{\dd t}=\frac{1}{2}r^2\dot{\theta}=\frac{L}{2m}=\text{常量}.
+    \label{eq:areal-velocity}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+因 $\bm F\parallel\bm r$，故力矩 $\bm\tau=\bm r\times\bm F=\bm 0$，由\cref{thm:particle-angular-momentum}知 $\bm L=\bm r\times m\bm v=\text{常矢量}$。
+\begin{itemize}
+  \item (1) 由混合积性质 $\bm r\cdot\bm L=\bm r\cdot(\bm r\times m\bm v)=0$，说明位矢 $\bm r(t)$ 恒垂直于固定方向 $\bm L$，故轨迹必为固定平面内的平面曲线。
+  \item (2) 在该轨道平面内建立以力心 $O$ 为原点的极坐标系 $(r,\theta)$。在微元时间 $\dd t$ 内，位矢扫过的微元三角形面积为 $\dd A=\frac{1}{2}\abs{\bm r\times\dd\bm r}=\frac{1}{2}r^2\dd\theta$；又角动量大小 $L=m\abs{\bm r\times\bm v}=mr^2\dot{\theta}$，故 $\frac{\dd A}{\dd t}=\frac{1}{2}r^2\dot{\theta}=\frac{L}{2m}=\text{常量}$。
+\end{itemize}
+\end{proof}
+
+回望第 1 章极坐标加速度横向分量 $a_\theta=r\ddot{\theta}+2\dot{r}\dot{\theta}=\frac{1}{r}\frac{\dd}{\dd t}(r^2\dot{\theta})$，有心力场中 $F_\theta=0\implies a_\theta=0\implies r^2\dot{\theta}=\text{常量}$，恰好从动力学与运动学两条路径严密互证！
+
+\lcfigure[caption={有心力场中质点运动的几何特征：角动量 $\bm L$ 守恒迫使轨道固定在同一平面内，且位矢在相等时间 $\Delta t$ 内扫过的阴影面积 $\Delta A_1=\Delta A_2$ 恒相等。},label={fig:central-force-area}]{central-force-area}
+
+\begin{example}[title={有心力场中掠射粒子的最近距离（角动量与机械能联立）}]\label{eg:central-closest-approach}
+一质量为 $m$ 的粒子从无穷远处以初速率 $v_0$、瞄准距离（力心 $O$ 到初速度所在直线的垂直距离）为 $b$ 射向一固定中心斥力源，势能为 $E_p(r)=\frac{\alpha}{r}$（$\alpha>0$ 为常量，模拟卢瑟福 $\alpha$ 粒子散射）。求粒子到达距力心最近点时的距离 $r_{\min}$。
+\begin{solution}
+中心斥力场同时满足角动量守恒与机械能守恒。初态在无穷远处：$L=mv_0 b$，$E=\frac{1}{2}mv_0^2$。在最近点 $r=r_{\min}$ 处，径向速度 $\dot{r}=0$，速度完全垂直于位矢 $\bm r$，设此时速率为 $v_m$，则
+\[
+  mv_m r_{\min}=mv_0 b\implies v_m=\frac{b}{r_{\min}}v_0.
+\]
+代入机械能守恒方程 $\frac{1}{2}mv_m^2+\frac{\alpha}{r_{\min}}=\frac{1}{2}mv_0^2$，整理为关于 $r_{\min}$ 的一元二次方程：
+\[
+  r_{\min}^2-\frac{2\alpha}{mv_0^2}r_{\min}-b^2=0.
+\]
+取正根即得最近距离（记正碰最近距离 $d_0:=\frac{2\alpha}{mv_0^2}$）：
+\[
+  r_{\min}=\frac{d_0}{2}+\sqrt{\left(\frac{d_0}{2}\right)^2+b^2}.
+\]
+\end{solution}
+\end{example}
+
+\section{力学三大守恒定律与时空对称性}
+\label{sec:symmetries-conservation}
+
+至此，我们已完整建立经典力学的三大守恒定律。现代理论物理中的\textbf{诺特（Noether）定理}揭示了一个极其深刻的事实：自然界每一条基本守恒定律，都对应着物理规律在某种连续时空变换下的对称性（不变性）。下表总结了三大守恒律的核心条件与对称性根源：
+
+\[
+\begin{array}{c|c|c|c}
+\text{守恒定律} & \text{数学表达} & \text{宏观适用条件} & \text{时空对称性根源}\\
+\hline
+\text{动量守恒} & \bm P=\sum m_i\bm v_i=\text{常矢量} & \text{合外力 }\bm F^{\mathrm{ext}}=\bm 0 & \text{空间平移不变性（均匀性）}\\
+\text{能量守恒} & E=E_k+E_p=\text{常量} & W^{\mathrm{ext}}+W_{\mathrm{nc}}^{\mathrm{int}}=0 & \text{时间平移不变性（均匀性）}\\
+\text{角动量守恒} & \bm L=\sum\bm r_i\times m_i\bm v_i=\text{常矢量} & \text{合外力矩 }\bm\tau^{\mathrm{ext}}=\bm 0 & \text{空间旋转不变性（各向同性）}
+\end{array}
+\]
+
+\begin{method}[角动量问题的解题入口与判断]
+\begin{enumerate}
+  \item \textbf{优先选好参考点或参考轴}：把参考点选在未知约束反力（如铰链反力、绳拉力、固定力心）的作用线上，可直接消去未知力矩；
+  \item \textbf{分清矢量守恒与轴向分量守恒}：如圆锥摆对悬点的总角动量方向随摆线旋转进动而不守恒，但对竖直对称轴的分量 $L_z$ 严格守恒；
+  \item \textbf{有心力场必联立“双守恒”}：求近心点、远心点速率或最近距离，标准套路是角动量守恒 $r_1 v_1\sin\alpha_1=r_2 v_2\sin\alpha_2$ 与机械能守恒联立。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{谈论角动量不指明参考点或参考轴}：同一质点对不同参考点的角动量截然不同；合外力为零不代表合外力矩为零（力偶），反之合外力矩为零也不代表合外力为零（有心力）；
+  \item \textbf{误把对任意加速点的角动量定理直接写成 $\bm\tau_A^{\mathrm{ext}}=\frac{\dd\bm L_A}{\dd t}$}：该简洁形式仅对\textbf{固定点}或\textbf{质心 $C$}（或加速度平行于位矢的特殊点）无条件成立；
+  \item \textbf{有心力场中把最近点速率直接当成无径向速度的圆周公式 $v=\sqrt{a_n r}$}：一般椭圆或双曲线轨道在近心点虽然 $\dot{r}=0$，但曲率半径 $\rho\neq r$，不可误用 $F=mv^2/r$。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{角动量定理}：质点 $\bm\tau=\dd\bm L/\dd t$；满足强牛顿第三定律的质点系内力矩和为零，$\bm\tau_O^{\mathrm{ext}}=\dd\bm L_O/\dd t$；对加速质心同样成立 $\bm\tau_C^{\mathrm{ext}}=\dd\bm L_C/\dd t$，且 $\bm L_O=\bm r_C\times M\bm v_C+\bm L_C$。
+  \item \textbf{有心力场}：$\bm L$ 守恒直接保证轨道共面与掠面速度恒定 $\frac{\dd A}{\dd t}=\frac{L}{2m}$。
+  \item \textbf{对称性与守恒律}：空间平移、时间平移、空间旋转对称性分别对应动量、能量与角动量三大守恒定律。
+\end{itemize}
+\end{summary}
