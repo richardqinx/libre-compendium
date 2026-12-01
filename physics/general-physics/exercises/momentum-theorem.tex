@@ -1,0 +1,144 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+质量 $m=0.15\,\mathrm{kg}$ 的棒球以速率 $v_1=30\,\mathrm{m/s}$ 水平飞向球棒，被击中后以速率 $v_2=40\,\mathrm{m/s}$ 沿原直线反向飞回。若球与棒的接触时间 $\Delta t=2.0\times 10^{-3}\,\mathrm{s}$，求球棒对球的冲量大小 $I$ 与平均冲力大小 $\overline{F}$。
+\begin{answer}
+$I=10.5\,\mathrm{N\cdot s}$，$\overline{F}=5.25\times 10^3\,\mathrm{N}$。
+\end{answer}
+\begin{solution}
+取球飞回方向为正方向，则 $v_1=-30\,\mathrm{m/s}$、$v_2=+40\,\mathrm{m/s}$。由动量定理：
+\[
+  I=m(v_2-v_1)=0.15\times\bigl[40-(-30)\bigr]=10.5\,\mathrm{N\cdot s},
+\]
+平均冲力大小 $\overline{F}=\frac{I}{\Delta t}=\frac{10.5}{2.0\times 10^{-3}}=5.25\times 10^3\,\mathrm{N}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+截面积 $S=2.0\times 10^{-4}\,\mathrm{m}^2$ 的水流（密度 $\rho=1.0\times 10^3\,\mathrm{kg/m}^3$）以速率 $v_0=20\,\mathrm{m/s}$ 水平冲击一块正以速率 $u=5.0\,\mathrm{m/s}$ 沿水流同向退让的竖直平板，撞后水流沿板面散开（水平速度变为 $u$）。求水流对平板的冲击力大小 $F$。
+\begin{answer}
+$F=45\,\mathrm{N}$。
+\end{answer}
+\begin{solution}
+在 $\dd t$ 时间内追上并撞击平板的水柱长度为 $(v_0-u)\dd t$，质量为 $\dd m=\rho S(v_0-u)\dd t$。该微元水平速度由 $v_0$ 降为 $u$，故水流对平板的冲击力为
+\[
+  F=\frac{(v_0-u)\dd m}{\dd t}=\rho S(v_0-u)^2=1.0\times 10^3\times 2.0\times 10^{-4}\times 15^2=45\,\mathrm{N}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+质量 $M=2000\,\mathrm{kg}$ 的大炮静止在光滑水平轨道上，以相对地面的仰角 $\theta=30^\circ$、速率 $v=400\,\mathrm{m/s}$ 射出一发质量 $m=10\,\mathrm{kg}$ 的炮弹。求发射瞬间大炮沿水平轨道向后反冲的速率 $V$。
+\begin{answer}
+$V=\sqrt{3}\approx 1.73\,\mathrm{m/s}$。
+\end{answer}
+\begin{solution}
+大炮与炮弹系统在水平方向合外力为零，水平动量守恒：$mv\cos\theta-MV=0$，解得
+\[
+  V=\frac{mv\cos\theta}{M}=\frac{10\times 400\times(\sqrt{3}/2)}{2000}=\sqrt{3}\approx 1.73\,\mathrm{m/s}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一质量为 $M$ 的光滑斜面体底边长为 $L$，静止置于光滑水平地面上。质量为 $m$ 的小滑块从斜面顶端由静止滑至底端，利用质心水平坐标不变，求斜面体相对地面移动的距离 $s$。
+\begin{answer}
+$s=\dfrac{m}{M+m}L$。
+\end{answer}
+\begin{solution}
+滑块与斜面体系统水平方向合外力为零且初态静止，故系统质心水平坐标不变。设斜面体向左移动 $s$，则滑块相对地面向右移动 $L-s$，由 $m(L-s)-Ms=0$ 立得 $s=\dfrac{m}{M+m}L$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求半径为 $R$、质量均匀分布的半圆形薄板的质心位置（到圆心的距离 $y_C$）。
+\begin{answer}
+$y_C=\dfrac{4R}{3\pi}$。
+\end{answer}
+\begin{solution}
+设面密度 $\sigma=\frac{M}{\frac{1}{2}\pi R^2}=\frac{2M}{\pi R^2}$，半圆板位于 $y\ge 0$。由对称性 $x_C=0$。用极坐标取面元 $\dd m=\sigma r\dd r\dd\theta$，$y=r\sin\theta$：
+\[
+  y_C=\frac{1}{M}\int_0^\pi\sin\theta\dd\theta\int_0^R \sigma r^2\dd r
+  =\frac{2}{\pi R^2}\cdot 2\cdot\frac{R^3}{3}=\frac{4R}{3\pi}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一辆空车质量为 $M$ 的敞篷矿车在光滑水平铁轨上以恒定速率 $v_0$ 匀速行驶。上方漏斗以恒定质量流率 $\mu=\frac{\dd m}{\dd t}$ 将沙子竖直落入车厢（沙子落入前水平速度为零）。为维持矿车速率恒为 $v_0$，求机车必须施加的水平牵引力大小 $F$。
+\begin{answer}
+$F=\mu v_0$。
+\end{answer}
+\begin{solution}
+沙子水平绝对速度 $u_x=0$，故相对矿车的水平速度 $v_{\mathrm{rel},x}=0-v_0=-v_0$。由梅谢尔斯基变质量方程 $m\dot{v}_x=F+v_{\mathrm{rel},x}\dot{m}$，令 $\dot{v}_x=0$ 得
+\[
+  0=F-v_0\mu\implies F=\mu v_0.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+自由空间中一枚单级火箭初始静止，相对喷气速率恒为 $u_e=3.0\,\mathrm{km/s}$。若希望燃料燃尽时火箭达到第一宇宙速度 $v=7.9\,\mathrm{km/s}$，求火箭所需的初始总质量与空壳质量之比 $m_0/m$。
+\begin{answer}
+$m_0/m=\e^{7.9/3.0}\approx 13.9$（即燃料占初始总质量的 $92.8\%$ 以上）。
+\end{answer}
+\begin{solution}
+由齐奥尔科夫斯基火箭方程 $v=u_e\ln\frac{m_0}{m}$ 得
+\[
+  \frac{m_0}{m}=\exp\!\left(\frac{v}{u_e}\right)=\exp\!\left(\frac{7.9}{3.0}\right)\approx \e^{2.633}\approx 13.9.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一枚竖直发射的火箭初始总质量 $m_0=1.0\times 10^4\,\mathrm{kg}$，燃料消耗率恒为 $\mu=100\,\mathrm{kg/s}$，相对喷气速率 $u_e=2.5\times 10^3\,\mathrm{m/s}$（取 $g=9.8\,\mathrm{m/s}^2$）。求：(1) 点火瞬间火箭向上的加速度 $a_0$；(2) 若燃料共燃烧 $60\,\mathrm{s}$，燃尽瞬间火箭的竖直速率 $v$。
+\begin{answer}
+(1) $a_0=15.2\,\mathrm{m/s}^2$；(2) $v\approx 1.70\times 10^3\,\mathrm{m/s}$。
+\end{answer}
+\begin{solution}
+(1) 反冲推力 $F_{\text{推}}=\mu u_e=100\times 2500=2.5\times 10^5\,\mathrm{N}$，点火瞬间加速度
+\[
+  a_0=\frac{F_{\text{推}}-m_0 g}{m_0}=\frac{2.5\times 10^5}{1.0\times 10^4}-9.8=25.0-9.8=15.2\,\mathrm{m/s}^2.
+\]
+(2) $t=60\,\mathrm{s}$ 时剩余质量 $m=m_0-\mu t=10000-6000=4000\,\mathrm{kg}$。由重力场竖直火箭速度公式得
+\[
+  v=u_e\ln\frac{m_0}{m}-gt=2500\ln\frac{10000}{4000}-9.8\times 60\approx 2500\times 0.9163-588\approx 1.70\times 10^3\,\mathrm{m/s}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+一质量忽略不计的微小水滴初始静止于静止均匀云雾中，在匀强重力场中竖直下落并不断吸收沿途静止的水雾滴。设水滴质量随时间均匀增长：$m(t)=kt$（$k>0$ 为常量，忽略空气阻力）。利用变质量动力学方程求水滴下落的加速度 $a$。
+\begin{answer}
+水滴作匀加速下落，加速度恒为 $a=\dfrac{g}{2}$。
+\end{answer}
+\begin{solution}
+水雾滴静止（绝对速度 $u=0$），故相对速度 $v_{\mathrm{rel}}=-v$。代入变质量方程 $m\frac{\dd v}{\dd t}=mg-v\frac{\dd m}{\dd t}$，移项即得
+\[
+  \frac{\dd(mv)}{\dd t}=mg=kgt.
+\]
+从 $t=0$（初动量为 $0$）积分至 $t$ 得 $mv=\frac{1}{2}kgt^2$。代入 $m=kt$ 消去 $kt$，立即得到 $v(t)=\frac{1}{2}gt$，故加速度恒为 $a=\frac{g}{2}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+长为 $L$、线密度为 $\lambda$ 的均匀柔软细链条杂乱堆放在水平桌面上。现抓住链条一端以恒定竖直向上速率 $v_0$ 匀速向上提起。求链条已被提起高度为 $x\,(0<x<L)$ 时，人手施加的向上拉力大小 $F$。
+\begin{answer}
+$F=\lambda xg+\lambda v_0^2$。
+\end{answer}
+\begin{solution}
+以已被提起的竖直段链条（质量 $m=\lambda x$，速度恒为 $v_0$）为主体，每经过 $\dd t$ 吸收静止于桌面上的链条微元 $\dd m=\lambda v_0\dd t$（绝对速度 $u=0$，相对速度 $v_{\mathrm{rel}}=-v_0$）。由变质量方程 $m\dot{v}=F-mg+v_{\mathrm{rel}}\dot{m}$，因 $\dot{v}=0$ 得
+\[
+  0=F-\lambda xg-v_0(\lambda v_0)\implies F=\lambda xg+\lambda v_0^2.
+\]
+\end{solution}
+\end{exercise}
