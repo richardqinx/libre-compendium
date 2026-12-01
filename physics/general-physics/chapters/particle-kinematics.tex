@@ -1,0 +1,278 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{质点运动学}
+\label{ch:particle-kinematics}
+
+运动学研究物体在空间中位置随时间变化的几何描述，暂不追问引起运动变化的原因（力）。本章首先建立物理量的量纲分析工具，随后引入参考系与质点模型，依次在直角坐标系、自然坐标系与平面极坐标系中严格推导速度与加速度公式，并以伽利略相对运动变换收尾，为后续牛顿动力学与非惯性参考系奠定数学基础。
+
+\section{物理量、国际单位制与量纲分析}
+\label{sec:dimensional-analysis}
+
+物理学以可测量的物理量定量刻画自然规律。在力学范围内，国际单位制（SI）选取三个相互独立的基本量：\textbf{长度}（米 $\mathrm{m}$，量纲记作 $\mathsf{L}$）、\textbf{质量}（千克 $\mathrm{kg}$，量纲记作 $\mathsf{M}$）与\textbf{时间}（秒 $\mathrm{s}$，量纲记作 $\mathsf{T}$）。任意力学导出量 $Q$ 的量纲都可唯一表为三者的幂次乘积：
+\[
+  [Q]=\mathsf{L}^\alpha\mathsf{M}^\beta\mathsf{T}^\gamma.
+\]
+例如速度 $[v]=\mathsf{L}\mathsf{T}^{-1}$，加速度 $[a]=\mathsf{L}\mathsf{T}^{-2}$，力 $[F]=\mathsf{M}\mathsf{L}\mathsf{T}^{-2}$，能量 $[E]=\mathsf{M}\mathsf{L}^2\mathsf{T}^{-2}$；而弧度、比值、三角函数与指数函数的自变量均为无量纲纯数（量纲为 $1$）。
+
+\begin{theorem}[量纲齐次性原理]\label{thm:dimensional-homogeneity}
+任何反映客观物理规律的正确方程，其等号两边及所有相加减的各项必须具有完全相同的量纲。
+\end{theorem}
+
+量纲齐次性不仅能快速检验推导结果是否正确，还能在尚未求解微分方程前通过\textbf{量纲分析}（白金汉 $\Pi$ 定理思想）确定物理量之间的幂次依赖关系。
+
+\begin{example}[title={用量纲分析推导单摆周期公式}]\label{eg:pendulum-dim}
+设小振幅单摆的周期 $T$ 仅可能依赖于摆长 $l$、摆球质量 $m$ 与重力加速度 $g$。用量纲分析确定 $T$ 的函数形式。
+\begin{solution}
+设 $T=C\,l^\alpha m^\beta g^\gamma$，其中 $C$ 为无量纲常数。写出两边量纲：
+\[
+  \mathsf{T}^1=\mathsf{L}^\alpha\mathsf{M}^\beta(\mathsf{L}\mathsf{T}^{-2})^\gamma
+  =\mathsf{L}^{\alpha+\gamma}\mathsf{M}^\beta\mathsf{T}^{-2\gamma}.
+\]
+比较三个基本量纲的指数得线性方程组：
+\[
+  \alpha+\gamma=0,\qquad \beta=0,\qquad -2\gamma=1.
+\]
+解得 $\gamma=-\frac{1}{2}$、$\alpha=\frac{1}{2}$、$\beta=0$，于是
+\[
+  T=C\sqrt{\frac{l}{g}}.
+\]
+这表明单摆周期与摆球质量无关，且正比于 $\sqrt{l/g}$；无量纲常数 $C=2\pi$ 则需由动力学微分方程或实验确定。
+\end{solution}
+\end{example}
+
+\section{参考系、质点模型与直角坐标系运动学}
+\label{sec:cartesian-kinematics}
+
+描述机械运动必须先选定\textbf{参考系}（被视作静止的参照物），并在参考系上固连\textbf{坐标系}以定量标定空间位置。当物体的形状与大小在所研究的问题中可以忽略（例如研究地球绕太阳公转，或仅关注平动刚体的轨迹）时，可将其抽象为只具质量而不占体积的几何点，称为\textbf{质点}。
+
+\begin{definition}[位矢、位移、速度与加速度]\label{def:r-v-a}
+在选定的坐标系中，由原点 $O$ 指向质点所在位置的矢量称为\textbf{位置矢量（位矢）} $\bm r(t)$。
+\begin{enumerate}
+  \item 从时刻 $t$ 到 $t+\Delta t$，位矢的增量 $\Delta\bm r=\bm r(t+\Delta t)-\bm r(t)$ 称为\textbf{位移}（矢量），质点实际走过的轨迹弧长 $\Delta s$ 称为\textbf{路程}（非负标量）。一般恒有 $\abs{\Delta\bm r}\le\Delta s$，仅当 $\Delta t\to 0$ 时微元长度相等：$\abs{\dd\bm r}=\dd s$。
+  \item \textbf{瞬时速度}定义为位矢对时间的一阶导数：
+  \begin{equation}
+    \bm v(t)=\lim_{\Delta t\to 0}\frac{\Delta\bm r}{\Delta t}=\frac{\dd\bm r}{\dd t}.
+    \label{eq:velocity-def}
+  \end{equation}
+  速度方向沿轨迹切线指向运动前方，其大小（\textbf{速率}）$v=\abs{\bm v}=\abs{\frac{\dd\bm r}{\dd t}}=\frac{\dd s}{\dd t}$。
+  \item \textbf{瞬时加速度}定义为速度对时间的一阶导数（位矢对时间的二阶导数）：
+  \begin{equation}
+    \bm a(t)=\lim_{\Delta t\to 0}\frac{\Delta\bm v}{\Delta t}=\frac{\dd\bm v}{\dd t}=\frac{\dd^2\bm r}{\dd t^2}.
+    \label{eq:acceleration-def}
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+在直角坐标系 $Oxyz$ 中，基矢 $\bm i,\bm j,\bm k$ 大小与方向恒定不变，故位矢、速度与加速度直接逐分量求导：
+\[
+  \bm r=x(t)\bm i+y(t)\bm j+z(t)\bm k,\qquad
+  \bm v=\dot{x}\bm i+\dot{y}\bm j+\dot{z}\bm k,\qquad
+  \bm a=\ddot{x}\bm i+\ddot{y}\bm j+\ddot{z}\bm k.
+\]
+由此引出运动学的\textbf{两类基本问题}：
+\begin{itemize}
+  \item \textbf{第一类问题（已知运动方程求 $\bm v,\bm a$）}：直接对时间逐次求导；
+  \item \textbf{第二类问题（已知加速度与初始条件求 $\bm v(t),\bm r(t)$）}：逐次积分：
+  \[
+    \bm v(t)=\bm v_0+\int_{t_0}^{t}\bm a(t')\dd t',\qquad
+    \bm r(t)=\bm r_0+\int_{t_0}^{t}\bm v(t')\dd t'.
+  \]
+  当一维加速度给出为速度函数 $a=a(v)$ 或位置函数 $a=a(x)$ 时，分别利用变量分离 $\frac{\dd v}{a(v)}=\dd t$ 与链式法则 $a=\frac{\dd v}{\dd t}=\frac{\dd v}{\dd x}\frac{\dd x}{\dd t}=v\frac{\dd v}{\dd x}$ 转化为可直接积分的形式 $v\dd v=a(x)\dd x$。
+\end{itemize}
+
+\begin{example}[title={变加速度一维运动的微积分求解}]\label{eg:var-accel-integration}
+一质点沿 $x$ 轴运动，$t=0$ 时位于原点 $x_0=0$ 且初速度为 $v_0>0$，其加速度满足 $a=-kv$（$k>0$ 为常量，模拟低速黏性阻力）。求速度 $v(t)$、位置 $x(t)$ 以及质点能滑行的最大距离 $x_{\max}$。
+\begin{solution}
+由 $\frac{\dd v}{\dd t}=-kv$ 分离变量并从 $(0,v_0)$ 积分至 $(t,v)$：
+\[
+  \int_{v_0}^{v}\frac{\dd v'}{v'}=-\int_0^t k\dd t'\implies \ln\frac{v}{v_0}=-kt\implies v(t)=v_0\e^{-kt}.
+\]
+再对时间积分求位置：
+\[
+  x(t)=\int_0^t v_0\e^{-kt'}\dd t'=\frac{v_0}{k}\left(1-\e^{-kt}\right).
+\]
+当 $t\to+\infty$ 时 $v\to 0$，质点趋近的最大滑行距离为 $x_{\max}=\frac{v_0}{k}$。（也可用 $v\frac{\dd v}{\dd x}=-kv\implies\dd v=-k\dd x$ 直接积分得 $v(x)=v_0-kx$，令 $v=0$ 立即得 $x_{\max}=v_0/k$。）
+\end{solution}
+\end{example}
+
+\section{自然坐标系与一般平面曲线运动}
+\label{sec:natural-coordinates}
+
+在已知质点运动轨迹的平面曲线运动中，往往更关心速率变化快慢与轨迹弯曲程度，此时沿轨迹建立\textbf{自然坐标系}最为便捷。取轨迹上某固定点为弧长起点，在质点所在位置 $P(s)$ 处定义一对随质点移动的正交单位矢量（见图~\ref{fig:natural-polar}(a)）：
+\begin{itemize}
+  \item \textbf{切向单位矢量 $\bm e_t$}：沿轨迹切线指向弧长 $s$ 增大（前进）方向；
+  \item \textbf{主法向单位矢量 $\bm e_n$}：垂直于 $\bm e_t$ 且指向轨迹的\textbf{凹侧}（曲率中心方向）。
+\end{itemize}
+
+\begin{theorem}[自然坐标系中的速度与加速度分解]\label{thm:natural-coords}
+设平面曲线在点 $P(s)$ 处的曲率半径为 $\rho$，质点速率为 $v=\frac{\dd s}{\dd t}$，则速度与加速度分解为
+\begin{equation}
+  \bm v=v\bm e_t,\qquad
+  \bm a=a_t\bm e_t+a_n\bm e_n=\frac{\dd v}{\dd t}\bm e_t+\frac{v^2}{\rho}\bm e_n.
+  \label{eq:natural-accel}
+\end{equation}
+\end{theorem}
+\begin{proof}
+速度方向恒沿切线，故 $\bm v=v\bm e_t$。对时间求导，因 $\bm e_t$ 的方向随位置改变而不再是常矢量，必须保留其导数项：
+\[
+  \bm a=\frac{\dd(v\bm e_t)}{\dd t}=\frac{\dd v}{\dd t}\bm e_t+v\frac{\dd\bm e_t}{\dd t}
+  =\frac{\dd v}{\dd t}\bm e_t+v\frac{\dd\bm e_t}{\dd s}\frac{\dd s}{\dd t}.
+\]
+考察相邻弧元 $\Delta s$ 两端点的切向单位矢量 $\bm e_t(s)$ 与 $\bm e_t(s+\Delta s)$，二者模长均为 $1$，夹角为 $\Delta\theta=\Delta s/\rho$（由曲率半径定义 $\rho=\lim_{\Delta\theta\to 0}\frac{\Delta s}{\Delta\theta}$）。将两矢量平移至共起点构成顶角为 $\Delta\theta$ 的等腰三角形：
+\begin{itemize}
+  \item 差矢量长度满足 $\abs{\Delta\bm e_t}=2\sin\frac{\Delta\theta}{2}\sim\Delta\theta=\frac{\Delta s}{\rho}$；
+  \item 当 $\Delta\theta\to 0$ 时，等腰三角形底角 $\frac{\pi-\Delta\theta}{2}\to\frac{\pi}{2}$，故 $\Delta\bm e_t$ 垂直于 $\bm e_t$ 并指向曲线凹侧，即沿 $\bm e_n$ 方向。
+\end{itemize}
+因此严格得到基矢导数公式 $\frac{\dd\bm e_t}{\dd s}=\frac{1}{\rho}\bm e_n$。代回上式并利用 $\frac{\dd s}{\dd t}=v$，立即得到
+\[
+  \bm a=\frac{\dd v}{\dd t}\bm e_t+\frac{v^2}{\rho}\bm e_n.
+\]
+\end{proof}
+
+式\eqref{eq:natural-accel}清晰揭示了加速度的两重物理职责：\textbf{切向加速度} $a_t=\frac{\dd v}{\dd t}$ 仅改变速率大小，\textbf{法向加速度} $a_n=\frac{v^2}{\rho}\ge 0$ 仅改变速度方向。此外，由 $\abs{\bm v\times\bm a}=\abs{(v\bm e_t)\times(a_t\bm e_t+a_n\bm e_n)}=va_n=\frac{v^3}{\rho}$，立得计算一般空间或平面曲线曲率半径的实用公式：
+\begin{equation}
+  \rho=\frac{v^3}{\abs{\bm v\times\bm a}}=\frac{v^2}{a_n}.
+  \label{eq:curvature-radius}
+\end{equation}
+
+\lcfigure[caption={平面曲线运动的两类常用活动坐标系：(a) 自然坐标系 $(\bm e_t,\bm e_n)$ 随轨迹弯曲转动；(b) 平面极坐标系 $(\bm e_r,\bm e_\theta)$ 随极角 $\theta$ 转动。},label={fig:natural-polar}]{natural-polar-coords}
+
+\begin{example}[title={抛体运动的切向、法向加速度与曲率半径}]\label{eg:projectile-curvature}
+以初速率 $v_0$、仰角 $\alpha$ 在匀强重力场中斜抛一质点（忽略空气阻力，加速度恒为竖直向下的 $\bm g$）。求抛体在最高点及抛出后任意时刻 $t$ 处的轨道曲率半径 $\rho$。
+\begin{solution}
+建立水平 $x$ 轴与竖直向上 $y$ 轴，则 $v_x=v_0\cos\alpha$，$v_y=v_0\sin\alpha-gt$，任意时刻速率 $v=\sqrt{v_x^2+v_y^2}$。因 $\bm a=-g\bm j$，叉乘得 $\abs{\bm v\times\bm a}=v_x g=gv_0\cos\alpha$。由\eqref{eq:curvature-radius}直接得任意时刻轨道曲率半径：
+\[
+  \rho(t)=\frac{v^3}{\abs{\bm v\times\bm a}}=\frac{\bigl(v_0^2-2gv_0 t\sin\alpha+g^2t^2\bigr)^{3/2}}{gv_0\cos\alpha}.
+\]
+在轨迹最高点处 $v_y=0$，速率最小为 $v=v_0\cos\alpha$，此时重力完全充当法向加速度（$a_n=g$），曲率半径取得最小值 $\rho_{\min}=\dfrac{v_0^2\cos^2\alpha}{g}$。
+\end{solution}
+\end{example}
+
+\section{平面极坐标系与圆周运动的角量描述}
+\label{sec:polar-coordinates}
+
+在中心力场（如万有引力、库仑力）或绕定点转动问题中，使用\textbf{平面极坐标系} $(r,\theta)$ 远比直角坐标简洁。在点 $P(r,\theta)$ 处建立一对随极角 $\theta$ 转动的正交单位矢量（见图~\ref{fig:natural-polar}(b)）：
+\[
+  \bm e_r=\cos\theta\,\bm i+\sin\theta\,\bm j,\qquad
+  \bm e_\theta=-\sin\theta\,\bm i+\cos\theta\,\bm j,
+\]
+其中 $\bm e_r$ 沿径向向外，$\bm e_\theta$ 沿极角 $\theta$ 增大方向（垂直于 $\bm e_r$ 逆时针转 $\frac{\pi}{2}$）。
+
+\begin{theorem}[平面极坐标系中的速度与加速度]\label{thm:polar-coords}
+在平面极坐标系中，质点位矢 $\bm r=r\bm e_r$，其速度与加速度分别为
+\begin{equation}
+  \bm v=\dot{r}\bm e_r+r\dot{\theta}\bm e_\theta,
+  \label{eq:polar-vel}
+\end{equation}
+\begin{equation}
+  \bm a=\bigl(\ddot{r}-r\dot{\theta}^2\bigr)\bm e_r+\bigl(r\ddot{\theta}+2\dot{r}\dot{\theta}\bigr)\bm e_\theta.
+  \label{eq:polar-accel}
+\end{equation}
+\end{theorem}
+\begin{proof}
+先由直角坐标展开式严格求出两个活动基矢对时间的导数：
+\[
+  \dot{\bm e}_r=\frac{\dd}{\dd t}(\cos\theta\,\bm i+\sin\theta\,\bm j)
+  =(-\sin\theta\,\bm i+\cos\theta\,\bm j)\dot{\theta}=\dot{\theta}\bm e_\theta,
+\]
+\[
+  \dot{\bm e}_\theta=\frac{\dd}{\dd t}(-\sin\theta\,\bm i+\cos\theta\,\bm j)
+  =(-\cos\theta\,\bm i-\sin\theta\,\bm j)\dot{\theta}=-\dot{\theta}\bm e_r.
+\]
+对位矢 $\bm r=r\bm e_r$ 求一阶导数，代入 $\dot{\bm e}_r=\dot{\theta}\bm e_\theta$ 立得速度\eqref{eq:polar-vel}：
+\[
+  \bm v=\frac{\dd(r\bm e_r)}{\dd t}=\dot{r}\bm e_r+r\dot{\bm e}_r=\dot{r}\bm e_r+r\dot{\theta}\bm e_\theta.
+\]
+再对\eqref{eq:polar-vel}求导并代入 $\dot{\bm e}_r$ 与 $\dot{\bm e}_\theta$：
+\[
+\begin{aligned}
+  \bm a=\frac{\dd\bm v}{\dd t}
+  &=\ddot{r}\bm e_r+\dot{r}\dot{\bm e}_r+\dot{r}\dot{\theta}\bm e_\theta+r\ddot{\theta}\bm e_\theta+r\dot{\theta}\dot{\bm e}_\theta\\
+  &=\ddot{r}\bm e_r+\dot{r}\dot{\theta}\bm e_\theta+\dot{r}\dot{\theta}\bm e_\theta+r\ddot{\theta}\bm e_\theta-r\dot{\theta}^2\bm e_r\\
+  &=(\ddot{r}-r\dot{\theta}^2)\bm e_r+(r\ddot{\theta}+2\dot{r}\dot{\theta})\bm e_\theta.
+\end{aligned}
+\]
+\end{proof}
+
+在极坐标加速度\eqref{eq:polar-accel}中，径向分量包含单纯径向变速 $\ddot{r}$ 与向心项 $-r\dot{\theta}^2$；横向分量包含转动角加速项 $r\ddot{\theta}$ 与\textbf{科里奥利耦合项} $2\dot{r}\dot{\theta}$（当径向距离与极角同时变化时出现，恰好可紧凑改写为 $\frac{1}{r}\frac{\dd}{\dd t}(r^2\dot{\theta})$，将在有心力角动量守恒中发挥核心作用）。
+
+特别地，当 $r=R=\text{常量}$（$\dot{r}=\ddot{r}=0$）时，\eqref{eq:polar-vel}与\eqref{eq:polar-accel}立即退化为\textbf{圆周运动}的角量公式（记角速度 $\omega=\dot{\theta}$、角加速度 $\alpha=\ddot{\theta}$）：
+\[
+  v=R\omega,\qquad a_t=R\alpha,\qquad a_n=R\omega^2=\frac{v^2}{R}.
+\]
+
+\begin{example}[title={等角速度阿基米德螺线运动的极坐标分析}]\label{eg:archimedean-spiral}
+一质点沿平面阿基米德螺线运动，极坐标方程为 $r(t)=v_0 t$、$\theta(t)=\omega t$（$v_0,\omega>0$ 为常量）。求任意时刻 $t$ 质点的速度矢量 $\bm v$、加速度矢量 $\bm a$ 及其大小。
+\begin{solution}
+计算导数：$\dot{r}=v_0$、$\ddot{r}=0$、$\dot{\theta}=\omega$、$\ddot{\theta}=0$。代入\eqref{eq:polar-vel}与\eqref{eq:polar-accel}立得
+\[
+  \bm v=v_0\bm e_r+v_0\omega t\,\bm e_\theta,\qquad
+  v=v_0\sqrt{1+\omega^2 t^2};
+\]
+\[
+  \bm a=-v_0\omega^2 t\,\bm e_r+2v_0\omega\,\bm e_\theta,\qquad
+  a=v_0\omega\sqrt{4+\omega^2 t^2}.
+\]
+注意尽管 $\ddot{r}=0$ 且 $\ddot{\theta}=0$，横向加速度仍非零（$a_\theta=2v_0\omega$），这完全来自 $2\dot{r}\dot{\theta}$ 的径角耦合效应。
+\end{solution}
+\end{example}
+
+\section{伽利略相对运动变换}
+\label{sec:galilean-relative-motion}
+
+机械运动的描述依赖于所选参考系。设参考系 $S'$ 相对于参考系 $S$ 作\textbf{平动}（坐标轴方向保持平行不变），$S'$ 原点 $O'$ 相对 $S$ 原点 $O$ 的位矢为 $\bm R(t)$。在经典力学绝对时间（$t'=t$）前提下，同一质点在两参考系中的位矢满足矢量三角形关系：
+\begin{equation}
+  \bm r(t)=\bm r'(t)+\bm R(t).
+  \label{eq:galilean-pos}
+\end{equation}
+两边对时间求一阶与二阶导数（平动系基矢方向不变），即得\textbf{伽利略速度合成定理}与\textbf{加速度合成定理}：
+\begin{equation}
+  \bm v=\bm v'+\bm u,\qquad
+  \bm a=\bm a'+\bm a_{O'},
+  \label{eq:galilean-vel-acc}
+\end{equation}
+其中 $\bm v$ 为质点相对 $S$ 的绝对速度，$\bm v'$ 为相对 $S'$ 的相对速度，$\bm u=\frac{\dd\bm R}{\dd t}$ 为牵连速度，$\bm a_{O'}=\frac{\dd\bm u}{\dd t}$ 为牵连加速度。特别地，当 $S'$ 相对 $S$ 作匀速直线运动（$\bm a_{O'}=\bm 0$）时，$\bm a=\bm a'$——加速度在所有匀速平动参考系中保持不变，这正是牛顿力学中惯性系等价性的运动学根源。
+
+\begin{example}[title={渡船过河的最短时间与最短航程}]\label{eg:river-crossing}
+河宽为 $d$，河水以恒定流速 $u$ 沿河岸流淌，小船相对静水的航速为 $v_0$（$v_0>u$）。求：(1) 船到达对岸的最短时间 $t_{\min}$ 及下游漂移距离；(2) 使船垂直于河岸正达对岸（最短航程）时的船头偏角与所需时间 $t_\perp$。
+\begin{solution}
+以河岸为 $S$ 系、河水为 $S'$ 系，由 $\bm v=\bm v'+\bm u$ 设船头与河岸垂线成上游偏角 $\theta$，则垂直河岸与沿河岸的速度分量分别为 $v_\perp=v_0\cos\theta$、$v_\parallel=u-v_0\sin\theta$。
+\begin{itemize}
+  \item (1) 渡河时间 $t=\frac{d}{v_0\cos\theta}$。当 $\theta=0$（船头垂直河岸）时时间最短：$t_{\min}=\frac{d}{v_0}$，此时向下游漂移 $x=ut_{\min}=\frac{ud}{v_0}$。
+  \item (2) 垂直渡河要求合速度沿岸分量为零：$v_\parallel=0\implies\sin\theta=\frac{u}{v_0}$（船头向上游偏转 $\theta=\arcsin(u/v_0)$），此时渡河时间 $t_\perp=\frac{d}{\sqrt{v_0^2-u^2}}$。
+\end{itemize}
+\end{solution}
+\end{example}
+
+\begin{method}[运动学坐标系选择与解题步骤]
+\begin{enumerate}
+  \item \textbf{选对坐标系}：抛体或分量独立运动选直角坐标；已知轨迹求曲率与切法向分量选自然坐标；绕定点径角变化选极坐标；
+  \item \textbf{区分两类问题}：求导类直接按基矢导数法则微分；积分求轨迹类先检查 $a$ 是 $t$、$v$ 还是 $x$ 的函数，再用变量分离或 $a=v\frac{\dd v}{\dd x}$ 积分；
+  \item \textbf{量纲验算}：得出解析表达式后立即核对量纲齐次性与极限情形（如 $t=0$、$u=0$）。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{混淆 $\abs{\frac{\dd\bm v}{\dd t}}$ 与 $\frac{\dd v}{\dd t}$}：前者是总加速度大小 $a=\sqrt{a_t^2+a_n^2}$，后者仅是切向加速度 $a_t$；匀速圆周运动中 $\frac{\dd v}{\dd t}=0$ 但 $\abs{\frac{\dd\bm v}{\dd t}}=\frac{v^2}{R}\neq 0$；
+  \item \textbf{在曲线/极坐标系中忘记对活动基矢求导}：$\bm e_t,\bm e_n,\bm e_r,\bm e_\theta$ 均随时间转动，切不可像直角坐标 $\bm i,\bm j$ 那样直接忽略基矢导数；
+  \item \textbf{误将位移大小等同于路程}：直线往返运动中位移可以为零而路程严格大于零，仅微元阶段 $\abs{\dd\bm r}=\dd s$。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{量纲分析}：基本力学量纲 $\mathsf{L},\mathsf{M},\mathsf{T}$；量纲齐次性用于检验公式与推导幂次定标律。
+  \item \textbf{三大坐标系运动学}：直角坐标 $\bm a=\ddot{x}\bm i+\ddot{y}\bm j+\ddot{z}\bm k$；自然坐标 $\bm a=\frac{\dd v}{\dd t}\bm e_t+\frac{v^2}{\rho}\bm e_n$（$\rho=v^3/\abs{\bm v\times\bm a}$）；极坐标 $\bm v=\dot{r}\bm e_r+r\dot{\theta}\bm e_\theta$，$\bm a=(\ddot{r}-r\dot{\theta}^2)\bm e_r+(r\ddot{\theta}+2\dot{r}\dot{\theta})\bm e_\theta$。
+  \item \textbf{相对运动}：平动参考系满足伽利略变换 $\bm v=\bm v'+\bm u$ 与 $\bm a=\bm a'+\bm a_{O'}$，匀速平动系间加速度不变。
+\end{itemize}
+\end{summary}

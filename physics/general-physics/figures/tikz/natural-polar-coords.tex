@@ -1,0 +1,54 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\begin{tikzpicture}[>=Latex,scale=1.05]
+  % Left panel: Natural coordinates (e_t, e_n) and curvature center
+  \begin{scope}[xshift=0cm]
+    \draw[very thick,draw=lc-curve1]
+      (0.3,0.4) .. controls (1.2,2.4) and (3.0,2.8) .. (4.4,1.3);
+    \coordinate (P) at (2.15,2.14);
+    \coordinate (C) at (2.55,0.65);
+
+    % Osculating circle arc (dashed)
+    \draw[dashed,draw=lc-note] (C) ++(145:1.54) arc (145:55:1.54);
+    \draw[dashed,draw=lc-def] (P) -- (C) node[midway,right,color=lc-def] {$\rho$};
+    \fill[lc-note] (C) circle (1.6pt) node[below,color=lc-note] {曲率中心 $C$};
+
+    % Unit tangent e_t and normal e_n at P (tangent angle ~ 15 deg, inward normal ~ -75 deg)
+    \draw[->,very thick,draw=lc-curve2] (P) -- ++(15:1.25)
+      node[above right,color=lc-curve2] {$\bm e_t$};
+    \draw[->,very thick,draw=lc-def] (P) -- ++(-75:1.05)
+      node[left,color=lc-def] {$\bm e_n$};
+    \fill[lc-ink] (P) circle (2.0pt) node[above left] {$P(s)$};
+
+    \node[below,color=lc-ink] at (2.3,-0.15) {(a) 自然坐标系 $(\bm e_t,\bm e_n)$};
+  \end{scope}
+
+  % Right panel: Plane polar coordinates (e_r, e_theta)
+  \begin{scope}[xshift=6.0cm]
+    \draw[->,thick,draw=lc-ink] (0,0) -- (4.2,0) node[right] {$x$};
+    \draw[->,thick,draw=lc-ink] (0,0) -- (0,3.1) node[above] {$y$};
+    \node[below left] at (0,0) {$O$};
+
+    \coordinate (Q) at (34:2.85);
+    \draw[very thick,draw=lc-curve1] (0,0) -- (Q) node[midway,below right,color=lc-curve1] {$r$};
+    \draw[draw=lc-ink] (0.95,0) arc (0:34:0.95);
+    \node at (1.18,0.34) {$\theta$};
+
+    % Basis vectors e_r (34 deg) and e_theta (124 deg)
+    \draw[->,very thick,draw=lc-curve2] (Q) -- ++(34:1.15)
+      node[above right,color=lc-curve2] {$\bm e_r$};
+    \draw[->,very thick,draw=lc-def] (Q) -- ++(124:1.15)
+      node[above left,color=lc-def] {$\bm e_\theta$};
+    \fill[lc-ink] (Q) circle (2.0pt) node[below right] {$P(r,\theta)$};
+
+    \node[below,color=lc-ink] at (2.1,-0.15) {(b) 平面极坐标系 $(\bm e_r,\bm e_\theta)$};
+  \end{scope}
+\end{tikzpicture}
