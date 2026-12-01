@@ -78,7 +78,7 @@ Libre Compendium 构建与安装说明
 
      make list-projects
 
-   构建系统通过 build-aux/discover-projects.sh 自动扫描 math/ 与
+   构建系统通过 build-aux/discover-projects.sh 自动扫描 cs/、math/ 与
    physics/ 下两层深度中包含 main.tex 的子目录。参与根目录构建的项目
    目录内需包含 Makefile 与 latexmkrc。
 
@@ -100,7 +100,21 @@ Libre Compendium 构建与安装说明
      make html PROJECT=physics/relativity
      make svg PROJECT=physics/general-physics
 
-4. 验证、日志与清理
+4. 并行构建与日志详细度
+
+   构建系统支持通过 -j 进行跨项目、跨文档与跨格式并行构建，同时提供
+   V 开关控制输出详细度：
+
+     make -j$(nproc)                          全量并行构建（默认 V=0）
+     make -j$(nproc) PROJECT=math/discrete-math
+                                              单项目并行构建
+     make V=1 PROJECT=physics/relativity pdf  关闭摘要，输出完整编译日志
+
+   默认 V=0 时仅打印简洁的构建进度行，完整输出会分别写入 build/ 下各
+   目标的 build.log，构建失败时自动打印日志路径与末尾错误信息；需要
+   排错或查看完整工具输出时传入 V=1 即可。
+
+5. 验证、日志与清理
 
      make check      构建 PDF 并检查 dist/ 输出目录是否已生成
      make logs       列出 build/ 下的构建日志文件，可搭配 PROJECT=...
