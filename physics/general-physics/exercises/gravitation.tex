@@ -1,0 +1,176 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+地球同步卫星在赤道平面内与地球自转同周期（$T=86164\,\mathrm{s}$）作圆周运动。已知地球半径 $R_E=6.37\times 10^6\,\mathrm{m}$，地表重力加速度 $g_0=9.80\,\mathrm{m/s}^2$。求同步卫星的轨道半径 $r$、离地高度 $h$ 与运行速率 $v$。
+\begin{answer}
+$r\approx 4.22\times 10^7\,\mathrm{m}$，$h\approx 3.58\times 10^7\,\mathrm{m}$（约 $3.58\times 10^4\,\mathrm{km}$），$v\approx 3.07\,\mathrm{km/s}$。
+\end{answer}
+\begin{solution}
+利用黄金代换 $GM_E=g_0 R_E^2$，由圆轨道周期公式 $T^2=\frac{4\pi^2 r^3}{g_0 R_E^2}$ 得
+\[
+  r=\left(\frac{g_0 R_E^2 T^2}{4\pi^2}\right)^{1/3}
+  =\left(\frac{9.80\times(6.37\times 10^6)^2\times 86164^2}{4\pi^2}\right)^{1/3}
+  \approx 4.22\times 10^7\,\mathrm{m}.
+\]
+离地高度 $h=r-R_E\approx 3.58\times 10^7\,\mathrm{m}$；运行速率 $v=\frac{2\pi r}{T}\approx 3.07\times 10^3\,\mathrm{m/s}=3.07\,\mathrm{km/s}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+火星的质量约为地球质量的 $0.107$ 倍，半径约为地球半径的 $0.532$ 倍。已知地球表面重力加速度 $g_E=9.80\,\mathrm{m/s}^2$、第二宇宙速度 $v_{2E}=11.19\,\mathrm{km/s}$。估算火星表面的重力加速度 $g_M$ 与火星表面的逃逸速度 $v_{2M}$。
+\begin{answer}
+$g_M\approx 3.70\,\mathrm{m/s}^2$，$v_{2M}\approx 5.02\,\mathrm{km/s}$。
+\end{answer}
+\begin{solution}
+由 $g=GM/R^2$ 得
+\[
+  g_M=g_E\frac{M_M/M_E}{(R_M/R_E)^2}=9.80\times\frac{0.107}{0.532^2}\approx 3.70\,\mathrm{m/s}^2.
+\]
+由逃逸速度 $v_2=\sqrt{2GM/R}$ 得
+\[
+  v_{2M}=v_{2E}\sqrt{\frac{M_M/M_E}{R_M/R_E}}=11.19\times\sqrt{\frac{0.107}{0.532}}\approx 5.02\,\mathrm{km/s}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一颗人造卫星沿椭圆轨道绕地球运行，近地点距地心 $r_p=7.0\times 10^6\,\mathrm{m}$，远地点距地心 $r_a=2.1\times 10^7\,\mathrm{m}$。已知地球引力常量乘积 $GM_E=3.986\times 10^{14}\,\mathrm{m^3/s^2}$。求：(1) 轨道半长轴 $a$ 与偏心率 $e$；(2) 近地点与远地点的运行速率 $v_p,v_a$；(3) 公转周期 $T$。
+\begin{answer}
+(1) $a=1.4\times 10^7\,\mathrm{m}$，$e=0.50$；(2) $v_p\approx 9.24\,\mathrm{km/s}$，$v_a\approx 3.08\,\mathrm{km/s}$；(3) $T\approx 1.65\times 10^4\,\mathrm{s}\approx 4.58\,\mathrm{h}$。
+\end{answer}
+\begin{solution}
+(1) 半长轴 $a=\frac{r_p+r_a}{2}=1.4\times 10^7\,\mathrm{m}$，偏心率 $e=\frac{r_a-r_p}{r_a+r_p}=\frac{1.4}{2.8}=0.50$。
+(2) 由活力公式 $v^2=GM_E(\frac{2}{r}-\frac{1}{a})$：
+\[
+  v_p=\sqrt{3.986\times 10^{14}\left(\frac{2}{7.0\times 10^6}-\frac{1}{1.4\times 10^7}\right)}\approx 9.24\,\mathrm{km/s},
+\]
+由角动量守恒立得 $v_a=v_p\frac{r_p}{r_a}=\frac{9.24}{3}\approx 3.08\,\mathrm{km/s}$。
+(3) 由开普勒第三定律 $T=2\pi\sqrt{\frac{a^3}{GM_E}}\approx 1.65\times 10^4\,\mathrm{s}\approx 4.58\,\mathrm{h}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+哈雷彗星绕太阳运行的周期约为 $T=76$ 年，近日点距太阳 $r_p=0.59\,\mathrm{AU}$（$1\,\mathrm{AU}$ 为地球绕日轨道半径）。利用开普勒第三定律求哈雷彗星的轨道半长轴 $a$、远日点距离 $r_a$ 与偏心率 $e$。
+\begin{answer}
+$a\approx 17.9\,\mathrm{AU}$，$r_a\approx 35.3\,\mathrm{AU}$，$e\approx 0.967$。
+\end{answer}
+\begin{solution}
+以地球公转（$T_E=1$ 年，$a_E=1\,\mathrm{AU}$）作参照，由开普勒第三定律 $a^3/a_E^3=T^2/T_E^2$ 得
+\[
+  a=76^{2/3}\approx 17.94\,\mathrm{AU}.
+\]
+远日点距离 $r_a=2a-r_p\approx 35.88-0.59\approx 35.3\,\mathrm{AU}$，偏心率 $e=1-\frac{r_p}{a}\approx 1-\frac{0.59}{17.94}\approx 0.967$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一个质量为 $M$、半径为 $R$ 的均匀实心球体，在其内部挖去一个半径为 $R/2$、与大球内切的小球形空腔。求空腔内任意一点处的引力场强度 $\bm g$（提示：利用负质量叠加法与均匀球内引力场公式）。
+\begin{answer}
+空腔内为匀强引力场，大小恒为 $g=\dfrac{GM}{2R^2}$，方向由小空腔球心指向大球球心。
+\end{answer}
+\begin{solution}
+将挖空球体视为完整实心球（密度 $+\rho$，球心 $O$）与叠加在空腔处的负密度球（密度 $-\rho$，球心 $O'$，设 $\bm d=\overrightarrow{OO'}$ 且 $d=R/2$）之和。对空腔内任意点 $P$（相对 $O,O'$ 位矢分别为 $\bm r,\bm r'$，满足 $\bm r-\bm r'=\bm d$），由均匀球内引力场 $\bm g=-\frac{4}{3}\pi G\rho\bm r$ 叠加得
+\[
+  \bm g(P)=-\frac{4}{3}\pi G\rho\bm r-\left(-\frac{4}{3}\pi G\rho\bm r'\right)
+  =-\frac{4}{3}\pi G\rho(\bm r-\bm r')=-\frac{4}{3}\pi G\rho\bm d.
+\]
+因 $\rho=\frac{M}{\frac{4}{3}\pi R^3}$ 且 $d=R/2$，故空腔内引力场处处均匀：方向沿 $-\bm d$（方向沿 $-\bm d=\overrightarrow{O'O}$，即由小空腔球心指向大球球心），大小 $g=\frac{GM}{R^3}\cdot\frac{R}{2}=\frac{GM}{2R^2}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+质量为 $m$ 的探测器在半径为 $r_0$ 的圆轨道上绕中心天体 $M$ 运行。求：(1) 探测器从该圆轨道直接逃逸出天体 $M$ 引力场至少需增加的速率 $\Delta v$；(2) 若将探测器送入半径为 $2r_0$ 的更高圆轨道，总机械能需要增加多少？
+\begin{answer}
+(1) $\Delta v=(\sqrt{2}-1)\sqrt{\dfrac{GM}{r_0}}$；(2) $\Delta E=\dfrac{GMm}{4r_0}$。
+\end{answer}
+\begin{solution}
+(1) 原圆轨道速率 $v_c=\sqrt{GM/r_0}$，该高度局部逃逸速率 $v_{\mathrm{esc}}=\sqrt{2GM/r_0}$，顺轨切向点火所需最小增速为 $\Delta v=(\sqrt{2}-1)\sqrt{GM/r_0}$。
+(2) 圆轨道总机械能 $E(r)=-\frac{GMm}{2r}$，故从 $r_0$ 升至 $2r_0$ 的总能量增量为
+\[
+  \Delta E=\left(-\frac{GMm}{4r_0}\right)-\left(-\frac{GMm}{2r_0}\right)=\frac{GMm}{4r_0}>0.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+天文观测发现一对彼此绕转的圆轨道双星系统，两星间距 $d=2.0\,\mathrm{AU}$，公转周期 $T=2.0$ 年。利用广义开普勒第三定律求这对双星的总质量 $m_1+m_2$（以太阳质量 $M_\odot$ 为单位）。
+\begin{answer}
+$m_1+m_2=2.0\,M_\odot$。
+\end{answer}
+\begin{solution}
+对照地球绕日轨道（$a_E=1\,\mathrm{AU}$，$T_E=1$ 年，总质量近似 $M_\odot$），由广义开普勒第三定律 $\frac{m_1+m_2}{M_\odot}=\frac{(d/a_E)^3}{(T/T_E)^2}$ 得
+\[
+  m_1+m_2=\frac{2.0^3}{2.0^2}M_\odot=2.0\,M_\odot.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一航天器初始在地球低轨圆轨道（$r_1=6.70\times 10^6\,\mathrm{m}$）运行，现通过霍曼转移轨道进入同步圆轨道（$r_2=4.22\times 10^7\,\mathrm{m}$，取 $GM_E=3.986\times 10^{14}\,\mathrm{m^3/s^2}$）。计算两次点火所需的速度增量 $\Delta v_1,\Delta v_2$ 及半椭圆转移时间 $t_H$。
+\begin{answer}
+$\Delta v_1\approx 2.42\,\mathrm{km/s}$，$\Delta v_2\approx 1.46\,\mathrm{km/s}$，$t_H\approx 5.27\,\mathrm{h}$。
+\end{answer}
+\begin{solution}
+计算圆轨道速率：$v_{c1}=\sqrt{\frac{GM_E}{r_1}}\approx 7.71\,\mathrm{km/s}$，$v_{c2}=\sqrt{\frac{GM_E}{r_2}}\approx 3.07\,\mathrm{km/s}$。
+转移椭圆半长轴 $a_H=\frac{r_1+r_2}{2}=2.445\times 10^7\,\mathrm{m}$。由霍曼转移公式：
+\[
+  \Delta v_1=v_{c1}\left(\sqrt{\frac{2r_2}{r_1+r_2}}-1\right)
+  \approx 7.71\times\left(\sqrt{1.726}-1\right)\approx 2.42\,\mathrm{km/s},
+\]
+\[
+  \Delta v_2=v_{c2}\left(1-\sqrt{\frac{2r_1}{r_1+r_2}}\right)
+  \approx 3.07\times\left(1-\sqrt{0.2740}\right)\approx 1.46\,\mathrm{km/s}.
+\]
+转移时间 $t_H=\pi\sqrt{\frac{a_H^3}{GM_E}}\approx 1.90\times 10^4\,\mathrm{s}\approx 5.27\,\mathrm{h}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+月球（质量 $M_L$，地月平均距离 $D$）对地球表面（半径 $R_E\ll D$）产生潮汐引潮力。设地心处月球引力场为 $g_0=GM_L/D^2$，求面对月球一侧的近月点与背对月球一侧的远月点处，单位质量海水所受\textbf{引潮力}（该点月球引力场与地心引力场之差）的大小与方向，并说明其随距离 $D$ 按 $1/D^3$ 衰减。
+\begin{answer}
+近月点与远月点引潮力大小均近似为 $\Delta g\approx\dfrac{2GM_L R_E}{D^3}$，方向均沿地月连线背离地心向外拉伸（形成地球两侧对称双潮峰）。
+\end{answer}
+\begin{solution}
+取从地心指向月心的方向为正方向。在近月点（距月心 $D-R_E$），相对地心的引潮加速度为
+\[
+  \Delta g_{\text{近}}=\frac{GM_L}{(D-R_E)^2}-\frac{GM_L}{D^2}
+  =\frac{GM_L}{D^2}\left[\left(1-\frac{R_E}{D}\right)^{-2}-1\right]
+  \approx \frac{2GM_L R_E}{D^3}
+\]
+（指向月球，即背离地心）。在远月点（距月心 $D+R_E$）：
+\[
+  \Delta g_{\text{远}}=\frac{GM_L}{(D+R_E)^2}-\frac{GM_L}{D^2}
+  \approx -\frac{2GM_L R_E}{D^3}
+\]
+（背离月球，同样背离地心向外拉伸）。可见引潮力按 $1/D^3$ 衰减，这正是质量远小于太阳的月球却主导地球海洋潮汐的原因。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+在距中心天体 $M$ 为 $r_0$ 处，以初速率 $v_0=\sqrt{\frac{GM}{r_0}}$、且初速度方向与位矢 $\bm r_0$ 成夹角 $\alpha\in(0,\pi)$ 发射一颗卫星。求该卫星轨道的半长轴 $a$ 与偏心率 $e$。
+\begin{answer}
+$a=r_0$（与发射角 $\alpha$ 无关），$e=\abs{\cos\alpha}$。
+\end{answer}
+\begin{solution}
+总机械能仅取决于发射位置与速率大小：
+\[
+  E=\frac{1}{2}mv_0^2-\frac{GMm}{r_0}=\frac{GMm}{2r_0}-\frac{GMm}{r_0}=-\frac{GMm}{2r_0}.
+\]
+对照 $E=-\frac{GMm}{2a}$ 立得半长轴 $a=r_0$，完全与发射角 $\alpha$ 无关。角动量大小 $L=mr_0 v_0\sin\alpha=m\sqrt{GMr_0}\sin\alpha$。代入偏心率公式：
+\[
+  e=\sqrt{1+\frac{2EL^2}{G^2 M^2 m^3}}
+  =\sqrt{1+\frac{2\left(-\frac{GMm}{2r_0}\right)\bigl(m^2 GMr_0\sin^2\alpha\bigr)}{G^2 M^2 m^3}}
+  =\sqrt{1-\sin^2\alpha}=\abs{\cos\alpha}.
+\]
+当 $\alpha=\frac{\pi}{2}$（切向发射）时 $e=0$ 退化为圆轨道；发射角越偏离切向，椭圆越扁。
+\end{solution}
+\end{exercise}

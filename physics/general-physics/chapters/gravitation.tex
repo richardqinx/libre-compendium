@@ -1,0 +1,235 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{万有引力与天体力学}
+\label{ch:gravitation}
+
+万有引力定律是牛顿力学将天上行星运动与地面落体运动统一起来的伟大里程碑。本章从万有引力定律与引力场高斯定理出发，严格证明牛顿球壳定理，继而结合前两章建立的机械能守恒与有心力角动量守恒，通过有效势与比耐方程零跳跃推导开普勒三定律与活力公式，最后系统讨论三大宇宙速度、双星系统及航天工程中的霍曼转移轨道。
+
+\section{万有引力定律、引力场与牛顿球壳定理}
+\label{sec:universal-gravitation-shell}
+
+\begin{theorem}[万有引力定律]\label{thm:universal-gravitation}
+任意两个质量分别为 $m_1,m_2$、相距为 $r$ 的质点之间存在相互吸引的万有引力，其大小与质量乘积成正比、与距离平方成反比，方向沿两质点连线：
+\begin{equation}
+  \bm F_{12}=-G\frac{m_1 m_2}{r^2}\bm e_{r},
+  \label{eq:universal-gravitation}
+\end{equation}
+其中 $\bm e_r$ 由 $m_1$ 指向 $m_2$，万有引力常量 $G\approx 6.674\times 10^{-11}\,\mathrm{N\cdot m^2/kg^2}$（由卡文迪许扭秤实验首次精确测定）。
+\end{theorem}
+
+类比静电场强度，定义质量分布产生的\textbf{引力场强度}为检验质点单位质量所受的引力：$\bm g(\bm r):=\bm F/m$。点质量 $M$ 产生的引力场为 $\bm g(\bm r)=-\frac{GM}{r^2}\bm e_r$。由于其与真空点电荷电场 $\bm E=\frac{q}{4\pi\varepsilon_0 r^2}\bm e_r$ 具有完全相同的平方反比形式（只需作代换 $\frac{q}{\varepsilon_0}\leftrightarrow -4\pi GM$），由立体角积分立即得到\textbf{引力场高斯定理}：对任意闭合曲面 $S$，
+\begin{equation}
+  \oint_S\bm g\cdot\dd\bm S=-4\pi G M_{\mathrm{in}},
+  \label{eq:gravity-gauss}
+\end{equation}
+其中 $M_{\mathrm{in}}$ 为闭合曲面 $S$ 所包围的总质量。
+
+\begin{theorem}[牛顿球壳定理与均匀球体的引力场]\label{thm:newton-shell}
+\begin{enumerate}
+  \item \textbf{均匀球壳}：质量为 $M$、半径为 $R$ 的均匀薄球壳，在壳内任意点产生的引力场恒为零（$\bm g=\bm 0$）；在壳外任意点产生的引力场与全部质量集中于球心的点质量完全相同（$\bm g=-\frac{GM}{r^2}\bm e_r$）。
+  \item \textbf{均匀实心球}：质量为 $M$、半径为 $R$ 的均匀实心球体，在球内与球外的引力场大小分别为
+  \begin{equation}
+    g(r)=\begin{cases}
+      \dfrac{GM}{R^3}r, & r\le R,\\[8pt]
+      \dfrac{GM}{r^2}, & r>R.
+    \end{cases}
+    \label{eq:solid-sphere-gravity}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+由球对称性，引力场必沿径向且大小仅依赖到球心的距离 $r$，即 $\bm g=-g(r)\bm e_r$。取半径为 $r$ 的同心球面作为高斯面，代入\eqref{eq:gravity-gauss}得 $-g(r)\cdot 4\pi r^2=-4\pi G M_{\mathrm{in}}\implies g(r)=\frac{GM_{\mathrm{in}}}{r^2}$。
+\begin{itemize}
+  \item 对均匀薄球壳：$r<R$ 时 $M_{\mathrm{in}}=0\implies g=0$；$r>R$ 时 $M_{\mathrm{in}}=M\implies g=\frac{GM}{r^2}$。
+  \item 对均匀实心球：$r\le R$ 时 $M_{\mathrm{in}}=M\frac{r^3}{R^3}\implies g(r)=\frac{GM}{R^3}r$；$r>R$ 时 $M_{\mathrm{in}}=M\implies g(r)=\frac{GM}{r^2}$。
+\end{itemize}
+\end{proof}
+
+\begin{example}[title={穿过地球球心的光滑直隧道中的简谐运动}]\label{eg:earth-tunnel}
+将地球近似视为半径 $R=6.37\times 10^6\,\mathrm{m}$、密度均匀的静止球体（表面重力加速度 $g_0=GM/R^2=9.80\,\mathrm{m/s}^2$）。假设沿地球一条直径开凿一条穿过地心的真空光滑直隧道，从地表洞口静止释放一物体。证明物体在隧道内作简谐运动，并求其往返周期 $T$。
+\begin{solution}
+设物体距地心位移为 $x$（$-R\le x\le R$）。由\eqref{eq:solid-sphere-gravity}，物体在球内所受指向地心的引力为
+\[
+  F_x=-m\frac{GM}{R^3}x=-m\frac{g_0}{R}x.
+\]
+动力学方程 $\ddot{x}+\frac{g_0}{R}x=0$ 为标准简谐振动方程，固有角频率 $\omega_0=\sqrt{g_0/R}$。因此物体在两极洞口间作简谐振动，往返周期为
+\[
+  T=2\pi\sqrt{\frac{R}{g_0}}=2\pi\sqrt{\frac{6.37\times 10^6}{9.80}}\approx 5.06\times 10^3\,\mathrm{s}\approx 84.4\,\mathrm{min},
+\]
+恰好等于近地圆轨道卫星的公转周期（单程穿越地球仅需约 $42.2\,\mathrm{min}$）。
+\end{solution}
+\end{example}
+
+\section{引力势能、有效势与轨道分类}
+\label{sec:gravitational-effective-potential}
+
+取无穷远处为零势点，质量为 $m$ 的天体在固定中心天体 $M$（$M\gg m$）引力场中的引力势能为 $E_p(r)=-\frac{GMm}{r}$。由于万有引力是保守有心力，天体在轨道平面内的总机械能与角动量同时守恒：
+\[
+  E=\frac{1}{2}m\left(\dot{r}^2+r^2\dot{\theta}^2\right)-\frac{GMm}{r},\qquad
+  L=mr^2\dot{\theta}.
+\]
+将 $\dot{\theta}=\frac{L}{mr^2}$ 代入能量式，把切向动能改写为仅依赖 $r$ 的\textbf{离心势能}项 $\frac{L^2}{2mr^2}$，从而把二维轨道径向运动精确约化为一维有效势问题：
+\begin{equation}
+  E=\frac{1}{2}m\dot{r}^2+U_{\mathrm{eff}}(r),\qquad
+  U_{\mathrm{eff}}(r):=\frac{L^2}{2mr^2}-\frac{GMm}{r}.
+  \label{eq:gravity-effective-potential}
+\end{equation}
+如图~\ref{fig:hohmann-effective}(a) 所示，对 $U_{\mathrm{eff}}(r)$ 求导令其为零，得势阱最低点（稳定圆轨道半径）与最低总能量：
+\[
+  U_{\mathrm{eff}}'(r_0)=-\frac{L^2}{mr_0^3}+\frac{GMm}{r_0^2}=0
+  \implies r_0=\frac{L^2}{GMm^2},\qquad
+  E_{\min}=U_{\mathrm{eff}}(r_0)=-\frac{GMm}{2r_0}.
+\]
+依据总机械能 $E$ 的取值，轨道几何类型一目了然：
+\begin{itemize}
+  \item $E=E_{\min}<0$：$r\equiv r_0$ 恒定，为\textbf{圆轨道}（偏心率 $e=0$）；
+  \item $E_{\min}<E<0$：$r$ 在近日点 $r_{\min}$ 与远日点 $r_{\max}$ 之间往返，为束缚的\textbf{椭圆轨道}（$0<e<1$）；
+  \item $E=0$：恰能逃逸至无穷远且无穷远处速率为零，为\textbf{抛物线轨道}（$e=1$）；
+  \item $E>0$：飞掠后逃逸至无穷远且剩余非零速率 $v_\infty=\sqrt{2E/m}$，为\textbf{双曲线轨道}（$e>1$）。
+\end{itemize}
+
+\lcfigure[caption={(a) 万有引力场有效势 $U_{\mathrm{eff}}(r)$ 随总能量 $E$ 决定圆、椭圆、抛物线与双曲线四类轨道；(b) 连接两共面圆轨道 $r_1,r_2$ 的霍曼半椭圆转移轨道与两次切向点火 $\Delta v_1,\Delta v_2$。},label={fig:hohmann-effective}]{hohmann-effective-potential}
+
+\section{开普勒三定律的严格推导}
+\label{sec:kepler-laws}
+
+17 世纪初，约翰内斯·开普勒（Johannes Kepler）从第谷（Tycho Brahe）的精密天文观测数据中归纳出行星运动三定律；牛顿随后证明这三条经验定律完全是万有引力定律与牛顿力学定律的必然数学推论。
+
+\begin{theorem}[开普勒行星运动三定律与活力公式]\label{thm:kepler-laws}
+质量为 $m$ 的行星在质量为 $M\,(M\gg m)$ 的太阳引力作用下运动，满足：
+\begin{enumerate}
+  \item \textbf{第一定律（轨道定律）}：行星轨道是以太阳为一个焦点的圆锥曲线，极坐标方程为
+  \begin{equation}
+    r(\theta)=\frac{p}{1+e\cos\theta},\qquad
+    p=\frac{L^2}{GMm^2},\qquad
+    e=\sqrt{1+\frac{2EL^2}{G^2 M^2 m^3}}.
+    \label{eq:kepler-orbit}
+  \end{equation}
+  当 $E<0$ 时为椭圆，半长轴 $a=\frac{p}{1-e^2}$、总能量 $E=-\frac{GMm}{2a}$，且任意位置速率满足\textbf{活力公式（vis-viva equation）}：
+  \begin{equation}
+    v^2=GM\left(\frac{2}{r}-\frac{1}{a}\right).
+    \label{eq:vis-viva}
+  \end{equation}
+  \item \textbf{第二定律（面积定律）}：太阳到行星的位矢在相等时间内扫过的面积相等，$\frac{\dd A}{\dd t}=\frac{L}{2m}=\text{常量}$。
+  \item \textbf{第三定律（周期定律）}：椭圆轨道周期 $T$ 的平方与半长轴 $a$ 的立方成正比，且比例系数仅取决于中心天体质量 $M$：
+  \begin{equation}
+    \frac{T^2}{a^3}=\frac{4\pi^2}{GM}.
+    \label{eq:kepler-third}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\textbf{(1) 推导第一定律与活力公式}：令 $u(\theta):=1/r(\theta)$，将平方反比引力 $f(r)=-GMm/r^2=-GMm u^2$ 代入第 6 章比耐方程 $-\frac{L^2 u^2}{m}\left(\frac{\dd^2 u}{\dd\theta^2}+u\right)=f(1/u)$，两边消去 $-u^2$ 得常系数非齐次线性微分方程：
+\[
+  \frac{\dd^2 u}{\dd\theta^2}+u=\frac{GMm^2}{L^2}=:\frac{1}{p}.
+\]
+其通解为（选定近日点为极轴 $\theta=0$，取非负常数 $e\ge 0$）：
+\[
+  u(\theta)=\frac{1}{p}\bigl(1+e\cos\theta\bigr)\implies r(\theta)=\frac{p}{1+e\cos\theta},
+\]
+这正是焦点在原点、半通径为 $p$、偏心率为 $e$ 的圆锥曲线极坐标方程。
+
+为确定 $e$ 与总能量 $E$ 的关系，在近日点 $\theta=0$ 处有 $r_{\min}=\frac{p}{1+e}$ 且 $\dot{r}=0$，代入\eqref{eq:gravity-effective-potential}并用 $p=\frac{L^2}{GMm^2}$ 化简：
+\[
+  E=\frac{L^2}{2m r_{\min}^2}-\frac{GMm}{r_{\min}}
+  =\frac{GMm}{2p}(1+e)^2-\frac{GMm}{p}(1+e)
+  =\frac{GMm}{2p}(e^2-1).
+\]
+解出 $e$ 即得 $e=\sqrt{1+\frac{2Ep}{GMm}}=\sqrt{1+\frac{2EL^2}{G^2 M^2 m^3}}$。对椭圆（$0\le e<1$），半长轴 $a=\frac{r_{\min}+r_{\max}}{2}=\frac{1}{2}\left(\frac{p}{1+e}+\frac{p}{1-e}\right)=\frac{p}{1-e^2}$，代入 $E=\frac{GMm}{2p}(e^2-1)$ 立即得
+\[
+  E=-\frac{GMm}{2a}.
+\]
+再由 $\frac{1}{2}mv^2-\frac{GMm}{r}=E=-\frac{GMm}{2a}$ 解出 $v^2$，即得活力公式\eqref{eq:vis-viva}。
+
+\textbf{(2) 推导第二定律}：万有引力是有心力，由第 6 章\cref{thm:central-force-laws}直接得 $\frac{\dd A}{\dd t}=\frac{L}{2m}=\text{常量}$。
+
+\textbf{(3) 推导第三定律}：将 $\dd A=\frac{L}{2m}\dd t$ 在一个完整公转周期 $[0,T]$ 上积分，椭圆总面积为 $A=\pi ab$（半短轴 $b=a\sqrt{1-e^2}=\sqrt{ap}$），于是
+\[
+  \pi ab=\frac{L}{2m}T\implies T^2=\frac{4\pi^2 m^2 a^2 b^2}{L^2}=\frac{4\pi^2 m^2 a^3 p}{L^2}.
+\]
+代入 $p=\frac{L^2}{GMm^2}$，分子分母的 $L^2$ 与 $m^2$ 严格消去，立即得到开普勒第三定律 $\dfrac{T^2}{a^3}=\dfrac{4\pi^2}{GM}$。
+\end{proof}
+
+\section{三大宇宙速度、双星问题与霍曼转移轨道}
+\label{sec:cosmic-velocities-hohmann}
+
+\subsection*{三大宇宙速度}
+在地球表面（质量 $M_E\approx 5.972\times 10^{24}\,\mathrm{kg}$，半径 $R_E\approx 6.371\times 10^6\,\mathrm{m}$）忽略空气阻力与地球自转时，航天器脱离不同引力束缚所需的最小发射速率称为\textbf{宇宙速度}：
+\begin{enumerate}
+  \item \textbf{第一宇宙速度（环绕速度 $v_1$）}：贴地圆轨道运行速度，由 $\frac{GM_E m}{R_E^2}=\frac{mv_1^2}{R_E}$ 得
+  \[
+    v_1=\sqrt{\frac{GM_E}{R_E}}=\sqrt{gR_E}\approx 7.91\,\mathrm{km/s};
+  \]
+  \item \textbf{第二宇宙速度（逃逸速度 $v_2$）}：摆脱地球引力束缚（$E=0$）的最小速度，由 $\frac{1}{2}mv_2^2-\frac{GM_E m}{R_E}=0$ 得
+  \[
+    v_2=\sqrt{\frac{2GM_E}{R_E}}=\sqrt{2}v_1\approx 11.19\,\mathrm{km/s};
+  \]
+  \item \textbf{第三宇宙速度（逃离太阳系速度 $v_3$）}：地球绕太阳公转速率 $v_E\approx 29.78\,\mathrm{km/s}$。在地球公转轨道处摆脱太阳引力所需的日心逃逸速率为 $\sqrt{2}v_E$；若顺地球公转方向发射，探测器脱离地球引力影响球后只需具备相对地球的剩余速率 $v_\infty=(\sqrt{2}-1)v_E\approx 12.33\,\mathrm{km/s}$。再计入爬出地球引力势阱的能量要求 $\frac{1}{2}v_3^2-\frac{GM_E}{R_E}=\frac{1}{2}v_\infty^2$，立得
+  \[
+    v_3=\sqrt{v_2^2+(\sqrt{2}-1)^2 v_E^2}\approx\sqrt{11.19^2+12.33^2}\approx 16.65\,\mathrm{km/s}.
+  \]
+\end{enumerate}
+
+\subsection*{双星系统与广义开普勒第三定律}
+当两天体质量 $m_1,m_2$ 相当时，不能将其中一个视为静止。记相对位矢 $\bm r=\bm r_1-\bm r_2$，两星加速度相减得
+\[
+  \ddot{\bm r}=\ddot{\bm r}_1-\ddot{\bm r}_2=-\frac{Gm_2}{r^2}\bm e_r-\frac{Gm_1}{r^2}\bm e_r=-\frac{G(m_1+m_2)}{r^2}\bm e_r,
+\]
+等价于一个质量为约化质量 $\mu=\frac{m_1 m_2}{m_1+m_2}$ 的质点绕总质量为 $M=m_1+m_2$ 的固定力心运动。因此开普勒第三定律推广为
+\begin{equation}
+  \frac{T^2}{a^3}=\frac{4\pi^2}{G(m_1+m_2)},
+  \label{eq:binary-kepler-third}
+\end{equation}
+其中 $a$ 为两星相对椭圆轨道的半长轴（圆轨道时即两星间距 $d$）。天文学家正是借助\eqref{eq:binary-kepler-third}称量遥远双星的质量之和。
+
+\begin{example}[title={霍曼（Hohmann）转移轨道的两次变轨速度增量与转移时间}]\label{eg:hohmann-transfer}
+航天器初始沿半径为 $r_1$ 的共面圆轨道绕中心天体 $M$ 运行，现欲通过一条近心点在 $r_1$、远心点在 $r_2\,(r_2>r_1)$ 的半椭圆\textbf{霍曼转移轨道}（见图~\ref{fig:hohmann-effective}(b)）变轨至半径为 $r_2$ 的高圆轨道。求两次切向点火所需的速度增量 $\Delta v_1,\Delta v_2$ 及半椭圆转移时间 $t_H$。
+\begin{solution}
+转移椭圆的半长轴为 $a_H=\frac{r_1+r_2}{2}$。
+\begin{itemize}
+  \item \textbf{第一次点火（近心点 $r_1$ 处）}：原圆轨道速率 $v_{c1}=\sqrt{\frac{GM}{r_1}}$；由活力公式\eqref{eq:vis-viva}，转移椭圆在近心点所需速率为
+  \[
+    v_{p}=\sqrt{GM\left(\frac{2}{r_1}-\frac{2}{r_1+r_2}\right)}=\sqrt{\frac{GM}{r_1}\cdot\frac{2r_2}{r_1+r_2}},
+  \]
+  故首次加速增量 $\Delta v_1=v_p-v_{c1}=\sqrt{\frac{GM}{r_1}}\left(\sqrt{\frac{2r_2}{r_1+r_2}}-1\right)>0$。
+  \item \textbf{第二次点火（远心点 $r_2$ 处）}：到达远心点时的椭圆速率 $v_a=\sqrt{\frac{GM}{r_2}\cdot\frac{2r_1}{r_1+r_2}}$，目标高圆轨道速率 $v_{c2}=\sqrt{\frac{GM}{r_2}}$，故二次加速增量 $\Delta v_2=v_{c2}-v_a=\sqrt{\frac{GM}{r_2}}\left(1-\sqrt{\frac{2r_1}{r_1+r_2}}\right)>0$。
+  \item \textbf{转移时间}：为转移椭圆周期的一半，由开普勒第三定律得
+  \[
+    t_H=\frac{T_H}{2}=\pi\sqrt{\frac{a_H^3}{GM}}=\pi\sqrt{\frac{(r_1+r_2)^3}{8GM}}.
+  \]
+\end{itemize}
+\end{solution}
+\end{example}
+
+\begin{method}[天体力学问题的核心工具箱]
+\begin{enumerate}
+  \item \textbf{圆轨道问题}：直接列向心力方程 $\frac{GMm}{r^2}=m\frac{v^2}{r}=m\omega^2 r=m\frac{4\pi^2}{T^2}r$；
+  \item \textbf{椭圆与变轨问题}：优先联立\textbf{活力公式} $v^2=GM(\frac{2}{r}-\frac{1}{a})$、\textbf{能量关系} $E=-\frac{GMm}{2a}$ 与\textbf{开普勒第三定律} $T^2/a^3=4\pi^2/(GM)$；
+  \item \textbf{巧用黄金代换 $GM=g_0 R^2$}：当题目给出星球表面重力加速度 $g_0$ 与半径 $R$ 而未给 $G,M$ 时，立即用 $GM=g_0 R^2$ 消元。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{高轨道变轨误以为“总机械能降低”}：卫星从低圆轨道升至高圆轨道时，虽然运行速率 $v=\sqrt{GM/r}$ 变小（动能减小），但引力势能增加量为动能减少量的 $2$ 倍，总机械能 $E=-\frac{GMm}{2r}$ \textbf{严格增大}，必须火箭点火加速做正功；
+  \item \textbf{逃逸速度误用 $E=0$ 而漏掉初始位置高度}：从距地心 $r>R_E$ 的高空发射，局部逃逸速度为 $\sqrt{2GM_E/r}$，小于地表第二宇宙速度 $11.19\,\mathrm{km/s}$；
+  \item \textbf{计算第三宇宙速度直接把 $(\sqrt{2}-1)v_E$ 与 $v_2$ 代数相加}：必须按能量守恒做\textbf{平方和开方} $v_3=\sqrt{v_2^2+v_\infty^2}$，而不能直接相加。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{万有引力与球壳定理}：引力场高斯定理 $\oint\bm g\cdot\dd\bm S=-4\pi GM_{\mathrm{in}}$；均匀球壳内场强为零，均匀球内 $g\propto r$、球外 $g\propto 1/r^2$。
+  \item \textbf{有效势与开普勒三定律}：$U_{\mathrm{eff}}=\frac{L^2}{2mr^2}-\frac{GMm}{r}$；由比耐方程导出圆锥曲线轨道 $r(\theta)=\frac{p}{1+e\cos\theta}$、活力公式 $v^2=GM(\frac{2}{r}-\frac{1}{a})$、$E=-\frac{GMm}{2a}$ 与 $\frac{T^2}{a^3}=\frac{4\pi^2}{GM}$。
+  \item \textbf{航天与双星}：三大宇宙速度 $v_1\approx 7.91$、$v_2\approx 11.19$、$v_3\approx 16.65\,\mathrm{km/s}$；双星满足 $\frac{T^2}{a^3}=\frac{4\pi^2}{G(m_1+m_2)}$；霍曼转移是连接两共面圆轨道的能量最省双脉冲变轨方案。
+\end{itemize}
+\end{summary}
