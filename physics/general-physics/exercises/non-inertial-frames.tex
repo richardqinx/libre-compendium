@@ -1,0 +1,151 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+质量 $m=60\,\mathrm{kg}$ 的人站在升降机内的体重计上（取 $g=9.8\,\mathrm{m/s}^2$）。在升降机非惯性系中分析，分别求以下两种情形下体重计的示数（等效支持力）：(1) 升降机以 $a_0=2.0\,\mathrm{m/s}^2$ 加速上升；(2) 升降机以 $a_0=2.0\,\mathrm{m/s}^2$ 加速下降。
+\begin{answer}
+(1) $708\,\mathrm{N}$（超重）；(2) $468\,\mathrm{N}$（失重）。
+\end{answer}
+\begin{solution}
+在升降机参考系中人处于静止平衡。
+(1) 加速上升时平动惯性力向下，大小 $ma_0$，平衡方程 $N=mg+ma_0=60\times(9.8+2.0)=708\,\mathrm{N}$；
+(2) 加速下降时平动惯性力向上，平衡方程 $N=mg-ma_0=60\times(9.8-2.0)=468\,\mathrm{N}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一辆火车在平直轨道上以恒定加速度 $a_0$ 向右加速行驶，车厢顶部用轻绳悬挂一质量为 $m$ 的小球。在车厢参考系中求小球相对车厢静止时摆线向后偏离竖直方向的角度 $\theta$ 及绳中张力 $T$。
+\begin{answer}
+$\tan\theta=\dfrac{a_0}{g}$，$T=m\sqrt{g^2+a_0^2}$。
+\end{answer}
+\begin{solution}
+在车厢平动非惯性系中，小球受重力 $mg$（向下）、平动惯性力 $ma_0$（向左）与绳张力 $T$ 三力平衡。等效重力大小 $G_{\mathrm{eff}}=m\sqrt{g^2+a_0^2}$，偏离竖直方向角度满足 $\tan\theta=\frac{ma_0}{mg}=\frac{a_0}{g}$，故绳张力 $T=G_{\mathrm{eff}}=m\sqrt{g^2+a_0^2}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+倾角为 $\theta$ 的光滑斜面置于水平轨道上。欲使放在斜面上的质量为 $m$ 的小滑块与斜面保持相对静止而不上下滑动，斜面必须以多大的水平加速度 $a_0$ 向哪一方向加速运动？
+\begin{answer}
+沿斜面低端指向高端的水平方向加速，大小 $a_0=g\tan\theta$。
+\end{answer}
+\begin{solution}
+设斜面朝高端方向水平加速 $a_0$，在斜面参考系中滑块受重力 $mg$、支持力 $N$ 及水平指向低端的惯性力 $ma_0$。沿斜面方向平衡要求 $mg\sin\theta=ma_0\cos\theta$，解得 $a_0=g\tan\theta$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+游乐场中的竖直圆筒“魔盘”内半径 $R=2.5\,\mathrm{m}$，人与筒壁间的静摩擦因数 $\mu_s=0.40$（取 $g=9.8\,\mathrm{m/s}^2$）。在随圆筒共转的参考系中，求撤去底板后人不沿筒壁下滑所需的最小角速度 $\omega_{\min}$。
+\begin{answer}
+$\omega_{\min}=\sqrt{\dfrac{g}{\mu_s R}}\approx 3.13\,\mathrm{rad/s}$。
+\end{answer}
+\begin{solution}
+在旋转参考系中，人相对筒壁静止：水平方向筒壁支持力平衡惯性离心力 $N=m\omega^2 R$；竖直方向静摩擦力平衡重力 $mg=f_s\le\mu_s N=\mu_s m\omega^2 R$。解得 $\omega\ge\sqrt{\frac{g}{\mu_s R}}=\sqrt{\frac{9.8}{0.40\times 2.5}}\approx 3.13\,\mathrm{rad/s}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一盛水圆筒绕自身竖直中心对称轴以恒定角速度 $\omega$ 匀速旋转，待水相对圆筒静止后，在旋转参考系中求自由液面的形状方程 $z(r)$（取轴心液面最低点为原点 $r=0,\,z=0$）。
+\begin{answer}
+旋转抛物面 $z(r)=\dfrac{\omega^2 r^2}{2g}$。
+\end{answer}
+\begin{solution}
+在旋转参考系中，静止自由液面必为等效势能（重力势能与离心势能之和）的等势面：
+\[
+  E_{p,\mathrm{eff}}(r,z)=mgz-\frac{1}{2}m\omega^2 r^2=\text{常量}.
+\]
+由液面过原点 $(0,0)$ 知常量为 $0$，立得 $z(r)=\dfrac{\omega^2 r^2}{2g}$，为旋转抛物面。（也可由液面切线垂直于等效重力 $\bm g_{\mathrm{eff}}=\omega^2 r\bm e_r-g\bm k$ 得 $\frac{\dd z}{\dd r}=\frac{\omega^2 r}{g}$，积分即得。）
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+利用旋转参考系中的能量守恒（含离心势能），求质量为 $m$ 的光滑小珠在绕竖直轴以角速度 $\omega$ 匀速旋转的水平细直槽内，由距轴 $r_0$ 处相对静止释放滑至距轴 $r_1\,(r_1>r_0)$ 处时的相对速率 $v'$ 及此时槽壁的科里奥利支持力 $N$。
+\begin{answer}
+$v'=\omega\sqrt{r_1^2-r_0^2}$，$N=2m\omega^2\sqrt{r_1^2-r_0^2}$。
+\end{answer}
+\begin{solution}
+在匀速旋转系中，科里奥利力与光滑槽壁支持力均不做功，相对动能加离心势能守恒：
+\[
+  0-\frac{1}{2}m\omega^2 r_0^2=\frac{1}{2}m{v'}^2-\frac{1}{2}m\omega^2 r_1^2
+  \implies v'=\omega\sqrt{r_1^2-r_0^2}.
+\]
+垂直于直槽方向支持力平衡科里奥利力，故 $N=2m\omega v'=2m\omega^2\sqrt{r_1^2-r_0^2}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+一列质量 $m=2.0\times 10^6\,\mathrm{kg}$ 的列车在北纬 $\lambda=45^\circ$ 处的平直铁轨上以速率 $v'=30\,\mathrm{m/s}$ 由南向北匀速行驶（地球自转角速度 $\omega=7.29\times 10^{-5}\,\mathrm{rad/s}$）。求列车因地球自转对哪一侧铁轨产生额外的侧向挤压，并计算该侧向科里奥利力的大小。
+\begin{answer}
+向右（东侧）铁轨产生额外挤压，大小约为 $6.19\times 10^3\,\mathrm{N}$。
+\end{answer}
+\begin{solution}
+北半球水平运动物体所受科里奥利力指向运动方向右侧（由南向北行驶的右侧即正东方向），故列车挤压东侧铁轨。其水平分力大小为
+\[
+  F_{\text{科},\parallel}=2m\omega v'\sin\lambda
+  =2\times 2.0\times 10^6\times 7.29\times 10^{-5}\times 30\times\frac{\sqrt{2}}{2}
+  \approx 6.19\times 10^3\,\mathrm{N}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+在北纬 $\lambda=30^\circ$ 处，从高 $h=100\,\mathrm{m}$ 的塔顶由静止释放一重物（忽略空气阻力，取 $g=9.80\,\mathrm{m/s}^2$、$\omega=7.29\times 10^{-5}\,\mathrm{rad/s}$）。计算重物落地时相对铅垂线向东偏离的距离 $\Delta x$。
+\begin{answer}
+$\Delta x\approx 1.90\,\mathrm{cm}$。
+\end{answer}
+\begin{solution}
+代入自由落体偏东公式 $\Delta x=\frac{1}{3}\omega\cos\lambda\sqrt{\frac{8h^3}{g}}$：
+\[
+  \Delta x=\frac{1}{3}\times 7.29\times 10^{-5}\times\frac{\sqrt{3}}{2}\times\sqrt{\frac{8\times 100^3}{9.80}}
+  \approx 2.104\times 10^{-5}\times 903.5\approx 0.0190\,\mathrm{m}=1.90\,\mathrm{cm}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+在北纬 $\lambda=40^\circ$ 处的科学馆内悬挂一傅科摆。求：(1) 摆面相对地面每小时顺时针转过的角度；(2) 摆面完成一整周 $360^\circ$ 进动所需的周期 $T_F$（取地球恒星自转周期 $T_0=23.93\,\mathrm{h}$）。
+\begin{answer}
+(1) 约 $9.67^\circ/\mathrm{h}$；(2) $T_F\approx 37.2\,\mathrm{h}$。
+\end{answer}
+\begin{solution}
+(1) 地球每小时自转 $\frac{360^\circ}{23.93\,\mathrm{h}}\approx 15.04^\circ/\mathrm{h}$。北纬 $\lambda=40^\circ$ 处傅科摆进动角速率为
+\[
+  \Omega=\omega\sin 40^\circ\approx 15.04^\circ/\mathrm{h}\times 0.6428\approx 9.67^\circ/\mathrm{h}.
+\]
+(2) 进动一整周所需时间为 $T_F=\frac{T_0}{\sin 40^\circ}\approx\frac{23.93}{0.6428}\approx 37.2\,\mathrm{h}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+一半径为 $R$ 的光滑细圆环绕其一条竖直直径以恒定角速度 $\omega$ 匀速旋转，环上套有一质量为 $m$ 的小珠。在随圆环共转的参考系中：
+(1) 求小珠相对圆环保持静止的平衡位置（以小珠与圆环最低点所成圆心角 $\theta\in[0,\pi)$ 表示）；
+(2) 讨论当 $\omega$ 超过临界角速度 $\omega_c=\sqrt{g/R}$ 时，最低点 $\theta=0$ 与非零平衡角 $\theta_0$ 的稳定性。
+\begin{answer}
+(1) $\theta=0$ 恒为平衡点；当 $\omega>\sqrt{g/R}$ 时还出现非零平衡点 $\cos\theta_0=\dfrac{g}{\omega^2 R}$；(2) $\omega\le\sqrt{g/R}$ 时 $\theta=0$ 稳定；$\omega>\sqrt{g/R}$ 时 $\theta=0$ 失稳，而 $\theta_0$ 为稳定平衡点。
+\end{answer}
+\begin{solution}
+(1) 在旋转系中，小珠的等效势能（以圆心为重力零势面）为
+\[
+  U_{\mathrm{eff}}(\theta)=-mgR\cos\theta-\frac{1}{2}m\omega^2 R^2\sin^2\theta.
+\]
+求一阶导数并令其为零：
+\[
+  U_{\mathrm{eff}}'(\theta)=mgR\sin\theta-m\omega^2 R^2\sin\theta\cos\theta
+  =mR\sin\theta\bigl(g-\omega^2 R\cos\theta\bigr)=0.
+\]
+故 $\theta=0$ 恒为平衡点；当 $\omega>\sqrt{g/R}$ 时，还有对称的非零平衡角满足 $\cos\theta_0=\frac{g}{\omega^2 R}$。
+
+(2) 计算二阶导数 $U_{\mathrm{eff}}''(\theta)=mR\bigl[g\cos\theta-\omega^2 R(\cos^2\theta-\sin^2\theta)\bigr]$：
+\begin{itemize}
+  \item 在 $\theta=0$ 处，$U_{\mathrm{eff}}''(0)=mR(g-\omega^2 R)$：当 $\omega<\sqrt{g/R}$ 时 $>0$（稳定），当 $\omega>\sqrt{g/R}$ 时 $<0$（不稳定）；
+  \item 当 $\omega>\sqrt{g/R}$ 时，在 $\cos\theta_0=\frac{g}{\omega^2 R}$ 处，$U_{\mathrm{eff}}''(\theta_0)=m\omega^2 R^2\sin^2\theta_0>0$，故 $\theta_0$ 为稳定平衡位置（这是经典的超临界叉式分岔模型）。
+\end{itemize}
+\end{solution}
+\end{exercise}

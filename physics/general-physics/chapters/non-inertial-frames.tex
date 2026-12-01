@@ -1,0 +1,202 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{非惯性参考系}
+\label{ch:non-inertial-frames}
+
+牛顿运动定律只在惯性参考系中直接成立；然而在实际工程与自然现象中，我们常常更习惯在加速车厢、旋转圆盘或自转的地球表面上直接描述物体的运动。为了在加速或转动的\textbf{非惯性参考系}中保留牛顿第二定律的形式，必须引入与参考系加速度相关的\textbf{惯性力}。本章从加速平动系出发，先严格推导转动参考系中的矢量求导公式，继而零跳跃导出惯性离心力、科里奥利力与欧拉惯性力，并系统分析地球自转引发的重力纬度变化、落体偏东与傅科摆等经典物理效应。
+
+\section{加速平动参考系与平动惯性力}
+\label{sec:translating-non-inertial}
+
+设参考系 $S'$ 相对惯性系 $S$ 作加速度为 $\bm a_0(t)$ 的平动（坐标轴方向保持不变）。由第 1 章伽利略加速度合成定理，质点在两系中的加速度满足 $\bm a=\bm a'+\bm a_0$。将其代入惯性系牛顿第二定律 $\bm F=m\bm a$（$\bm F$ 为全部真实外力的合力）并移项，即得加速平动系中的动力学方程：
+\begin{equation}
+  m\bm a'=\bm F+\bm F_{\text{惯}},\qquad
+  \bm F_{\text{惯}}:=-m\bm a_0.
+  \label{eq:translating-inertial-force}
+\end{equation}
+$\bm F_{\text{惯}}=-m\bm a_0$ 称为\textbf{平动惯性力}，方向恒与参考系加速度 $\bm a_0$ 相反。需要深刻把握惯性力的三点本质：
+\begin{itemize}
+  \item 惯性力源于参考系本身的非惯性加速，\textbf{没有施力物体}，因此\textbf{不存在牛顿第三定律的反作用力}；
+  \item 平动惯性力正比于物体的质量 $m$，与匀强重力 $m\bm g$ 具有完全相同的数学形式；
+  \item 因此在加速度为 $\bm a_0$ 的平动系中，重力与平动惯性力可合并为\textbf{等效重力场}：
+  \[
+    \bm G_{\mathrm{eff}}=m(\bm g-\bm a_0)=:m\bm g_{\mathrm{eff}}.
+  \]
+  当升降机自由下落（$\bm a_0=\bm g$）时，$\bm g_{\mathrm{eff}}=\bm 0$，厢内一切物体呈现完全失重状态——这正是爱因斯坦提出广义相对论\textbf{等效原理}（局域引力场与匀加速参考系不可区分）的物理起点。
+\end{itemize}
+
+\begin{example}[title={用平动非惯性系求解光滑斜面体上的滑块运动}]\label{eg:wedge-non-inertial}
+倾角为 $\theta$、质量为 $M$ 的光滑斜面体置于光滑水平地面上，质量为 $m$ 的滑块沿斜面无摩擦下滑（见上一章图~\ref{fig:wedge-block-fbd}）。改在固连于斜面体的平动非惯性系 $S'$ 中，求滑块相对斜面的加速度 $a'$ 与斜面体向左的加速度 $A$。
+\begin{solution}
+斜面体相对地面向左加速，加速度为 $A$，故在 $S'$ 系中滑块除受重力 $mg$ 与支持力 $N$ 外，还受水平向右的平动惯性力 $F_{\text{惯}}=mA$。
+在 $S'$ 系中滑块只能沿斜面运动（垂直斜面方向相对加速度为零），沿斜面与垂直斜面列式：
+\[
+  mg\sin\theta+mA\cos\theta=ma',\qquad
+  N+mA\sin\theta=mg\cos\theta.
+\]
+再对斜面体在地面惯性系中列水平方程：$N\sin\theta=MA$。将 $N=mg\cos\theta-mA\sin\theta$ 代入得
+\[
+  (mg\cos\theta-mA\sin\theta)\sin\theta=MA
+  \implies A=\frac{m\sin\theta\cos\theta}{M+m\sin^2\theta}g,
+\]
+代回第一式立得 $a'=g\sin\theta+A\cos\theta=\dfrac{(M+m)\sin\theta}{M+m\sin^2\theta}g$，与惯性系解法结果完全一致，而几何分解大为简化。
+\end{solution}
+\end{example}
+
+\section{转动参考系中的矢量求导公式}
+\label{sec:rotating-frame-derivative}
+
+若参考系 $S'$ 不仅平动，还相对惯性系 $S$ 以角速度 $\bm\omega(t)$ 转动，则固连于 $S'$ 系的单位基矢 $(\bm i',\bm j',\bm k')$ 在惯性系 $S$ 中随时间旋转，不再是常矢量。
+
+\begin{theorem}[转动参考系中的矢量时间导数公式]\label{thm:rotating-vector-deriv}
+设参考系 $S'$ 相对惯性系 $S$ 以瞬时角速度 $\bm\omega(t)$ 转动（两系原点重合），则任意矢量 $\bm A(t)$ 在两系中对时间的导数满足
+\begin{equation}
+  \left(\frac{\dd\bm A}{\dd t}\right)_S=\left(\frac{\dd\bm A}{\dd t}\right)_{S'}+\bm\omega\times\bm A.
+  \label{eq:rotating-deriv}
+\end{equation}
+\end{theorem}
+\begin{proof}
+将矢量 $\bm A$ 在 $S'$ 系的随体正交基 $(\bm i',\bm j',\bm k')$ 下展开：$\bm A=A_x'\bm i'+A_y'\bm j'+A_z'\bm k'$。在惯性系 $S$ 中对时间求导：
+\[
+  \left(\frac{\dd\bm A}{\dd t}\right)_S
+  =\left(\dot{A}_x'\bm i'+\dot{A}_y'\bm j'+\dot{A}_z'\bm k'\right)
+  +\left(A_x'\frac{\dd\bm i'}{\dd t}+A_y'\frac{\dd\bm j'}{\dd t}+A_z'\frac{\dd\bm k'}{\dd t}\right).
+\]
+第一项正是 $S'$ 系观察者测得的导数 $\left(\frac{\dd\bm A}{\dd t}\right)_{S'}$。对于第二项，单位矢量 $\bm i',\bm j',\bm k'$ 固连于以角速度 $\bm\omega$ 旋转的刚性坐标系中，其末端线速度分别满足
+\[
+  \frac{\dd\bm i'}{\dd t}=\bm\omega\times\bm i',\qquad
+  \frac{\dd\bm j'}{\dd t}=\bm\omega\times\bm j',\qquad
+  \frac{\dd\bm k'}{\dd t}=\bm\omega\times\bm k'.
+\]
+代入第二项并由叉乘线性性合并，即得
+\[
+  A_x'(\bm\omega\times\bm i')+A_y'(\bm\omega\times\bm j')+A_z'(\bm\omega\times\bm k')
+  =\bm\omega\times(A_x'\bm i'+A_y'\bm j'+A_z'\bm k')=\bm\omega\times\bm A,
+\]
+从而严格证得\eqref{eq:rotating-deriv}。
+\end{proof}
+
+\section{惯性离心力、科里奥利力与欧拉惯性力}
+\label{sec:centrifugal-coriolis}
+
+连续两次运用\cref{thm:rotating-vector-deriv}，即可零跳跃导出一般转动参考系中的牛顿动力学方程。
+
+\begin{theorem}[转动参考系中的动力学方程]\label{thm:rotating-dynamics}
+设非惯性系 $S'$ 原点与惯性系 $S$ 重合并以角速度 $\bm\omega(t)$ 转动，质点在 $S'$ 系中的位矢、相对速度与相对加速度分别为 $\bm r,\bm v',\bm a'$，则
+\begin{equation}
+  m\bm a'=\bm F+\bm F_{\text{离}}+\bm F_{\text{科}}+\bm F_{\text{欧拉}},
+  \label{eq:rotating-dynamics}
+\end{equation}
+其中三项惯性力分别为：
+\begin{enumerate}
+  \item \textbf{惯性离心力}：$\bm F_{\text{离}}:=-m\bm\omega\times(\bm\omega\times\bm r)=m\omega^2\bm r_\perp$（$\bm r_\perp$ 为质点由转轴引出的垂直径向矢量，指向垂直转轴向外）；
+  \item \textbf{科里奥利（Coriolis）力}：$\bm F_{\text{科}}:=-2m\bm\omega\times\bm v'$（仅当质点相对转动系运动时出现，方向垂直于 $\bm\omega$ 与 $\bm v'$）；
+  \item \textbf{欧拉惯性力}：$\bm F_{\text{欧拉}}:=-m\dot{\bm\omega}\times\bm r$（仅当参考系作变速转动 $\dot{\bm\omega}\neq\bm 0$ 时出现）。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+对位矢 $\bm r$ 应用\eqref{eq:rotating-deriv}，得惯性系速度 $\bm v$ 与相对速度 $\bm v':=\left(\frac{\dd\bm r}{\dd t}\right)_{S'}$ 的关系：
+\[
+  \bm v=\left(\frac{\dd\bm r}{\dd t}\right)_S=\bm v'+\bm\omega\times\bm r.
+\]
+再对 $\bm v$ 应用\eqref{eq:rotating-deriv}求惯性系加速度 $\bm a=\left(\frac{\dd\bm v}{\dd t}\right)_S$（注意到 $\left(\frac{\dd\bm\omega}{\dd t}\right)_S=\left(\frac{\dd\bm\omega}{\dd t}\right)_{S'}+\bm\omega\times\bm\omega=\dot{\bm\omega}$）：
+\[
+\begin{aligned}
+  \bm a&=\left(\frac{\dd\bm v}{\dd t}\right)_{S'}+\bm\omega\times\bm v\\
+  &=\left(\frac{\dd\bm v'}{\dd t}\right)_{S'}+\dot{\bm\omega}\times\bm r+\bm\omega\times\left(\frac{\dd\bm r}{\dd t}\right)_{S'}
+    +\bm\omega\times\bigl(\bm v'+\bm\omega\times\bm r\bigr)\\
+  &=\bm a'+2\bm\omega\times\bm v'+\bm\omega\times(\bm\omega\times\bm r)+\dot{\bm\omega}\times\bm r.
+\end{aligned}
+\]
+代入惯性系牛顿第二定律 $\bm F=m\bm a$ 并把三项附加加速度移至方程右端，立即得到\eqref{eq:rotating-dynamics}。最后由双重矢积公式 $\bm\omega\times(\bm\omega\times\bm r)=(\bm\omega\cdot\bm r)\bm\omega-\omega^2\bm r=-\omega^2\bm r_\perp$，即确认 $\bm F_{\text{离}}=m\omega^2\bm r_\perp$。
+\end{proof}
+
+如图~\ref{fig:rotating-frame-forces} 所示，对匀速转动系（$\dot{\bm\omega}=\bm 0$），两项惯性力具有截然不同的能量特征：
+\begin{itemize}
+  \item \textbf{惯性离心力是保守力}：因 $\bm F_{\text{离}}=m\omega^2\bm r_\perp=-\nabla\left(-\frac{1}{2}m\omega^2 r_\perp^2\right)$，可引入\textbf{离心势能} $E_{p,\text{离}}=-\frac{1}{2}m\omega^2 r_\perp^2$；
+  \item \textbf{科里奥利力永不做功}：因 $\bm F_{\text{科}}\perp\bm v'$，功率 $\bm F_{\text{科}}\cdot\bm v'=0$，它只改变质点相对运动的方向而不改变相对速率大小（与磁场洛伦兹力高度类比）。
+\end{itemize}
+
+\lcfigure[caption={俯视逆时针匀速旋转圆盘上的惯性力：质点沿径向向外以相对速度 $\bm v'$ 运动时，受沿径向向外的惯性离心力 $\bm F_{\text{离}}$ 与垂直指向右侧的科里奥利力 $\bm F_{\text{科}}$。},label={fig:rotating-frame-forces}]{rotating-frame-forces}
+
+\begin{example}[title={匀速旋转光滑直槽内小珠的运动与槽壁反力}]\label{eg:rotating-rod-bead}
+一光滑水平细直槽绕一端固定竖直轴 $O$ 以恒定角速度 $\omega$ 逆时针匀速转动。质量为 $m$ 的小珠初始相对直槽静止于距轴 $r_0>0$ 处。求此后任意时刻小珠的径向坐标 $r(t)$ 及直槽侧壁对小珠的支持力 $N(t)$。
+\begin{solution}
+在随直槽共转的参考系 $S'$ 中，小珠沿直槽方向不受真实外力，仅受向外的惯性离心力 $m\omega^2 r$；垂直于直槽方向受侧壁支持力 $N$ 与科里奥利力 $F_{\text{科}}=2m\omega\dot{r}$（方向顺时针，即沿 $-\bm e_\theta$ 方向）。
+沿径向与垂直直槽方向列动力学方程：
+\[
+  m\ddot{r}=m\omega^2 r,\qquad
+  N-2m\omega\dot{r}=0.
+\]
+第一式 $\ddot{r}-\omega^2 r=0$ 的通解为 $r(t)=C_1\cosh(\omega t)+C_2\sinh(\omega t)$。代入初值 $r(0)=r_0$、$\dot{r}(0)=0$ 得 $C_1=r_0,\,C_2=0$，故
+\[
+  r(t)=r_0\cosh(\omega t),\qquad
+  \dot{r}(t)=r_0\omega\sinh(\omega t).
+\]
+代入第二式得侧壁沿转动前方（$+\bm e_\theta$ 方向）施加的支持力：
+\[
+  N(t)=2m\omega\dot{r}(t)=2m r_0\omega^2\sinh(\omega t).
+\]
+\end{solution}
+\end{example}
+
+\section{地球自转引起的典型力学效应}
+\label{sec:earth-rotation-effects}
+
+地球以角速度 $\omega=\frac{2\pi}{86164\,\mathrm{s}}\approx 7.292\times 10^{-5}\,\mathrm{rad/s}$ 自西向东自转，因此地面参考系严格而言是一个匀速转动非惯性系。
+
+\begin{enumerate}
+  \item \textbf{重力加速度随纬度的变化}：在北纬 $\lambda$ 处，地面静止物体受万有引力 $m\bm g_0$（指向地心）与垂直地轴向外的惯性离心力 $m\omega^2 R\cos\lambda\,\bm e_\perp$（$R\approx 6.371\times 10^6\,\mathrm{m}$ 为地球半径）。两者合成即为地面测得的表观重力 $m\bm g$。因 $\omega^2 R\approx 0.0339\,\mathrm{m/s}^2\ll g_0$，沿径向投影保留一阶项得
+  \[
+    g(\lambda)\approx g_0-\omega^2 R\cos^2\lambda.
+  \]
+  可见赤道（$\lambda=0$）处重力加速度因离心力最大而比两极（$\lambda=\frac{\pi}{2}$）小约 $0.034\,\mathrm{m/s}^2$（叠加地球扁球形状效应后，实际两极与赤道差约 $0.052\,\mathrm{m/s}^2$）。
+  \item \textbf{水平运动物体的侧向偏转与气旋}：在北纬 $\lambda$ 处建立局域直角系：$x'$ 指向正东，$y'$ 指向正北，$z'$ 指向天顶（竖直向上）。地球自转角速度分解为 $\bm\omega=\omega\cos\lambda\,\bm j'+\omega\sin\lambda\,\bm k'$。当物体以水平速度 $\bm v'=v_x'\bm i'+v_y'\bm j'$ 运动时，科里奥利力在水平面内的分量为
+  \[
+    \bm F_{\text{科},\parallel}=2m\omega\sin\lambda\bigl(v_y'\bm i'-v_x'\bm j'\bigr).
+  \]
+  在北半球（$\sin\lambda>0$），该力恒指向水平速度的\textbf{右侧}（南半球指向左侧），大小为 $2m\omega v'\sin\lambda$。这导致北半球空气向低压中心辐合时向右偏转，形成\textbf{逆时针旋转的气旋（台风）}，并使北半球直行河流的右岸受冲刷更甚。
+  \item \textbf{自由落体偏东}：从北纬 $\lambda$ 处高度 $h$ 由静止释放自由落体，在一阶近似下下落速度为 $\bm v'\approx -gt\bm k'$。代入科里奥利力公式得向东分量：
+  \[
+    F_{\text{科},x}=-2m(\bm\omega\times\bm v')_x=-2m\bigl(-\omega\cos\lambda\cdot gt\bigr)=2m\omega g t\cos\lambda\implies \ddot{x}'=2\omega g t\cos\lambda.
+  \]
+  从 $t=0$（$x'=0,\,\dot{x}'=0$）连续两次积分得 $x'(t)=\frac{1}{3}\omega g t^3\cos\lambda$。代入落地时间 $t\approx\sqrt{2h/g}$，立得自由落体向东偏离铅垂线的距离：
+  \begin{equation}
+    \Delta x=\frac{1}{3}\omega\cos\lambda\sqrt{\frac{8h^3}{g}}.
+    \label{eq:eastward-deflection}
+  \end{equation}
+  \item \textbf{傅科（Foucault）摆}：1851 年，莱昂·傅科在巴黎先贤祠用长 $67\,\mathrm{m}$ 的巨摆直观证实了地球自转。因科里奥利力的水平分力始终垂直于摆动速度指向右侧（北半球），单摆振动平面相对地面以角速度 $\Omega=\omega\sin\lambda$ 顺时针缓慢进动，进动一周的周期为 $T_F=\frac{2\pi}{\omega\sin\lambda}=\frac{23.93\,\mathrm{h}}{\sin\lambda}$（两极处为 $23.93\,\mathrm{h}$，赤道处不进动）。
+\end{enumerate}
+
+\begin{method}[非惯性系问题的解题策略]
+\begin{enumerate}
+  \item \textbf{先判是否值得换系}：若研究对象相对加速车厢、斜面或转盘的几何约束极简单，切换到非惯性系往往大幅减少方程个数；
+  \item \textbf{补齐全部惯性力}：平动系加 $-m\bm a_0$；匀速转动系加 $-m\bm\omega\times(\bm\omega\times\bm r)$ 与 $-2m\bm\omega\times\bm v'$；变速转动系再补 $-m\dot{\bm\omega}\times\bm r$；
+  \item \textbf{能量法巧用离心势能}：匀速转动系中科里奥利力不做功，若真实外力与约束力也无耗散，则相对机械能 $\frac{1}{2}m{v'}^2+E_p-\frac{1}{2}m\omega^2 r_\perp^2$ 守恒。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{在惯性系中误加“惯性离心力”}：惯性离心力只在随物体旋转的非惯性系中出现；在地面惯性系中分析圆周运动时，绝对不能同时画向心力又画离心力；
+  \item \textbf{忘记科里奥利力只与相对速度 $\bm v'$ 有关}：静止在旋转圆盘上的物体 $\bm v'=\bm 0$，不受科里奥利力，只受惯性离心力；
+  \item \textbf{误以为自由落体偏东是因为“地面在物体下落期间自西向东跑走了”}：物体释放时具有与高处同速的更大向东线速度 $\omega(R+h)\cos\lambda$，超越地面线速度 $\omega R\cos\lambda$，故落点偏向\textbf{东方}而非西方。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{平动非惯性系}：$m\bm a'=\bm F-m\bm a_0$，等效重力加速度 $\bm g_{\mathrm{eff}}=\bm g-\bm a_0$。
+  \item \textbf{转动系矢量求导与动力学}：$\left(\frac{\dd\bm A}{\dd t}\right)_S=\left(\frac{\dd\bm A}{\dd t}\right)_{S'}+\bm\omega\times\bm A$；导出惯性离心力 $m\omega^2\bm r_\perp$（保守，势能 $-\frac{1}{2}m\omega^2 r_\perp^2$）、科里奥利力 $-2m\bm\omega\times\bm v'$（永不做功）与欧拉惯性力 $-m\dot{\bm\omega}\times\bm r$。
+  \item \textbf{地球自转效应}：$g(\lambda)\approx g_0-\omega^2 R\cos^2\lambda$，北半球水平运动右偏（气旋逆时针），自由落体东偏 $\Delta x=\frac{1}{3}\omega\cos\lambda\sqrt{8h^3/g}$，傅科摆进动角速度 $\Omega=\omega\sin\lambda$。
+\end{itemize}
+\end{summary}
