@@ -146,9 +146,9 @@
 将第 $i$ 个质元的速度分解为 $\bm v_i=\bm v_C+\bm v_i'$（其中 $\bm v_i'=\bm\omega\times\bm r_{Ci}$ 为相对质心的速度）。展开总动能：
 \[
   E_k=\frac{1}{2}\sum_i m_i(\bm v_C+\bm v_i')^2
-  =\frac{1}{2}\left(\sum_i m_i\right)v_C^2+\bm v_C\cdot\left(\sum_i m_i\bm v_i'\right)+\frac{1}{2}\sum_i m_i v_i'^2.
+  =\frac{1}{2}\left(\sum_i m_i\right)v_C^2+\bm v_C\cdot\left(\sum_i m_i\bm v_i'\right)+\frac{1}{2}\sum_i m_i {v_i'}^2.
 \]
-因质心系总动量 $\sum_i m_i\bm v_i'=\frac{\dd}{\dd t}(\sum_i m_i\bm r_{Ci})=\bm 0$，且 $\sum_i m_i v_i'^2=(\sum_i m_i r_{Ci}^2)\omega^2=J_C\omega^2$，立得\eqref{eq:koenig-energy}。
+因质心系总动量 $\sum_i m_i\bm v_i'=\frac{\dd}{\dd t}(\sum_i m_i\bm r_{Ci})=\bm 0$，且 $\sum_i m_i {v_i'}^2=(\sum_i m_i r_{Ci}^2)\omega^2=J_C\omega^2$，立得\eqref{eq:koenig-energy}。
 \end{proof}
 
 刚体的重力势能等价于全部质量集中在质心处的势能 $E_p=mgh_C$。由此在只有保守力和不做功的约束力作用时，刚体机械能守恒：$E=\frac{1}{2}mv_C^2+\frac{1}{2}J_C\omega^2+mgh_C=\text{常量}$。
