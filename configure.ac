@@ -44,6 +44,17 @@ AS_IF([test -z "$LATEXMK" || test -z "$LATEX_ENGINE_BIN"], [AC_MSG_ERROR([PDF bu
 AS_IF([test "x$enable_html" = xyes && test -z "$MAKE4HT"], [AC_MSG_ERROR([HTML build enabled but make4ht was not found])])
 AS_IF([test "x$enable_svg" = xyes && test -z "$DVISVGM" && test -z "$PDFCAIRO"], [AC_MSG_ERROR([SVG build enabled but neither dvisvgm nor pdftocairo was found])])
 
+DOC_TOOL_PATH=
+for _lc_bin in "$LATEXMK" "$LATEX_ENGINE_BIN" "$MAKE4HT" "$DVISVGM" "$PDFCAIRO"; do
+  test -n "$_lc_bin" || continue
+  _lc_dir=`AS_DIRNAME(["$_lc_bin"])`
+  case ":$DOC_TOOL_PATH:" in
+    *":$_lc_dir:"*) ;;
+    *) DOC_TOOL_PATH="${DOC_TOOL_PATH:+$DOC_TOOL_PATH:}$_lc_dir" ;;
+  esac
+done
+AC_SUBST([DOC_TOOL_PATH])
+
 AC_CONFIG_COMMANDS([doc-projects.mk], [
   "$srcdir/build-aux/discover-projects.sh" "$srcdir" "build-aux/doc-projects.mk"
 ], [srcdir="$srcdir"])

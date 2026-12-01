@@ -24,17 +24,27 @@ DISTCLEANFILES = $(builddir)/build-aux/doc-projects.mk
 DOC_ENGINE = @DOC_ENGINE@
 DOC_ENABLE_HTML = @DOC_ENABLE_HTML@
 DOC_ENABLE_SVG = @DOC_ENABLE_SVG@
+DOC_TOOL_PATH = @DOC_TOOL_PATH@
+LATEXMK = @LATEXMK@
+MAKE4HT = @MAKE4HT@
+DVISVGM = @DVISVGM@
+PDFCAIRO = @PDFCAIRO@
 
-# Keep source documents in the source archive, excluding generated build trees
-# and local agent metadata.
+# Keep source documents in the source archive, excluding generated build trees,
+# temporary TeX artifacts, and local agent metadata.
 DOC_SOURCE_FILES = $(shell find $(srcdir)/common $(srcdir)/math $(srcdir)/physics $(srcdir)/cs -type f \
   ! -path '*/build/*' ! -path '*/dist/*' ! -path '*/.agents/*' \
+  ! -name '*.aux' ! -name '*.log' ! -name '*.fls' ! -name '*.fdb_latexmk' \
+  ! -name '*.synctex.gz' ! -name '*.toc' ! -name '*.out' ! -name '*.bbl' \
+  ! -name '*.bcf' ! -name '*.blg' ! -name '*.run.xml' ! -name '*.dvi' \
+  ! -name '*.xdv' ! -name '*.4ct' ! -name '*.4tc' ! -name '*.idv' \
+  ! -name '*.lg' ! -name '*.tmp' ! -name '*.xref' ! -name '*~' \
   -print)
 
 EXTRA_DIST = \
   AUTHORS CONTRIBUTING COPYING COPYING.DOC ChangeLog INSTALL LICENSE-CC-BY-SA-4.0 NEWS README \
   configure.ac build-aux/discover-projects.sh build-aux/doc-project.mk build-aux/doc-root.mk \
-  build-aux/gitlog-to-changelog \
+  build-aux/gen-index.sh build-aux/check-dist.sh build-aux/gitlog-to-changelog \
   $(DOC_SOURCE_FILES)
 
 dist-hook: gen-ChangeLog

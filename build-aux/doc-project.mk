@@ -59,6 +59,10 @@ SVG_FILES := $(patsubst $(PROJECT_SRC)/figures/tikz/%.tex,$(SVG_DIST)/%.svg,$(TI
 PROJECT_DEPS := $(shell find "$(PROJECT_SRC)" -type f \
   ! -path '$(PROJECT_SRC)/build/*' ! -path '$(PROJECT_SRC)/dist/*' ! -path '$(PROJECT_SRC)/.agents/*' \
   -print 2>/dev/null)
+TARGET_TEX_FILES := $(foreach u,$(DOC_TARGETS),$(PROJECT_SRC)/$(u).tex)
+PROJECT_SHARED_DEPS := $(filter-out $(TARGET_TEX_FILES),$(PROJECT_DEPS))
+PROJECT_NONCHAPTER_DEPS := $(filter-out $(PROJECT_SRC)/chapters/%,$(PROJECT_SHARED_DEPS))
+doc_target_deps = $(if $(and $(filter problemset,$(1)),$(if $(shell grep -q 'chapters/' "$(PROJECT_SRC)/$(1).tex" 2>/dev/null && echo y),,y)),$(PROJECT_NONCHAPTER_DEPS),$(PROJECT_SHARED_DEPS))
 COMMON_PDF_DEPS := $(shell find "$(LC_ROOT)/common/tex" "$(LC_ROOT)/common/license" "$(LC_ROOT)/common/build-aux" \
   -type f ! -path '$(LC_ROOT)/common/tex/tex4ht/*' -print 2>/dev/null) \
   $(LC_ROOT)/build-aux/doc-project.mk
@@ -82,7 +86,7 @@ svg: $(SVG_FILES)
 	@:
 
 define DOC_TARGET_RULES
-$(PDF_DIST)/$(2).pdf: $(PROJECT_SRC)/$(1).tex $$(PROJECT_DEPS) $$(COMMON_PDF_DEPS)
+$(PDF_DIST)/$(2).pdf: $(PROJECT_SRC)/$(1).tex $(call doc_target_deps,$(1)) $$(COMMON_PDF_DEPS)
 	@set -eu; outdir="$$(LATEX_BUILD)/$(2)"; mkdir -p "$$$$outdir" "$$(PDF_DIST)"; \
 	  if test "$$(V)" = 1; then \
 	    LC_ROOT="$$(LC_ROOT)" LC_ENGINE="$$(LC_ENGINE)" LC_BUILD_DIR="$$$$outdir" LC_OUT_DIR="$$$$outdir" LC_AUX_DIR="$$$$outdir" \
@@ -98,7 +102,7 @@ $(PDF_DIST)/$(2).pdf: $(PROJECT_SRC)/$(1).tex $$(PROJECT_DEPS) $$(COMMON_PDF_DEP
 	  fi; \
 	  cp "$$$$outdir/$(1).pdf" "$$@"
 
-$(HTML_DIST)/$(2)/index.html: $(PROJECT_SRC)/$(1).tex $$(PROJECT_DEPS) $$(COMMON_HTML_DEPS) $$(SVG_FILES)
+$(HTML_DIST)/$(2)/index.html: $(PROJECT_SRC)/$(1).tex $(call doc_target_deps,$(1)) $$(COMMON_HTML_DEPS) $$(SVG_FILES)
 	@set -eu; hdir="$$(HTML_BUILD)/$(2)"; mkdir -p "$$$$hdir" "$$(HTML_DIST)/$(2)" "$$$$hdir/texmf-var"; \
 	  sh "$$(LC_ROOT)/common/build-aux/lc-version.sh" > "$$$$hdir/lc-version.tex"; \
 	  if test "$$(V)" = 1; then \

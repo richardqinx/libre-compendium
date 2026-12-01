@@ -114,9 +114,11 @@ Libre Compendium 构建与安装说明
    目标的 build.log，构建失败时自动打印日志路径与末尾错误信息；需要
    排错或查看完整工具输出时传入 V=1 即可。
 
-5. 验证、日志与清理
+5. 目录页、验证、日志与清理
 
-     make check      构建 PDF 并检查 dist/ 输出目录是否已生成
+     make dist-index 单独重新生成 dist/index.html 总目录页
+     make check      执行全量构建并校验 PDF/HTML/SVG 产物完整性、
+                     LaTeX 未定义引用/缺字形及 HTML 解析日志
      make logs       列出 build/ 下的构建日志文件，可搭配 PROJECT=...
      make clean-dist 只删除 dist/ 成品目录
      make clean      删除 build/ 与 dist/ 目录
@@ -152,6 +154,7 @@ Libre Compendium 构建与安装说明
 在构建目录，例如 build/ 中完成构建后，产物布局如下：
 
   - 中间文件与日志：build/<项目路径>/ 下的 latex/、tikz/、html/ 目录
+  - 总目录页：      dist/index.html（纯静态零 JS 导航页，可离线打开）
   - 最终输出产物：  dist/<项目路径>/
       - pdf/<文档名>.pdf      按顶层入口自动生成；main.tex 依文档类命名为
                               lecture.pdf、article.pdf 或 problemset.pdf，
