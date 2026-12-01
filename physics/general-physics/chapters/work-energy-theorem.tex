@@ -1,0 +1,199 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{动能定理与机械能守恒}
+\label{ch:work-energy-theorem}
+
+动量定理描述力在\textbf{时间}上的累积效应，而动能定理则描述力在\textbf{空间位移}上的累积效应。利用标量形式的功、动能与势能，我们常常无需追踪复杂的受力过程与中间轨迹，就能直接由初末状态求出速率、高度或形变量。本章依次建立变力做功与质点动能定理、保守力与势能曲线分析、质点系功能原理与柯尼希动能分解，并以一维及二维碰撞理论收尾。
+
+\section{功、功率与质点动能定理}
+\label{sec:work-power-kinetic}
+
+\begin{definition}[变力的功与瞬时功率]\label{def:work-power}
+质点在力 $\bm F(\bm r)$ 作用下沿路径 $L$ 从点 $A$ 运动到点 $B$，力所做的\textbf{元功}为 $\dd W=\bm F\cdot\dd\bm r$，全过程的\textbf{功}定义为曲线积分：
+\begin{equation}
+  W=\int_A^B\bm F\cdot\dd\bm r=\int_A^B\bigl(F_x\dd x+F_y\dd y+F_z\dd z\bigr).
+  \label{eq:work-line-integral}
+\end{equation}
+力做功的速率称为\textbf{瞬时功率}：
+\[
+  P:=\frac{\dd W}{\dd t}=\bm F\cdot\frac{\dd\bm r}{\dd t}=\bm F\cdot\bm v.
+\]
+\end{definition}
+
+\begin{theorem}[质点动能定理]\label{thm:particle-work-energy}
+在惯性参考系中，合外力对质量为 $m$ 的质点所做的总功等于质点\textbf{动能} $E_k:=\frac{1}{2}mv^2$ 的增量：
+\begin{equation}
+  W=\int_A^B\bm F\cdot\dd\bm r=\frac{1}{2}mv_B^2-\frac{1}{2}mv_A^2=\Delta E_k.
+  \label{eq:particle-work-energy}
+\end{equation}
+\end{theorem}
+\begin{proof}
+将牛顿第二定律 $\bm F=m\frac{\dd\bm v}{\dd t}$ 与 $\dd\bm r=\bm v\dd t$ 代入元功表达式：
+\[
+  \dd W=\bm F\cdot\dd\bm r=m\frac{\dd\bm v}{\dd t}\cdot\bm v\dd t
+  =\frac{1}{2}m\,\dd(\bm v\cdot\bm v)=\dd\!\left(\frac{1}{2}mv^2\right).
+\]
+沿实际路径从初态 $A$ 积分至末态 $B$，立即得到\eqref{eq:particle-work-energy}。
+\end{proof}
+
+注意功与动能的数值都依赖于所选惯性参考系（例如相对匀速列车，地面上静止的墙壁对撞击球做功不为零），但动能定理在任意惯性系中均严格成立。
+
+\section{保守力、势能与势能曲线}
+\label{sec:conservative-potential}
+
+\begin{definition}[保守力与势能]\label{def:conservative-force-potential}
+如果某力场 $\bm F(\bm r)$ 对质点所做的功只取决于始末位置 $A,B$ 而与所经过的路径无关，等价地，沿任意闭合路径做功恒为零：
+\begin{equation}
+  \oint_L\bm F\cdot\dd\bm r=0,
+  \label{eq:conservative-loop}
+\end{equation}
+则称该力为\textbf{保守力}；否则称为\textbf{非保守力}（如滑动摩擦力、黏滞阻力等耗散力）。对保守力场，选定参考零势能点 $O$ 后，可唯一定义标量位置函数——\textbf{势能} $E_p(\bm r)$：
+\begin{equation}
+  E_p(\bm r_B)-E_p(\bm r_A):=-\int_A^B\bm F_{\mathrm{cons}}\cdot\dd\bm r,\qquad
+  E_p(\bm r):=\int_{\bm r}^{\bm r_O}\bm F_{\mathrm{cons}}\cdot\dd\bm r'.
+  \label{eq:potential-def}
+\end{equation}
+\end{definition}
+
+力学中三大经典保守力及其势能函数分别为：
+\begin{itemize}
+  \item \textbf{匀强重力} $\bm F=-mg\bm k$：取 $z=0$ 为零势面，则 $E_p(z)=mgz$；
+  \item \textbf{胡克弹性力} $F_x=-kx$：取原长 $x=0$ 为零势点，则 $E_p(x)=\frac{1}{2}kx^2$；
+  \item \textbf{平方反比有心力（如万有引力 $\bm F=-\frac{GMm}{r^2}\bm e_r$）}：因 $\bm F\cdot\dd\bm r=-\frac{GMm}{r^2}\dd r$ 仅依赖径向距离 $r$ 而与路径无关，取无穷远处 $r\to\infty$ 为零势点得
+  \[
+    E_p(r)=\int_r^{\infty}\left(-\frac{GMm}{{r'}^2}\right)\dd r'=-\frac{GMm}{r}.
+  \]
+\end{itemize}
+
+由势能微元 $\dd E_p=-\bm F_{\mathrm{cons}}\cdot\dd\bm r=-(F_x\dd x+F_y\dd y+F_z\dd z)$ 与多元函数全微分对比，立得\textbf{保守力等于势能的负梯度}：
+\begin{equation}
+  \bm F_{\mathrm{cons}}=-\nabla E_p=-\left(\frac{\partial E_p}{\partial x}\bm i+\frac{\partial E_p}{\partial y}\bm j+\frac{\partial E_p}{\partial z}\bm k\right).
+  \label{eq:force-neg-grad-ep}
+\end{equation}
+在一维保守场中，式\eqref{eq:force-neg-grad-ep}化为 $F_x=-\frac{\dd E_p}{\dd x}$。借助\textbf{一维势能曲线}（见图~\ref{fig:potential-energy-curve}），无需解微分方程即可定性掌握运动的全部特征：
+\begin{itemize}
+  \item 因动能 $E_k=E-E_p(x)\ge 0$，质点只能出现在 $E_p(x)\le E$ 的允许区域，$E_p(x)=E$ 的交点 $x_1,x_2$ 处速率为零，为\textbf{折返点}，$E_p(x)>E$ 为经典力学不可进入的\textbf{势垒禁区}；
+  \item 受力为零的点满足 $E_p'(x)=0$（平衡位置）：若 $E_p''(x_0)>0$（势能极小值，势阱底部），微偏离时恢复力拉回原处，为\textbf{稳定平衡}；若 $E_p''(x_m)<0$（势能极大值，势垒顶部），微偏离时受力推离原处，为\textbf{不稳定平衡}。
+\end{itemize}
+
+\lcfigure[caption={一维势能曲线与平衡稳定性分析：总机械能线 $E$ 与 $E_p(x)$ 交于折返点 $x_1,x_2$，竖直间距即动能 $E_k$；势能极小值 $x_0$ 为稳定平衡，极大值 $x_m$ 为不稳定平衡。},label={fig:potential-energy-curve}]{potential-energy-curve}
+
+\section{质点系功能原理与机械能守恒定律}
+\label{sec:system-work-energy-conservation}
+
+对由 $N$ 个质点组成的质点系，将每个质点的动能定理累加，得\textbf{质点系动能定理}：
+\[
+  W^{\mathrm{ext}}+W^{\mathrm{int}}=\Delta E_k=E_{k2}-E_{k1}.
+\]
+与动量定理形成鲜明对比的是：\textbf{质点系成对内力所做的总功一般不为零}！考察第 $i,j$ 两质点间的相互作用力 $\bm F_{ij}=-\bm F_{ji}$，它们在微元时间内的合元功为
+\[
+  \dd W_{ij}+\dd W_{ji}=\bm F_{ij}\cdot\dd\bm r_i+\bm F_{ji}\cdot\dd\bm r_j
+  =\bm F_{ij}\cdot\dd(\bm r_i-\bm r_j)=\bm F_{ij}\cdot\dd\bm r_{ij}.
+\]
+只要两质点间距发生改变（例如弹簧伸长、爆炸分离、物体间相对滑动摩擦），成对内力总功便不为零；同时因相对位移 $\dd\bm r_{ij}$ 与惯性系选择无关，成对内力总功具有伽利略不变性。
+
+\begin{theorem}[质点系功能原理与机械能守恒定律]\label{thm:work-energy-conservation}
+将内力做功拆分为保守内力做功 $W_{\mathrm{c}}^{\mathrm{int}}=-\Delta E_p$ 与非保守内力做功 $W_{\mathrm{nc}}^{\mathrm{int}}$，定义系统总机械能 $E:=E_k+E_p$，则\textbf{功能原理}表述为
+\begin{equation}
+  W^{\mathrm{ext}}+W_{\mathrm{nc}}^{\mathrm{int}}=E_2-E_1=\Delta E.
+  \label{eq:work-energy-principle}
+\end{equation}
+当外力总功与非保守内力总功之和为零（$W^{\mathrm{ext}}+W_{\mathrm{nc}}^{\mathrm{int}}=0$）时，系统总机械能保持不变（\textbf{机械能守恒定律}）：
+\[
+  E=E_k+E_p=\text{常量}.
+\]
+\end{theorem}
+
+能量守恒定律的深刻物理根源在于\textbf{时间的平移对称性}（物理规律不随时间起点改变）。此外，将每个质点速度分解为质心速度与相对质心速度 $\bm v_i=\bm v_C+\bm v_i'$，展开总动能（交叉项因 $\sum m_i\bm v_i'=\bm 0$ 消去），立得一般质点系的\textbf{柯尼希（König）动能定理}：
+\begin{equation}
+  E_k=\frac{1}{2}Mv_C^2+\sum_{i=1}^{N}\frac{1}{2}m_i{v_i'}^2=\frac{1}{2}Mv_C^2+E_k',
+  \label{eq:system-koenig}
+\end{equation}
+即总动能等于质心平动动能与质心系内相对动能之和。
+
+\section{碰撞理论与质心系分析}
+\label{sec:collisions}
+
+两物体在极短时间内发生剧烈相互作用称为\textbf{碰撞}。碰撞瞬间合外力冲量可忽略，故系统总动量严格守恒；按机械能是否守恒，碰撞分为三类：
+\begin{itemize}
+  \item \textbf{完全弹性碰撞}：动量守恒且动能守恒（恢复系数 $e=1$）；
+  \item \textbf{一般非弹性碰撞}：动量守恒但部分动能转化为内能（$0<e<1$）；
+  \item \textbf{完全非弹性碰撞}：碰后两物体粘合共速，动能损失最大（$e=0$）。
+\end{itemize}
+
+\begin{theorem}[一维对心碰撞的精确解与动能损失]\label{thm:1d-collision}
+质量为 $m_1,m_2$ 的两球以速度 $v_1,v_2$ 沿同一直线对心碰撞，碰后速度为 $v_1',v_2'$，恢复系数定义为 $e:=\dfrac{v_2'-v_1'}{v_1-v_2}\in[0,1]$。则：
+\begin{enumerate}
+  \item \textbf{完全弹性碰撞（$e=1$）}碰后速度为
+  \begin{equation}
+    v_1'=\frac{(m_1-m_2)v_1+2m_2 v_2}{m_1+m_2},\qquad
+    v_2'=\frac{(m_2-m_1)v_2+2m_1 v_1}{m_1+m_2};
+    \label{eq:elastic-1d}
+  \end{equation}
+  \item \textbf{一般恢复系数碰撞}的动能损失为（记\textbf{约化质量} $\mu:=\dfrac{m_1 m_2}{m_1+m_2}$）：
+  \begin{equation}
+    \Delta E_k=E_k'-E_k=-\frac{1}{2}\mu(1-e^2)(v_1-v_2)^2\le 0.
+    \label{eq:collision-energy-loss}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) 由动量守恒 $m_1(v_1-v_1')=m_2(v_2'-v_2)$ 与动能守恒 $m_1(v_1^2-{v_1'}^2)=m_2({v_2'}^2-v_2^2)$。对第二式作平方差分解后除以第一式（$v_1\neq v_1'$），立得相对速度反向：$v_1+v_1'=v_2+v_2'\implies v_2'-v_1'=v_1-v_2$（即 $e=1$）。与动量守恒联立解二元一次方程即得\eqref{eq:elastic-1d}。
+
+(2) 转入质心参考系：碰撞前后质心速度 $v_C$ 不变，故由柯尼希定理\eqref{eq:system-koenig}，总动能变化完全等于质心系相对动能变化。两球相对速度 $v_{\mathrm{rel}}:=v_1-v_2$，在质心系中两球速度分别为 $u_1=\frac{m_2}{m_1+m_2}v_{\mathrm{rel}}$ 与 $u_2=-\frac{m_1}{m_1+m_2}v_{\mathrm{rel}}$，故碰前相对动能为
+\[
+  E_k'=\frac{1}{2}m_1 u_1^2+\frac{1}{2}m_2 u_2^2=\frac{1}{2}\frac{m_1 m_2}{m_1+m_2}v_{\mathrm{rel}}^2=\frac{1}{2}\mu(v_1-v_2)^2.
+\]
+碰后相对速率变为 $\abs{v_2'-v_1'}=e\abs{v_1-v_2}$，相对动能变为 $e^2 E_k'$，相减立得\eqref{eq:collision-energy-loss}。
+\end{proof}
+
+由\eqref{eq:elastic-1d}立即看出三个经典物理特例：当 $m_1=m_2$ 时两球完美交换速度（$v_1'=v_2,\,v_2'=v_1$）；当轻球撞静止重球（$m_1\ll m_2,\,v_2=0$）时轻球原速反弹；当重球撞静止轻球（$m_1\gg m_2,\,v_2=0$）时重球几乎减速为零，轻球以约 $2v_1$ 飞出。在二维弹性碰撞中，若 $m_1=m_2$ 且靶球静止，由动量守恒 $\bm v_1=\bm v_1'+\bm v_2'$ 两边平方并与动能守恒 $v_1^2={v_1'}^2+{v_2'}^2$ 对比，立得 $\bm v_1'\cdot\bm v_2'=0$——两球碰后速度严格垂直（$90^\circ$ 正交散射）。
+
+\begin{example}[title={冲击摆测定子弹初速率}]\label{eg:ballistic-pendulum}
+质量为 $m$ 的子弹以水平速率 $v_0$ 射入用轻绳悬挂、质量为 $M$ 的静止沙袋中并留在其内，随后沙袋连同子弹一起摆起的最大高度为 $h$。求子弹初速率 $v_0$ 及碰撞中损失的机械能占比。
+\begin{solution}
+过程分两阶段处理，切不可混用同一守恒律：
+\begin{itemize}
+  \item \textbf{阶段一（子弹击入沙袋，完全非弹性碰撞）}：水平动量守恒 $mv_0=(m+M)V\implies V=\frac{m}{m+M}v_0$；
+  \item \textbf{阶段二（共同摆起，机械能守恒）}：$\frac{1}{2}(m+M)V^2=(m+M)gh\implies V=\sqrt{2gh}$。
+\end{itemize}
+联立消去 $V$ 得 $v_0=\frac{m+M}{m}\sqrt{2gh}$。由\eqref{eq:collision-energy-loss}（$e=0$），碰撞损失的动能占初动能之比为
+\[
+  \frac{\abs{\Delta E_k}}{\frac{1}{2}mv_0^2}=\frac{\mu}{m}=\frac{M}{m+M}.
+\]
+当 $M\gg m$ 时，绝大部分动能都在碰撞中转化为内能，绝不可对全过程直接套用机械能守恒。
+\end{solution}
+\end{example}
+
+\begin{method}[能量与碰撞问题的解题通法]
+\begin{enumerate}
+  \item \textbf{分段识别守恒条件}：像冲击摆或“碰撞 + 弹簧压缩”类综合题，必须按时间顺序分段——碰撞瞬间用动量守恒，光滑摆动/滑行段用机械能守恒，粗糙段用功能原理；
+  \item \textbf{巧用质心系与约化质量}：两体相互作用求最大形变或碰撞动能损失时，用质心系相对动能 $\frac{1}{2}\mu v_{\mathrm{rel}}^2$ 最为简捷；
+  \item \textbf{用势能曲线快速定性分析}：遇到一维复杂势能函数，先求导找极值（平衡点），再看二阶导数判稳定性。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[常见误区]
+\begin{enumerate}
+  \item \textbf{对含完全非弹性碰撞的全过程直接写机械能守恒}：如冲击摆中子弹钻入沙袋的过程有剧烈摩擦耗散，机械能绝不守恒；
+  \item \textbf{误认为内力总功恒为零}：只有刚体内力或无相对位移的约束内力总功才为零；弹簧弹力、炸药推力与相对滑动摩擦力等内力均要做功；
+  \item \textbf{混淆势能零点的影响}：势能数值依赖于零点选择，但势能差 $\Delta E_p$ 与保守力 $-\nabla E_p$ 均与零点选择无关。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}
+\begin{itemize}
+  \item \textbf{功与动能定理}：$W=\int\bm F\cdot\dd\bm r$，$P=\bm F\cdot\bm v$；质点 $W=\Delta E_k$；质点系柯尼希动能分解 $E_k=\frac{1}{2}Mv_C^2+E_k'$。
+  \item \textbf{保守力、势能与功能原理}：$\oint\bm F_{\mathrm{cons}}\cdot\dd\bm r=0$，$\bm F_{\mathrm{cons}}=-\nabla E_p$；功能原理 $W^{\mathrm{ext}}+W_{\mathrm{nc}}^{\mathrm{int}}=\Delta E$，机械能守恒源于时间平移对称性。
+  \item \textbf{碰撞理论}：一维弹性碰撞公式与约化质量动能损失公式 $\Delta E_k=-\frac{1}{2}\mu(1-e^2)(v_1-v_2)^2$；等质量二维弹性碰撞碰后速度正交。
+\end{itemize}
+\end{summary}

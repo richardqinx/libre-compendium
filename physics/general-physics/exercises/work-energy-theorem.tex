@@ -1,0 +1,167 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+平面力场 $\bm F(x,y)=2xy\bm i+x^2\bm j$（SI 单位）作用于一质点，使其从原点 $(0,0)$ 移动到点 $(1,1)$。分别沿直线 $y=x$ 与抛物线 $y=x^2$ 计算该力所做的功，并判断 $\bm F$ 是否为保守力。
+\begin{answer}
+沿两条路径做功均为 $W=1\,\mathrm{J}$；$\bm F$ 是保守力（对应势能 $E_p=-x^2 y$）。
+\end{answer}
+\begin{solution}
+沿直线 $y=x$（$\dd y=\dd x$）：$W_1=\int_0^1(2x^2+x^2)\dd x=\int_0^1 3x^2\dd x=1\,\mathrm{J}$。
+沿抛物线 $y=x^2$（$\dd y=2x\dd x$）：$W_2=\int_0^1(2x^3+x^2\cdot 2x)\dd x=\int_0^1 4x^3\dd x=1\,\mathrm{J}$。
+因 $\frac{\partial F_y}{\partial x}=2x=\frac{\partial F_x}{\partial y}$，且 $\bm F=-\nabla(-x^2 y)$，故 $\bm F$ 为保守力。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+某保守力场的势能函数为 $E_p(x,y,z)=ax^2+byz$（$a,b$ 为常量）。求该保守力矢量 $\bm F(x,y,z)$，并求质点从 $(0,0,0)$ 移至 $(1,2,3)$ 过程中保守力所做的功。
+\begin{answer}
+$\bm F=-2ax\bm i-bz\bm j-by\bm k$；做功 $W=-(a+6b)$。
+\end{answer}
+\begin{solution}
+由 $\bm F=-\nabla E_p$ 逐分量求偏导：
+\[
+  \bm F=-\left(2ax\bm i+bz\bm j+by\bm k\right).
+\]
+保守力做功等于势能减少量：$W=E_p(0,0,0)-E_p(1,2,3)=0-(a+6b)=-(a+6b)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+一质量 $m=2.0\,\mathrm{kg}$ 的滑块以初速率 $v_0=6.0\,\mathrm{m/s}$ 冲上倾角 $\theta=30^\circ$ 的粗糙斜面，滑块与斜面间动摩擦因数 $\mu_k=0.25$（取 $g=9.8\,\mathrm{m/s}^2$）。用动能定理（或功能原理）求滑块沿斜面向上滑行的最大距离 $s$。
+\begin{answer}
+$s\approx 2.56\,\mathrm{m}$。
+\end{answer}
+\begin{solution}
+上滑过程中重力与摩擦力均做负功，由动能定理：
+\[
+  -mgs\sin\theta-\mu_k mgs\cos\theta=0-\frac{1}{2}mv_0^2,
+\]
+解得
+\[
+  s=\frac{v_0^2}{2g(\sin 30^\circ+\mu_k\cos 30^\circ)}
+  =\frac{36}{2\times 9.8\times(0.5+0.25\times 0.866)}\approx 2.56\,\mathrm{m}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+质量 $m_1=2.0\,\mathrm{kg}$ 的小球以 $v_1=5.0\,\mathrm{m/s}$ 的速度与静止的质量 $m_2=3.0\,\mathrm{kg}$ 的小球发生一维完全弹性对心碰撞。求碰后两球的速度 $v_1',v_2'$。
+\begin{answer}
+$v_1'=-1.0\,\mathrm{m/s}$（反向弹回），$v_2'=4.0\,\mathrm{m/s}$。
+\end{answer}
+\begin{solution}
+代入一维完全弹性碰撞公式（$v_2=0$）：
+\[
+  v_1'=\frac{m_1-m_2}{m_1+m_2}v_1=\frac{2-3}{5}\times 5.0=-1.0\,\mathrm{m/s},\qquad
+  v_2'=\frac{2m_1}{m_1+m_2}v_1=\frac{4}{5}\times 5.0=4.0\,\mathrm{m/s}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+双原子分子间的相互作用势能可近似用伦纳德—琼斯（Lennard--Jones）势描述：$E_p(r)=4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12}-\left(\frac{\sigma}{r}\right)^6\right]$（$\varepsilon,\sigma>0$ 为常量）。
+(1) 求分子间的平衡间距 $r_0$ 与平衡位置处的势阱深度；
+(2) 判断 $r=r_0$ 是稳定平衡还是不稳定平衡。
+\begin{answer}
+(1) $r_0=2^{1/6}\sigma$，势阱深度为 $\varepsilon$（$E_p(r_0)=-\varepsilon$）；(2) $E_p''(r_0)>0$，为稳定平衡。
+\end{answer}
+\begin{solution}
+(1) 求一阶导数并令其为零：
+\[
+  E_p'(r)=4\varepsilon\left[-12\frac{\sigma^{12}}{r^{13}}+6\frac{\sigma^6}{r^7}\right]=0
+  \implies \left(\frac{\sigma}{r_0}\right)^6=\frac{1}{2}\implies r_0=2^{1/6}\sigma.
+\]
+代入得 $E_p(r_0)=4\varepsilon\left(\frac{1}{4}-\frac{1}{2}\right)=-\varepsilon$，故势阱深度为 $\varepsilon$。
+(2) 在 $r_0$ 处计算二阶导数：
+\[
+  E_p''(r_0)=4\varepsilon\left[156\frac{\sigma^{12}}{r_0^{14}}-42\frac{\sigma^6}{r_0^8}\right]
+  =\frac{4\varepsilon}{r_0^2}\left[156\cdot\frac{1}{4}-42\cdot\frac{1}{2}\right]
+  =\frac{72\varepsilon}{r_0^2}>0,
+\]
+故 $r=r_0$ 为稳定平衡位置。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+质量为 $m$ 的小球从高度 $h$ 处由静止自由落到竖直放置的轻质弹簧上端（弹簧劲度系数为 $k$，忽略空气阻力与弹簧质量）。利用机械能守恒求弹簧被压缩的最大形变量 $x_{\max}$。
+\begin{answer}
+$x_{\max}=\dfrac{mg}{k}+\sqrt{\left(\dfrac{mg}{k}\right)^2+\dfrac{2mgh}{k}}$。
+\end{answer}
+\begin{solution}
+取弹簧达到最大压缩量 $x_{\max}$ 时的位置为重力零势面，初末态小球速率均为零，由机械能守恒：
+\[
+  mg(h+x_{\max})=\frac{1}{2}kx_{\max}^2\implies kx_{\max}^2-2mg x_{\max}-2mgh=0.
+\]
+取正根即得 $x_{\max}=\dfrac{mg}{k}+\sqrt{\left(\dfrac{mg}{k}\right)^2+\dfrac{2mgh}{k}}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+在核反应堆中，质量为 $m$ 的快中子与静止的质量为 $M$ 的慢化剂原子核发生一维对心完全弹性碰撞。
+(1) 求一次对心碰撞中，中子传递给静止原子核的动能占中子初动能的比例 $\eta$；
+(2) 分别计算慢化剂为氢核（$M=m$）与碳-12 核（$M=12m$）时的最大能量传递比 $\eta$。
+\begin{answer}
+(1) $\eta=\dfrac{4mM}{(m+M)^2}$；(2) 氢核 $\eta=100\%$，碳-12 核 $\eta=\frac{48}{169}\approx 28.4\%$。
+\end{answer}
+\begin{solution}
+(1) 碰后静止核获得速度 $v_2'=\frac{2m}{m+M}v_0$，其获得动能与中子初动能之比为
+\[
+  \eta=\frac{\frac{1}{2}M{v_2'}^2}{\frac{1}{2}mv_0^2}=\frac{M}{m}\cdot\frac{4m^2}{(m+M)^2}=\frac{4mM}{(m+M)^2}.
+\]
+(2) 当 $M=m$（氢核/轻水）时 $\eta=1=100\%$；当 $M=12m$（石墨碳核）时 $\eta=\frac{48}{169}\approx 28.4\%$。故轻核（水、重水、石墨）是高效中子慢化剂。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+质量分别为 $m_1=1.0\,\mathrm{kg}$、$m_2=3.0\,\mathrm{kg}$ 的两滑块在光滑水平气垫导轨上相向运动，初速度分别为 $v_1=4.0\,\mathrm{m/s}$、$v_2=-2.0\,\mathrm{m/s}$。两滑块发生对心碰撞，恢复系数 $e=0.50$。利用约化质量公式求碰撞中损失的机械能 $\abs{\Delta E_k}$ 及碰后两滑块的速度 $v_1',v_2'$。
+\begin{answer}
+$\abs{\Delta E_k}=10.125\,\mathrm{J}$，$v_1'=-2.75\,\mathrm{m/s}$，$v_2'=0.25\,\mathrm{m/s}$。
+\end{answer}
+\begin{solution}
+约化质量 $\mu=\frac{1.0\times 3.0}{1.0+3.0}=0.75\,\mathrm{kg}$，相对初速度 $v_1-v_2=6.0\,\mathrm{m/s}$。由动能损失公式：
+\[
+  \abs{\Delta E_k}=\frac{1}{2}\mu(1-e^2)(v_1-v_2)^2=\frac{1}{2}\times 0.75\times(1-0.25)\times 36=10.125\,\mathrm{J}.
+\]
+联立动量守恒 $1.0v_1'+3.0v_2'=1.0\times 4.0+3.0\times(-2.0)=-2.0$ 与恢复系数 $v_2'-v_1'=0.50\times 6.0=3.0$，解得 $v_1'=-2.75\,\mathrm{m/s}$、$v_2'=0.25\,\mathrm{m/s}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+质量分别为 $m_1,m_2$ 的两物块静止放在光滑水平面上，其间用一根劲度系数为 $k$ 的轻质弹簧相连。现给 $m_1$ 一个瞬时水平初速度 $v_0$ 使其朝 $m_2$ 运动。利用质心系柯尼希动能定理，求此后弹簧被压缩的最大形变量 $x_{\max}$。
+\begin{answer}
+$x_{\max}=v_0\sqrt{\dfrac{m_1 m_2}{k(m_1+m_2)}}$。
+\end{answer}
+\begin{solution}
+系统水平动量守恒，质心速度 $v_C$ 始终不变。在质心参考系中，两物块初始相对动能为 $E_k'=\frac{1}{2}\mu v_0^2$（其中约化质量 $\mu=\frac{m_1 m_2}{m_1+m_2}$）。当弹簧压缩至最大形变量 $x_{\max}$ 时，两物块相对静止（质心系相对动能减为零），全部相对动能转化为弹簧弹性势能：
+\[
+  \frac{1}{2}kx_{\max}^2=\frac{1}{2}\mu v_0^2\implies x_{\max}=v_0\sqrt{\frac{\mu}{k}}=v_0\sqrt{\frac{m_1 m_2}{k(m_1+m_2)}}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+一质量为 $m$ 的弹性小球从高度 $H$ 处由静止自由下落到水平硬质地板上并反复弹跳，球与地板每次碰撞的恢复系数恒为 $e\in(0,1)$（忽略空气阻力）。求：(1) 第 $n$ 次弹起后能达到的最大高度 $h_n$；(2) 小球从释放到完全停止弹跳前所经历的总路程 $S$ 与总时间 $T$。
+\begin{answer}
+(1) $h_n=e^{2n}H$；(2) $S=H\dfrac{1+e^2}{1-e^2}$，$T=\sqrt{\dfrac{2H}{g}}\dfrac{1+e}{1-e}$。
+\end{answer}
+\begin{solution}
+(1) 每次撞地后速率变为撞前的 $e$ 倍，故弹起高度变为前一次的 $e^2$ 倍，递推得 $h_n=e^{2n}H$。
+(2) 总路程（含首次下落 $H$ 及随后每次弹起与下落往返 $2h_n$）：
+\[
+  S=H+2\sum_{n=1}^{\infty}e^{2n}H=H+2H\frac{e^2}{1-e^2}=H\frac{1+e^2}{1-e^2}.
+\]
+首次下落时间 $t_0=\sqrt{2H/g}$，第 $n$ 次往返时间 $2t_n=2e^n t_0$，故总时间
+\[
+  T=t_0+2\sum_{n=1}^{\infty}e^n t_0=t_0\left(1+\frac{2e}{1-e}\right)=\sqrt{\frac{2H}{g}}\frac{1+e}{1-e}.
+\]
+\end{solution}
+\end{exercise}
