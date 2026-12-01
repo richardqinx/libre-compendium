@@ -66,8 +66,20 @@
 \tl_new:N \l__lc_cjk_main_bold_tl
 \tl_new:N \l__lc_cjk_sans_tl
 \tl_new:N \l__lc_cjk_sans_bold_tl
+\tl_new:N \l__lc_cjk_kai_tl
+\tl_new:N \l__lc_cjk_fs_tl
 \tl_new:N \l__lc_font_tl
 \tl_new:N \l__lc_font_options_tl
+\cs_new_protected:Npn \__lc_font_first:nN #1#2
+  {
+    \tl_clear:N #2
+    \clist_map_inline:nn {#1}
+      {
+        \IfFontExistsTF{##1}
+          {\tl_set:Nn #2 {##1} \clist_map_break:}
+          {}
+      }
+  }
 \__lc_font_pair:nnnnnnnNN
   {CJK~main}{Noto~Serif~CJK~SC}{NotoSerifCJK-Regular.ttc}
   {Noto~Serif~CJK~SC~Bold}{NotoSerifCJK-Bold.ttc}
@@ -78,9 +90,17 @@
   {Noto~Sans~CJK~SC~Bold}{NotoSansCJK-Bold.ttc}
   {FandolHei-Regular.otf}{FandolHei-Bold.otf}
   \l__lc_cjk_sans_tl \l__lc_cjk_sans_bold_tl
+\__lc_font_first:nN
+  {LXGW~WenKai,Kaiti~SC,AR~PL~UKai~CN,FandolKai-Regular.otf}
+  \l__lc_cjk_kai_tl
+\__lc_font_first:nN
+  {Songti~SC,AR~PL~UMing~CN,FandolFang-Regular.otf}
+  \l__lc_cjk_fs_tl
 % 字体集合文件中的简体中文常规族索引为 2。
-\tl_set:Nn \l__lc_font_options_tl
-  {BoldFont=\l__lc_cjk_main_bold_tl,ItalicFont=FandolKai-Regular.otf}
+\tl_set:Nn \l__lc_font_options_tl {BoldFont=\l__lc_cjk_main_bold_tl}
+\tl_if_empty:NTF \l__lc_cjk_kai_tl
+  {\tl_put_right:Nn \l__lc_font_options_tl {,AutoFakeSlant=0.18}}
+  {\tl_put_right:Nn \l__lc_font_options_tl {,ItalicFont=\l__lc_cjk_kai_tl}}
 \tl_if_in:VnT \l__lc_cjk_main_tl{.ttc}
   {\tl_put_right:Nn \l__lc_font_options_tl{,FontIndex=2}}
 \tl_if_in:VnT \l__lc_cjk_main_bold_tl{.ttc}
@@ -104,8 +124,24 @@
 \tl_if_in:VnTF \l__lc_font_tl{.ttc}
   {\setCJKmonofont[FontIndex=7]{\l__lc_font_tl}}
   {\setCJKmonofont{\l__lc_font_tl}}
-\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
-\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
+\tl_if_empty:NTF \l__lc_cjk_kai_tl
+  {
+    \tl_set:Nn \l__lc_font_options_tl {AutoFakeSlant=0.18}
+    \tl_if_in:VnT \l__lc_cjk_main_tl{.ttc}
+      {\tl_put_right:Nn \l__lc_font_options_tl{,FontIndex=2}}
+    \use:x{\exp_not:N\setCJKfamilyfont{zhkai}[\exp_not:V\l__lc_font_options_tl]
+      {\exp_not:V\l__lc_cjk_main_tl}}
+  }
+  {\use:x{\exp_not:N\setCJKfamilyfont{zhkai}{\exp_not:V\l__lc_cjk_kai_tl}}}
+\tl_if_empty:NTF \l__lc_cjk_fs_tl
+  {
+    \tl_clear:N \l__lc_font_options_tl
+    \tl_if_in:VnT \l__lc_cjk_main_tl{.ttc}
+      {\tl_set:Nn \l__lc_font_options_tl{FontIndex=2}}
+    \use:x{\exp_not:N\setCJKfamilyfont{zhfs}[\exp_not:V\l__lc_font_options_tl]
+      {\exp_not:V\l__lc_cjk_main_tl}}
+  }
+  {\use:x{\exp_not:N\setCJKfamilyfont{zhfs}{\exp_not:V\l__lc_cjk_fs_tl}}}
 \__lc_font_choose:nnnnN{Latin~main}{STIX~Two~Text}
   {STIXTwoText-Regular.otf}{texgyretermes-regular.otf}\l__lc_font_tl
 \str_case:VnF \l__lc_font_tl

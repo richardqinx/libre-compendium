@@ -25,3 +25,12 @@
 \RenewDocumentCommand{\lcimg}{mm}{%
   \HCode{<img class="lc-figure-img" src="../../images/#2" alt="#2" />}%
 }
+\ExplSyntaxOn
+\cs_set_protected:Npn \__lc_caption_prepare:N #1
+  {
+    \tl_replace_all:Nnn #1 { \int } { \protect\int }
+    \tl_replace_all:Nnn #1 { \oint } { \protect\oint }
+    \tl_replace_all:Nnn #1 { \iint } { \protect\iint }
+    \tl_replace_all:Nnn #1 { \iiint } { \protect\iiint }
+  }
+\ExplSyntaxOff

@@ -63,9 +63,11 @@
  \file_if_exist:VTF\l__lc_fig_path_tl{\includegraphics{\l__lc_fig_path_tl}}{\PackageError{lc-figure}{外部图~\l__lc_fig_path_tl\c_space_tl 不存在}{}}}{\input{figures/tikz/#1}}}
 \tl_new:N\l__lc_fig_caption_tl\tl_new:N\l__lc_fig_label_tl\tl_new:N\l__lc_fig_source_tl\tl_new:N\l__lc_fig_license_tl\tl_new:N\l__lc_fig_placement_tl
 \keys_define:nn{lc/figure}{caption .tl_set:N=\l__lc_fig_caption_tl,label .tl_set:N=\l__lc_fig_label_tl,source .tl_set:N=\l__lc_fig_source_tl,license .tl_set:N=\l__lc_fig_license_tl,placement .tl_set:N=\l__lc_fig_placement_tl}
+\cs_new_protected:Npn\__lc_caption_prepare:N#1{}
 \NewDocumentCommand{\lcfigure}{O{}m}{\group_begin:
  \tl_clear:N\l__lc_fig_caption_tl\tl_clear:N\l__lc_fig_label_tl\tl_clear:N\l__lc_fig_source_tl\tl_clear:N\l__lc_fig_license_tl\tl_set:Nn\l__lc_fig_placement_tl{htbp}
  \keys_set:nn{lc/figure}{#1}
+ \__lc_caption_prepare:N\l__lc_fig_caption_tl
  \exp_args:NV\__lc_figure_begin:n\l__lc_fig_placement_tl
  \centering\lcfig{#2}\caption{\l__lc_fig_caption_tl}
  \tl_if_empty:NF\l__lc_fig_label_tl{\exp_args:NV\label\l__lc_fig_label_tl}
@@ -77,6 +79,7 @@
 \NewDocumentCommand{\lcimage}{O{}m}{\group_begin:
  \tl_set:Nn\l__lc_img_width_tl{0.85\linewidth}\tl_clear:N\l__lc_img_caption_tl\tl_clear:N\l__lc_img_label_tl\tl_clear:N\l__lc_img_source_tl\tl_clear:N\l__lc_img_license_tl\tl_set:Nn\l__lc_img_placement_tl{htbp}
  \keys_set:nn{lc/image}{#1}
+ \__lc_caption_prepare:N\l__lc_img_caption_tl
  \exp_args:NV\__lc_figure_begin:n\l__lc_img_placement_tl
  \centering\exp_args:NV\lcimg\l__lc_img_width_tl{#2}\caption{\l__lc_img_caption_tl}
  \tl_if_empty:NF\l__lc_img_label_tl{\exp_args:NV\label\l__lc_img_label_tl}
