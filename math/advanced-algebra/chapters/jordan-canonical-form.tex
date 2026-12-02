@@ -1,0 +1,316 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{不变子空间分解与 Jordan 标准形}
+
+第九章给出了线性算子可对角化的全部等价条件。然而大量重要算子（例如微分算子、平移算子、形如 $\begin{pmatrix}\lambda & 1 \\ 0 & \lambda\end{pmatrix}$ 的剪切矩阵）并不存在足够多的线性无关特征向量，因而无法对角化。那么，在特征多项式完全分裂（特别是复数域 $\C$）的条件下，一般算子的矩阵表示究竟能化简到何种“最接近对角阵”的终极形态？本章走\textbf{算子与不变子空间分解路线}：先借第八章多项式互素工具建立\textbf{准素分解定理}，再对每个广义特征子空间上的\textbf{幂零算子}作循环分解，从而严格导出\textbf{若尔当（Jordan）标准形}的存在唯一性、秩差计数公式、过渡矩阵构造方法，以及矩阵指数与线性微分方程组应用。
+
+\section{准素分解定理与广义特征子空间}
+
+对角化的本质是将空间拆成一维特征子空间的直和；面对不可对角化的算子，第一步退而求其次：按极小多项式的不可约因式幂次，把空间拆成若干较大的不变子空间的直和。
+
+\begin{theorem}[准素分解定理（Primary Decomposition Theorem）]
+\label{thm:primary-decomp}
+设 $V$ 为域 $\F$ 上的有限维线性空间，$T\in\End(V)$，其极小多项式在 $\F[x]$ 中的首一不可约分解为
+\[
+m_T(x) = p_1(x)^{e_1} p_2(x)^{e_2} \cdots p_s(x)^{e_s},
+\]
+其中 $p_1,\ldots,p_s$ 两两不同，$e_i\ge 1$。记子空间 $W_i = \ker\bigl(p_i(T)^{e_i}\bigr)\ (i=1,\ldots,s)$。则：
+\begin{enumerate}
+\item 每个 $W_i$ 均为 $T$-不变子空间；
+\item $V$ 分解为直和：$V = W_1 \oplus W_2 \oplus \cdots \oplus W_s$；
+\item 对应直和分解的投影算子 $P_i:V\to W_i$ 均可表示为 $T$ 的多项式；
+\item 限制算子 $T|_{W_i}$ 的极小多项式恰好为 $p_i(x)^{e_i}$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 因为 $T$ 与任意多项式 $p_i(T)^{e_i}$ 可交换，若 $v\in W_i$，则 $p_i(T)^{e_i}(Tv)=T\bigl(p_i(T)^{e_i}v\bigr)=T(0)=0$，故 $Tv\in W_i$，$W_i$ 为 $T$-不变子空间。
+
+(2) 与 (3) 令 $f_i(x)=p_i(x)^{e_i}$，$M_i(x) = m_T(x)/f_i(x) = \prod_{j\neq i} f_j(x)$。因 $f_1,\ldots,f_s$ 两两互素，故 $\gcd(M_1,\ldots,M_s)=1$。由第八章多多项式 Bézout 等式，存在 $u_1,\ldots,u_s\in\F[x]$ 使
+\[
+u_1(x)M_1(x) + u_2(x)M_2(x) + \cdots + u_s(x)M_s(x) = 1.
+\]
+记算子 $P_i = u_i(T)M_i(T)\in\End(V)$，则上式代入 $T$ 得
+\[
+P_1 + P_2 + \cdots + P_s = \Id_V.
+\]
+检验 $P_i$ 的像空间与乘积：
+\begin{itemize}
+\item 对任意 $v\in V$，$f_i(T)P_i v = u_i(T)f_i(T)M_i(T)v = u_i(T)m_T(T)v = 0$，故 $\operatorname{Im} P_i \subseteq W_i$；
+\item 当 $i\neq j$ 时，$m_T(x)\mid M_i(x)M_j(x)$，故 $P_i P_j = u_i(T)u_j(T)M_i(T)M_j(T) = 0$；
+\item 将 $P_1+\cdots+P_s=\Id_V$ 两边乘以 $P_i$ 得 $P_i^2 = P_i$（$P_i$ 为投影算子）；
+\item 若 $v\in W_i$，则对一切 $j\neq i$ 因 $f_i\mid M_j$ 有 $P_j v = u_j(T)M_j(T)v = 0$，于是 $v = \Id_V v = P_i v$。
+\end{itemize}
+由此，任意 $v\in V$ 可写为 $v = P_1v+\cdots+P_sv\in W_1+\cdots+W_s$；若 $v_1+\cdots+v_s=0\ (v_j\in W_j)$，左乘 $P_i$ 立即得 $v_i=0$，故和为直和 $V=W_1\oplus\cdots\oplus W_s$，且 $P_i$ 恰为对应直和投影。
+
+(4) 记 $g_i = m_{T|_{W_i}}$。因 $f_i(T)|_{W_i}=0$，有 $g_i\mid f_i$。反之，对任意 $v=v_1+\cdots+v_s\in V\ (v_j\in W_j)$，多项式 $h(x)=g_i(x)M_i(x)$ 满足 $h(T)v_i=M_i(T)g_i(T)v_i=0$ 且对 $j\neq i$ 有 $f_j\mid M_i\implies h(T)v_j=0$，故 $h(T)=0$。从而 $m_T=f_i M_i \mid g_i M_i$，在整环 $\F[x]$ 中消去 $M_i$ 得 $f_i\mid g_i$。二者均首一，故 $g_i = f_i = p_i^{e_i}$。
+\end{proof}
+
+现在专门考察特征多项式（从而极小多项式）在域 $\F$ 上\textbf{完全分裂}的情形（特别地，对复数域 $\F=\C$ 恒成立）：
+\[
+p_T(x) = \prod_{i=1}^s (x-\lambda_i)^{m_i},\qquad m_T(x) = \prod_{i=1}^s (x-\lambda_i)^{e_i}\qquad (1\le e_i\le m_i).
+\]
+此时准素分支
+\[
+G_{\lambda_i}(T) = \ker\bigl((T-\lambda_i\Id)^{e_i}\bigr)
+\]
+称为属于特征值 $\lambda_i$ 的\textbf{广义特征子空间}（又称\textbf{根子空间}），其中非零向量称为\textbf{广义特征向量}。在直和基 $V=\bigoplus_{i=1}^s G_{\lambda_i}(T)$ 下，$T$ 的矩阵为分块对角阵 $\diag(A_1,\ldots,A_s)$，其中每个 $A_i-\lambda_i I$ 满足 $(A_i-\lambda_i I)^{e_i}=O$（幂零），从而 $A_i$ 的唯一特征值是 $\lambda_i$，特征多项式必为 $(x-\lambda_i)^{\dim G_{\lambda_i}}$。比较 $p_T(x)=\prod_{i=1}^s \det(xI-A_i)$，立得：
+\[
+\dim G_{\lambda_i}(T) = m_i = \operatorname{AM}(\lambda_i).
+\]
+进一步，定义 $D = \sum_{i=1}^s \lambda_i P_i$ 与 $N = T - D$，立得著名的\textbf{若尔当--谢瓦莱（Jordan--Chevalley）分解}：$T = D + N$，其中 $D$ 可对角化（在 $G_{\lambda_i}$ 上就是标量乘 $\lambda_i\Id$）、$N$ 幂零（在 $G_{\lambda_i}$ 上为 $T-\lambda_i\Id$）、$DN=ND$，且 $D,N$ 均可表示为 $T$ 的多项式。
+
+\section{幂零算子的循环分解}
+
+准素分解已把一般复算子的结构问题彻底归结为：在每个广义特征子空间 $G_{\lambda_i}(T)$ 上，分析\textbf{幂零算子} $N = (T-\lambda_i\Id)|_{G_{\lambda_i}}$ 的最简矩阵表示！
+
+\begin{definition}[幂零算子与 Jordan 链]
+设 $N\in\End(V)$。若存在正整数 $m$ 使 $N^m = 0$，称 $N$ 为\textbf{幂零算子}（nilpotent operator），称满足 $N^m=0$ 的最小正整数 $m$ 为 $N$ 的\textbf{幂零指数}。
+
+对非零向量 $u\in V$，若 $N^{k-1}u\neq 0$ 而 $N^k u = 0\ (k\ge 1)$，称有序向量组
+\[
+\bigl(N^{k-1}u,\, N^{k-2}u,\, \ldots,\, Nu,\, u\bigr)
+\]
+为一条长度为 $k$ 的 \textbf{Jordan 链}（或 $N$-循环链），称 $u$ 为\textbf{链头}，称 $N^{k-1}u\in\ker N$ 为\textbf{链尾}。
+\end{definition}
+
+容易验证单条 Jordan 链的线性无关性：若 $\sum_{j=0}^{k-1} c_j N^j u = 0$，两边依次左乘 $N^{k-1}, N^{k-2}, \ldots, I$，每步只剩一项非零（如左乘 $N^{k-1}$ 得 $c_0 N^{k-1}u=0\implies c_0=0$），逐次推出 $c_0=c_1=\cdots=c_{k-1}=0$！并且在这组基 $(e_1,\ldots,e_k)=(N^{k-1}u,\ldots,Nu,u)$ 下，算子 $N$ 的作用为 $Ne_1=0,\ Ne_2=e_1,\ \ldots,\ Ne_k=e_{k-1}$，其矩阵恰好是 $k$ 阶\textbf{幂零 Jordan 块}：
+\[
+J_k(0) = \begin{pmatrix}
+0 & 1 & 0 & \cdots & 0 \\
+0 & 0 & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \ddots & \vdots \\
+0 & 0 & 0 & \cdots & 1 \\
+0 & 0 & 0 & \cdots & 0
+\end{pmatrix}_{k\times k}.
+\]
+
+\begin{theorem}[幂零算子的循环分解定理]
+\label{thm:nilpotent-decomp}
+设 $V$ 为有限维线性空间，$N\in\End(V)$ 为幂零算子。则存在有限条 Jordan 链，它们的并构成 $V$ 的一组基（见\cref{fig:jordan-chain-structure}），从而 $N$ 在此基下的矩阵为分块对角阵
+\[
+\diag\bigl(J_{k_1}(0),\, J_{k_2}(0),\, \ldots,\, J_{k_t}(0)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+对 $\dim V$ 作强数学归纳法。若 $\dim V=0$ 或 $N=0$（此时任意基中每个向量各自构成长度为 $1$ 的链），结论显然成立。
+
+设 $\dim V=n\ge 1$ 且 $N\neq 0$。因为 $N$ 幂零，必有 $\ker N\neq\set{0}$（若 $N^m=0$ 且 $N^{m-1}\neq 0$，取 $N^{m-1}v\neq 0$ 即落入 $\ker N$）。由秩零化度定理，$\dim\operatorname{Im} N = \dim V - \dim\ker N < \dim V$。又 $\operatorname{Im} N$ 显然是 $N$-不变子空间，故 $N|_{\operatorname{Im} N}$ 是低维空间 $\operatorname{Im} N$ 上的幂零算子。
+
+由归纳假设，$\operatorname{Im} N$ 存在一组由若干条 Jordan 链组成的基，设共有 $q$ 条链，其链头分别为 $w_1,\ldots,w_q\in\operatorname{Im} N$，长度分别为 $l_1,\ldots,l_q\ge 1$：
+\[
+\mathcal{B}_{\operatorname{Im}} = \bigcup_{j=1}^q \set{N^{l_j-1}w_j,\ldots,Nw_j,w_j}.
+\]
+注意：
+\begin{enumerate}
+\item 每条链的链尾 $N^{l_j-1}w_j$ 均属于 $\ker N\cap\operatorname{Im} N$，且这 $q$ 个链尾线性无关；事实上它们恰好张成整个 $\ker N\cap\operatorname{Im} N$（因为若 $\sum_{j,r} c_{jr} N^r w_j \in \ker N$，左乘 $N$ 得 $\sum_{j}\sum_{r<l_j-1} c_{jr} N^{r+1}w_j = 0$，由 $\mathcal{B}_{\operatorname{Im}}$ 线性无关立得所有非链尾系数 $c_{jr}=0$）。因此 $\dim(\ker N\cap\operatorname{Im} N) = q$。
+\item 为每个链头 $w_j\in\operatorname{Im} N$ 选取原像 $u_j\in V$ 使 $Nu_j=w_j$，将第 $j$ 条链向上延长一格，长度变为 $l_j+1$：
+\[
+\bigl(N^{l_j}u_j,\ldots,Nu_j,u_j\bigr) = \bigl(N^{l_j-1}w_j,\ldots,w_j,u_j\bigr).
+\]
+\item 将 $\ker N\cap\operatorname{Im} N$ 的基 $\set{N^{l_1}u_1,\ldots,N^{l_q}u_q}$ 扩充为整个 $\ker N$ 的一组基，设新增向量为 $z_1,\ldots,z_p\in\ker N$，其中 $p = \dim\ker N - q$；每个 $z_i$ 单独构成长度为 $1$ 的 Jordan 链。
+\end{enumerate}
+
+将所有 $q$ 条延长链与 $p$ 条长度为 $1$ 的链合并为向量组 $\mathcal{B}$。先数总个数：
+\[
+\abs{\mathcal{B}} = \sum_{j=1}^q (l_j+1) + p = \underbrace{\sum_{j=1}^q l_j}_{\dim\operatorname{Im} N} + q + (\dim\ker N - q) = \dim\operatorname{Im} N + \dim\ker N = \dim V.
+\]
+最后证 $\mathcal{B}$ 线性无关：假设存在线性组合
+\[
+\sum_{j=1}^q \sum_{r=0}^{l_j} c_{jr} N^r u_j + \sum_{i=1}^p d_i z_i = 0.
+\]
+两边同时作用算子 $N$：所有链尾 $N^{l_j}u_j$ 与 $z_i$ 全部归零，剩下的恰好是 $\mathcal{B}_{\operatorname{Im}}$ 的线性组合：
+\[
+\sum_{j=1}^q \sum_{r=0}^{l_j-1} c_{jr} N^{r+1} u_j = \sum_{j=1}^q \sum_{r=0}^{l_j-1} c_{jr} N^r w_j = 0.
+\]
+因 $\mathcal{B}_{\operatorname{Im}}$ 线性无关，立得所有 $c_{jr}=0\ (0\le r\le l_j-1)$！代回原式，只剩下 $\ker N$ 基底的线性组合：
+\[
+\sum_{j=1}^q c_{j,l_j} N^{l_j}u_j + \sum_{i=1}^p d_i z_i = 0,
+\]
+由 $\ker N$ 基底的线性无关性立得所有 $c_{j,l_j}=0$ 与 $d_i=0$。故 $\mathcal{B}$ 是 $V$ 的一组 Jordan 链基，归纳完成！
+\end{proof}
+
+\lcfigure[caption={幂零算子 $N$ 的循环分解结构图：空间基拆分为若干条互不相交的 Jordan 链，所有链的末端恰好组成 $\ker N$ 的基（链数等于 $\dim\ker N$），各列自右向左依次张成递增核链 $\ker N\subset\ker N^2\subset\ker N^3$。},label={fig:jordan-chain-structure}]{jordan-chain-structure}
+
+\section{Jordan 标准形的存在唯一性与秩差公式}
+
+对任意阶数 $k\ge 1$ 与标量 $\lambda\in\F$，定义 $k$ 阶\textbf{Jordan 块}为
+\[
+J_k(\lambda) = \lambda I_k + J_k(0) =
+\begin{pmatrix}
+\lambda & 1 & 0 & \cdots & 0 \\
+0 & \lambda & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \ddots & \vdots \\
+0 & 0 & 0 & \cdots & 1 \\
+0 & 0 & 0 & \cdots & \lambda
+\end{pmatrix}_{k\times k}.
+\]
+
+\begin{theorem}[若尔当（Jordan）标准形存在唯一性定理]
+\label{thm:jordan-canonical}
+设 $A\in\F^{n\times n}$ 的特征多项式在 $\F[x]$ 中完全分裂（特别地，对任意复方阵 $A\in\C^{n\times n}$ 恒成立）。则：
+\begin{enumerate}
+\item \textbf{存在性}：存在可逆矩阵 $P\in\mathrm{GL}_n(\F)$ 使得 $P^{-1}AP = J$ 为若干 Jordan 块构成的分块对角矩阵：
+\[
+J = \diag\bigl(J_{k_1}(\lambda_1),\, J_{k_2}(\lambda_2),\, \ldots,\, J_{k_t}(\lambda_t)\bigr).
+\]
+\item \textbf{唯一性与秩差公式}：在不计 Jordan 块排列顺序的意义下，$J$ 是\textbf{唯一}的。具体地，对任意特征值 $\lambda$ 与任意正整数 $k\ge 1$，记 $r_k(\lambda)=\rank\bigl((A-\lambda I_n)^k\bigr)$（约定 $r_0(\lambda)=n$），则 $J$ 中属于 $\lambda$ 且阶数\textbf{恰为 $k$} 的 Jordan 块个数 $n_k(\lambda)$ 由下式唯一确定：
+\[
+n_k(\lambda) = r_{k-1}(\lambda) - 2r_k(\lambda) + r_{k+1}(\lambda).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 由\cref{thm:primary-decomp}，空间 $\F^n = \bigoplus_{i=1}^s G_{\lambda_i}(A)$。在每个广义特征子空间 $G_{\lambda_i}(A)$ 上，算子 $N_i = (A-\lambda_i I_n)|_{G_{\lambda_i}}$ 幂零。由\cref{thm:nilpotent-decomp}，$G_{\lambda_i}(A)$ 存在 Jordan 链基使 $N_i$ 的矩阵为 $\diag(J_{k_1}(0),\ldots,J_{k_t}(0))$，于是 $A|_{G_{\lambda_i}} = \lambda_i\Id + N_i$ 在同一组基下的矩阵即为 $\diag(J_{k_1}(\lambda_1),\ldots,J_{k_t}(\lambda_1))$。将各 $G_{\lambda_i}(A)$ 的基合并为矩阵 $P$ 的各列，立得 $P^{-1}AP=J$。
+
+(2) 考察 $(J-\lambda I_n)^k$ 的秩（因相似不改变秩，它等于 $r_k(\lambda)$）：
+\begin{itemize}
+\item 对特征值 $\mu\neq\lambda$ 的任意 Jordan 块 $J_m(\mu)$，矩阵 $(J_m(\mu)-\lambda I_m)^k$ 主对角元全为 $(\mu-\lambda)^k\neq 0$，满秩，故其秩恒为 $m$（不随 $k$ 变化）；
+\item 对特征值 $\lambda$ 的 $m$ 阶 Jordan 块 $J_m(\lambda)$，$(J_m(\lambda)-\lambda I_m)^k = J_m(0)^k$，每乘一次上副对角线向右上方移动一格，故 $\rank(J_m(0)^k) = \max\set{m-k, 0}$。
+\end{itemize}
+因此当 $k$ 从 $k-1$ 增至 $k$ 时，一个 $m$ 阶属于 $\lambda$ 的块使秩减少 $1$ 当且仅当 $m\ge k$！从而\textbf{阶数 $\ge k$ 的属于 $\lambda$ 的 Jordan 块总个数}为
+\[
+N_{\ge k}(\lambda) = r_{k-1}(\lambda) - r_k(\lambda).
+\]
+于是阶数\textbf{恰为 $k$} 的属于 $\lambda$ 的 Jordan 块个数必为
+\[
+n_k(\lambda) = N_{\ge k}(\lambda) - N_{\ge k+1}(\lambda) = r_{k-1}(\lambda) - 2r_k(\lambda) + r_{k+1}(\lambda).
+\]
+因为每个 $r_k(\lambda)$ 都是矩阵 $A$ 的相似不变量，故所有 $n_k(\lambda)$ 均唯一确定，从而 $J$ 在不计块顺序的意义下唯一。
+\end{proof}
+
+由 Jordan 标准形立得几条极为深刻的推论：
+\begin{enumerate}
+\item \textbf{复矩阵相似的完全判据}：两个复方阵 $A,B\in\C^{n\times n}$ 相似，当且仅当它们具有相同的 Jordan 标准形；
+\item \textbf{极小多项式的几何意义}：在 $m_A(x)=\prod_{i=1}^s (x-\lambda_i)^{e_i}$ 中，幂次 $e_i$ 恰好是属于 $\lambda_i$ 的\textbf{最大 Jordan 块的阶数}，而属于 $\lambda_i$ 的 Jordan 块总个数等于几何重数 $\operatorname{GM}(\lambda_i)=n-r_1(\lambda_i)$；
+\item \textbf{任意复方阵与其转置相似}：对单个 Jordan 块 $J_k(\lambda)$，记反对角线全为 $1$ 的置换矩阵 $S_k=[\bm e_k,\ldots,\bm e_1]$（满足 $S_k^2=I_k$），直接验证 $S_k J_k(\lambda) S_k = J_k(\lambda)^{\mathsf T}$。因此 $J^{\mathsf T}$ 相似于 $J$，进而 $A^{\mathsf T}=(PJP^{-1})^{\mathsf T}=(P^{\mathsf T})^{-1}J^{\mathsf T}P^{\mathsf T}$ 相似于 $J$，从而 $A^{\mathsf T}$ 相似于 $A$！（下一章还将看到此结论对任意域 $\F$ 均成立。）
+\end{enumerate}
+
+\section{Jordan 过渡矩阵的构造与计算实例}
+
+求 Jordan 标准形 $J$ 只需算秩差 $r_k(\lambda)$；若还要求相似变换矩阵 $P$（使 $P^{-1}AP=J$），则需按 $J$ 的块大小构造线性无关的 Jordan 链。
+
+\begin{example}[title={四阶不可对角化矩阵的 Jordan 标准形与过渡矩阵}]
+求矩阵
+\[
+A = \begin{pmatrix}
+2 & 1 & 0 & 0 \\
+0 & 2 & 1 & 0 \\
+0 & 0 & 2 & 0 \\
+1 & 0 & -1 & 2
+\end{pmatrix}
+\]
+的 Jordan 标准形 $J$ 及可逆过渡矩阵 $P$，使 $P^{-1}AP=J$。
+
+\textbf{解}：先求特征多项式：$A$ 按第 $4$ 列展开立得 $p_A(x)=(x-2)^4$，唯一特征值为 $\lambda=2$。记 $N=A-2I_4$：
+\[
+N = \begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 \\
+1 & 0 & -1 & 0
+\end{pmatrix},\qquad
+N^2 = \begin{pmatrix}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0
+\end{pmatrix},\qquad
+N^3 = \begin{pmatrix}
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0
+\end{pmatrix},\qquad
+N^4 = O.
+\]
+数出各次幂的秩：$r_0=4,\ r_1=3,\ r_2=2,\ r_3=1,\ r_4=0$。代入秩差公式：
+\[
+n_1 = 4-6+2 = 0,\quad n_2 = 3-4+1 = 0,\quad n_3 = 2-2+0 = 0,\quad n_4 = 1-0+0 = 1.
+\]
+因此 $J = J_4(2)$（单个 $4$ 阶 Jordan 块）！
+
+构造长度为 $4$ 的 Jordan 链：任取链头 $\bm u\in\ker N^4\setminus\ker N^3$（即满足 $N^3\bm u\neq\bm 0$）。由 $N^3$ 形态可见只要第 $3$ 分量非零即可，最简取 $\bm u = \bm e_3 = (0,0,1,0)^{\mathsf T}$。逐次左乘 $N$ 向下生成整条链：
+\[
+\bm v_4 = \bm u = \begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
+\bm v_3 = N\bm u = \begin{pmatrix}0\\1\\0\\-1\end{pmatrix},\quad
+\bm v_2 = N^2\bm u = \begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
+\bm v_1 = N^3\bm u = \begin{pmatrix}0\\0\\0\\1\end{pmatrix}.
+\]
+将 $(\bm v_1,\bm v_2,\bm v_3,\bm v_4)$ 按从链尾到链头的顺序排成矩阵 $P$：
+\[
+P = \begin{pmatrix}
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+1 & 0 & -1 & 0
+\end{pmatrix}.
+\]
+直接验证：$A\bm v_1 = 2\bm v_1$，$A\bm v_2 = \bm v_1+2\bm v_2$，$A\bm v_3 = \bm v_2+2\bm v_3$，$A\bm v_4 = \bm v_3+2\bm v_4$，即 $AP = P J_4(2)$，且 $P$ 显然可逆。
+\end{example}
+
+\section{应用：矩阵幂、矩阵指数与线性微分方程组}
+
+Jordan 标准形彻底解决了不可对角化矩阵的幂与函数计算问题。对单个 Jordan 块 $J_k(\lambda)=\lambda I_k + N_k$（$N_k=J_k(0)$ 满足 $N_k^k=O$，且 $\lambda I_k$ 与 $N_k$ 可交换）：
+\begin{enumerate}
+\item \textbf{高次幂 $J_k(\lambda)^m$}：由二项式定理，高次幂在 $j=k-1$ 处精确截断：
+\[
+J_k(\lambda)^m = (\lambda I_k + N_k)^m = \sum_{j=0}^{\min\set{m,k-1}} \binom{m}{j}\lambda^{m-j} N_k^j
+= \begin{pmatrix}
+\lambda^m & \binom{m}{1}\lambda^{m-1} & \cdots & \binom{m}{k-1}\lambda^{m-k+1} \\
+0 & \lambda^m & \cdots & \binom{m}{k-2}\lambda^{m-k+2} \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & \lambda^m
+\end{pmatrix}.
+\]
+特别地，当 $\abs{\lambda}<1$ 时，指数衰减 $\abs{\lambda}^m$ 压倒多项式增长 $\binom{m}{j}$，故 $\lim_{m\to\infty} J_k(\lambda)^m = O$。由此立即把第九章的可对角化收敛判据推广到\textbf{任意复方阵}：$\lim_{m\to\infty} A^m = O$ 当且仅当 $A$ 的所有特征值均满足 $\abs{\lambda_i}<1$（即谱半径 $\rho(A)<1$）。
+
+\item \textbf{矩阵指数 $\e^{At}$ 与常系数线性微分方程组}：对任意 $A\in\C^{n\times n}$ 与实变量 $t\in\R$，定义矩阵指数级数
+\[
+\e^{At} = \sum_{m=0}^\infty \frac{t^m}{m!} A^m.
+\]
+由于相似变换可穿过幂级数，若 $A=PJP^{-1}$，则 $\e^{At} = P\e^{Jt}P^{-1}$。对单个 Jordan 块 $J_k(\lambda)=\lambda I_k + N_k$，因 $\lambda I_k$ 与 $N_k$ 可交换，有 $\e^{(\lambda I_k+N_k)t} = \e^{\lambda t I_k}\e^{N_k t}$，而 $\e^{N_k t}$ 同样在 $k-1$ 项处精确截断：
+\[
+\e^{J_k(\lambda)t} = \e^{\lambda t}\sum_{j=0}^{k-1} \frac{t^j}{j!} N_k^j
+= \e^{\lambda t}
+\begin{pmatrix}
+1 & t & \frac{t^2}{2!} & \cdots & \frac{t^{k-1}}{(k-1)!} \\
+0 & 1 & t & \cdots & \frac{t^{k-2}}{(k-2)!} \\
+\vdots & \vdots & \ddots & \ddots & \vdots \\
+0 & 0 & 0 & \cdots & 1
+\end{pmatrix}.
+\]
+对常系数齐次线性常微分方程组 $\bm x'(t) = A\bm x(t),\ \bm x(0)=\bm x_0$，逐项求导即验得唯一解为 $\bm x(t)=\e^{At}\bm x_0$。由此一目了然地看到：微分方程解中出现多项式共振因子 $t\e^{\lambda t},\ldots,t^{k-1}\e^{\lambda t}$，其根源正是系数矩阵 $A$ 存在 $k$ 阶 Jordan 块！
+\end{enumerate}
+
+\begin{method}[求 Jordan 标准形 $J$ 与过渡矩阵 $P$ 的四步流程]
+\begin{enumerate}
+\item 求特征多项式 $p_A(x)=\prod_{i=1}^s(x-\lambda_i)^{m_i}$，得到每个特征值及代数重数 $m_i$（也是属于 $\lambda_i$ 的所有 Jordan 块阶数之和）。
+\item 对每个 $\lambda_i$，令 $N_i=A-\lambda_i I_n$，依次计算 $r_k=\rank(N_i^k)$ 直至 $r_k$ 稳定不变（此时 $k$ 恰为最大块阶数 $e_i$），用秩差公式 $n_k=r_{k-1}-2r_k+r_{k+1}$ 唯一确定 $J$。
+\item 构造过渡矩阵 $P$ 时，对每个 $\lambda_i$ \textbf{自顶向下}（从最长链开始）选取链头 $\bm u\in\ker N_i^k\setminus\ker N_i^{k-1}$，令其生成的链尾 $N_i^{k-1}\bm u$ 彼此线性无关，逐次左乘 $N_i$ 得到整条链。
+\item 按“每条链从链尾到链头”依次拼入 $P$，最后务必检验 $AP=PJ$ 与 $P$ 可逆。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[Jordan 标准形中的三个常见误区]
+\begin{enumerate}
+\item \textbf{误以为特征多项式与极小多项式总能唯一确定 Jordan 形}：仅在 $n\le 3$（或每个特征值代数重数 $\le 3$）时成立！当 $n=4$ 时，两个幂零矩阵 $\diag(J_2(0),J_2(0))$ 与 $\diag(J_2(0),J_1(0),J_1(0))$ 具有完全相同的特征多项式 $x^4$ 与极小多项式 $x^2$，却不相似（$\rank$ 分别为 $2$ 与 $1$）。
+\item \textbf{误以为“从特征向量出发向上解方程”一定有解}：若 $\lambda$ 有多条不同长度的链，随手取一个特征向量 $\bm v_1\in\ker N$ 去解 $N\bm v_2=\bm v_1$ 可能无解（因为 $\bm v_1$ 未必落在 $\operatorname{Im} N$ 中！）；正确做法是先找高阶链头再向下乘 $N$。
+\item \textbf{混淆 $\e^{A+B}$ 与 $\e^A\e^B$}：仅当 $AB=BA$ 时才成立 $\e^{A+B}=\e^A\e^B$；对于 Jordan 块，正是因为 $\lambda I_k$ 与 $N_k$ 可交换，才得以拆成 $\e^{\lambda t}\e^{N_k t}$。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+当算子不可对角化时，先用极小多项式的不可约分解与多项式 Bézout 等式建立准素分解 $V=\bigoplus_i \ker(p_i(T)^{e_i})$；在特征多项式完全分裂（如 $\C$）时，各分支恰为维数等于代数重数的广义特征子空间 $G_{\lambda_i}(T)$。对每个 $G_{\lambda_i}$ 上的幂零算子 $N=T-\lambda_i\Id$ 用像空间维数归纳法实施循环分解，即得 Jordan 标准形的存在性；利用秩差公式 $n_k(\lambda)=r_{k-1}(\lambda)-2r_k(\lambda)+r_{k+1}(\lambda)$ 确立唯一性，并最终将其用于矩阵高次幂收敛判定与矩阵指数 $\e^{At}$ 求解常系数线性微分方程组。
+\end{summary}

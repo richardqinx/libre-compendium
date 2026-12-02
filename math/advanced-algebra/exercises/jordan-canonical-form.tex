@@ -1,0 +1,190 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+求矩阵
+\[
+A = \begin{pmatrix}
+3 & 1 & 0 \\
+0 & 3 & 0 \\
+1 & 0 & 3
+\end{pmatrix}
+\]
+的 Jordan 标准形 $J$ 与可逆过渡矩阵 $P$（使 $P^{-1}AP=J$）。
+\begin{solution}
+特征多项式 $p_A(x)=(x-3)^3$，唯一特征值 $\lambda=3$。令 $N=A-3I_3$：
+\[
+N = \begin{pmatrix}0&1&0\\0&0&0\\1&0&0\end{pmatrix},\qquad
+N^2 = \begin{pmatrix}0&0&0\\0&0&0\\0&1&0\end{pmatrix},\qquad
+N^3 = O.
+\]
+秩序列为 $r_0=3,\ r_1=2,\ r_2=1,\ r_3=0$，故 $n_3=1$，$J=J_3(3)$。取链头 $\bm u=\bm e_2=(0,1,0)^{\mathsf T}$（满足 $N^2\bm u=\bm e_3\neq\bm 0$），向下生成链：
+\[
+\bm v_3 = \begin{pmatrix}0\\1\\0\end{pmatrix},\qquad
+\bm v_2 = N\bm u = \begin{pmatrix}1\\0\\0\end{pmatrix},\qquad
+\bm v_1 = N^2\bm u = \begin{pmatrix}0\\0\\1\end{pmatrix}.
+\]
+拼成 $P=[\bm v_1,\bm v_2,\bm v_3]=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$，直接验算 $AP=PJ_3(3)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+写出所有 $4$ 阶幂零矩阵在相似意义下的全部可能 Jordan 标准形，并列出每种情形对应的秩序列 $(r_0,r_1,r_2,r_3,r_4)$ 与极小多项式。
+\begin{solution}
+$4$ 阶幂零矩阵的 Jordan 标准形对应整数 $4$ 的全部正整数分拆，共有 $5$ 种互不相似的类型：
+\begin{enumerate}
+\item $J_4(0)$：秩序列 $(4,3,2,1,0)$，$m(x)=x^4$；
+\item $\diag(J_3(0),J_1(0))$：秩序列 $(4,2,1,0,0)$，$m(x)=x^3$；
+\item $\diag(J_2(0),J_2(0))$：秩序列 $(4,2,0,0,0)$，$m(x)=x^2$；
+\item $\diag(J_2(0),J_1(0),J_1(0))$：秩序列 $(4,1,0,0,0)$，$m(x)=x^2$；
+\item $O_4 = \diag(J_1(0),J_1(0),J_1(0),J_1(0))$：秩序列 $(4,0,0,0,0)$，$m(x)=x$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+计算 $3$ 阶 Jordan 块 $J_3(2)=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$ 的 $m$ 次幂 $J_3(2)^m\ (m\ge 2)$ 以及矩阵指数 $\e^{J_3(2)t}$。
+\begin{solution}
+写 $J_3(2)=2I_3+N_3$，其中 $N_3^3=O$。由二项式展开：
+\[
+J_3(2)^m = 2^m I_3 + m 2^{m-1} N_3 + \binom{m}{2} 2^{m-2} N_3^2
+= \begin{pmatrix}
+2^m & m 2^{m-1} & \frac{m(m-1)}{2} 2^{m-2} \\
+0 & 2^m & m 2^{m-1} \\
+0 & 0 & 2^m
+\end{pmatrix}.
+\]
+矩阵指数为
+\[
+\e^{J_3(2)t} = \e^{2t}\left(I_3 + tN_3 + \frac{t^2}{2}N_3^2\right)
+= \e^{2t}\begin{pmatrix}1 & t & \frac{t^2}{2} \\ 0 & 1 & t \\ 0 & 0 & 1\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求 $4$ 阶矩阵
+\[
+A = \begin{pmatrix}
+1 & 1 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 1 \\
+0 & 0 & 0 & 2
+\end{pmatrix}
+\]
+的 Jordan 标准形 $J$、极小多项式 $m_A(x)$，并写出广义特征子空间直和分解 $\R^4 = G_1(A)\oplus G_2(A)$。
+\begin{solution}
+$A$ 为上三角矩阵，$p_A(x)=(x-1)^3(x-2)$。对 $\lambda=1$，令 $N=A-I_4$：
+\[
+N = \begin{pmatrix}0&1&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&1\end{pmatrix},\qquad
+N^2 = \begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&1\end{pmatrix}.
+\]
+算得 $r_0=4,\ r_1=2,\ r_2=1,\ r_3=1$。由秩差公式：$n_1(1)=4-4+1=1$，$n_2(1)=2-2+1=1$，而 $\lambda=2$ 为单重特征值 $n_1(2)=1$。故
+\[
+J = \diag\bigl(J_2(1),\, J_1(1),\, J_1(2)\bigr),\qquad m_A(x) = (x-1)^2(x-2).
+\]
+由 $N^2\bm x=\bm 0 \iff x_4=0$ 得 $G_1(A)=\Span(\bm e_1,\bm e_2,\bm e_3)$；由 $(A-2I_4)\bm x=\bm 0$ 得 $G_2(A)=\Span((0,0,1,1)^{\mathsf T})$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求微分方程组
+\[
+\begin{cases}
+x_1'(t) = 2x_1(t) + x_2(t), \\
+x_2'(t) = -x_1(t) + 4x_2(t)
+\end{cases}
+\]
+满足初值 $x_1(0)=1,\ x_2(0)=2$ 的特解。
+\begin{solution}
+系数矩阵 $A=\begin{pmatrix}2&1\\-1&4\end{pmatrix}$，特征多项式 $p_A(x)=(x-2)(x-4)+1=(x-3)^2$。令 $N=A-3I_2=\begin{pmatrix}-1&1\\-1&1\end{pmatrix}$，满足 $N^2=O$。直接用 $A=3I_2+N$ 算矩阵指数（无需显式求 $P$！）：
+\[
+\e^{At} = \e^{3t}(I_2 + tN) = \e^{3t}\begin{pmatrix}1-t & t \\ -t & 1+t\end{pmatrix}.
+\]
+代入初值 $\bm x_0=(1,2)^{\mathsf T}$：
+\[
+\bm x(t) = \e^{At}\bm x_0 = \e^{3t}\begin{pmatrix}1-t & t \\ -t & 1+t\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}
+= \e^{3t}\begin{pmatrix}1+t \\ 2+t\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\C^{n\times n}$ 为 $n$ 阶方阵。证明：若 $A^k = I_n$（存在正整数 $k\ge 1$），则 $A$ 必在 $\C$ 上可对角化，且所有特征值均为 $k$ 次单位根。
+\begin{solution}
+由 $A^k-I_n=O$ 知多项式 $g(x)=x^k-1$ 零化 $A$，故极小多项式 $m_A(x)\mid (x^k-1)$。在 $\C[x]$ 中，$g'(x)=kx^{k-1}$ 与 $g(x)=x^k-1$ 无公共根（$\gcd(g,g')=1$），因此 $x^k-1$ 分裂为 $k$ 个互不相同的一次因式 $\prod_{j=0}^{k-1}(x-\e^{2\pi\ii j/k})$ 之积。作为它的因式，$m_A(x)$ 也必分裂为互不相同的一次因式之积。由对角化的极小多项式判据，$A$ 在 $\C$ 上必可对角化，且所有特征值均满足 $\lambda^k=1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\C^{n\times n}$ 为可逆复方阵，且其 Jordan 标准形只有一个 $n$ 阶 Jordan 块 $J_n(\lambda)\ (\lambda\neq 0)$。求 $A^{-1}$ 与 $A^2$ 的 Jordan 标准形。
+\begin{solution}
+先看 $A^{-1}$：因 $A$ 相似于 $J_n(\lambda)$，$A^{-1}$ 相似于 $J_n(\lambda)^{-1}$。$J_n(\lambda)^{-1}$ 仅有唯一特征值 $\lambda^{-1}$。考察其几何重数：
+\[
+\Null\bigl(J_n(\lambda)^{-1} - \lambda^{-1}I_n\bigr)
+= \Null\bigl(-\lambda^{-1}J_n(\lambda)^{-1}(J_n(\lambda)-\lambda I_n)\bigr)
+= \Null\bigl(J_n(\lambda)-\lambda I_n\bigr),
+\]
+维数为 $1$！故 $A^{-1}$ 只有一个属于 $\lambda^{-1}$ 的 Jordan 块，必为 $J_n(\lambda^{-1})$。
+
+再看 $A^2$：唯一特征值为 $\lambda^2$。注意到 $J_n(\lambda)^2 - \lambda^2 I_n = (J_n(\lambda)+\lambda I_n)(J_n(\lambda)-\lambda I_n)$。因为 $\lambda\neq 0$，第一因子 $J_n(\lambda)+\lambda I_n$ 的对角元全为 $2\lambda\neq 0$，可逆！因此 $\rank\bigl((J_n(\lambda)^2-\lambda^2 I_n)\bigr)=\rank(J_n(\lambda)-\lambda I_n)=n-1$，几何重数仍为 $1$，故 $A^2$ 的 Jordan 标准形必为 $J_n(\lambda^2)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+（若尔当--谢瓦莱分解的唯一性）设 $A\in\C^{n\times n}$。证明存在\textbf{唯一}的一对矩阵 $D,N\in\C^{n\times n}$，同时满足：(1) $A=D+N$；(2) $D$ 可对角化；(3) $N$ 幂零；(4) $DN=ND$。
+\begin{solution}
+存在性已由准素分解给出，且其中构造出的 $D=p(A),\ N=q(A)$ 均为 $A$ 的多项式。下证唯一性：设另有一组 $A=D'+N'$ 满足 (1)--(4)。因为 $D',N'$ 均与 $D'+N'=A$ 可交换，而 $D=p(A), N=q(A)$ 是 $A$ 的多项式，故 $D'$ 与 $D$ 可交换、$N'$ 与 $N$ 可交换！
+
+由 $D+N=D'+N'$ 移项得 $D-D'=N'-N$。
+\begin{itemize}
+\item 一方面，$D$ 与 $D'$ 均可对角化且可交换，由第九章同时对角化定理，存在可逆矩阵 $P$ 使 $P^{-1}DP$ 与 $P^{-1}D'P$ 同时为对角阵，从而 $D-D'$ \textbf{可对角化}；
+\item 另一方面，$N$ 与 $N'$ 均幂零（设 $N^r=O,\ {N'}^s=O$）且可交换，由二项式定理 $(N'-N)^{r+s}=O$，故 $N'-N$ \textbf{幂零}。
+\end{itemize}
+一个矩阵既可对角化又幂零（所有特征值均为 $0$），必相似于零矩阵，即 $D-D'=N'-N=O$。故 $D'=D,\ N'=N$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\C^{n\times n}$。证明：对任意正实数 $\varepsilon>0$，存在可逆矩阵 $P_\varepsilon\in\mathrm{GL}_n(\C)$ 使得 $P_\varepsilon^{-1}AP_\varepsilon$ 为上三角矩阵，且其所有非对角元素的绝对值均不超过 $\varepsilon$（特别地，矩阵的任意复特征值扰动与谱半径估计均可借此导出）。
+\begin{solution}
+先将 $A$ 化为 Jordan 标准形：$Q^{-1}AQ=J$，其非对角元仅为次对角线上的 $0$ 或 $1$。对任意 $\varepsilon>0$，构造对角阵 $D_\varepsilon = \diag(1,\varepsilon,\varepsilon^2,\ldots,\varepsilon^{n-1})$。直接计算单个 Jordan 块的相似变换：
+\[
+\bigl(D_\varepsilon^{-1} J_k(\lambda) D_\varepsilon\bigr)_{ij}
+= \varepsilon^{j-i} (J_k(\lambda))_{ij}
+= \begin{cases}
+\lambda, & i=j, \\
+\varepsilon, & j=i+1, \\
+0, & \text{其他}.
+\end{cases}
+\]
+因此令 $P_\varepsilon = Q D_\varepsilon$，则 $P_\varepsilon^{-1}AP_\varepsilon = D_\varepsilon^{-1} J D_\varepsilon$ 为上三角矩阵，主对角元仍为 $A$ 的全部特征值，而所有非对角元均为 $0$ 或 $\varepsilon$（绝对值 $\le\varepsilon$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A,B\in\C^{n\times n}$ 为任意复方阵，且满足 $AB-BA$ 与 $A$ 可交换（即 $A(AB-BA)=(AB-BA)A$）。证明：$AB-BA$ 必为幂零矩阵。
+\begin{solution}
+记 $C = AB-BA$，已知 $AC=CA$，从而对任意正整数 $m\ge 1$ 有 $C^{m-1}A = AC^{m-1}$。于是
+\[
+A(BC^{m-1}) - (BC^{m-1})A = ABC^{m-1} - BAC^{m-1} = (AB-BA)C^{m-1} = C^m.
+\]
+两边取迹，利用 $\tr(XY)=\tr(YX)$ 立得
+\[
+\tr(C^m) = \tr\bigl(A(BC^{m-1})\bigr) - \tr\bigl((BC^{m-1})A\bigr) = 0 \qquad (\forall m\ge 1).
+\]
+若 $C$ 有非零特征值，设其全部互异非零特征值为 $\lambda_1,\ldots,\lambda_r$（$r\ge 1$），代数重数分别为 $m_1,\ldots,m_r\ge 1$。因 $\tr(C^m)$ 等于 $C^m$ 所有特征值（计代数重数）之和，对 $m=1,2,\ldots,r$ 有
+\[
+\sum_{j=1}^r m_j \lambda_j^m = \tr(C^m) = 0.
+\]
+该关于 $(m_1,\ldots,m_r)^{\mathsf T}$ 的齐次线性方程组系数矩阵第 $j$ 列提取非零因子 $\lambda_j$ 后化为 Vandermonde 矩阵，因 $\lambda_1,\ldots,\lambda_r$ 互异而可逆，故必有 $m_1=\cdots=m_r=0$，与 $m_j\ge 1$ 矛盾。因此 $C$ 的全部特征值均为 $0$，其 Jordan 标准形为严格上三角矩阵，故 $C$ 必为幂零矩阵。
+\end{solution}
+\end{exercise}
