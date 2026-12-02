@@ -1,0 +1,472 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{高斯消元、矩阵运算与逆矩阵}
+
+上一章从行图与列图建立了线性方程组 $A\bm x=\bm b$ 的几何图像，但当维数超过 $3$ 时，几何作图无法直接算出数值解。本章引入求解一切线性方程组的通用算法——\textbf{高斯（Gauss）消元法}，并将消元步骤翻译为初等矩阵的左乘运算。由此自然引出一般矩阵乘法的四种等价视角、分块矩阵乘法、高斯--约当（Gauss--Jordan）求逆算法，以及方阵可逆性的严格判定定理。
+
+\section{高斯消元法与增广矩阵}
+
+解三角方程组非常简单：若系数矩阵已经是上三角矩阵且主对角元均非零，只需从最后一个方程出发，自下而上逐个回代即可求出唯一解。高斯消元法的核心思想就是通过\textbf{不改变解集的方程变换}，将一般线性方程组逐步化为上三角（或阶梯形）方程组。
+
+\begin{definition}[增广矩阵与初等行变换]
+对线性方程组 $A\bm x=\bm b$（$A\in\R^{m\times n},\ \bm b\in\R^m$），将右端向量 $\bm b$ 拼在系数矩阵 $A$ 的最右侧，得到 $m\times(n+1)$ 矩阵 $[A\mid \bm b]$，称为该方程组的\textbf{增广矩阵}。
+
+对矩阵的行施行以下三类操作之一，称为\textbf{初等行变换}：
+\begin{enumerate}
+\item \textbf{倍加变换}：将第 $j$ 行的 $\lambda$ 倍加到第 $i$ 行（$i\neq j,\ \lambda\in\R$），记作 $r_i \leftarrow r_i + \lambda r_j$；
+\item \textbf{对换变换}：交换第 $i$ 行与第 $j$ 行的位置（$i\neq j$），记作 $r_i \leftrightarrow r_j$；
+\item \textbf{倍乘变换}：将第 $i$ 行同乘以非零常数 $\lambda\neq 0$，记作 $r_i \leftarrow \lambda r_i$。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[初等行变换保持解集不变]
+对增广矩阵 $[A\mid \bm b]$ 施行有限次初等行变换得到 $[A'\mid \bm b']$，则线性方程组 $A'\bm x=\bm b'$ 与原方程组 $A\bm x=\bm b$ 同解（解集完全相同）。
+\end{proposition}
+
+\begin{proof}
+只需证明单次初等行变换不改变解集。若 $\bm x$ 满足原方程组，则每个方程两端相等；对某方程同乘 $\lambda\neq 0$、交换两个方程次序，或把第 $j$ 个方程的 $\lambda$ 倍加到第 $i$ 个方程两端，等式显然仍成立，故 $\bm x$ 必满足新方程组。
+
+反之，上述三类变换均有对应的逆初等行变换：
+\begin{itemize}
+\item $r_i\leftarrow r_i+\lambda r_j$ 的逆操作为 $r_i\leftarrow r_i-\lambda r_j$；
+\item $r_i\leftrightarrow r_j$ 的逆操作为其自身 $r_i\leftrightarrow r_j$；
+\item $r_i\leftarrow \lambda r_i\ (\lambda\neq 0)$ 的逆操作为 $r_i\leftarrow \lambda^{-1}r_i$。
+\end{itemize}
+因此对新方程组施行逆变换即可还原原方程组，从而新方程组的每个解也必是原方程组的解。两方程组解集相等。
+\end{proof}
+
+在高斯消元过程中，每一行第一个非零元素（用来消去其下方同列元素的基准系数）称为\textbf{主元}（pivot）。主元不能为零；若当前主元位置恰好为零，则应在其下方同列中寻找非零元素所在行与之交换（对换变换）。若下方也全为零，则该列没有主元，直接转向下一列继续消元。
+
+\begin{example}[title={三元方程组的高斯消元与行交换}]
+求解线性方程组
+\[
+\begin{cases}
+x_2 + x_3 = 2, \\
+x_1 + x_2 + x_3 = 3, \\
+x_1 + 2x_2 + 3x_3 = 6.
+\end{cases}
+\]
+
+\textbf{解}：写出增广矩阵，由于第 $(1,1)$ 位置为 $0$，先交换第 $1$、$2$ 行以产生第一个主元 $1$：
+\[
+\begin{bmatrix}
+0 & 1 & 1 & 2 \\
+1 & 1 & 1 & 3 \\
+1 & 2 & 3 & 6
+\end{bmatrix}
+\xrightarrow{r_1\leftrightarrow r_2}
+\begin{bmatrix}
+\boxed{1} & 1 & 1 & 3 \\
+0 & 1 & 1 & 2 \\
+1 & 2 & 3 & 6
+\end{bmatrix}
+\xrightarrow{r_3\leftarrow r_3-r_1}
+\begin{bmatrix}
+\boxed{1} & 1 & 1 & 3 \\
+0 & \boxed{1} & 1 & 2 \\
+0 & 1 & 2 & 3
+\end{bmatrix}
+\xrightarrow{r_3\leftarrow r_3-r_2}
+\begin{bmatrix}
+\boxed{1} & 1 & 1 & 3 \\
+0 & \boxed{1} & 1 & 2 \\
+0 & 0 & \boxed{1} & 1
+\end{bmatrix}.
+\]
+系数部分已化为上三角矩阵 $U$，共找到 $3$ 个非零主元（方框标出）。写出等价上三角方程组并自下而上回代：
+\[
+x_3 = 1,\qquad x_2 = 2 - x_3 = 1,\qquad x_1 = 3 - x_2 - x_3 = 1.
+\]
+方程组有唯一解 $\bm x=(1,1,1)^{\mathsf T}$。
+\end{example}
+
+若对 $n\times n$ 方阵方程组消元时未能找到 $n$ 个主元，则上三角阵 $U$ 至少出现一个全零行。此时方程组的解由对应右端项决定：
+\begin{itemize}
+\item 若某全零行对应的右端项 $c_i\neq 0$，出现矛盾方程 $0=c_i$，方程组\textbf{无解}；
+\item 若所有全零行对应的右端项均为 $0$，则没有主元的列对应的未知数为\textbf{自由变量}，可任意取实数，方程组有\textbf{无穷多解}。
+\end{itemize}
+
+\section{初等矩阵与矩阵消元}
+
+高斯消元的每一步行操作都可以编码为一个与单位矩阵 $I_m$ 极为接近的方阵的\textbf{左乘}。
+
+\begin{definition}[三类初等矩阵]
+对 $m$ 阶单位矩阵 $I_m$ 施行一次初等行变换所得的方阵称为\textbf{初等矩阵}，分为三类：
+\begin{enumerate}
+\item \textbf{倍加（消元）矩阵} $E_{ij}(\lambda)\ (i\neq j)$：将 $I_m$ 的第 $j$ 行的 $\lambda$ 倍加到第 $i$ 行，即除 $(i,j)$ 位置为 $\lambda$ 外其余元素与 $I_m$ 相同；
+\item \textbf{对换（置换）矩阵} $P_{ij}\ (i\neq j)$：交换 $I_m$ 的第 $i$ 行与第 $j$ 行；
+\item \textbf{倍乘矩阵} $D_i(\lambda)\ (\lambda\neq 0)$：将 $I_m$ 的第 $(i,i)$ 元替换为 $\lambda$。
+\end{enumerate}
+\end{definition}
+
+以 $3$ 阶矩阵为例，写出具体形态：
+\[
+E_{21}(\lambda) = \begin{pmatrix}1 & 0 & 0 \\ \lambda & 1 & 0 \\ 0 & 0 & 1\end{pmatrix},\qquad
+P_{23} = \begin{pmatrix}1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0\end{pmatrix},\qquad
+D_2(\lambda) = \begin{pmatrix}1 & 0 & 0 \\ 0 & \lambda & 0 \\ 0 & 0 & 1\end{pmatrix}.
+\]
+直接按矩阵向量乘法的行观点验证：对任意 $\bm x=(x_1,x_2,x_3)^{\mathsf T}$，
+\[
+E_{21}(\lambda)\bm x = \begin{pmatrix}x_1 \\ x_2+\lambda x_1 \\ x_3\end{pmatrix},\qquad
+P_{23}\bm x = \begin{pmatrix}x_1 \\ x_3 \\ x_2\end{pmatrix},\qquad
+D_2(\lambda)\bm x = \begin{pmatrix}x_1 \\ \lambda x_2 \\ x_3\end{pmatrix}.
+\]
+下面定义了一般矩阵乘法后立即可以看到：对任意 $m\times n$ 矩阵 $A$，\textbf{左乘初等矩阵的效果恰好等于对 $A$ 施行相应的初等行变换}。从而整个高斯消元过程可以写作一连串初等矩阵依次左乘增广矩阵：
+\[
+E_k \cdots E_2 E_1 [A\mid \bm b] = [U\mid \bm c].
+\]
+
+\section{矩阵的代数运算与乘法的四种视角}
+
+\subsection{矩阵的加法与数乘}
+
+设 $A=(a_{ij}),\ B=(b_{ij})\in\R^{m\times n}$ 为两个同型矩阵，$\lambda\in\R$。定义：
+\[
+(A+B)_{ij} = a_{ij} + b_{ij},\qquad (\lambda A)_{ij} = \lambda a_{ij}.
+\]
+显然矩阵加法与数乘逐元素继承了实数运算律，同样满足交换律、结合律、零矩阵 $O$、负矩阵 $-A$ 以及分配律 $\lambda(A+B)=\lambda A+\lambda B$、$(\lambda+\mu)A=\lambda A+\mu A$。
+
+\subsection{矩阵乘法的四种等价视角}
+
+设 $A\in\R^{m\times n}$，$B=[\bm b_1,\ldots,\bm b_p]\in\R^{n\times p}$。从“$AB$ 的每一列是 $A$ 作用在 $B$ 对应列上的结果”出发，定义矩阵乘积 $AB\in\R^{m\times p}$ 为
+\[
+AB = A\begin{bmatrix}\bm b_1 & \bm b_2 & \cdots & \bm b_p\end{bmatrix}
+= \begin{bmatrix}A\bm b_1 & A\bm b_2 & \cdots & A\bm b_p\end{bmatrix}.
+\]
+注意相乘条件：\textbf{左矩阵 $A$ 的列数必须等于右矩阵 $B$ 的行数}，乘积的形状为 $m\times p$。展开这一定义，可以得到理解与计算矩阵乘法的四种等价视角，见\cref{fig:matrix-mult-four-views}：
+
+\begin{enumerate}
+\item \textbf{行--列视角（逐元内积）}：将 $A$ 按行记为 $\bm r_1^{\mathsf T},\ldots,\bm r_m^{\mathsf T}$，则乘积的第 $(i,j)$ 元素是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列的内积：
+\[
+(AB)_{ij} = (A\bm b_j)_i = \sum_{k=1}^n a_{ik}b_{kj} = \bm r_i^{\mathsf T}\bm b_j.
+\]
+\item \textbf{列--列视角（列向量线性组合）}：$AB$ 的第 $j$ 列是 $A$ 的全部列向量以 $\bm b_j$ 为系数的线性组合：
+\[
+(AB)_{\cdot,j} = A\bm b_j = \sum_{k=1}^n b_{kj}\bm a_k.
+\]
+由此立知：$AB$ 的每一列都属于 $A$ 的列向量张成的空间。
+\item \textbf{行--行视角（行向量线性组合）}：将 $B$ 按行记为 $\bm b^1,\ldots,\bm b^n$（均为 $1\times p$ 行向量），则 $AB$ 的第 $i$ 行为
+\[
+(AB)_{i,\cdot} = \bm r_i^{\mathsf T} B = \sum_{k=1}^n a_{ik}\bm b^k,
+\]
+即 $B$ 的全部行向量以 $A$ 的第 $i$ 行为系数的线性组合。特别地，\textbf{左乘矩阵相当于对右矩阵作行组合，右乘矩阵相当于对左矩阵作列组合}。
+\item \textbf{列--行视角（外积之和）}：将 $A$ 切成 $n$ 个列向量 $\bm a_1,\ldots,\bm a_n\in\R^m$，将 $B$ 切成 $n$ 个行向量 $\bm b^1,\ldots,\bm b^n\in\R^{1\times p}$，则
+\[
+AB = \sum_{k=1}^n \bm a_k \bm b^k.
+\]
+其中每一项 $\bm a_k\bm b^k$ 都是 $m\times 1$ 矩阵与 $1\times p$ 矩阵的乘积（向量的\textbf{外积}），其第 $(i,j)$ 元恰为 $a_{ik}b_{kj}$，加总后与行--列视角完全一致。这一视角把任意矩阵乘积分解为若干“秩不超过 $1$ 的简单矩阵之和”，是后续特征分解与奇异值分解的核心语言。
+\end{enumerate}
+
+\lcfigure[caption={矩阵乘法 $AB$ 的四种等价视角：(1) 行--列内积确定单个元素；(2) 列--列视角表明 $AB$ 的每列是 $A$ 的列组合；(3) 行--行视角表明 $AB$ 的每行是 $B$ 的行组合；(4) 列--行视角将 $AB$ 拆成 $n$ 个外积 $\bm a_k\bm b^k$ 之和。},label={fig:matrix-mult-four-views}]{matrix-mult-four-views}
+
+\subsection{矩阵乘法的运算律、非交换性与幂}
+
+\begin{proposition}[矩阵乘法的结合律与分配律]
+当各矩阵维数匹配使相应乘积与和有意义时，恒有：
+\begin{enumerate}
+\item \textbf{结合律}：$(AB)C = A(BC)$；
+\item \textbf{左分配律}：$A(B+C) = AB + AC$；
+\item \textbf{右分配律}：$(A+B)C = AC + BC$；
+\item \textbf{数乘结合律}：$\lambda(AB) = (\lambda A)B = A(\lambda B)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+以结合律为例，设 $A\in\R^{m\times n},\ B\in\R^{n\times p},\ C\in\R^{p\times q}$。则 $(AB)C$ 与 $A(BC)$ 均为 $m\times q$ 矩阵。对任意 $1\le i\le m,\ 1\le j\le q$，按行--列视角展开并交换有限和的次序：
+\begin{align*}
+\bigl((AB)C\bigr)_{ij}
+&= \sum_{l=1}^p (AB)_{il}\,c_{lj}
+= \sum_{l=1}^p \left(\sum_{k=1}^n a_{ik}b_{kl}\right)c_{lj} \\
+&= \sum_{k=1}^n a_{ik}\left(\sum_{l=1}^p b_{kl}c_{lj}\right)
+= \sum_{k=1}^n a_{ik}(BC)_{kj}
+= \bigl(A(BC)\bigr)_{ij}.
+\end{align*}
+其余三条分配律与数乘结合律同样按分量展开立即可证。
+\end{proof}
+
+与实数乘法不同，矩阵乘法有两条至关重要的“反直觉”现象：
+\begin{itemize}
+\item \textbf{一般不满足交换律（$AB\neq BA$）}：不仅 $AB$ 与 $BA$ 可能维数不匹配或阶数不同，即使同为 $n$ 阶方阵也可能不相等。例如
+\[
+A = \begin{pmatrix}0 & 0 \\ 1 & 0\end{pmatrix},\quad
+B = \begin{pmatrix}0 & 1 \\ 0 & 0\end{pmatrix}
+\implies
+AB = \begin{pmatrix}0 & 0 \\ 0 & 1\end{pmatrix} \neq
+\begin{pmatrix}1 & 0 \\ 0 & 0\end{pmatrix} = BA.
+\]
+\item \textbf{存在非零的零因子（$AB=O$ 不推出 $A=O$ 或 $B=O$）}：例如上例中 $A^2 = \begin{pmatrix}0&0\\1&0\end{pmatrix}\begin{pmatrix}0&0\\1&0\end{pmatrix} = O$，但 $A\neq O$。由此也直接说明\textbf{矩阵乘法不满足一般消去律}：$AB=AC$ 且 $A\neq O$ 并不能推出 $B=C$。
+\end{itemize}
+
+对 $n$ 阶方阵 $A$，结合律保证了可以无歧义地递归定义非负整数幂：$A^0 = I_n$，$A^1 = A$，$A^k = A\cdot A^{k-1}\ (k\ge 1)$，并满足指数律 $A^{r+s}=A^r A^s$ 与 $(A^r)^s=A^{rs}$。但因乘法不交换，$(AB)^2 = ABAB$ 一般不等于 $A^2B^2$。
+
+\section{分块矩阵与分块乘法}
+
+将矩阵用若干水平线和竖直线切分为子矩阵（称为\textbf{块}），就得到\textbf{分块矩阵}。分块矩阵不仅是压缩大规模计算的利器，也是理论证明中最常使用的结构化工具。
+
+\begin{theorem}[分块矩阵乘法法则]
+设 $A\in\R^{m\times n},\ B\in\R^{n\times p}$。将行指标 $m$、公共指标 $n$、列指标 $p$ 分别划分为正整数之和
+\[
+m = m_1+\cdots+m_r,\qquad n = n_1+\cdots+n_s,\qquad p = p_1+\cdots+p_t,
+\]
+并将 $A$ 分为 $r\times s$ 块 $A=(A_{IJ})$（其中 $A_{IJ}\in\R^{m_I\times n_J}$），将 $B$ 分为 $s\times t$ 块 $B=(B_{JK})$（其中 $B_{JK}\in\R^{n_J\times p_K}$）。称这种满足“$A$ 的列划分与 $B$ 的行划分完全一致”的分块为\textbf{相容分块}。此时乘积 $C=AB$ 按 $m_1+\cdots+m_r$ 与 $p_1+\cdots+p_t$ 分块为 $C=(C_{IK})$，且每一块满足
+\[
+C_{IK} = \sum_{J=1}^s A_{IJ} B_{JK}.
+\]
+\end{theorem}
+
+\begin{proof}
+对任意固定块坐标 $(I,K)$，记 $C_{IK}$ 中的局部行索引为 $u\ (1\le u\le m_I)$、局部列索引为 $v\ (1\le v\le p_K)$，设它们在原矩阵 $A,B,C$ 中对应的全局行、列索引分别为 $i$ 和 $j$。将求和指标 $k\in\set{1,\ldots,n}$ 按划分 $n=n_1+\cdots+n_s$ 拆成 $s$ 段，第 $J$ 段记作 $\mathcal{I}_J$（长度为 $n_J$）。由矩阵乘法的行--列定义，
+\[
+(C_{IK})_{uv} = (AB)_{ij} = \sum_{k=1}^n a_{ik}b_{kj}
+= \sum_{J=1}^s \sum_{k\in\mathcal{I}_J} a_{ik}b_{kj}
+= \sum_{J=1}^s (A_{IJ}B_{JK})_{uv}
+= \left(\sum_{J=1}^s A_{IJ}B_{JK}\right)_{uv}.
+\]
+因为对块内任意 $(u,v)$ 均成立，故 $C_{IK}=\sum_{J=1}^s A_{IJ}B_{JK}$。
+\end{proof}
+
+回看前一节的四种矩阵乘法视角，它们恰恰是分块乘法的四个特例：
+\begin{itemize}
+\item 将 $B$ 按单列分块 $B=[\bm b_1\mid\cdots\mid\bm b_p]$、$A$ 不分块，即得列--列视角；
+\item 将 $A$ 按单行分块、$B$ 不分块，即得行--行视角；
+\item 将 $A$ 按单列分块、$B$ 按单行分块，即得列--行外积之和视角；
+\item 对增广矩阵 $[A\mid \bm b]$ 左乘初等矩阵 $E$，由分块乘法立得 $E[A\mid \bm b]=[EA\mid E\bm b]$。
+\end{itemize}
+
+\begin{example}[title={用分块乘法简化三角分块矩阵的乘积}]
+设 $A_1\in\R^{2\times 2}$，$B=\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix}$ 各项均为 $2\times 2$ 子块。计算
+\[
+\begin{pmatrix}I_2 & O \\ A_1 & I_2\end{pmatrix}
+\begin{pmatrix}B_{11} & B_{12} \\ B_{21} & B_{22}\end{pmatrix}.
+\]
+
+\textbf{解}：左侧列划分 $2+2$ 与右侧行划分 $2+2$ 相容，直接按 $2\times 2$ 分块乘法展开：
+\[
+\begin{pmatrix}I_2 & O \\ A_1 & I_2\end{pmatrix}
+\begin{pmatrix}B_{11} & B_{12} \\ B_{21} & B_{22}\end{pmatrix}
+= \begin{pmatrix}
+I_2 B_{11} + O B_{21} & I_2 B_{12} + O B_{22} \\
+A_1 B_{11} + I_2 B_{21} & A_1 B_{12} + I_2 B_{22}
+\end{pmatrix}
+= \begin{pmatrix}
+B_{11} & B_{12} \\
+A_1 B_{11} + B_{21} & A_1 B_{12} + B_{22}
+\end{pmatrix}.
+\]
+可以看到，左乘 $\begin{pmatrix}I_2&O\\A_1&I_2\end{pmatrix}$ 的效果相当于“把第一块行左乘 $A_1$ 后加到第二块行上”——这正是下一章分块消元与舒尔补的出发点。
+\end{example}
+
+\section{矩阵的逆与高斯--约当消元法}
+
+对非零实数 $a$，存在倒数 $a^{-1}$ 满足 $aa^{-1}=a^{-1}a=1$。将其推广到方阵，便得到逆矩阵的严格定义。
+
+\begin{definition}[可逆矩阵与逆矩阵]
+设 $A\in\R^{n\times n}$ 为 $n$ 阶方阵。若存在 $n$ 阶方阵 $B\in\R^{n\times n}$ 使得
+\[
+AB = BA = I_n,
+\]
+则称 $A$ \textbf{可逆}（又称\textbf{非奇异}），称 $B$ 为 $A$ 的\textbf{逆矩阵}，记作 $A^{-1}$。不存在逆矩阵的方阵称为\textbf{不可逆}（或\textbf{奇异}）矩阵。
+\end{definition}
+
+\begin{proposition}[逆矩阵的基本性质]
+设 $A,B\in\R^{n\times n}$ 均为可逆矩阵，则：
+\begin{enumerate}
+\item \textbf{唯一性}：若 $AB=I_n$ 且 $CA=I_n$，则 $C=B$，从而可逆矩阵的逆矩阵唯一；
+\item \textbf{对合性}：$A^{-1}$ 也可逆，且 $(A^{-1})^{-1}=A$；
+\item \textbf{乘积的反序律}：$AB$ 可逆，且 $(AB)^{-1}=B^{-1}A^{-1}$；一般地，$(A_1A_2\cdots A_k)^{-1}=A_k^{-1}\cdots A_2^{-1}A_1^{-1}$；
+\item \textbf{数乘与幂的逆}：对任意 $\lambda\neq 0$，$(\lambda A)^{-1}=\lambda^{-1}A^{-1}$；对任意正整数 $k$，$(A^k)^{-1}=(A^{-1})^k$，统记作 $A^{-k}$；
+\item \textbf{方程可解性}：对任意 $\bm b\in\R^n$，线性方程组 $A\bm x=\bm b$ 有唯一解 $\bm x=A^{-1}\bm b$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 利用结合律，$C = C I_n = C(AB) = (CA)B = I_n B = B$。
+
+(2) 由 $A^{-1}A=AA^{-1}=I_n$ 直接知 $A$ 满足 $A^{-1}$ 的逆矩阵定义。
+
+(3) 直接验证乘积：
+\[
+(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AI_n A^{-1} = AA^{-1} = I_n,
+\]
+同理 $(B^{-1}A^{-1})(AB)=I_n$。由唯一性即得 $(AB)^{-1}=B^{-1}A^{-1}$，有限多个因子由数学归纳法得证。
+
+(4) 类似直接验证 $(\lambda A)(\lambda^{-1}A^{-1})=I_n$ 与 $A^k (A^{-1})^k = I_n$。
+
+(5) 若 $A\bm x=\bm b$，两边左乘 $A^{-1}$ 得 $\bm x = (A^{-1}A)\bm x = A^{-1}(A\bm x) = A^{-1}\bm b$（唯一性）；反之将 $\bm x=A^{-1}\bm b$ 代入得 $A(A^{-1}\bm b)=(AA^{-1})\bm b=\bm b$（存在性）。
+\end{proof}
+
+特别地，三类初等矩阵全部可逆，且其逆仍是同类初等矩阵：
+\[
+E_{ij}(\lambda)^{-1} = E_{ij}(-\lambda),\qquad
+P_{ij}^{-1} = P_{ij},\qquad
+D_i(\lambda)^{-1} = D_i(\lambda^{-1}).
+\]
+反序律有一个非常直观的“穿衣脱衣”解释：若先用 $E$ 消元、再用 $F$ 消元（总操作为 $FE$），则要复原必须先撤销后做的 $F$、再撤销先做的 $E$，即 $(FE)^{-1}=E^{-1}F^{-1}$。
+
+\subsection{高斯--约当消元法求逆}
+
+假设 $n$ 阶方阵 $A$ 可逆，设其逆矩阵按列记作 $A^{-1}=[\bm x_1,\ldots,\bm x_n]$。等式 $AA^{-1}=I_n$ 等价于同时求解 $n$ 个具有相同系数矩阵的线性方程组：
+\[
+A\bm x_1 = \bm e_1,\quad A\bm x_2 = \bm e_2,\quad \ldots,\quad A\bm x_n = \bm e_n,
+\]
+其中 $\bm e_j$ 为 $I_n$ 的第 $j$ 列。由于消元操作只取决于系数矩阵 $A$，将所有右端列拼成单位矩阵构造 $n\times 2n$ 增广矩阵 $[A\mid I_n]$：
+\begin{enumerate}
+\item \textbf{高斯（向下）消元}：通过初等行变换将左块 $A$ 化为上三角阵 $U$；
+\item \textbf{约当（向上）消元与归一化}：继续自下而上消去主对角线上方的全部非零元素化为对角阵，再将每行除以各自的主元化为单位矩阵 $I_n$。
+\end{enumerate}
+设全部左乘初等矩阵的总乘积为 $M=E_k\cdots E_1$，则分块乘法给出
+\[
+M[A\mid I_n] = [MA\mid M] = [I_n\mid M].
+\]
+由 $MA=I_n$ 及逆矩阵唯一性（或下节单侧逆定理），必有 $M=A^{-1}$，即右侧块自动变成 $A^{-1}$：
+\[
+[A\mid I_n] \xrightarrow{\text{Gauss--Jordan}} [I_n\mid A^{-1}].
+\]
+
+\begin{example}[title={用高斯--约当消元法求三对角矩阵的逆}]
+求三阶对称三对角矩阵
+\[
+K = \begin{pmatrix}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2
+\end{pmatrix}
+\]
+的逆矩阵 $K^{-1}$。
+
+\textbf{解}：构造增广矩阵 $[K\mid I_3]$。先做高斯向下消元：依次左乘 $E_{21}(\frac{1}{2})$ 与 $E_{32}(\frac{2}{3})$，
+\[
+\left[\begin{array}{ccc|ccc}
+2 & -1 & 0 & 1 & 0 & 0 \\
+-1 & 2 & -1 & 0 & 1 & 0 \\
+0 & -1 & 2 & 0 & 0 & 1
+\end{array}\right]
+\xrightarrow{r_2\leftarrow r_2+\frac{1}{2}r_1}
+\left[\begin{array}{ccc|ccc}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
+0 & -1 & 2 & 0 & 0 & 1
+\end{array}\right]
+\xrightarrow{r_3\leftarrow r_3+\frac{2}{3}r_2}
+\left[\begin{array}{ccc|ccc}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{array}\right].
+\]
+左块已上三角化，三个主元分别为 $2,\ \frac{3}{2},\ \frac{4}{3}$。接着做约当向上消元（左乘 $E_{23}(\frac{3}{4})$、$E_{12}(\frac{2}{3})$）化为对角阵：
+\[
+\xrightarrow{r_2\leftarrow r_2+\frac{3}{4}r_3}
+\left[\begin{array}{ccc|ccc}
+2 & -1 & 0 & 1 & 0 & 0 \\
+0 & \frac{3}{2} & 0 & \frac{3}{4} & \frac{3}{2} & \frac{3}{4} \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{array}\right]
+\xrightarrow{r_1\leftarrow r_1+\frac{2}{3}r_2}
+\left[\begin{array}{ccc|ccc}
+2 & 0 & 0 & \frac{3}{2} & 1 & \frac{1}{2} \\
+0 & \frac{3}{2} & 0 & \frac{3}{4} & \frac{3}{2} & \frac{3}{4} \\
+0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
+\end{array}\right].
+\]
+最后将三行分别乘以 $\frac{1}{2},\ \frac{2}{3},\ \frac{3}{4}$ 归一化：
+\[
+\xrightarrow{D_1(\frac{1}{2})D_2(\frac{2}{3})D_3(\frac{3}{4})}
+\left[\begin{array}{ccc|ccc}
+1 & 0 & 0 & \frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\
+0 & 1 & 0 & \frac{1}{2} & 1 & \frac{1}{2} \\
+0 & 0 & 1 & \frac{1}{4} & \frac{1}{2} & \frac{3}{4}
+\end{array}\right].
+\]
+故
+\[
+K^{-1} = \frac{1}{4}\begin{pmatrix}
+3 & 2 & 1 \\
+2 & 4 & 2 \\
+1 & 2 & 3
+\end{pmatrix}.
+\]
+同时我们顺带把 $K^{-1}$ 表示为了初等矩阵的乘积：
+\[
+K^{-1} = D_3\!\left(\tfrac{3}{4}\right)D_2\!\left(\tfrac{2}{3}\right)D_1\!\left(\tfrac{1}{2}\right)E_{12}\!\left(\tfrac{2}{3}\right)E_{23}\!\left(\tfrac{3}{4}\right)E_{32}\!\left(\tfrac{2}{3}\right)E_{21}\!\left(\tfrac{1}{2}\right).
+\]
+\end{example}
+
+\section{方阵可逆的等价判定与单侧逆定理}
+
+借助高斯--约当消元法，现在可以彻底解决两个根本理论问题：如何判定一个方阵是否可逆？以及验证逆矩阵时是否必须同时检查 $AB=I_n$ 与 $BA=I_n$？
+
+\begin{theorem}[方阵可逆的等价刻画]
+\label{thm:invertibility-equiv}
+设 $A\in\R^{n\times n}$ 为 $n$ 阶方阵，则以下四个命题等价：
+\begin{enumerate}
+\item $A$ 可逆；
+\item $A$ 经高斯消元可以得到 $n$ 个非零主元；
+\item $A$ 可以表示为有限个初等矩阵的乘积；
+\item 齐次线性方程组 $A\bm x=\bm 0$ 仅有零解 $\bm x=\bm 0$（即 $A$ 的列向量线性无关）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+我们按 $(2)\Rightarrow (3)\Rightarrow (1)\Rightarrow (4)\Rightarrow (2)$ 循环证明。
+
+\textbf{$(2)\Rightarrow (3)$}：若 $A$ 经高斯消元有 $n$ 个非零主元，则继续施行约当向上消元与主元归一化，存在有限个初等矩阵 $E_1,\ldots,E_k$ 使得 $E_k\cdots E_1 A = I_n$。由于每个初等矩阵均可逆且其逆仍是初等矩阵，依次左乘 $E_k^{-1},\ldots,E_1^{-1}$ 得
+\[
+A = E_1^{-1}E_2^{-1}\cdots E_k^{-1},
+\]
+即 $A$ 是有限个初等矩阵的乘积。
+
+\textbf{$(3)\Rightarrow (1)$}：每个初等矩阵都可逆，而可逆矩阵的有限乘积仍可逆，故 $A$ 可逆。
+
+\textbf{$(1)\Rightarrow (4)$}：若 $A$ 可逆且 $A\bm x=\bm 0$，两边左乘 $A^{-1}$ 即得 $\bm x=A^{-1}(A\bm x)=A^{-1}\bm 0=\bm 0$。
+
+\textbf{$(4)\Rightarrow (2)$}：证明逆否命题。假设 $A$ 经高斯消元无法得到 $n$ 个主元，即存在可逆矩阵 $M=E_l\cdots E_1$ 使 $MA=U$ 为上三角矩阵，且 $U$ 的主对角线上至少有一个零元。考察齐次方程组 $U\bm x=\bm 0$：由于 $U$ 至少有一列不含主元（自由列），令该自由变量取 $1$、其余自由变量取 $0$，再自下而上回代解出所有主元变量，便构造出一个非零解 $\bm x_0\neq\bm 0$ 满足 $U\bm x_0=\bm 0$。因 $M$ 可逆，$A\bm x_0 = M^{-1}(MA\bm x_0)=M^{-1}(U\bm x_0)=\bm 0$，即 $A\bm x=\bm 0$ 有非零解。逆否命题得证。
+\end{proof}
+
+\begin{theorem}[方阵的单侧逆定理]
+\label{thm:one-sided-inverse}
+设 $A,B\in\R^{n\times n}$ 为同阶方阵。若 $AB=I_n$，则必有 $BA=I_n$，从而 $A$ 可逆且 $B=A^{-1}$。
+\end{theorem}
+
+\begin{proof}
+先证 $B$ 可逆（从而用 $AB=I_n$ 立即可得 $A$ 可逆且 $B=A^{-1}$）。考察齐次方程组 $B\bm x=\bm 0$：两边左乘 $A$ 得
+\[
+\bm x = I_n\bm x = (AB)\bm x = A(B\bm x) = A\bm 0 = \bm 0.
+\]
+因此 $B\bm x=\bm 0$ 仅有零解。由\cref{thm:invertibility-equiv} 的 $(4)\Rightarrow (1)$，方阵 $B$ 可逆，存在 $B^{-1}$ 使 $BB^{-1}=B^{-1}B=I_n$。对等式 $AB=I_n$ 两边右乘 $B^{-1}$：
+\[
+A = A(BB^{-1}) = (AB)B^{-1} = I_n B^{-1} = B^{-1}.
+\]
+由此立得 $BA = BB^{-1} = I_n$，且 $A$ 可逆、$B=A^{-1}$。
+\end{proof}
+
+这一结果极大简化了实际检验：对\textbf{有限维同阶方阵}，只要验证 $AB=I_n$ 或 $BA=I_n$ 之一，另一侧自动成立。但切记该结论严重依赖“有限维方阵”这一前提：对非方阵（如 $A\in\R^{2\times 3},\ B\in\R^{3\times 2}$），完全可以出现 $AB=I_2$ 而 $BA\neq I_3$；在无限维线性空间中，右移算子与左移算子同样存在单侧逆而不具备双侧逆。
+
+\begin{method}[矩阵运算与求逆的实战策略]
+\begin{enumerate}
+\item \textbf{按需切换乘法视角}：手算具体小矩阵用行--列视角；分析 $AB$ 的列空间归属用列--列视角；分析初等行变换或行空间用行--行视角；处理低秩矩阵或分解用列--行外积视角。
+\item \textbf{求解方程组不必先求逆}：求解单个方程组 $A\bm x=\bm b$ 时，直接对 $[A\mid \bm b]$ 做高斯消元与回代比先算 $A^{-1}$ 再乘 $\bm b$ 快得多且数值更稳定；只有在需要理论表达式或同一矩阵反复求解多个右端项时，才求 $A^{-1}$ 或做下一章的 $LU$ 分解。
+\item \textbf{证明方阵可逆的捷径}：遇到 $n$ 阶方阵 $A$，既可构造单侧逆（利用\cref{thm:one-sided-inverse}），也可直接证 $A\bm x=\bm 0$ 仅有零解（利用\cref{thm:invertibility-equiv}）。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[矩阵乘法与求逆中的高频误区]
+\begin{enumerate}
+\item \textbf{误用交换律与展开公式}：$(A+B)^2 = A^2 + AB + BA + B^2$，仅当 $AB=BA$ 时才等于 $A^2+2AB+B^2$；同理 $(AB)^{-1}=B^{-1}A^{-1}$ 不可写成 $A^{-1}B^{-1}$。
+\item \textbf{误用消去律}：由 $AB=AC$（即使 $A\neq O$）不能消去 $A$，只能得到 $A(B-C)=O$；只有当 $A$ \textbf{可逆}时，两边左乘 $A^{-1}$ 才能推出 $B=C$。
+\item \textbf{忽视分块相容性}：使用分块乘法 $C_{IK}=\sum_J A_{IJ}B_{JK}$ 时，必须确保 $A$ 的列划分与 $B$ 的行划分逐段相等，且每个块乘积 $A_{IJ}B_{JK}$ 的左右顺序不可颠倒。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+高斯消元通过三类可逆的初等行变换将 $[A\mid \bm b]$ 化为上三角增广矩阵 $[U\mid \bm c]$，保持解集不变；每类初等行变换对应左乘一类可逆初等矩阵 $E_{ij}(\lambda),P_{ij},D_i(\lambda)$。矩阵乘法的四种视角统一于相容分块乘法法则，满足结合律与分配律但不满足交换律与一般消去律。将消元继续向上推进并归一化，即得高斯--约当求逆法 $[A\mid I_n]\to [I_n\mid A^{-1}]$，由此建立方阵可逆的四大等价判据及有限维方阵的单侧逆定理。
+\end{summary}

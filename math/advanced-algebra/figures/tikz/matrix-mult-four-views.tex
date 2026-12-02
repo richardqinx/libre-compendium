@@ -1,0 +1,97 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{tikzpicture}[>=Latex, scale=0.88]
+  % Helper style
+  \tikzset{
+    matbox/.style={draw=lc-ink, thick, fill=lc-subtle},
+    hrow/.style={fill=lc-curve2!28, draw=lc-curve2, thick},
+    hcol/.style={fill=lc-vector!25, draw=lc-vector, thick},
+    hent/.style={fill=lc-curve4!40, draw=lc-curve4, thick},
+    title/.style={font=\small\bfseries, text=lc-ink}
+  }
+
+  % (1) Row-Column (dot product)
+  \begin{scope}[shift={(0,2.8)}]
+    \draw[matbox] (0,0) rectangle (1.4,1.2);
+    \draw[hrow] (0,0.72) rectangle (1.4,0.96);
+    \node[font=\footnotesize] at (0.7,-0.25) {$A$};
+
+    \draw[matbox] (1.65,0) rectangle (2.65,1.2);
+    \draw[hcol] (2.15,0) rectangle (2.4,1.2);
+    \node[font=\footnotesize] at (2.15,-0.25) {$B$};
+
+    \node at (3.0,0.6) {$=$};
+
+    \draw[matbox] (3.35,0) rectangle (4.35,1.2);
+    \draw[hent] (3.85,0.72) rectangle (4.1,0.96);
+    \node[font=\footnotesize] at (3.85,-0.25) {$AB$};
+
+    \node[title] at (2.15,1.55) {(1) 行--列视角：逐元内积};
+  \end{scope}
+
+  % (2) Column-Column
+  \begin{scope}[shift={(6.2,2.8)}]
+    \draw[matbox] (0,0) rectangle (1.4,1.2);
+    \foreach \x in {0.12,0.52,0.92} \draw[hcol] (\x,0.06) rectangle (\x+0.28,1.14);
+    \node[font=\footnotesize] at (0.7,-0.25) {$A$};
+
+    \draw[matbox] (1.65,0) rectangle (2.65,1.2);
+    \draw[hcol] (2.15,0) rectangle (2.4,1.2);
+    \node[font=\footnotesize] at (2.15,-0.25) {$B$};
+
+    \node at (3.0,0.6) {$=$};
+
+    \draw[matbox] (3.35,0) rectangle (4.35,1.2);
+    \draw[hcol] (3.85,0) rectangle (4.1,1.2);
+    \node[font=\footnotesize] at (3.85,-0.25) {$A\bm b_j$};
+
+    \node[title] at (2.15,1.55) {(2) 列--列视角：$A$ 的列组合};
+  \end{scope}
+
+  % (3) Row-Row
+  \begin{scope}[shift={(0,0)}]
+    \draw[matbox] (0,0) rectangle (1.4,1.2);
+    \draw[hrow] (0,0.72) rectangle (1.4,0.96);
+    \node[font=\footnotesize] at (0.7,-0.25) {$A$};
+
+    \draw[matbox] (1.65,0) rectangle (2.65,1.2);
+    \foreach \y in {0.1,0.48,0.86} \draw[hrow] (1.71,\y) rectangle (2.59,\y+0.24);
+    \node[font=\footnotesize] at (2.15,-0.25) {$B$};
+
+    \node at (3.0,0.6) {$=$};
+
+    \draw[matbox] (3.35,0) rectangle (4.35,1.2);
+    \draw[hrow] (3.35,0.72) rectangle (4.35,0.96);
+    \node[font=\footnotesize] at (3.85,-0.25) {$\bm r_i^{\mathsf T}B$};
+
+    \node[title] at (2.15,1.55) {(3) 行--行视角：$B$ 的行组合};
+  \end{scope}
+
+  % (4) Column-Row (outer product sum)
+  \begin{scope}[shift={(6.2,0)}]
+    \draw[matbox] (0,0) rectangle (1.4,1.2);
+    \draw[hcol] (0.55,0) rectangle (0.82,1.2);
+    \node[font=\footnotesize] at (0.7,-0.25) {$\bm a_k$};
+
+    \draw[matbox] (1.65,0) rectangle (2.65,1.2);
+    \draw[hrow] (1.65,0.48) rectangle (2.65,0.72);
+    \node[font=\footnotesize] at (2.15,-0.25) {$\bm b^k$};
+
+    \node at (3.0,0.6) {$=$};
+
+    \draw[matbox, fill=lc-curve3!22] (3.35,0) rectangle (4.35,1.2);
+    \node[font=\footnotesize] at (3.85,0.6) {$\sum\limits_k \bm a_k\bm b^k$};
+    \node[font=\footnotesize] at (3.85,-0.25) {秩-$1$ 之和};
+
+    \node[title] at (2.15,1.55) {(4) 列--行视角：外积之和};
+  \end{scope}
+\end{tikzpicture}
