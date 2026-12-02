@@ -1,0 +1,263 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+判断下列集合是否为相应线性空间的子空间；若是请给出证明，若不是请举出反例：
+\begin{enumerate}
+\item $W_1 = \set{(x_1,x_2,x_3)^{\mathsf T}\in\R^3 : x_1 - 2x_2 + 3x_3 = 0}$；
+\item $W_2 = \set{(x_1,x_2,x_3)^{\mathsf T}\in\R^3 : x_1 + x_2 = 1}$；
+\item $W_3 = \set{p(x)\in\mathcal{P}_3(\R) : p(1) = 0 \text{ 且 } p'(0) = 0}$；
+\item $W_4 = \set{A\in\R^{2\times 2} : A^2 = A}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \textbf{是子空间}。$\bm 0\in W_1$；对任意 $\bm u,\bm v\in W_1$ 与 $\alpha,\beta\in\R$，$(\alpha u_1+\beta v_1)-2(\alpha u_2+\beta v_2)+3(\alpha u_3+\beta v_3)=\alpha(u_1-2u_2+3u_3)+\beta(v_1-2v_2+3v_3)=0$，故 $\alpha\bm u+\beta\bm v\in W_1$。
+\item \textbf{不是子空间}。零向量 $(0,0,0)^{\mathsf T}$ 不满足 $0+0=1$，故 $\bm 0\notin W_2$。
+\item \textbf{是子空间}。零多项式满足条件；若 $p,q\in W_3$，则 $(\alpha p+\beta q)(1)=\alpha p(1)+\beta q(1)=0$ 且 $(\alpha p+\beta q)'(0)=\alpha p'(0)+\beta q'(0)=0$，故对线性组合封闭。
+\item \textbf{不是子空间}。取 $I_2\in W_4$（满足 $I_2^2=I_2$），但 $2I_2$ 满足 $(2I_2)^2=4I_2\neq 2I_2$，故对数乘不封闭。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+将矩阵
+\[
+A = \begin{pmatrix}
+1 & 2 & 2 & 4 & 6 \\
+1 & 2 & 3 & 6 & 9 \\
+0 & 0 & 1 & 2 & 3
+\end{pmatrix}
+\]
+化为最简行阶梯形 $R$，求出 $\rank(A)$ 以及零空间 $\Null(A)$ 的一组基。
+\begin{solution}
+施行 Gauss--Jordan 消元：
+\[
+A \xrightarrow{r_2\leftarrow r_2-r_1}
+\begin{pmatrix}1 & 2 & 2 & 4 & 6 \\ 0 & 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 2 & 3\end{pmatrix}
+\xrightarrow{\substack{r_3\leftarrow r_3-r_2\\ r_1\leftarrow r_1-2r_2}}
+\begin{pmatrix}1 & 2 & 0 & 0 & 0 \\ 0 & 0 & 1 & 2 & 3 \\ 0 & 0 & 0 & 0 & 0\end{pmatrix} = R.
+\]
+主元列为第 $1,3$ 列，故 $\rank(A)=2$；自由列为第 $2,4,5$ 列。方程 $R\bm x=\bm 0$ 等价于 $x_1=-2x_2,\ x_3=-2x_4-3x_5$。依次令 $(x_2,x_4,x_5)$ 取 $(1,0,0),(0,1,0),(0,0,1)$，得 $\Null(A)$ 的一组基为
+\[
+\bm s_1 = \begin{pmatrix}-2\\1\\0\\0\\0\end{pmatrix},\qquad
+\bm s_2 = \begin{pmatrix}0\\0\\-2\\1\\0\end{pmatrix},\qquad
+\bm s_3 = \begin{pmatrix}0\\0\\-3\\0\\1\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+求解非齐次线性方程组的完整通解（写成 $\bm x_p + \Null(A)$ 的形式）：
+\[
+\begin{pmatrix}
+1 & 3 & 1 & 2 \\
+2 & 6 & 4 & 8 \\
+0 & 0 & 2 & 4
+\end{pmatrix}
+\begin{pmatrix}x_1 \\ x_2 \\ x_3 \\ x_4\end{pmatrix}
+= \begin{pmatrix}1 \\ 3 \\ 1\end{pmatrix}.
+\]
+\begin{solution}
+对增广矩阵施行 Gauss--Jordan 消元：
+\[
+\left[\begin{array}{cccc|c}
+1 & 3 & 1 & 2 & 1 \\
+2 & 6 & 4 & 8 & 3 \\
+0 & 0 & 2 & 4 & 1
+\end{array}\right]
+\xrightarrow{r_2\leftarrow r_2-2r_1}
+\left[\begin{array}{cccc|c}
+1 & 3 & 1 & 2 & 1 \\
+0 & 0 & 2 & 4 & 1 \\
+0 & 0 & 2 & 4 & 1
+\end{array}\right]
+\xrightarrow{\substack{r_3\leftarrow r_3-r_2\\ r_2\leftarrow \frac{1}{2}r_2\\ r_1\leftarrow r_1-r_2}}
+\left[\begin{array}{cccc|c}
+1 & 3 & 0 & 0 & \frac{1}{2} \\
+0 & 0 & 1 & 2 & \frac{1}{2} \\
+0 & 0 & 0 & 0 & 0
+\end{array}\right].
+\]
+全零行右端为 $0$，方程组有解。主元列为第 $1,3$ 列，自由列为第 $2,4$ 列。令 $x_2=x_4=0$ 得特解 $\bm x_p=(\frac{1}{2},0,\frac{1}{2},0)^{\mathsf T}$；由自由列读出零空间基 $\bm s_1=(-3,1,0,0)^{\mathsf T}$ 与 $\bm s_2=(0,0,-2,1)^{\mathsf T}$。故完整通解为
+\[
+\bm x = \begin{pmatrix}\frac{1}{2}\\0\\\frac{1}{2}\\0\end{pmatrix}
++ c_1\begin{pmatrix}-3\\1\\0\\0\end{pmatrix}
++ c_2\begin{pmatrix}0\\0\\-2\\1\end{pmatrix},\qquad c_1,c_2\in\R.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+对矩阵
+\[
+A = \begin{pmatrix}
+1 & 3 & 5 & 0 & 7 \\
+0 & 0 & 0 & 1 & 2 \\
+1 & 3 & 5 & 1 & 9
+\end{pmatrix},
+\]
+用增广矩阵 $[A\mid I_3]\to[R\mid E]$ 一次性求出 $A$ 的全部四个基本子空间 $\Col(A),\ \Col(A^{\mathsf T}),\ \Null(A),\ \Null(A^{\mathsf T})$ 的基底与维数。
+\begin{solution}
+对 $[A\mid I_3]$ 做行变换：
+\[
+\left[\begin{array}{ccccc|ccc}
+1 & 3 & 5 & 0 & 7 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1 & 2 & 0 & 1 & 0 \\
+1 & 3 & 5 & 1 & 9 & 0 & 0 & 1
+\end{array}\right]
+\xrightarrow{\substack{r_3\leftarrow r_3-r_1\\ r_3\leftarrow r_3-r_2}}
+\left[\begin{array}{ccccc|ccc}
+1 & 3 & 5 & 0 & 7 & 1 & 0 & 0 \\
+0 & 0 & 0 & 1 & 2 & 0 & 1 & 0 \\
+0 & 0 & 0 & 0 & 0 & -1 & -1 & 1
+\end{array}\right] = [R\mid E].
+\]
+主元列为第 $1,4$ 列，故 $r=2$，四个基本子空间的基底与维数为：
+\begin{itemize}
+\item $\Col(A)$（$2$ 维）：取 $A$ 的第 $1,4$ 列：$(1,0,1)^{\mathsf T},\ (0,1,1)^{\mathsf T}$；
+\item $\Col(A^{\mathsf T})$（$2$ 维）：取 $R$ 的前 $2$ 行转置：$(1,3,5,0,7)^{\mathsf T},\ (0,0,0,1,2)^{\mathsf T}$；
+\item $\Null(A)$（$3$ 维）：自由列 $2,3,5$ 给出 $(-3,1,0,0,0)^{\mathsf T},\ (-5,0,1,0,0)^{\mathsf T},\ (-7,0,0,-2,1)^{\mathsf T}$；
+\item $\Null(A^{\mathsf T})$（$1$ 维）：取 $E$ 的第 $3$ 行转置：$(-1,-1,1)^{\mathsf T}$。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+讨论实参数 $a$ 取不同值时，线性方程组
+\[
+\begin{cases}
+a x_1 + x_2 + x_3 = 1, \\
+x_1 + a x_2 + x_3 = 1, \\
+x_1 + x_2 + a x_3 = 1
+\end{cases}
+\]
+何时有唯一解、无穷多解或无解，并在有解时写出通解。
+\begin{solution}
+先将第 $1,2$ 行互换使左上元为 $1$，再消元：
+\[
+\left[\begin{array}{ccc|c}
+1 & a & 1 & 1 \\
+a & 1 & 1 & 1 \\
+1 & 1 & a & 1
+\end{array}\right]
+\xrightarrow{\substack{r_2\leftarrow r_2-a r_1\\ r_3\leftarrow r_3-r_1}}
+\left[\begin{array}{ccc|c}
+1 & a & 1 & 1 \\
+0 & 1-a^2 & 1-a & 1-a \\
+0 & 1-a & a-1 & 0
+\end{array}\right].
+\]
+分三种情形讨论：
+\begin{enumerate}
+\item 若 $a=1$，后两行全为零，方程退化为 $x_1+x_2+x_3=1$，有无穷多解：$\bm x=(1,0,0)^{\mathsf T}+c_1(-1,1,0)^{\mathsf T}+c_2(-1,0,1)^{\mathsf T}$。
+\item 若 $a\neq 1$，将第 $2,3$ 行同除以 $1-a$ 得 $\left[\begin{array}{ccc|c}1 & a & 1 & 1 \\ 0 & 1+a & 1 & 1 \\ 0 & 1 & -1 & 0\end{array}\right]$，交换第 $2,3$ 行后消元得
+\[
+\left[\begin{array}{ccc|c}
+1 & a & 1 & 1 \\
+0 & 1 & -1 & 0 \\
+0 & 0 & a+2 & 1
+\end{array}\right].
+\]
+当 $a=-2$ 时第三行为 $0=1$，方程组\textbf{无解}；当 $a\neq 1$ 且 $a\neq -2$ 时有 $3$ 个非零主元，\textbf{有唯一解} $x_1=x_2=x_3=\frac{1}{a+2}$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+判断 $\R^4$ 中的四个向量
+\[
+\bm v_1=(0,0,0,1)^{\mathsf T},\quad
+\bm v_2=(0,0,1,1)^{\mathsf T},\quad
+\bm v_3=(0,1,1,1)^{\mathsf T},\quad
+\bm v_4=(1,1,1,1)^{\mathsf T}
+\]
+是否构成 $\R^4$ 的一组基；若是，求任意向量 $\bm b=(b_1,b_2,b_3,b_4)^{\mathsf T}$ 在此基下的坐标。
+\begin{solution}
+将四个向量排成 $4\times 4$ 矩阵 $V=[\bm v_1,\bm v_2,\bm v_3,\bm v_4]$。设 $c_1\bm v_1+c_2\bm v_2+c_3\bm v_3+c_4\bm v_4=\bm b$，按分量写出方程组：
+\[
+c_4 = b_1,\qquad c_3+c_4 = b_2,\qquad c_2+c_3+c_4 = b_3,\qquad c_1+c_2+c_3+c_4 = b_4.
+\]
+自上而下唯一解得
+\[
+c_4 = b_1,\qquad c_3 = b_2-b_1,\qquad c_2 = b_3-b_2,\qquad c_1 = b_4-b_3.
+\]
+当 $\bm b=\bm 0$ 时仅有零解，故四个向量线性无关；又因 $\dim\R^4=4$，它们必构成 $\R^4$ 的一组基，且 $\bm b$ 在此基下的坐标为 $(b_4-b_3,\,b_3-b_2,\,b_2-b_1,\,b_1)^{\mathsf T}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+证明：对任意实矩阵 $A\in\R^{m\times n}$，恒有 $\Null(A^{\mathsf T}A) = \Null(A)$，并由此推出
+\[
+\rank(A^{\mathsf T}A) = \rank(A).
+\]
+进一步举一反例说明：若把实数域 $\R$ 换成复数域 $\C$ 或有限域 $\F_2$，该结论不再成立！
+\begin{solution}
+先证 $\Null(A)\subseteq\Null(A^{\mathsf T}A)$：若 $A\bm x=\bm 0$，两边左乘 $A^{\mathsf T}$ 即得 $A^{\mathsf T}A\bm x=\bm 0$。
+
+再证 $\Null(A^{\mathsf T}A)\subseteq\Null(A)$：若 $A^{\mathsf T}A\bm x=\bm 0$，两边左乘 $\bm x^{\mathsf T}$ 得
+\[
+0 = \bm x^{\mathsf T}A^{\mathsf T}A\bm x = (A\bm x)^{\mathsf T}(A\bm x) = \norm{A\bm x}^2.
+\]
+由实欧氏范数的正定性立得 $A\bm x=\bm 0$，即 $\bm x\in\Null(A)$。故 $\Null(A^{\mathsf T}A)=\Null(A)$。由维数关系，
+\[
+\rank(A^{\mathsf T}A) = n - \dim\Null(A^{\mathsf T}A) = n - \dim\Null(A) = \rank(A).
+\]
+反例：在 $\C$ 上取 $A=(1,\ii)^{\mathsf T}\in\C^{2\times 1}$，则 $\rank(A)=1$，但 $A^{\mathsf T}A = 1^2+\ii^2 = 0$，$\rank(A^{\mathsf T}A)=0$；在 $\F_2$ 上取 $A=(1,1)^{\mathsf T}\in\F_2^{2\times 1}$，同样有 $\rank(A)=1$ 而 $A^{\mathsf T}A = 1+1=0$。根源在于 $\bm v^{\mathsf T}\bm v=0$ 在 $\C$ 与 $\F_2$ 上均不具有正定性（在 $\C$ 上必须用共轭转置 $A^{\mathsf H}A$）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\F^{m\times n}$ 的秩为 $r\ge 1$。证明：
+\begin{enumerate}
+\item （\textbf{满秩分解}）存在列满秩矩阵 $B\in\F^{m\times r}$ 与行满秩矩阵 $C\in\F^{r\times n}$，使得 $A = BC$；
+\item （\textbf{秩-$1$ 分解}）$A$ 可以表示为 $r$ 个秩-$1$ 矩阵之和，且不能表示为少于 $r$ 个秩-$1$ 矩阵之和。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取 $\Col(A)$ 的一组基 $\bm b_1,\ldots,\bm b_r\in\F^m$（例如 $A$ 的 $r$ 个主元列），拼成列满秩矩阵 $B=[\bm b_1,\ldots,\bm b_r]\in\F^{m\times r}$。由于 $A$ 的每一列 $\bm a_j$ 均可唯一表示为 $\bm b_1,\ldots,\bm b_r$ 的线性组合 $\bm a_j=\sum_{i=1}^r c_{ij}\bm b_i$，令 $C=(c_{ij})\in\F^{r\times n}$，由列--列视角立得 $A=BC$。由乘积秩不等式，$r=\rank(A)=\rank(BC)\le\rank(C)\le r$，故 $\rank(C)=r$（$C$ 行满秩）。
+\item 将 $A=BC$ 按列--行视角展开：$A = \sum_{k=1}^r \bm b_k \bm c^k$，其中每个 $\bm b_k\neq\bm 0$（$B$ 列满秩）、每个行向量 $\bm c^k\neq\bm 0$（$C$ 行满秩），故每项 $\bm b_k\bm c^k$ 均为秩-$1$ 矩阵。反之，若 $A=\sum_{k=1}^s \bm u_k\bm v_k^{\mathsf T}$，则 $\Col(A)\subseteq\Span(\bm u_1,\ldots,\bm u_s)$，从而 $r=\dim\Col(A)\le s$，即至少需要 $r$ 个秩-$1$ 矩阵。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+（西尔维斯特秩不等式，Sylvester's Rank Inequality）设 $A\in\F^{m\times n},\ B\in\F^{n\times p}$。证明：
+\[
+\rank(A) + \rank(B) - n \le \rank(AB) \le \min\set{\rank(A),\rank(B)}.
+\]
+\begin{solution}
+右端不等式已证，下证左端不等式。记 $k = \dim\Null(B) = p-\rank(B)$，$l=\dim\Null(AB)=p-\rank(AB)$。注意 $\Null(B)\subseteq\Null(AB)$，因此取 $\Null(B)$ 的一组基 $\bm u_1,\ldots,\bm u_k$，将其扩充为 $\Null(AB)$ 的一组基 $\bm u_1,\ldots,\bm u_k,\bm w_1,\ldots,\bm w_{l-k}$。
+
+考察向量组 $B\bm w_1,\ldots,B\bm w_{l-k}\in\F^n$：
+\begin{itemize}
+\item 因 $\bm w_j\in\Null(AB)$，有 $A(B\bm w_j)=(AB)\bm w_j=\bm 0$，故 $B\bm w_j\in\Null(A)$；
+\item 证明它们线性无关：若 $\sum_{j=1}^{l-k} c_j(B\bm w_j)=\bm 0$，即 $B(\sum c_j\bm w_j)=\bm 0$，则 $\sum c_j\bm w_j\in\Null(B)=\Span(\bm u_1,\ldots,\bm u_k)$。由 $\bm u_1,\ldots,\bm u_k,\bm w_1,\ldots,\bm w_{l-k}$ 线性无关立得所有 $c_j=0$。
+\end{itemize}
+因此在 $\Null(A)$ 中存在 $l-k$ 个线性无关向量，故 $l-k \le \dim\Null(A) = n-\rank(A)$。将 $l=p-\rank(AB)$ 与 $k=p-\rank(B)$代入：
+\[
+(p-\rank(AB)) - (p-\rank(B)) \le n - \rank(A)
+\implies \rank(B) - \rank(AB) \le n - \rank(A),
+\]
+移项即得 $\rank(A)+\rank(B)-n \le \rank(AB)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $W_1,W_2$ 为线性空间 $V$ 的两个子空间。证明：若 $W_1\cup W_2$ 仍是 $V$ 的子空间，则必有 $W_1\subseteq W_2$ 或 $W_2\subseteq W_1$。
+\begin{solution}
+反证法。假设 $W_1\not\subseteq W_2$ 且 $W_2\not\subseteq W_1$，则存在 $\bm u\in W_1\setminus W_2$ 与 $\bm v\in W_2\setminus W_1$。因为 $\bm u,\bm v\in W_1\cup W_2$ 且 $W_1\cup W_2$ 是子空间，故和向量 $\bm u+\bm v\in W_1\cup W_2$。
+\begin{itemize}
+\item 若 $\bm u+\bm v\in W_1$，由 $\bm u\in W_1$ 及子空间对减法封闭，得 $\bm v=(\bm u+\bm v)-\bm u\in W_1$，与 $\bm v\notin W_1$ 矛盾；
+\item 若 $\bm u+\bm v\in W_2$，同理得 $\bm u=(\bm u+\bm v)-\bm v\in W_2$，与 $\bm u\notin W_2$ 矛盾。
+\end{itemize}
+两种情形均导矛盾，故必有 $W_1\subseteq W_2$ 或 $W_2\subseteq W_1$。
+\end{solution}
+\end{exercise}

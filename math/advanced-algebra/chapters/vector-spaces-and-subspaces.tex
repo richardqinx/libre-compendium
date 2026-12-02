@@ -1,0 +1,311 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{线性空间、基底与四个基本子空间}
+
+有了第四章的域 $\F$ 与阿贝尔群语言，我们现在可以摆脱 $\R^n$ 的具体坐标外壳，建立一般域 $\F$ 上的抽象\textbf{线性空间}理论。本章从公理化线性空间与子空间出发，借助最简行阶梯形（RREF）彻底剖析矩阵的零空间、秩与一般方程组 $A\bm x=\bm b$ 的完整解集结构，证明有限维空间的基底与维数不变定理，最终建立刻画任意 $m\times n$ 矩阵结构的\textbf{线性代数基本定理（维数与基底部分）}。
+
+\section{一般域上的线性空间与子空间}
+
+\begin{definition}[域 $\F$ 上的线性空间]
+设 $\F$ 为一个域，$V$ 为非空集合。若 $V$ 上配备了加法运算 $+: V\times V\to V$ 与标量乘法 $\cdot: \F\times V\to V$，满足：
+\begin{enumerate}
+\item $(V,+)$ 构成一个阿贝尔群（加法交换律、结合律、存在唯一零向量 $\bm 0\in V$、每个 $\bm v\in V$ 存在唯一负向量 $-\bm v\in V$）；
+\item 标量乘法满足四条相容律（对任意 $\alpha,\beta\in\F$ 与 $\bm u,\bm v\in V$）：
+\begin{align*}
+\text{(i)}\ &1_{\F}\cdot\bm v = \bm v, &
+\text{(iii)}\ &\alpha(\bm u+\bm v) = \alpha\bm u + \alpha\bm v, \\
+\text{(ii)}\ &(\alpha\beta)\bm v = \alpha(\beta\bm v), &
+\text{(iv)}\ &(\alpha+\beta)\bm v = \alpha\bm v + \beta\bm v,
+\end{align*}
+\end{enumerate}
+则称 $V$ 为域 $\F$ 上的\textbf{线性空间}（或\textbf{向量空间}），$V$ 中的元素统称为向量。当 $\F=\R$ 时称实线性空间，当 $\F=\C$ 时称复线性空间。
+\end{definition}
+
+由这八条公理可立即推出三项基础计算规则（对任意 $\alpha\in\F,\ \bm v\in V$）：
+\begin{itemize}
+\item $0_{\F}\cdot\bm v = \bm 0$：因 $0\bm v = (0+0)\bm v = 0\bm v + 0\bm v$，由阿贝尔群消去律得 $0\bm v=\bm 0$；同理 $\alpha\cdot\bm 0 = \bm 0$；
+\item $(-1)\bm v = -\bm v$：因 $\bm v+(-1)\bm v = (1-1)\bm v = 0\bm v = \bm 0$，由负元唯一性即得；
+\item $\alpha\bm v = \bm 0 \iff \alpha=0 \text{ 或 } \bm v=\bm 0$：若 $\alpha\neq 0$，两边左乘 $\alpha^{-1}$ 得 $\bm v = 1\cdot\bm v = \alpha^{-1}(\alpha\bm v)=\bm 0$。
+\end{itemize}
+
+\begin{example}[title={四类典型的线性空间}]
+\begin{enumerate}
+\item \textbf{坐标空间 $\F^n$}：包括 $\R^n$、$\C^n$ 以及二元域上的编码空间 $\F_2^n$；
+\item \textbf{矩阵空间 $\F^{m\times n}$}：全体 $m\times n$ 矩阵关于矩阵加法与数乘构成 $\F$ 上的线性空间；
+\item \textbf{多项式空间}：次数不超过 $n$ 的多项式全体 $\mathcal{P}_n(\F)=\set{a_0+a_1x+\cdots+a_nx^n : a_i\in\F}$ 以及全体多项式 $\mathcal{P}(\F)$ 均构成线性空间；
+\item \textbf{连续函数空间 $C(\R)$}：定义在 $\R$ 上的全体实值连续函数在逐点加法 $(f+g)(x)=f(x)+g(x)$ 与数乘 $(\lambda f)(x)=\lambda f(x)$ 下构成实线性空间。注意到存在严格包含链 $\mathcal{P}_n(\R)\subsetneq\mathcal{P}(\R)\subsetneq C(\R)$。
+\end{enumerate}
+\end{example}
+
+\begin{definition}[线性子空间]
+设 $V$ 为域 $\F$ 上的线性空间，$W\subseteq V$ 为非空子集。若 $W$ 关于 $V$ 的加法与数乘自身仍构成 $\F$ 上的线性空间，则称 $W$ 为 $V$ 的\textbf{线性子空间}（简称子空间），记作 $W\le V$。
+\end{definition}
+
+\begin{proposition}[子空间的一步判别法]
+非空子集 $W\subseteq V$ 是 $V$ 的子空间，当且仅当它对线性组合封闭：对任意 $\alpha,\beta\in\F$ 与任意 $\bm u,\bm v\in W$，均有 $\alpha\bm u+\beta\bm v\in W$。特别地，任何子空间必包含零向量 $\bm 0$。
+\end{proposition}
+
+\begin{proof}
+必要性显然。反之，若 $W$ 非空且对任意线性组合封闭：任取 $\bm w\in W$，取 $\alpha=\beta=0$ 得 $\bm 0=0\bm w+0\bm w\in W$；取 $\alpha=-1,\beta=0$ 得 $-\bm u=(-1)\bm u\in W$；取 $\alpha=\beta=1$ 得加法封闭；取 $\beta=0$ 得数乘封闭。其余结合律、交换律与分配律均由 $V$ 自动继承，故 $W\le V$。
+\end{proof}
+
+这一判别法很容易排除非子空间：例如 $\R^2$ 中不过原点的直线 $y=x+1$ 不含 $\bm 0$，不是子空间；第一与第三象限的并集 $A\cup B=\set{(x,y)\in\R^2:xy\ge 0}$ 虽然对数乘封闭且含原点，但 $(2,1),(-1,-2)\in A\cup B$ 之和 $(1,-1)\notin A\cup B$，破坏加法封闭，也不是子空间。
+
+反之，任意子集 $S\subseteq V$ 的全部有限线性组合构成的集合
+\[
+\Span(S) = \set{\sum_{i=1}^k \lambda_i\bm v_i : k\ge 1,\ \bm v_i\in S,\ \lambda_i\in\F}
+\]
+（约定 $\Span(\varnothing)=\set{\bm 0}$）自动对线性组合封闭，是包含 $S$ 的\textbf{最小子空间}，称为由 $S$ \textbf{张成的子空间}。
+
+\section{矩阵的零空间、最简行阶梯形与秩}
+
+对任意矩阵 $A\in\F^{m\times n}$，我们可以直接伴生出三个最基本且密切相关的子空间：
+\begin{itemize}
+\item \textbf{列空间} $\Col(A) = \Span(\bm a_1,\ldots,\bm a_n) = \set{A\bm x : \bm x\in\F^n} \le \F^m$；
+\item \textbf{行空间} $\Col(A^{\mathsf T}) \le \F^n$（即 $A$ 的行向量的转置所张成的子空间）；
+\item \textbf{零空间} $\Null(A) = \set{\bm x\in\F^n : A\bm x=\bm 0} \le \F^n$（齐次方程组 $A\bm x=\bm 0$ 的解空间）。
+\end{itemize}
+用一步判别法立即可验证 $\Null(A)\le\F^n$：$A\bm 0=\bm 0$ 故非空；若 $A\bm x=A\bm y=\bm 0$，则 $A(\alpha\bm x+\beta\bm y)=\alpha A\bm x+\beta A\bm y=\bm 0$。
+
+为了系统看清 $\Null(A)$ 与 $\Col(A)$ 的结构，我们对一般 $m\times n$ 矩阵施行完整的\textbf{高斯--约当消元}：先向下消元化为行阶梯形 $U$，再将每个非零行的首非零元（主元）化为 $1$，并向上消去每个主元正上方的所有元素，得到\textbf{最简行阶梯形}（Reduced Row Echelon Form，简称 \textbf{RREF}），记作 $R$：
+\begin{enumerate}
+\item 所有全零行位于矩阵最下方；
+\item 每个非零行的首非零元（主元）均为 $1$，且严格位于上一行主元的右侧；
+\item 每个主元所在的列（\textbf{主元列}）除主元 $1$ 外其余元素全为 $0$。
+\end{enumerate}
+
+由于每一步初等行变换等价于左乘可逆初等矩阵，必存在可逆矩阵 $E\in\mathrm{GL}_m(\F)$ 使得 $EA=R$。
+
+\begin{lemma}[左乘可逆矩阵保持列的全部线性关系]
+\label{lem:rref-col-relations}
+设 $A\in\F^{m\times n}$ 经可逆矩阵 $E\in\mathrm{GL}_m(\F)$ 化为 $R=EA$，记 $A=[\bm a_1,\ldots,\bm a_n]$，$R=[\bm r_1,\ldots,\bm r_n]$。则对任意 $\bm x=(x_1,\ldots,x_n)^{\mathsf T}\in\F^n$：
+\[
+A\bm x = \bm 0 \iff R\bm x = \bm 0,
+\]
+即 $\Null(A)=\Null(R)$，且 $x_1\bm a_1+\cdots+x_n\bm a_n=\bm 0 \iff x_1\bm r_1+\cdots+x_n\bm r_n=\bm 0$。
+\end{lemma}
+
+\begin{proof}
+因 $E$ 可逆，$A\bm x=\bm 0 \implies R\bm x=E(A\bm x)=\bm 0$；反之 $R\bm x=\bm 0 \implies A\bm x=E^{-1}(R\bm x)=\bm 0$。
+\end{proof}
+
+\begin{theorem}[最简行阶梯形的唯一性]
+\label{thm:rref-unique}
+任意矩阵 $A\in\F^{m\times n}$ 对应的最简行阶梯形 $R$ 是\textbf{唯一}的（与消元路径无关）。
+\end{theorem}
+
+\begin{proof}
+观察最简行阶梯形 $R=[\bm r_1,\ldots,\bm r_n]$ 的列结构：
+\begin{itemize}
+\item 第 $j$ 列是 $R$ 的主元列 $\iff \bm r_j$ 不能表示为它左侧各列 $\bm r_1,\ldots,\bm r_{j-1}$ 的线性组合（因为第 $k$ 个主元列是 $\bm e_k$，而它左侧各列在第 $k$ 分量上全为 $0$）；
+\item 第 $j$ 列是自由列 $\iff \bm r_j$ 可以唯一地表示为它左侧主元列 $\bm r_{k_1},\ldots,\bm r_{k_t}$ 的线性组合，且组合系数恰好就是 $\bm r_j$ 的前 $t$ 个分量（其余分量为 $0$）。
+\end{itemize}
+由\cref{lem:rref-col-relations}，$A$ 与 $R$ 各列之间的线性组合关系完全相同！因此，$R$ 的主元列位置集合完全由 $A$ 自身“哪些列不能被左侧列线性表出”唯一决定，而每个自由列的元素完全由 $A$ 中该列在左侧主元列下的唯一线性表出系数决定。故 $R$ 唯一。
+\end{proof}
+
+\begin{definition}[矩阵的秩]
+设 $A\in\F^{m\times n}$，称其最简行阶梯形 $R$ 中主元的个数（等价地，$R$ 中非零行的行数）为矩阵 $A$ 的\textbf{秩}，记作 $\rank(A)$ 或 $r$。显然 $0\le \rank(A)\le \min\set{m,n}$。
+\end{definition}
+
+现在构造零空间 $\Null(A)=\Null(R)$ 的完整生成集。设 $R$ 有 $r$ 个主元列（对应\textbf{主元变量}）与 $n-r$ 个自由列（对应\textbf{自由变量}）。为书写清晰，先假设前 $r$ 列为主元列（一般情形仅需按主元列/自由列指标重排坐标即可），则 $R$ 具有分块形式
+\[
+R = \begin{pmatrix}I_r & F \\ O & O\end{pmatrix},\qquad F\in\F^{r\times(n-r)}.
+\]
+将 $\bm x\in\F^n$ 相应分块为 $\bm x=\begin{pmatrix}\bm x_{\mathrm p} \\ \bm x_{\mathrm f}\end{pmatrix}$（$\bm x_{\mathrm p}\in\F^r,\ \bm x_{\mathrm f}\in\F^{n-r}$），则
+\[
+R\bm x = \bm 0 \iff I_r\bm x_{\mathrm p} + F\bm x_{\mathrm f} = \bm 0 \iff \bm x_{\mathrm p} = -F\bm x_{\mathrm f} \iff
+\bm x = \begin{pmatrix}-F \\ I_{n-r}\end{pmatrix}\bm x_{\mathrm f}.
+\]
+记 $n\times(n-r)$ 矩阵 $N=\begin{pmatrix}-F \\ I_{n-r}\end{pmatrix}=[\bm s_1,\ldots,\bm s_{n-r}]$，其第 $j$ 列 $\bm s_j$ 恰是令第 $j$ 个自由变量为 $1$、其余自由变量为 $0$ 所解出的\textbf{基础特解}。由上式立即得到两件事：
+\begin{enumerate}
+\item $\Null(A)=\Null(R)=\Span(\bm s_1,\ldots,\bm s_{n-r})$；
+\item $\bm s_1,\ldots,\bm s_{n-r}$ 线性无关：因为若 $\sum_{j=1}^{n-r} c_j\bm s_j = N\bm c = \bm 0$，看后 $n-r$ 个分量即 $I_{n-r}\bm c=\bm 0\implies \bm c=\bm 0$。
+\end{enumerate}
+
+\begin{corollary}[扁矩阵齐次方程必有非零解]
+\label{cor:wide-nullspace}
+设 $A\in\F^{m\times n}$。若 $m < n$（方程个数严格少于未知数个数），则齐次方程 $A\bm x=\bm 0$ 必有非零解。
+\end{corollary}
+
+\begin{proof}
+主元个数 $r\le m < n$，故至少存在 $n-r\ge 1$ 个自由列，对应的基础特解 $\bm s_1\neq\bm 0$ 即为非零解。
+\end{proof}
+
+\section{一般线性方程组 $A\bm x=\bm b$ 的完整解结构}
+
+对一般非齐次线性方程组 $A\bm x=\bm b$（$A\in\F^{m\times n},\ \bm b\in\F^m$），对增广矩阵施行 Gauss--Jordan 消元得
+\[
+[A\mid \bm b] \xrightarrow{\text{G--J}} [R\mid \bm d],
+\]
+其中 $\bm d=(d_1,\ldots,d_m)^{\mathsf T}=E\bm b$。由于 $R$ 的后 $m-r$ 行全为零：
+\begin{itemize}
+\item \textbf{有解充要条件}：$A\bm x=\bm b$ 有解（即 $\bm b\in\Col(A)$），当且仅当 $d_{r+1}=\cdots=d_m=0$（等价地，$\rank([A\mid \bm b])=\rank(A)$）；
+\item \textbf{特解 $\bm x_p$ 的直接读出}：当有解时，令所有自由变量取 $0$，各主元变量 $x_{k_i}$ 直接取 $d_i\ (i=1,\ldots,r)$，便得到一个特解 $\bm x_p$。
+\end{itemize}
+
+\begin{theorem}[非齐次线性方程组的解集结构]
+设 $\bm x_p$ 是 $A\bm x=\bm b$ 的任意一个特解，则该方程组的全部解集为
+\[
+\set{\bm x\in\F^n : A\bm x=\bm b} = \bm x_p + \Null(A) = \set{\bm x_p + \bm x_n : \bm x_n\in\Null(A)}.
+\]
+\end{theorem}
+
+\begin{proof}
+若 $A\bm x=\bm b$，则 $A(\bm x-\bm x_p)=A\bm x-A\bm x_p=\bm b-\bm b=\bm 0$，故 $\bm x_n=\bm x-\bm x_p\in\Null(A)$，从而 $\bm x=\bm x_p+\bm x_n\in\bm x_p+\Null(A)$。反之，对任意 $\bm x_n\in\Null(A)$，有 $A(\bm x_p+\bm x_n)=A\bm x_p+A\bm x_n=\bm b+\bm 0=\bm b$。
+\end{proof}
+
+几何上，非齐次方程组的解集就是将过原点的零空间 $\Null(A)$ 沿特解向量 $\bm x_p$ 平移得到的仿射子空间。按秩 $r$ 与 $m,n$ 的大小关系，一切 $m\times n$ 线性方程组完整划分为四类情形：
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+情形 & 秩的关系 & $R$ 的典型分块（重排列后） & $A\bm x=\bm b$ 的解情形 \\
+\midrule
+可逆方阵 & $r=m=n$ & $I_n$ & 对任意 $\bm b$ 有唯一解 \\
+列满秩（高矩阵） & $r=n<m$ & $\begin{pmatrix}I_n \\ O\end{pmatrix}$ & 无解或有唯一解（$\Null(A)=\set{\bm 0}$） \\
+行满秩（扁矩阵） & $r=m<n$ & $\begin{pmatrix}I_m & F\end{pmatrix}$ & 对任意 $\bm b$ 均有无穷多解 \\
+一般秩亏 & $r<m,\ r<n$ & $\begin{pmatrix}I_r & F \\ O & O\end{pmatrix}$ & 无解或有无穷多解 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{线性无关、基底与维数}
+
+现在把第一章在 $\R^n$ 中定义的线性无关推广到任意域 $\F$ 上的抽象线性空间 $V$：向量组 $\bm v_1,\ldots,\bm v_k\in V$ 称为\textbf{线性无关}，若 $c_1\bm v_1+\cdots+c_k\bm v_k=\bm 0\ (c_i\in\F)$ 必推出 $c_1=\cdots=c_k=0$；否则称为\textbf{线性相关}。
+
+\begin{definition}[基底与坐标]
+设 $V$ 为域 $\F$ 上的线性空间。若有限向量组 $\bm v_1,\ldots,\bm v_n\in V$ 同时满足：
+\begin{enumerate}
+\item $\Span(\bm v_1,\ldots,\bm v_n)=V$（足够张成全空间）；
+\item $\bm v_1,\ldots,\bm v_n$ 线性无关（没有冗余向量），
+\end{enumerate}
+则称 $(\bm v_1,\ldots,\bm v_n)$ 为 $V$ 的一组\textbf{基底}（简称\textbf{基}）。
+\end{definition}
+
+若 $(\bm v_1,\ldots,\bm v_n)$ 是 $V$ 的一组基，则对任意 $\bm w\in V$，存在\textbf{唯一}有序数组 $(c_1,\ldots,c_n)^{\mathsf T}\in\F^n$ 使得 $\bm w=c_1\bm v_1+\cdots+c_n\bm v_n$（若另有一组表示 $\sum d_i\bm v_i=\bm w$，相减得 $\sum(c_i-d_i)\bm v_i=\bm 0$，由线性无关立得 $c_i=d_i$）。称 $(c_1,\ldots,c_n)^{\mathsf T}$ 为 $\bm w$ 在该基下的\textbf{坐标向量}。
+
+同一个线性空间可以有无穷多组不同的基（例如任意 $n$ 阶可逆矩阵的列向量组都构成 $\F^n$ 的一组基）。一个根本问题是：同一空间的不同基底所含向量个数是否一定相等？
+
+\begin{theorem}[线性无关组规模上界与维数不变性]
+\label{thm:dim-invariance}
+设线性空间 $V$ 可由 $m$ 个向量 $\bm v_1,\ldots,\bm v_m$ 张成（$V=\Span(\bm v_1,\ldots,\bm v_m)$），而 $\bm w_1,\ldots,\bm w_n\in V$ 线性无关，则必有 $n\le m$。
+
+作为直接推论，若 $V$ 有两组有限基 $\bm v_1,\ldots,\bm v_m$ 与 $\bm w_1,\ldots,\bm w_n$，则必有 $m=n$。
+\end{theorem}
+
+\begin{proof}
+反证法：假设 $n>m$。由于 $\bm v_1,\ldots,\bm v_m$ 张成 $V$，每个 $\bm w_j\ (1\le j\le n)$ 都可写成它们的线性组合：
+\[
+\bm w_j = \sum_{i=1}^m a_{ij}\bm v_i \qquad (a_{ij}\in\F).
+\]
+令系数矩阵 $A=(a_{ij})\in\F^{m\times n}$。因为 $m<n$，由\cref{cor:wide-nullspace}（注意高斯消元与主元计数对任意域 $\F$ 同样成立），齐次方程组 $A\bm x=\bm 0$ 必存在非零解 $\bm x=(x_1,\ldots,x_n)^{\mathsf T}\neq\bm 0$。计算线性组合：
+\[
+\sum_{j=1}^n x_j\bm w_j
+= \sum_{j=1}^n x_j \left(\sum_{i=1}^m a_{ij}\bm v_i\right)
+= \sum_{i=1}^m \left(\sum_{j=1}^n a_{ij}x_j\right)\bm v_i
+= \sum_{i=1}^m (A\bm x)_i \bm v_i
+= \bm 0.
+\]
+由于 $x_1,\ldots,x_n$ 不全为零，这说明 $\bm w_1,\ldots,\bm w_n$ 线性相关，矛盾！故必有 $n\le m$。
+
+当两组均为基时，互换角色立得 $n\le m$ 且 $m\le n$，故 $m=n$。
+\end{proof}
+
+由此可以严格定义：若 $V$ 存在含 $n$ 个向量的基，称 $V$ 为\textbf{有限维线性空间}，称唯一确定的 $n$ 为 $V$ 的\textbf{维数}，记作 $\dim V=n$（约定零空间 $\set{\bm 0}$ 的维数为 $0$，基为空集）；若不存在有限生成集，则称 $V$ 为无限维线性空间（如 $\mathcal{P}(\F)$ 与 $C(\R)$）。
+
+由\cref{thm:dim-invariance} 还可立即得到两个极常用的推论：
+\begin{itemize}
+\item \textbf{基的扩充与缩减}：在 $n$ 维线性空间 $V$ 中，任何线性无关向量组（个数 $k\le n$）都可通过逐个添加不在当前张成空间中的向量扩充为 $V$ 的一组基；任何有限生成集都可通过逐个删去可被其余向量表出的冗余向量缩减为一组基；
+\item \textbf{同维数简化判据}：在 $n$ 维空间 $V$ 中，$n$ 个向量构成基 $\iff$ 它们线性无关 $\iff$ 它们张成 $V$。
+\end{itemize}
+
+\begin{example}[title={常见线性空间的维数}]
+\begin{enumerate}
+\item $\dim\F^n = n$（标准基 $\bm e_1,\ldots,\bm e_n$）；$\dim\mathcal{P}_n(\F) = n+1$（标准基 $1,x,\ldots,x^n$）；
+\item $\dim\F^{m\times n} = mn$（矩阵单位 $E_{ij}$ 构成标准基）；
+\item $n$ 阶上三角矩阵空间与对称矩阵空间的维数均为 $1+2+\cdots+n=\frac{n(n+1)}{2}$；
+\item $n$ 阶反对称矩阵空间（当 $\operatorname{char}\F\neq 2$ 时主对角元必为零，仅由严格上三角部分自由决定）的维数为 $\frac{n(n-1)}{2}$。
+\end{enumerate}
+\end{example}
+
+\section{矩阵的四个基本子空间与维数基本定理}
+
+对任意矩阵 $A\in\F^{m\times n}$，除了前面已经见过的列空间 $\Col(A)$、行空间 $\Col(A^{\mathsf T})$ 与零空间 $\Null(A)$ 外，将零空间的概念应用于转置矩阵 $A^{\mathsf T}$，便得到第四个基本子空间——\textbf{左零空间}：
+\[
+\Null(A^{\mathsf T}) = \set{\bm y\in\F^m : A^{\mathsf T}\bm y = \bm 0} = \set{\bm y\in\F^m : \bm y^{\mathsf T}A = \bm 0^{\mathsf T}} \le \F^m.
+\]
+（因 $\bm y^{\mathsf T}$ 从左侧乘 $A$ 得零行向量，故名左零空间。）
+
+\begin{theorem}[线性代数基本定理（维数与基底部分）]
+\label{thm:ftla-dim}
+设 $A\in\F^{m\times n}$ 的秩为 $r$，且经可逆矩阵 $E\in\mathrm{GL}_m(\F)$ 化为最简行阶梯形 $EA=R$。则：
+\begin{enumerate}
+\item \textbf{列空间}：$\dim\Col(A) = r$，且 $A$ 的 $r$ 个主元列构成 $\Col(A)$ 的一组基；
+\item \textbf{行空间}：$\Col(A^{\mathsf T})=\Col(R^{\mathsf T})$，$\dim\Col(A^{\mathsf T}) = r$，且 $R$ 的前 $r$ 个非零行的转置构成 $\Col(A^{\mathsf T})$ 的一组基；
+\item \textbf{零空间}：$\Null(A)=\Null(R)$，$\dim\Null(A) = n-r$，且由 $n-r$ 个自由列构造的基础特解 $\bm s_1,\ldots,\bm s_{n-r}$ 构成 $\Null(A)$ 的一组基；
+\item \textbf{左零空间}：$\dim\Null(A^{\mathsf T}) = m-r$，且矩阵 $E$ 的后 $m-r$ 行的转置构成 $\Null(A^{\mathsf T})$ 的一组基。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 设 $R$ 的主元列为第 $k_1,\ldots,k_r$ 列，它们恰为 $\F^m$ 中的标准基向量 $\bm e_1,\ldots,\bm e_r$，显然线性无关，且 $R$ 的每个自由列均可由它们线性表出。由\cref{lem:rref-col-relations}（$EA=R$ 保持列的全部线性关系），$A$ 的对应主元列 $\bm a_{k_1},\ldots,\bm a_{k_r}$ 同样线性无关，且 $A$ 的其余列均可由它们线性表出。因此 $\bm a_{k_1},\ldots,\bm a_{k_r}$ 是 $\Col(A)$ 的一组基，$\dim\Col(A)=r$。
+
+(2) 记 $A,R$ 的各行分别为 $\bm a^1,\ldots,\bm a^m$ 与 $\bm r^1,\ldots,\bm r^m$。由 $R=EA$ 及行--行视角，每一行 $\bm r^i = \sum_{j=1}^m e_{ij}\bm a^j$ 都是 $A$ 的行的线性组合，故 $\Col(R^{\mathsf T})\subseteq\Col(A^{\mathsf T})$。反之由 $A=E^{-1}R$ 得 $A$ 的每一行也是 $R$ 的行的线性组合，故 $\Col(A^{\mathsf T})\subseteq\Col(R^{\mathsf T})$。从而 $\Col(A^{\mathsf T})=\Col(R^{\mathsf T})$。又 $R$ 的后 $m-r$ 行为零，前 $r$ 个非零行 $\bm r^1,\ldots,\bm r^r$ 在各自的主元列 $(k_1,\ldots,k_r)$ 处构成单位阵 $I_r$，因此线性无关且张成 $\Col(R^{\mathsf T})$，从而构成 $\Col(A^{\mathsf T})$ 的一组基，$\dim\Col(A^{\mathsf T})=r$。
+
+(3) 已在第二节由分块形式 $N=\begin{pmatrix}-F\\I_{n-r}\end{pmatrix}$ 完整证得。
+
+(4) 对 $R$ 直接验证左零空间：$\bm y^{\mathsf T}R=\bm 0^{\mathsf T}$ 意味着 $y_1\bm r^1+\cdots+y_r\bm r^r=\bm 0^{\mathsf T}$。因 $\bm r^1,\ldots,\bm r^r$ 线性无关，必有 $y_1=\cdots=y_r=0$，而 $y_{r+1},\ldots,y_m$ 任意。故 $\Null(R^{\mathsf T})=\Span(\bm e_{r+1},\ldots,\bm e_m)$。又因 $EA=R \iff A^{\mathsf T}E^{\mathsf T}=R^{\mathsf T}$，有
+\[
+\bm y\in\Null(R^{\mathsf T}) \iff R^{\mathsf T}\bm y=\bm 0 \iff A^{\mathsf T}(E^{\mathsf T}\bm y)=\bm 0 \iff E^{\mathsf T}\bm y\in\Null(A^{\mathsf T}).
+\]
+由于 $E^{\mathsf T}$ 可逆，左乘 $E^{\mathsf T}$ 保持线性无关性与张成关系，故 $E^{\mathsf T}\bm e_{r+1},\ldots,E^{\mathsf T}\bm e_m$（恰好是 $E$ 的后 $m-r$ 行的转置！）构成 $\Null(A^{\mathsf T})$ 的一组基，$\dim\Null(A^{\mathsf T})=m-r$。
+\end{proof}
+
+\lcfigure[caption={矩阵 $A\in\F^{m\times n}$（秩为 $r$）的四个基本子空间维数图：定义域 $\F^n$ 由行空间（$r$ 维）与零空间（$n-r$ 维）构成，到达域 $\F^m$ 由列空间（$r$ 维）与左零空间（$m-r$ 维）构成。},label={fig:four-subspaces-dims}]{four-subspaces-dims}
+
+\begin{corollary}[行秩等于列秩与乘积秩不等式]
+\begin{enumerate}
+\item 对任意矩阵 $A\in\F^{m\times n}$，恒有 $\rank(A) = \dim\Col(A) = \dim\Col(A^{\mathsf T}) = \rank(A^{\mathsf T})$；
+\item 对任意 $A\in\F^{m\times n},\ B\in\F^{n\times p}$，恒有 $\rank(AB) \le \min\set{\rank(A),\rank(B)}$；
+\item 矩阵 $A\in\F^{m\times n}$ 的秩为 $1$，当且仅当存在非零列向量 $\bm u\in\F^m,\ \bm v\in\F^n$ 使得 $A=\bm u\bm v^{\mathsf T}$。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 直接由\cref{thm:ftla-dim} 的 (1)、(2) 两项得证。
+
+(2) 由矩阵乘法的列--列视角，$AB$ 的每一列都是 $A$ 的列向量的线性组合，故 $\Col(AB)\subseteq\Col(A)$，从而 $\rank(AB)=\dim\Col(AB)\le\dim\Col(A)=\rank(A)$。同理对转置 $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$ 应用此结论并结合 (1)，得 $\rank(AB)=\rank((AB)^{\mathsf T})\le\rank(B^{\mathsf T})=\rank(B)$。
+
+(3) 若 $\rank(A)=1$，则 $\dim\Col(A)=1$，取 $\Col(A)$ 的一个非零基向量 $\bm u\in\F^m$，于是 $A$ 的每一列都是 $\bm u$ 的标量倍：$\bm a_j = v_j\bm u\ (j=1,\ldots,n)$，且 $v_1,\ldots,v_n$ 不全为零（因 $A\neq O$）。记 $\bm v=(v_1,\ldots,v_n)^{\mathsf T}\neq\bm 0$，即得 $A=\bm u\bm v^{\mathsf T}$。反之若 $A=\bm u\bm v^{\mathsf T}\ (\bm u\neq\bm 0,\bm v\neq\bm 0)$，则 $A\neq O$ 且所有列均落在 $\Span(\bm u)$ 内，故 $\rank(A)=1$。
+\end{proof}
+
+\begin{method}[一次性求全四个基本子空间基底的增广算法]
+给定 $A\in\F^{m\times n}$，构造增广矩阵 $[A\mid I_m]$ 并施行 Gauss--Jordan 消元化为 $[R\mid E]$（满足 $EA=R$），即可直接读出全部四个子空间的基底：
+\begin{enumerate}
+\item $\Col(A)$ 的基：取\textbf{原矩阵 $A$} 中与 $R$ 的主元列对应的那 $r$ 列；
+\item $\Col(A^{\mathsf T})$ 的基：取 $R$ 的前 $r$ 个非零行的转置；
+\item $\Null(A)$ 的基：由 $R$ 的 $n-r$ 个自由列直接写出基础特解；
+\item $\Null(A^{\mathsf T})$ 的基：取右侧矩阵 $E$ 的后 $m-r$ 行的转置。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[子空间与基底中的三个经典陷阱]
+\begin{enumerate}
+\item \textbf{误把 $R$ 的主元列当作 $\Col(A)$ 的基}：初等行变换保持\textbf{行空间} $\Col(A^{\mathsf T})=\Col(R^{\mathsf T})$ 与\textbf{零空间} $\Null(A)=\Null(R)$ 不变，但一般会改变\textbf{列空间}（$\Col(A)\neq\Col(R)$）与左零空间！求 $\Col(A)$ 的基必须回到原矩阵 $A$ 取主元列。
+\item \textbf{混淆四个子空间的归属维度}：对 $m\times n$ 矩阵 $A$，行空间与零空间活在 $\F^n$ 里（维数和 $r+(n-r)=n$），列空间与左零空间活在 $\F^m$ 里（维数和 $r+(m-r)=m$），切勿搞混 $m$ 与 $n$。
+\item \textbf{把“方程数 $m$ 与未知数 $n$”直接当维数}：只有满秩时列空间维数才等于 $m$ 或 $n$；一般情形必须通过 RREF 数主元个数 $r$。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+一般域 $\F$ 上的线性空间抽象了加法阿贝尔群与域的数乘作用，子空间由线性组合封闭性刻画。对矩阵 $A\in\F^{m\times n}$ 施行 Gauss--Jordan 消元得到唯一的最简行阶梯形 $R=EA$，既保持列间全部线性关系，又直接给出矩阵的秩 $r$、零空间基础特解与一般方程组通解 $\bm x_p+\Null(A)$。利用“扁矩阵必有非零齐次解”证明了有限维空间的维数不变性，最终确立了矩阵四个基本子空间的维数与基底定理以及行秩等于列秩。
+\end{summary}

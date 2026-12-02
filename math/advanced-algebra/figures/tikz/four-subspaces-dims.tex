@@ -1,0 +1,43 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{tikzpicture}[>=Latex, scale=0.95]
+  % Left domain F^n
+  \node[font=\bfseries, text=lc-ink] at (1.5,3.55) {定义域 $\F^n$};
+  \draw[thick, draw=lc-vector, fill=lc-vector!12, rounded corners=3pt]
+    (0,1.65) rectangle (3.0,3.15);
+  \node[align=center, font=\small] at (1.5,2.4) {\textbf{行空间} $\Col(A^{\mathsf T})$\\ $\dim = r$};
+
+  \draw[thick, draw=lc-curve2, fill=lc-curve2!10, rounded corners=3pt]
+    (0,0.0) rectangle (3.0,1.35);
+  \node[align=center, font=\small] at (1.5,0.68) {\textbf{零空间} $\Null(A)$\\ $\dim = n - r$};
+
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, thick, lc-note]
+    (-0.2,3.15) -- (-0.2,0.0) node[midway, left=6pt, font=\footnotesize, text=lc-note] {$n$};
+
+  % Right codomain F^m
+  \node[font=\bfseries, text=lc-ink] at (8.1,3.55) {到达域 $\F^m$};
+  \draw[thick, draw=lc-curve3, fill=lc-curve3!12, rounded corners=3pt]
+    (6.6,1.65) rectangle (9.6,3.15);
+  \node[align=center, font=\small] at (8.1,2.4) {\textbf{列空间} $\Col(A)$\\ $\dim = r$};
+
+  \draw[thick, draw=lc-curve4, fill=lc-curve4!12, rounded corners=3pt]
+    (6.6,0.0) rectangle (9.6,1.35);
+  \node[align=center, font=\small] at (8.1,0.68) {\textbf{左零空间} $\Null(A^{\mathsf T})$\\ $\dim = m - r$};
+
+  \draw[decorate, decoration={brace, amplitude=5pt}, thick, lc-note]
+    (9.8,3.15) -- (9.8,0.0) node[midway, right=6pt, font=\footnotesize, text=lc-note] {$m$};
+
+  % Mapping arrows
+  \draw[->, very thick, lc-vector] (3.1,2.4) -- node[above, font=\small] {$A$：双射（同构）} node[below, font=\footnotesize, text=lc-note] {$\bm x_r \mapsto A\bm x_r = \bm b$} (6.5,2.4);
+  \draw[->, very thick, lc-curve2, dashed] (3.1,0.68) -- node[above, font=\small] {$A\bm x_n = \bm 0$} (6.5,1.82);
+  \fill[lc-ink] (6.6,1.85) circle (0.055) node[right, font=\footnotesize] {$\bm 0$};
+\end{tikzpicture}
