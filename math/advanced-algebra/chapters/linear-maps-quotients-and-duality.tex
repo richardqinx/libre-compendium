@@ -9,7 +9,7 @@
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
 
-\chapter{线性映射、矩阵表示与空间的直和分解}
+\chapter{线性映射、直和、商空间与对偶空间}
 
 \section{线性映射的定义与基本性质}
 
@@ -1212,6 +1212,234 @@ M_n(\R)=\mathcal S\oplus\mathcal K.
 \]
 \end{example}
 
+
+\section{商空间与第一同构定理}
+
+直和分解 $V=W\oplus U$ 依赖人为选取补空间 $U$，而补空间并不唯一。与第四章中商环 $R/I$ 的思想完全一致，通过把子空间 $W$ 整体“坍缩为零向量”，我们可以不依赖任何额外选择，典范地构造出\textbf{商空间} $V/W$。
+
+\begin{definition}[陪集与商空间]
+设 $W$ 是域 $\F$ 上线性空间 $V$ 的子空间。对任意 $v\in V$，称仿射平移集合
+\[
+v + W = \set{v + w : w\in W}
+\]
+为 $v$ 关于 $W$ 的\textbf{陪集}（又称等价类，因为 $u+W=v+W \iff u-v\in W$）。全体陪集构成的集合记作
+\[
+V/W = \set{v + W : v\in V}.
+\]
+在 $V/W$ 上定义加法与数乘运算：
+\[
+(u+W) + (v+W) = (u+v) + W,\qquad \lambda(v+W) = (\lambda v) + W \qquad (\lambda\in\F).
+\]
+\end{definition}
+
+必须验证上述运算\textbf{良定义}（即结果与陪集代表元的选取无关）：若 $u+W=u'+W$ 且 $v+W=v'+W$，则 $u-u'\in W,\ v-v'\in W$。由子空间对线性组合的封闭性，
+\[
+(u+v)-(u'+v') = (u-u')+(v-v')\in W,\qquad \lambda v - \lambda v' = \lambda(v-v')\in W,
+\]
+故 $(u+v)+W=(u'+v')+W$ 且 $(\lambda v)+W=(\lambda v')+W$。其余八条线性空间公理由 $V$ 直接继承，零元为 $0+W=W$。由此，$V/W$ 构成 $\F$ 上的线性空间，称为 $V$ 模 $W$ 的\textbf{商空间}。
+
+伴随商空间的构造，存在\textbf{自然投射}（典范满射）
+\[
+\pi: V \to V/W,\qquad \pi(v) = v + W.
+\]
+显然 $\pi$ 是满线性映射，且 $\ker\pi = \set{v\in V : v+W = W} = W$。
+
+\begin{theorem}[商空间的维数与线性映射第一同构定理]
+\label{thm:quotient-first-iso}
+设 $V,U$ 为域 $\F$ 上的线性空间，$W\le V$。
+\begin{enumerate}
+\item 若 $V$ 有限维，则 $V/W$ 亦有限维，且
+\[
+\dim(V/W) = \dim V - \dim W.
+\]
+\item 若 $T:V\to U$ 为线性映射且 $W\le \ker T$，则存在唯一线性映射 $\bar{T}:V/W\to U$ 满足 $\bar{T}\circ\pi = T$，即 $\bar{T}(v+W)=T(v)$。特别地，取 $W=\ker T$ 时，$\bar{T}$ 给出典范同构（见\cref{fig:quotient-isomorphism-diagram}）：
+\[
+V/\ker T \cong \operatorname{Im} T.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 设 $w_1,\ldots,w_k$ 为 $W$ 的一组基，扩充为 $V$ 的一组基 $w_1,\ldots,w_k,u_1,\ldots,u_r$（故 $\dim V=k+r,\ \dim W=k$）。下证 $\pi(u_1),\ldots,\pi(u_r)$ 是 $V/W$ 的一组基：
+\begin{itemize}
+\item \textbf{张成性}：任取 $v+W\in V/W$，将 $v$ 写为 $v=\sum_{i=1}^k a_i w_i + \sum_{j=1}^r b_j u_j$。因 $\sum a_i w_i\in W$，有 $v+W = \sum_{j=1}^r b_j(u_j+W) = \sum_{j=1}^r b_j\pi(u_j)$。
+\item \textbf{线性无关}：若 $\sum_{j=1}^r b_j(u_j+W) = W$，即 $\sum_{j=1}^r b_j u_j \in W$，则可写成 $\sum_{j=1}^r b_j u_j = \sum_{i=1}^k a_i w_i$。由基的线性无关性立得所有 $b_j=0$。
+\end{itemize}
+因此 $\dim(V/W)=r=\dim V-\dim W$。
+
+(2) 检验 $\bar{T}(v+W)=T(v)$ 良定义：若 $v+W=v'+W$，则 $v-v'\in W\le\ker T$，故 $T(v)-T(v')=T(v-v')=0$，即 $T(v)=T(v')$。线性性与唯一性（因 $\pi$ 满射）显然。当 $W=\ker T$ 时，$\bar{T}$ 的像与 $T$ 相同（满射至 $\operatorname{Im} T$）；又若 $\bar{T}(v+\ker T)=T(v)=0$，则 $v\in\ker T$，即 $v+\ker T = 0+\ker T$，故 $\bar{T}$ 单射。从而 $\bar{T}:V/\ker T\to\operatorname{Im} T$ 是线性同构。
+\end{proof}
+
+\lcfigure[caption={线性映射第一同构定理的交换图：任意线性映射 $T:V\to U$ 均可唯一分解为自然投射 $\pi:V\to V/\ker T$ 与线性同构 $\bar{T}:V/\ker T\xrightarrow{\sim}\operatorname{Im}T$ 的复合。},label={fig:quotient-isomorphism-diagram}]{quotient-isomorphism-diagram}
+
+结合 (1) 与 (2)，立即得到秩零化度定理 $\dim V - \dim\ker T = \dim\operatorname{Im} T$ 的概念证明。此外，商空间为对维数作数学归纳法提供了绝佳工具：
+
+\begin{proposition}[不变子空间诱导的商算子]
+设 $T:V\to V$ 为线性变换，$W\le V$ 为 $T$-不变子空间（即 $T(W)\subseteq W$）。则映射
+\[
+\bar{T}: V/W \to V/W,\qquad \bar{T}(v+W) = T(v) + W
+\]
+是良定义的线性变换，称为 $T$ 在商空间 $V/W$ 上诱导的\textbf{商算子}。
+\end{proposition}
+
+\begin{proof}
+若 $v+W=v'+W$，则 $v-v'\in W$。由 $W$ 的 $T$-不变性，$T(v)-T(v')=T(v-v')\in W$，故 $T(v)+W=T(v')+W$，$\bar{T}$ 良定义；其线性性直接继承自 $T$。
+\end{proof}
+
+在后续证明实对称/复矩阵的 Schur 三角化以及幂零算子的 Jordan 标准形时，把算子 $T$ 限制到低维不变子空间 $W$ 与降维商空间 $V/W$ 上，将是化繁为简的核心手法。
+
+\section{对偶空间、对偶基与二次对偶}
+
+在第一章中我们注意到：$\F^n$ 的行向量作用在列向量上给出标量 $\bm r^{\mathsf T}\bm x\in\F$。把这种“把向量映到标量域的线性映射”抽象出来，就得到线性代数的另一块基石——\textbf{对偶空间}。
+
+\begin{definition}[线性泛函与对偶空间]
+设 $V$ 为域 $\F$ 上的线性空间。从 $V$ 到域 $\F$ 自身的线性映射 $f:V\to\F$ 称为 $V$ 上的\textbf{线性泛函}。全体线性泛函构成的线性空间（按逐点加法 $(f+g)(v)=f(v)+g(v)$ 与数乘 $(\lambda f)(v)=\lambda f(v)$）称为 $V$ 的\textbf{对偶空间}，记作
+\[
+V^* = \Hom(V,\F).
+\]
+\end{definition}
+
+例如，在多项式空间 $\mathcal{P}_n(\R)$ 上，给定点 $x_0\in\R$ 的求值映射 $\operatorname{ev}_{x_0}(p)=p(x_0)$、在 $0$ 处的求导映射 $p\mapsto p'(0)$ 以及定积分 $p\mapsto\int_0^1 p(t)\,\dd t$ 都是线性泛函；在方阵空间 $M_n(\F)$ 上，迹函数 $A\mapsto\tr(A)$ 也是线性泛函。
+
+\begin{theorem}[对偶基的存在唯一性]
+\label{thm:dual-basis}
+设 $V$ 为 $n$ 维线性空间，$\mathcal{B}=(e_1,\ldots,e_n)$ 为 $V$ 的一组基。对每个 $1\le i\le n$，存在唯一线性泛函 $e_i^*\in V^*$ 满足
+\[
+e_i^*(e_j) = \delta_{ij} = \begin{cases}1, & i=j, \\ 0, & i\neq j.\end{cases}
+\]
+向量组 $\mathcal{B}^*=(e_1^*,\ldots,e_n^*)$ 构成 $V^*$ 的一组基，称为 $\mathcal{B}$ 的\textbf{对偶基}，特别地 $\dim V^* = \dim V = n$。并且对任意 $v\in V$ 与 $f\in V^*$，成立展开式
+\[
+v = \sum_{i=1}^n e_i^*(v)\,e_i,\qquad f = \sum_{i=1}^n f(e_i)\,e_i^*.
+\]
+\end{theorem}
+
+\begin{proof}
+由“线性映射由基上的取值唯一确定”，每个 $e_i^*$ 存在且唯一。对任意 $v=\sum_{j=1}^n x_j e_j\in V$，计算 $e_i^*(v)=\sum_{j=1}^n x_j e_i^*(e_j)=x_i$，即 $e_i^*$ 正是提取第 $i$ 个坐标的\textbf{坐标泛函}，故 $v=\sum_{i=1}^n e_i^*(v)e_i$。
+
+下证 $(e_1^*,\ldots,e_n^*)$ 是 $V^*$ 的基：
+\begin{itemize}
+\item \textbf{张成性}：对任意 $f\in V^*$ 与任意基向量 $e_j$，有 $\left(\sum_{i=1}^n f(e_i)e_i^*\right)(e_j) = \sum_{i=1}^n f(e_i)\delta_{ij} = f(e_j)$。两个线性映射在基上处处相等，故 $f = \sum_{i=1}^n f(e_i)e_i^*$。
+\item \textbf{线性无关}：若 $\sum_{i=1}^n c_i e_i^* = 0$（零泛函），将其作用在基向量 $e_j$ 上立即得 $c_j = 0\ (j=1,\ldots,n)$。
+\end{itemize}
+因此 $\mathcal{B}^*$ 为 $V^*$ 的基，从而 $\dim V^* = n = \dim V$。
+\end{proof}
+
+若将 $V$ 的基从 $\mathcal{B}=(e_1,\ldots,e_n)$ 更换为新基 $\mathcal{B}'=(e_1',\ldots,e_n')$，满足 $(e_1',\ldots,e_n')=(e_1,\ldots,e_n)P$（$P\in\mathrm{GL}_n(\F)$ 为过渡矩阵），则新旧对偶基之间满足怎样的变换关系？记 ${\mathcal{B}'}^*=({e_1'}^*,\ldots,{e_n'}^*)$，由 ${e_i'}^*(e_j')=\delta_{ij}$ 与 $e_j'=\sum_k p_{kj}e_k$，若设 ${e_i'}^*=\sum_l q_{li}e_l^*$，则
+\[
+\delta_{ij} = {e_i'}^*(e_j') = \sum_{l,k} q_{li}p_{kj}\delta_{lk} = \sum_{k=1}^n q_{ki}p_{kj} = (Q^{\mathsf T}P)_{ij},
+\]
+即 $Q^{\mathsf T}P=I_n$，从而 $Q = (P^{-1})^{\mathsf T}$！这就是物理学（例如相对论张量分析）中区分\textbf{协变向量}与\textbf{逆变向量}的代数根源：向量空间 $V$ 与其对偶空间 $V^*$ 虽同维，但换基时变换矩阵互为逆转置，二者之间并无不依赖基的“自然等同”。
+
+然而，再取一次对偶得到\textbf{二次对偶空间} $V^{**}=(V^*)^*$ 时，情况豁然开朗：
+
+\begin{theorem}[有限维空间到二次对偶的典范同构]
+\label{thm:double-dual}
+对任意线性空间 $V$，定义\textbf{求值映射}
+\[
+\operatorname{ev}: V \to V^{**},\qquad \bigl(\operatorname{ev}(v)\bigr)(f) = f(v)\qquad (v\in V,\ f\in V^*).
+\]
+则 $\operatorname{ev}$ 是线性单射（不依赖任何基的选取）。当 $V$ 有限维时，$\operatorname{ev}$ 是线性同构：$V\cong V^{**}$。
+\end{theorem}
+
+\begin{proof}
+对固定 $v\in V$，$\operatorname{ev}(v)$ 将 $f\in V^*$ 映至 $f(v)\in\F$，显然线性，故 $\operatorname{ev}(v)\in V^{**}$；且 $\operatorname{ev}(\alpha u+\beta v)(f)=f(\alpha u+\beta v)=\alpha f(u)+\beta f(v)=(\alpha\operatorname{ev}(u)+\beta\operatorname{ev}(v))(f)$，故 $\operatorname{ev}$ 线性。
+
+证明单射（以有限维为例）：若 $v\neq 0$，可将 $v$ 扩充为 $V$ 的一组基 $(v,e_2,\ldots,e_n)$，取对应的第一个对偶基泛函 $f=v^*\in V^*$，则 $\operatorname{ev}(v)(f)=f(v)=1\neq 0$，故 $\operatorname{ev}(v)\neq 0$，即 $\ker\operatorname{ev}=\set{0}$。当 $\dim V=n<\infty$ 时，由\cref{thm:dual-basis} 得 $\dim V^{**}=\dim V^*=\dim V=n$，同维空间之间的单射必为同构。
+\end{proof}
+
+\section{零化子与对偶映射}
+
+在没有定义内积的一般域 $\F$ 上，不能谈论两个向量是否“垂直”，但借助对偶空间 $V^*$，我们可以定义子空间的\textbf{零化子}——它是“无内积版本的正交补”。
+
+\begin{definition}[零化子]
+设 $W$ 是线性空间 $V$ 的子空间。称 $V^*$ 中在 $W$ 上恒为零的全体线性泛函构成的集合
+\[
+W^0 = \set{f\in V^* : f(w) = 0,\ \forall w\in W}
+\]
+为 $W$ 的\textbf{零化子}（annihilator）。容易验证 $W^0$ 是 $V^*$ 的子空间。
+\end{definition}
+
+\begin{theorem}[零化子维数定理]
+\label{thm:annihilator-dim}
+设 $V$ 为有限维线性空间，$W\le V$。则：
+\begin{enumerate}
+\item $\dim W + \dim W^0 = \dim V$；
+\item 在典范同构 $\operatorname{ev}:V\xrightarrow{\sim}V^{**}$ 下，$(W^0)^0 = \operatorname{ev}(W)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 取 $W$ 的一组基 $e_1,\ldots,e_k$，扩充为 $V$ 的基 $e_1,\ldots,e_k,e_{k+1},\ldots,e_n$，并取其对偶基 $e_1^*,\ldots,e_n^*$。对任意 $f=\sum_{i=1}^n c_i e_i^*\in V^*$，
+\[
+f\in W^0 \iff f(e_1)=\cdots=f(e_k)=0 \iff c_1=\cdots=c_k=0 \iff f\in\Span(e_{k+1}^*,\ldots,e_n^*).
+\]
+因此 $e_{k+1}^*,\ldots,e_n^*$ 是 $W^0$ 的一组基，从而 $\dim W^0 = n-k = \dim V - \dim W$。
+
+(2) 对任意 $w\in W$ 与 $f\in W^0$，有 $\operatorname{ev}(w)(f)=f(w)=0$，故 $\operatorname{ev}(W)\subseteq (W^0)^0$。又因 $\operatorname{ev}$ 单射，$\dim\operatorname{ev}(W)=\dim W$；对 $V^*$ 的子空间 $W^0$ 再次应用 (1)，得
+\[
+\dim(W^0)^0 = \dim V^* - \dim W^0 = \dim V - (\dim V - \dim W) = \dim W = \dim\operatorname{ev}(W).
+\]
+包含且同维，故 $(W^0)^0=\operatorname{ev}(W)$。
+\end{proof}
+
+现在我们把矩阵的\textbf{转置}从“把表格斜着翻过来”提升为纯粹的无坐标概念——\textbf{对偶映射}。
+
+\begin{definition}[对偶映射（转置映射）]
+设 $T:V\to W$ 为域 $\F$ 上的线性映射。定义其\textbf{对偶映射}（又称\textbf{转置映射}）$T^*: W^*\to V^*$ 为
+\[
+(T^* g)(v) = g\bigl(T(v)\bigr) \qquad (g\in W^*,\ v\in V),
+\]
+即 $T^*(g) = g\circ T$（注意方向由 $V\to W$ 反转为 $W^*\to V^*$）。
+\end{definition}
+
+容易验证 $T^*$ 是线性映射，且满足反序律 $(S\circ T)^* = T^*\circ S^*$ 以及 $(\Id_V)^* = \Id_{V^*}$。
+
+\begin{theorem}[对偶映射的矩阵表示与核像对偶]
+\label{thm:dual-map}
+设 $T:V\to W$ 为有限维线性空间之间的线性映射。
+\begin{enumerate}
+\item 设 $\mathcal{B}_V=(v_1,\ldots,v_n)$ 与 $\mathcal{B}_W=(w_1,\ldots,w_m)$ 分别为 $V,W$ 的基，$T$ 在此基下的矩阵为 $A\in\F^{m\times n}$。则对偶映射 $T^*:W^*\to V^*$ 在对应对偶基 $\mathcal{B}_W^*,\mathcal{B}_V^*$ 下的矩阵恰好是 $A^{\mathsf T}$；
+\item $\ker(T^*) = (\operatorname{Im} T)^0$，且 $\operatorname{Im}(T^*) = (\ker T)^0$；
+\item $\rank(T^*) = \rank(T)$（即矩阵的行秩等于列秩的无坐标证明）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 按矩阵表示定义，$T(v_j)=\sum_{i=1}^m a_{ij}w_i$。设 $T^*$ 在对偶基 $\mathcal{B}_W^*,\mathcal{B}_V^*$ 下的矩阵为 $B=(b_{jk})\in\F^{n\times m}$，即 $T^*(w_k^*)=\sum_{j=1}^n b_{jk}v_j^*$。两端作用在基向量 $v_r$ 上：
+\[
+b_{rk} = \bigl(T^*(w_k^*)\bigr)(v_r) = w_k^*\bigl(T(v_r)\bigr) = w_k^*\left(\sum_{i=1}^m a_{ir}w_i\right) = a_{kr} = (A^{\mathsf T})_{rk}.
+\]
+故 $B = A^{\mathsf T}$。
+
+(2) 先证 $\ker(T^*)=(\operatorname{Im} T)^0$：
+\[
+g\in\ker(T^*) \iff T^*g = 0 \iff \forall v\in V,\ g(T(v))=0 \iff g\in (\operatorname{Im} T)^0.
+\]
+再证 $\operatorname{Im}(T^*)=(\ker T)^0$：若 $f=T^*g\in\operatorname{Im}(T^*)$，则对任意 $v\in\ker T$ 有 $f(v)=g(T(v))=g(0)=0$，故 $\operatorname{Im}(T^*)\subseteq(\ker T)^0$。另一方面，比较维数：由秩零化度定理与\cref{thm:annihilator-dim}，
+\begin{align*}
+\dim\operatorname{Im}(T^*)
+&= \dim W^* - \dim\ker(T^*) = \dim W - \dim(\operatorname{Im} T)^0 \\
+&= \dim W - (\dim W - \dim\operatorname{Im} T) = \dim\operatorname{Im} T \\
+&= \dim V - \dim\ker T = \dim(\ker T)^0.
+\end{align*}
+包含且同维，立得 $\operatorname{Im}(T^*)=(\ker T)^0$。
+
+(3) 上述维数链已经直接证明了 $\rank(T^*)=\dim\operatorname{Im}(T^*)=\dim\operatorname{Im} T=\rank(T)$。
+\end{proof}
+
+\begin{example}[title={多项式空间上求值泛函构成的对偶基（拉格朗日插值）}]
+在 $\mathcal{P}_n(\R)$ 中取 $n+1$ 个互异实数 $x_0,x_1,\ldots,x_n$，定义求值线性泛函 $f_i\in\mathcal{P}_n(\R)^*$ 为 $f_i(p)=p(x_i)\ (i=0,\ldots,n)$。证明 $(f_0,\ldots,f_n)$ 是 $\mathcal{P}_n(\R)^*$ 的一组基，并指出其原空间对偶基。
+
+\textbf{解}：构造 $n+1$ 个\textbf{拉格朗日（Lagrange）插值基多项式}
+\[
+\ell_j(x) = \prod_{\substack{0\le k\le n\\ k\neq j}} \frac{x - x_k}{x_j - x_k} \in \mathcal{P}_n(\R) \qquad (j=0,1,\ldots,n).
+\]
+直接代入得 $f_i(\ell_j)=\ell_j(x_i)=\delta_{ij}$。由此立知 $\ell_0,\ldots,\ell_n$ 线性无关（若 $\sum c_j\ell_j=0$，作用 $f_i$ 得 $c_i=0$），且共 $n+1=\dim\mathcal{P}_n(\R)$ 个，故 $(\ell_0,\ldots,\ell_n)$ 是 $\mathcal{P}_n(\R)$ 的一组基，而 $(f_0,\ldots,f_n)$ 恰好是它的对偶基！由\cref{thm:dual-basis} 的展开式立得经典的拉格朗日插值公式：对任意 $p\in\mathcal{P}_n(\R)$，
+\[
+p(x) = \sum_{j=0}^n f_j(p)\,\ell_j(x) = \sum_{j=0}^n p(x_j)\,\ell_j(x).
+\]
+\end{example}
+
 \begin{summary}[本章知识链]
-线性映射由基向量的像唯一决定；核控制单射和解的自由度，像控制满射和可达方向，秩零化度定理把两者的维数联系起来。选定定义域与陪域的基后，线性映射对应矩阵；两边独立换基给出 $Q^{-1}AP$，同一空间同步换基才得到相似变换 $P^{-1}AP$。对角化等价于空间具有特征向量基，也等价于特征子空间的直和分解。子空间的和、交与直和则为这种分解提供统一语言，投影算子 $P^2=P$ 是直和分解的算子表达。
+线性映射由基向量的像唯一决定；核控制单射和解的自由度，像控制满射和可达方向，秩零化度定理把两者的维数联系起来。选定定义域与陪域的基后，线性映射对应矩阵；两边独立换基给出 $Q^{-1}AP$，同一空间同步换基才得到相似变换 $P^{-1}AP$。子空间的和、交与直和（对应投影算子 $P^2=P$）刻画空间拆分，而商空间 $V/W$ 与第一同构定理 $V/\ker T\cong\operatorname{Im}T$ 不依赖补空间选择即可典范降维，并允许在不变子空间上诱导商算子。对偶空间 $V^*=\Hom(V,\F)$、对偶基、零化子 $W^0$ 与对偶映射 $T^*$ 揭示了矩阵转置的本质——$T^*$ 在对偶基下的矩阵恰为 $A^{\mathsf T}$，并以 $\ker(T^*)=(\operatorname{Im}T)^0$ 与 $\operatorname{Im}(T^*)=(\ker T)^0$ 给出行秩等于列秩的无坐标证明。
 \end{summary}
