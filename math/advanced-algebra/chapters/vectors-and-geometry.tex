@@ -1,0 +1,461 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{向量与线性方程组的几何}
+
+高等代数从两条相互交织的线索出发：一条是\textbf{几何线索}，用向量、长度、夹角、直线、平面与高维子空间建立空间直觉；另一条是\textbf{代数与计算线索}，用矩阵与线性方程组系统刻画多变量线性关系。本章从最具体的实坐标空间 $\R^n$ 入手，先建立向量运算、线性组合与欧氏内积的严格性质，再通过矩阵向量乘法把线性方程组同时翻译为“行图”与“列图”，并引出线性无关与矩阵可逆的初步概念。
+
+\section{向量与坐标空间 $\R^n$}
+
+在平面几何与立体几何中，向量通常被直观地理解为“既有大小又有方向的箭头”。一旦在平面或空间中选定直角坐标系，起点位于原点的每个箭头都与其终点的坐标一一对应。抽离出三维几何的维度限制，便得到 $n$ 维坐标空间中的向量。
+
+\begin{definition}[实坐标空间 $\R^n$]
+设 $n$ 为正整数。所有由 $n$ 个实数组成的有序数组构成的集合称为 $n$ 维实坐标空间，记作
+\[
+\R^n = \set{\bm v = (v_1, v_2, \ldots, v_n)^{\mathsf T} : v_1, v_2, \ldots, v_n \in \R}.
+\]
+集合 $\R^n$ 中的元素 $\bm v$ 称为 $n$ 维（实）列向量，$v_i$ 称为 $\bm v$ 的第 $i$ 个分量（或坐标），$n$ 称为向量的维数。
+\end{definition}
+
+全书统一约定：\textbf{未加说明时，向量一律默认表示列向量}，即
+\[
+\bm v =
+\begin{pmatrix}
+v_1 \\ v_2 \\ \vdots \\ v_n
+\end{pmatrix}.
+\]
+为节省行内版面，常将列向量写成行向量的转置 $\bm v=(v_1,\ldots,v_n)^{\mathsf T}$，而对应的行向量记作 $\bm v^{\mathsf T}=(v_1,\ldots,v_n)$。类似地，若将分量取值范围替换为复数域 $\C$ 或一般数域 $\F$（将在第二部分严格定义），便得到 $\C^n$ 与 $\F^n$。
+
+\begin{example}[title={数据科学与计算机中的向量表示}]
+高维向量并非抽象的游戏，而是计算机处理结构化与非结构化数据的基本载体：
+\begin{enumerate}
+\item 一幅 $28\times 28$ 像素的灰度数字图像，按行依次读取每个像素的亮度值，即可展平为 $\R^{784}$ 中的一个向量；
+\item 在信息检索与自然语言处理中，一篇文档在 $n$ 个关键词上的词频构成 $\R^n$ 中的特征向量，两篇文档的相似程度可用向量夹角来度量；
+\item 在多商品收支核算中，若 $n$ 种商品的单价为 $\bm p=(p_1,\ldots,p_n)^{\mathsf T}$，各商品的净交易量（卖出为正、买入为负）为 $\bm q=(q_1,\ldots,q_n)^{\mathsf T}$，则状态变化可整体打包为向量运算。
+\end{enumerate}
+\end{example}
+
+向量之所以构成“线性”结构，核心在于它配备了两种基本运算：向量加法与标量乘法（简称数乘）。
+
+\begin{definition}[向量的加法与数乘]
+设 $\bm v=(v_1,\ldots,v_n)^{\mathsf T}, \bm w=(w_1,\ldots,w_n)^{\mathsf T}\in\R^n$，$c\in\R$。定义：
+\begin{enumerate}
+\item \textbf{向量加法}：对应分量相加，
+\[
+\bm v + \bm w = (v_1+w_1,\, v_2+w_2,\, \ldots,\, v_n+w_n)^{\mathsf T};
+\]
+\item \textbf{标量乘法（数乘）}：每个分量同乘以标量 $c$，
+\[
+c\bm v = (cv_1,\, cv_2,\, \ldots,\, cv_n)^{\mathsf T}.
+\]
+\end{enumerate}
+记 $\bm 0=(0,\ldots,0)^{\mathsf T}$ 为零向量，$-\bm v=(-1)\bm v=(-v_1,\ldots,-v_n)^{\mathsf T}$ 为 $\bm v$ 的负向量，并定义减法 $\bm w-\bm v = \bm w+(-\bm v)$。
+\end{definition}
+
+在 $\R^2$ 与 $\R^3$ 中，向量加法满足\textbf{平行四边形法则}（将 $\bm w$ 的起点平移至 $\bm v$ 的终点，从原点指向新终点的向量即为 $\bm v+\bm w$）；由于 $\bm v+(\bm w-\bm v)=\bm w$，差向量 $\bm w-\bm v$ 是从 $\bm v$ 的终点指向 $\bm w$ 的终点的位移向量（\textbf{三角形法则}）；数乘 $c\bm v$ 则在 $c>0$ 时保持方向并缩放 $\abs{c}$ 倍，在 $c<0$ 时反向并缩放 $\abs{c}$ 倍，在 $c=0$ 时退化为零向量，见\cref{fig:vector-ops-geometry}。
+
+\lcfigure[caption={二维平面中向量加法、减法与数乘的几何意义：(a) 平行四边形法则给出 $\bm v+\bm w$，三角形法则给出指向被减向量终点的 $\bm w-\bm v$；(b) 数乘 $c\bm v$ 沿原直线伸缩或反向。},label={fig:vector-ops-geometry}]{vector-ops-geometry}
+
+由实数加法与乘法的运算法则逐分量验证，立即得到 $\R^n$ 上加法与数乘的八条基本运算律：对任意 $\bm u,\bm v,\bm w\in\R^n$ 与任意 $\alpha,\beta\in\R$，有
+\begin{align*}
+\text{(1)}\ &\bm u+\bm v = \bm v+\bm u, &
+\text{(5)}\ &1\cdot\bm u = \bm u, \\
+\text{(2)}\ &(\bm u+\bm v)+\bm w = \bm u+(\bm v+\bm w), &
+\text{(6)}\ &(\alpha\beta)\bm u = \alpha(\beta\bm u), \\
+\text{(3)}\ &\bm u+\bm 0 = \bm u, &
+\text{(7)}\ &\alpha(\bm u+\bm v) = \alpha\bm u + \alpha\bm v, \\
+\text{(4)}\ &\bm u+(-\bm u) = \bm 0, &
+\text{(8)}\ &(\alpha+\beta)\bm u = \alpha\bm u + \beta\bm u.
+\end{align*}
+第二部分将会看到，这八条性质正是抽象线性空间公理体系的直接来源。
+
+\section{线性组合与张成集合}
+
+将向量加法与数乘结合在一起，就得到线性代数中最核心的构造——线性组合。
+
+\begin{definition}[线性组合与张成集合]
+设 $\bm v_1,\bm v_2,\ldots,\bm v_m\in\R^n$，$c_1,c_2,\ldots,c_m\in\R$。形如
+\[
+\bm b = c_1\bm v_1 + c_2\bm v_2 + \cdots + c_m\bm v_m
+\]
+的向量称为 $\bm v_1,\ldots,\bm v_m$ 的一个\textbf{线性组合}，$c_1,\ldots,c_m$ 称为组合系数。所有可能的线性组合构成的集合称为由 $\bm v_1,\ldots,\bm v_m$ \textbf{张成的集合}（或生成子空间），记作
+\[
+\Span(\bm v_1,\ldots,\bm v_m) = \set{c_1\bm v_1+\cdots+c_m\bm v_m : c_1,\ldots,c_m\in\R}.
+\]
+\end{definition}
+
+从几何上看，张成集合刻画了“只用给定向量作伸缩与叠加所能到达的全部位置”：
+\begin{itemize}
+\item 若 $\bm v_1\neq\bm 0$，则 $\Span(\bm v_1)=\set{c\bm v_1:c\in\R}$ 是过原点且沿 $\bm v_1$ 方向的直线；
+\item 若 $\bm v_1,\bm v_2\in\R^3$ 不共线，则 $\Span(\bm v_1,\bm v_2)$ 是过原点且包含 $\bm v_1,\bm v_2$ 的平面；若二者共线（即其一是另一者的标量倍），则退化为直线或原点；
+\item 若 $\bm v_1,\bm v_2,\bm v_3\in\R^3$ 不共面，则 $\Span(\bm v_1,\bm v_2,\bm v_3)=\R^3$。
+\end{itemize}
+
+若对组合系数施加约束，则可得到不过原点的几何对象。例如，设 $\bm u,\bm v\in\R^n$ 为两个不同点对应的位矢，对任意 $t\in\R$，满足 $c+d=1$ 的线性组合
+\[
+(1-t)\bm u + t\bm v = \bm u + t(\bm v-\bm u)
+\]
+描出经过 $\bm u$ 与 $\bm v$ 终点的整条\textbf{仿射直线}；进一步限制 $0\le t\le 1$ 时，则得到连接两点的闭线段。
+
+\begin{example}[title={三维空间中的共面与张成判定}]
+设 $\R^3$ 中四个向量为
+\[
+\bm u=\begin{pmatrix}1\\2\\3\end{pmatrix},\qquad
+\bm v=\begin{pmatrix}-3\\1\\-2\end{pmatrix},\qquad
+\bm w=\begin{pmatrix}2\\-3\\-1\end{pmatrix},\qquad
+\bm w^*=\begin{pmatrix}2\\-3\\1\end{pmatrix}.
+\]
+分别确定 $\Span(\bm u,\bm v)$、$\Span(\bm u,\bm v,\bm w)$ 与 $\Span(\bm u,\bm v,\bm w^*)$ 的几何形态。
+
+\textbf{解}：先检查 $\bm u$ 与 $\bm v$ 是否共线。若存在 $c\in\R$ 使 $\bm v=c\bm u$，则由第一分量得 $c=-3$，但此时第二分量应为 $c\cdot 2=-6\neq 1$，矛盾。因此 $\bm u,\bm v$ 不共线，$\Span(\bm u,\bm v)$ 是 $\R^3$ 中过原点的平面。
+
+接着计算 $\bm u+\bm v=(1-3,\,2+1,\,3-2)^{\mathsf T}=(-2,3,1)^{\mathsf T}=-\bm w$，即 $\bm w=-\bm u-\bm v\in\Span(\bm u,\bm v)$。由此对任意 $c_1,c_2,c_3\in\R$，
+\[
+c_1\bm u + c_2\bm v + c_3\bm w = (c_1-c_3)\bm u + (c_2-c_3)\bm v \in \Span(\bm u,\bm v),
+\]
+故 $\Span(\bm u,\bm v,\bm w)=\Span(\bm u,\bm v)$，仍为同一平面。
+
+最后检验 $\bm w^*$ 是否落在该平面内。假设 $\bm w^*=c_1\bm u+c_2\bm v$，列出分量方程：
+\[
+\begin{cases}
+c_1 - 3c_2 = 2, \\
+2c_1 + c_2 = -3, \\
+3c_1 - 2c_2 = 1.
+\end{cases}
+\]
+由前两式解得 $c_1=-1, c_2=-1$，代入第三式左端得 $3(-1)-2(-1)=-1\neq 1$，矛盾。因此 $\bm w^*\notin\Span(\bm u,\bm v)$，三个向量 $\bm u,\bm v,\bm w^*$ 不共面。事实上，由 $\bm w^*-\bm w=(0,0,2)^{\mathsf T}$ 可知 $\bm e_3=(0,0,1)^{\mathsf T}=\frac{1}{2}(\bm w^*+\bm u+\bm v)\in\Span(\bm u,\bm v,\bm w^*)$；再从 $\bm u,\bm v$ 中消去第三分量可得 $(1,2,0)^{\mathsf T}$ 与 $(-3,1,0)^{\mathsf T}$，它们可线性表出 $\bm e_1=(1,0,0)^{\mathsf T}$ 与 $\bm e_2=(0,1,0)^{\mathsf T}$。从而 $\Span(\bm u,\bm v,\bm w^*)=\R^3$。
+\end{example}
+
+\section{欧氏内积、范数与几何不等式}
+
+仅有加法与数乘时，我们可以讨论共线、共面与平行，但尚不能度量向量的“长度”和“夹角”。为此，我们在 $\R^n$ 上引入标准欧氏内积（点积）。
+
+\begin{definition}[标准欧氏内积与欧氏范数]
+设 $\bm v=(v_1,\ldots,v_n)^{\mathsf T}, \bm w=(w_1,\ldots,w_n)^{\mathsf T}\in\R^n$。定义二者的\textbf{标准内积}（又称\textbf{点积}）为实数
+\[
+\bm v\cdot\bm w = \langle \bm v, \bm w\rangle = \bm v^{\mathsf T}\bm w = \sum_{i=1}^n v_i w_i = v_1w_1 + v_2w_2 + \cdots + v_nw_n.
+\]
+定义向量 $\bm v$ 的\textbf{欧氏范数}（又称\textbf{长度}或\textbf{模}）为
+\[
+\norm{\bm v} = \sqrt{\langle \bm v, \bm v\rangle} = \sqrt{v_1^2+v_2^2+\cdots+v_n^2}.
+\]
+范数为 $1$ 的向量称为\textbf{单位向量}。对任意非零向量 $\bm v\neq\bm 0$，向量 $\bm u=\bm v/\norm{\bm v}$ 是与 $\bm v$ 同向的单位向量，这一过程称为\textbf{标准化}（或单位化）。两点 $\bm v,\bm w\in\R^n$ 之间的\textbf{欧氏距离}定义为 $d(\bm v,\bm w)=\norm{\bm v-\bm w}$。
+\end{definition}
+
+直接按分量展开即可验证，标准内积满足以下四条基本性质（对任意 $\bm u,\bm v,\bm w\in\R^n$ 与 $\alpha,\beta\in\R$）：
+\begin{enumerate}
+\item \textbf{对称性}：$\langle \bm v,\bm w\rangle = \langle \bm w,\bm v\rangle$；
+\item \textbf{双线性性}：$\langle \alpha\bm u+\beta\bm v,\bm w\rangle = \alpha\langle \bm u,\bm w\rangle + \beta\langle \bm v,\bm w\rangle$（由对称性，对第二变元同样线性）；
+\item \textbf{正定性}：$\langle \bm v,\bm v\rangle \ge 0$，且 $\langle \bm v,\bm v\rangle = 0$ 当且仅当 $\bm v=\bm 0$；
+\item \textbf{范数的正齐次性}：$\norm{\alpha\bm v} = \abs{\alpha}\norm{\bm v}$。
+\end{enumerate}
+
+在二维平面中，借助余弦定理可以得到 $\langle \bm v,\bm w\rangle = \norm{\bm v}\norm{\bm w}\cos\theta$。然而在一般的 $n$ 维空间 $\R^n$ 中，我们并没有预先定义“高维夹角 $\theta$”。严格的逻辑顺序恰恰相反：先用纯代数方法证明适用于任意维数的柯西--施瓦茨不等式，再由此合理地定义高维夹角。
+
+\begin{theorem}[柯西--施瓦茨（Cauchy--Schwarz）不等式]
+\label{thm:cauchy-schwarz}
+对任意 $\bm v,\bm w\in\R^n$，恒有
+\[
+\abs{\langle \bm v, \bm w\rangle} \le \norm{\bm v}\,\norm{\bm w}.
+\]
+等号成立当且仅当 $\bm v$ 与 $\bm w$ 共线（即其中一个向量是另一个向量的实数倍）。
+\end{theorem}
+
+\begin{proof}
+若 $\bm w=\bm 0$，则不等式两端均为 $0$，结论显然成立且 $\bm w=0\cdot\bm v$。
+
+下设 $\bm w\neq\bm 0$，因而 $\norm{\bm w}^2>0$。考虑关于实变量 $t\in\R$ 的二次函数
+\[
+q(t) = \norm{\bm v + t\bm w}^2 = \langle \bm v+t\bm w,\, \bm v+t\bm w\rangle.
+\]
+利用内积的双线性性与对称性展开，得
+\[
+q(t) = \norm{\bm w}^2 t^2 + 2\langle \bm v,\bm w\rangle t + \norm{\bm v}^2.
+\]
+由于范数平方恒非负，对一切 $t\in\R$ 均有 $q(t)\ge 0$。将 $q(t)$ 配方（或取其极小值点 $t_0 = -\frac{\langle \bm v,\bm w\rangle}{\norm{\bm w}^2}$）：
+\[
+0 \le q(t_0) = \norm{\bm v}^2 - \frac{\langle \bm v,\bm w\rangle^2}{\norm{\bm w}^2}.
+\]
+两边同乘以正数 $\norm{\bm w}^2$ 并移项，得
+\[
+\langle \bm v,\bm w\rangle^2 \le \norm{\bm v}^2\norm{\bm w}^2,
+\]
+开方即得 $\abs{\langle \bm v,\bm w\rangle}\le \norm{\bm v}\,\norm{\bm w}$。
+
+再讨论等号条件。若 $\bm v=c\bm w$，直接代入得 $\abs{\langle c\bm w,\bm w\rangle}=\abs{c}\norm{\bm w}^2=\norm{c\bm w}\norm{\bm w}$，等号成立。反之，若等号成立，则上述推导中 $q(t_0)=0$，即 $\norm{\bm v+t_0\bm w}^2=0$。由内积正定性得 $\bm v+t_0\bm w=\bm 0$，从而 $\bm v=(-t_0)\bm w$。
+\end{proof}
+
+有了\cref{thm:cauchy-schwarz}，对任意两个非零向量 $\bm v,\bm w\in\R^n$，比值 $\frac{\langle \bm v,\bm w\rangle}{\norm{\bm v}\norm{\bm w}}$ 必然落在闭区间 $[-1,1]$ 内。因此可以唯一确定 $\theta\in[0,\pi]$，使得
+\[
+\cos\theta = \frac{\langle \bm v,\bm w\rangle}{\norm{\bm v}\,\norm{\bm w}},
+\]
+并称 $\theta$ 为 $\bm v$ 与 $\bm w$ 之间的\textbf{夹角}。特别地：
+\begin{itemize}
+\item $\langle \bm v,\bm w\rangle > 0$ 等价于夹角为锐角（$0\le\theta<\frac{\pi}{2}$）；
+\item $\langle \bm v,\bm w\rangle < 0$ 等价于夹角为钝角（$\frac{\pi}{2}<\theta\le\pi$）；
+\item $\langle \bm v,\bm w\rangle = 0$ 时称 $\bm v$ 与 $\bm w$ \textbf{正交}，记作 $\bm v\perp\bm w$（零向量与任何向量正交；非零向量正交等价于 $\theta=\frac{\pi}{2}$）。
+\end{itemize}
+
+\begin{corollary}[三角不等式、勾股定理与平行四边形恒等式]
+对任意 $\bm v,\bm w\in\R^n$，成立：
+\begin{enumerate}
+\item \textbf{三角不等式}：$\norm{\bm v+\bm w}\le \norm{\bm v}+\norm{\bm w}$，等号成立当且仅当其中至少一者为零向量，或二者同向（存在 $\lambda>0$ 使 $\bm v=\lambda\bm w$）；
+\item \textbf{勾股定理}：$\bm v\perp\bm w \iff \norm{\bm v+\bm w}^2=\norm{\bm v}^2+\norm{\bm w}^2 \iff \norm{\bm v-\bm w}^2=\norm{\bm v}^2+\norm{\bm w}^2$；
+\item \textbf{平行四边形恒等式}：$\norm{\bm v+\bm w}^2 + \norm{\bm v-\bm w}^2 = 2\norm{\bm v}^2 + 2\norm{\bm w}^2$。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+展开 $\norm{\bm v\pm\bm w}^2 = \norm{\bm v}^2 \pm 2\langle \bm v,\bm w\rangle + \norm{\bm w}^2$。
+
+(1) 由\cref{thm:cauchy-schwarz}，
+\[
+\norm{\bm v+\bm w}^2 = \norm{\bm v}^2 + 2\langle \bm v,\bm w\rangle + \norm{\bm w}^2 \le \norm{\bm v}^2 + 2\norm{\bm v}\norm{\bm w} + \norm{\bm w}^2 = (\norm{\bm v}+\norm{\bm w})^2,
+\]
+开方即得三角不等式。等号成立当且仅当 $\langle \bm v,\bm w\rangle = \norm{\bm v}\norm{\bm w}$，即取等且内积非负，等价于至少一者为零向量或二者同向。
+
+(2) 由展开式立知 $\norm{\bm v\pm\bm w}^2=\norm{\bm v}^2+\norm{\bm w}^2 \iff \langle \bm v,\bm w\rangle = 0 \iff \bm v\perp\bm w$。
+
+(3) 将 $\norm{\bm v+\bm w}^2$ 与 $\norm{\bm v-\bm w}^2$ 的展开式直接相加，交叉项 $\pm 2\langle \bm v,\bm w\rangle$ 消去，即得平行四边形恒等式。
+\end{proof}
+
+\section{矩阵向量乘法与矩阵的四种视角}
+
+现在将 $n$ 个 $m$ 维列向量 $\bm a_1,\bm a_2,\ldots,\bm a_n\in\R^m$ 并排放在一起，形成一个 $m$ 行 $n$ 列的数表，称为 $m\times n$ \textbf{实矩阵}：
+\[
+A = \begin{pmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{pmatrix}
+\in \R^{m\times n}.
+\]
+其中第 $i$ 行第 $j$ 列的元素记作 $a_{ij}$ 或 $A(i,j)$。看待矩阵 $A$ 可以切换四种等价视角：
+\begin{enumerate}
+\item 作为一个整体对象（代表从 $\R^n$ 到 $\R^m$ 的线性变换）；
+\item 作为 $mn$ 个按网格排列的标量 $a_{ij}$；
+\item 按列切分，看作 $n$ 个 $\R^m$ 中的列向量：$A = \begin{pmatrix}\bm a_1 & \bm a_2 & \cdots & \bm a_n\end{pmatrix}$；
+\item 按行切分，看作 $m$ 个 $\R^n$ 中的行向量：$A = \begin{pmatrix}\bm r_1^{\mathsf T} \\ \bm r_2^{\mathsf T} \\ \vdots \\ \bm r_m^{\mathsf T}\end{pmatrix}$。
+\end{enumerate}
+
+矩阵与向量的乘法正是“列向量的线性组合”的紧凑写法。
+
+\begin{definition}[矩阵向量乘法：列观点与行观点]
+设 $A=[\bm a_1,\ldots,\bm a_n]\in\R^{m\times n}$，$\bm x=(x_1,\ldots,x_n)^{\mathsf T}\in\R^n$。定义乘积 $A\bm x\in\R^m$ 为 $A$ 的列向量以 $\bm x$ 的各分量为权重的线性组合：
+\[
+A\bm x = x_1\bm a_1 + x_2\bm a_2 + \cdots + x_n\bm a_n.
+\]
+\end{definition}
+
+按分量写出 $A\bm x$ 的第 $i$ 个坐标：
+\[
+(A\bm x)_i = x_1 a_{i1} + x_2 a_{i2} + \cdots + x_n a_{in} = \sum_{j=1}^n a_{ij}x_j = \bm r_i^{\mathsf T}\bm x = \langle \bm r_i, \bm x\rangle,
+\]
+其中 $\bm r_i^{\mathsf T}=(a_{i1},\ldots,a_{in})$ 为 $A$ 的第 $i$ 行。这便得到与列观点完全等价的\textbf{行观点}：
+\[
+A\bm x = \begin{pmatrix}
+\bm r_1^{\mathsf T}\bm x \\
+\bm r_2^{\mathsf T}\bm x \\
+\vdots \\
+\bm r_m^{\mathsf T}\bm x
+\end{pmatrix}.
+\]
+列观点揭示了 $A\bm x$ 的\textbf{几何归属}（它一定落在 $A$ 的列向量张成的集合内），而行观点便于逐个计算分量，也是把线性方程组写成 $A\bm x=\bm b$ 的桥梁。注意维度匹配条件：$A\bm x$ 有定义当且仅当 $A$ 的列数等于 $\bm x$ 的维数。在现代神经网络中，最基础的线性层（全连接层）执行的就是仿射运算 $\bm y = W\bm x + \bm c$。
+
+当 $m=n$ 时称 $A$ 为 $n$ 阶\textbf{方阵}。几类最常用的特殊方阵如下：
+\begin{itemize}
+\item \textbf{单位矩阵} $I_n$：主对角元 $a_{ii}=1$，其余元素全为 $0$，满足 $I_n\bm x=\bm x$；
+\item \textbf{对角矩阵} $\diag(d_1,\ldots,d_n)$：所有非对角元 $a_{ij}=0\ (i\neq j)$，左乘向量 $\bm x$ 将第 $i$ 个坐标伸缩 $d_i$ 倍；
+\item \textbf{下三角矩阵}：$i<j$ 时 $a_{ij}=0$（主对角线上方全为零）；
+\item \textbf{上三角矩阵}：$i>j$ 时 $a_{ij}=0$（主对角线下方全为零）。
+\end{itemize}
+
+\begin{example}[title={差分矩阵、前缀和矩阵与可逆性初探}]
+考虑两个 $3\times 3$ 矩阵：
+\[
+A = \begin{pmatrix}
+1 & 0 & 0 \\
+-1 & 1 & 0 \\
+0 & -1 & 1
+\end{pmatrix},\qquad
+C = \begin{pmatrix}
+1 & 0 & -1 \\
+-1 & 1 & 0 \\
+0 & -1 & 1
+\end{pmatrix}.
+\]
+对任意 $\bm x=(x_1,x_2,x_3)^{\mathsf T}$ 与 $\bm b=(b_1,b_2,b_3)^{\mathsf T}$，分别考察方程 $A\bm x=\bm b$ 与 $C\bm x=\bm b$。
+
+\textbf{解}：矩阵 $A$ 给出离散的\textbf{一阶向后差分}：
+\[
+A\bm x = \begin{pmatrix}x_1 \\ x_2-x_1 \\ x_3-x_2\end{pmatrix} = \begin{pmatrix}b_1 \\ b_2 \\ b_3\end{pmatrix}.
+\]
+自上而下逐行回代，立即唯一解出
+\[
+x_1 = b_1,\qquad x_2 = b_1+b_2,\qquad x_3 = b_1+b_2+b_3,
+\]
+写成矩阵形式为
+\[
+\bm x = \begin{pmatrix}
+1 & 0 & 0 \\
+1 & 1 & 0 \\
+1 & 1 & 1
+\end{pmatrix}\bm b = B\bm b.
+\]
+这里下三角矩阵 $B$ 实现\textbf{前缀和}（离散积分），它把任意 $\bm b$ 还原为唯一的 $\bm x$。称这样的方阵 $A$ \textbf{可逆}（或非奇异），并称 $B$ 为 $A$ 的\textbf{逆矩阵}，记作 $A^{-1}$。
+
+再看循环差分矩阵 $C$：方程 $C\bm x=\bm b$ 展开为
+\[
+\begin{cases}
+x_1 - x_3 = b_1, \\
+x_2 - x_1 = b_2, \\
+x_3 - x_2 = b_3.
+\end{cases}
+\]
+将三式相加得 $0 = b_1+b_2+b_3$，即 $\bm b$ 必须与 $(1,1,1)^{\mathsf T}$ 正交方程才可能有解。例如取 $\bm b=(1,1,1)^{\mathsf T}$ 时无解；而取 $\bm b=\bm 0$ 时，$x_1=x_2=x_3=t\ (t\in\R)$ 给出无穷多个非零解 $\bm x=t(1,1,1)^{\mathsf T}$。从列观点看，$C$ 的三列满足 $\bm c_1+\bm c_2+\bm c_3=\bm 0$，它们共面，张成空间只是平面 $b_1+b_2+b_3=0$ 而非整个 $\R^3$。称这样的方阵 $C$ \textbf{不可逆}（或奇异）。
+\end{example}
+
+\section{线性方程组的行图与列图}
+
+一个包含 $m$ 个方程、$n$ 个未知数 $x_1,\ldots,x_n$ 的一般实系数线性方程组
+\[
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1, \\
+a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2, \\
+\qquad\qquad\qquad \vdots \\
+a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+\end{cases}
+\]
+等价于矩阵方程 $A\bm x=\bm b$。借助矩阵向量乘法的行观点与列观点，我们可以从两种截然不同的几何图像理解同一个方程组。
+
+\subsection{二元方程组的行图与列图}
+
+考察二元线性方程组
+\[
+\begin{cases}
+x_1 + x_2 = 2, \\
+x_1 + 2x_2 = 3,
+\end{cases}
+\qquad\text{即}\qquad
+\begin{pmatrix}1 & 1 \\ 1 & 2\end{pmatrix}
+\begin{pmatrix}x_1 \\ x_2\end{pmatrix}
+= \begin{pmatrix}2 \\ 3\end{pmatrix}.
+\]
+\begin{itemize}
+\item \textbf{行图（方程视角）}：每个方程定义 $\R^2$ 中的一条直线：$\ell_1: x_1+x_2=2$（法向量 $(1,1)^{\mathsf T}$）与 $\ell_2: x_1+2x_2=3$（法向量 $(1,2)^{\mathsf T}$）。方程组的解就是两条直线的公共点 $(1,1)$。
+\item \textbf{列图（组合视角）}：方程组改写为
+\[
+x_1\begin{pmatrix}1\\1\end{pmatrix} + x_2\begin{pmatrix}1\\2\end{pmatrix} = \begin{pmatrix}2\\3\end{pmatrix}.
+\]
+问题转化为：寻找标量 $x_1,x_2$，使列向量 $\bm a_1=(1,1)^{\mathsf T}$ 与 $\bm a_2=(1,2)^{\mathsf T}$ 的线性组合恰好抵达目标向量 $\bm b=(2,3)^{\mathsf T}$。由\cref{fig:row-col-picture} 可直接看出 $x_1=1, x_2=1$。
+\end{itemize}
+
+\lcfigure[caption={二元线性方程组 $x_1+x_2=2,\ x_1+2x_2=3$ 的两种几何图像：(a) 行图将解视为两直线 $\ell_1,\ell_2$ 的交点；(b) 列图将解视为使 $x_1\bm a_1+x_2\bm a_2=\bm b$ 成立的线性组合系数。},label={fig:row-col-picture}]{row-col-picture}
+
+对比奇异情形更能体现两种视角的呼应：
+\begin{itemize}
+\item \textbf{无解}：如 $\begin{cases}x_1+x_2=2,\\ 3x_1+3x_2=4.\end{cases}$ 行图中两直线平行且不重合，无交点；列图中两列 $\bm a_1=(1,3)^{\mathsf T}$ 与 $\bm a_2=(1,3)^{\mathsf T}$ 共线，张成空间只是过原点的直线 $b_2=3b_1$，而 $\bm b=(2,4)^{\mathsf T}$ 不在该直线上。
+\item \textbf{无穷多解}：如 $\begin{cases}x_1+x_2=2,\\ 2x_1+2x_2=4.\end{cases}$ 行图中两直线重合；列图中两列共线，但 $\bm b=(2,4)^{\mathsf T}$ 恰好落在张成直线上，对任意 $t\in\R$ 均有 $(2-t)\bm a_1+t\bm a_2=\bm b$。
+\end{itemize}
+
+\subsection{高维与非方阵方程组}
+
+当方程数 $m$ 与未知数个数 $n$ 增大或不等时，两种视角依旧有效，但优劣逐渐分化。
+
+\begin{example}[title={欠定方程组（$2\times 3$）的双视角分析}]
+求解二方程三未知数方程组
+\[
+\begin{cases}
+x_1 + x_2 + x_3 = 3, \\
+x_1 + 2x_2 + 3x_3 = 6,
+\end{cases}
+\qquad\text{即}\qquad
+\begin{pmatrix}1 & 1 & 1 \\ 1 & 2 & 3\end{pmatrix}
+\begin{pmatrix}x_1 \\ x_2 \\ x_3\end{pmatrix}
+= \begin{pmatrix}3 \\ 6\end{pmatrix}.
+\]
+
+\textbf{解}：\textbf{行图}位于 $\R^3$ 中：两个方程分别定义法向量为 $\bm n_1=(1,1,1)^{\mathsf T}$ 和 $\bm n_2=(1,2,3)^{\mathsf T}$ 的平面。因两法向量不共线，两平面必交于一条直线。直接消去 $x_1$ 得 $x_2+2x_3=3$，令 $x_3=t\in\R$，则 $x_2=3-2t,\ x_1=t$，全部解构成直线
+\[
+\bm x = \begin{pmatrix}0 \\ 3 \\ 0\end{pmatrix} + t\begin{pmatrix}1 \\ -2 \\ 1\end{pmatrix},\qquad t\in\R.
+\]
+\textbf{列图}位于 $\R^2$ 中：三个二维列向量 $\bm a_1=(1,1)^{\mathsf T},\ \bm a_2=(1,2)^{\mathsf T},\ \bm a_3=(1,3)^{\mathsf T}$ 中，仅前两列不共线就已张成整个平面 $\R^2$，因此对任意右端向量 $\bm b\in\R^2$ 必有解；又因 $\bm a_1-2\bm a_2+\bm a_3=\bm 0$，任取一特解加上 $t(1,-2,1)^{\mathsf T}$ 仍是解，故有无穷多解。
+\end{example}
+
+推广到 $3\times 3$ 方程组时，行图是 $\R^3$ 中三个平面的交集，列图是 $\R^3$ 中三个列向量的线性组合；再往更高维 $\R^n$ 推进，人眼已无法直接画出超平面的交点，但列观点“$\bm b$ 是否属于列向量的张成集合 $\Span(\bm a_1,\ldots,\bm a_n)$”仍然提供最清晰的理论判据，而具体求解则需要下一章的高斯消元算法。
+
+\section{线性无关、线性相关与可解性初步}
+
+在前面差分矩阵与循环差分矩阵的对比中，方程组是否出现无穷多解，取决于齐次方程 $A\bm x=\bm 0$ 是否存在非零解。把这一现象用向量语言提炼出来，就得到线性无关与线性相关的核心定义。
+
+\begin{definition}[线性无关与线性相关]
+设 $\bm v_1,\bm v_2,\ldots,\bm v_k\in\R^n$。若齐次线性方程
+\[
+x_1\bm v_1 + x_2\bm v_2 + \cdots + x_k\bm v_k = \bm 0
+\]
+只有\textbf{平凡解} $x_1=x_2=\cdots=x_k=0$，则称向量组 $\bm v_1,\ldots,\bm v_k$ \textbf{线性无关}；否则（即存在不全为零的实数 $x_1,\ldots,x_k$ 使上式成立），称该向量组\textbf{线性相关}。
+\end{definition}
+
+令矩阵 $A=[\bm v_1,\ldots,\bm v_k]\in\R^{n\times k}$，上述定义立即改写为矩阵形式：
+\[
+\bm v_1,\ldots,\bm v_k \text{ 线性无关} \iff A\bm x=\bm 0 \text{ 仅有零解 } \bm x=\bm 0.
+\]
+
+\begin{proposition}[线性相关与线性表出的等价刻画]
+向量组 $\bm v_1,\ldots,\bm v_k\ (k\ge 2)$ 线性相关，当且仅当其中至少有一个向量可以表示为其余向量的线性组合。
+\end{proposition}
+
+\begin{proof}
+（必要性）若向量组线性相关，则存在不全为零的实数 $x_1,\ldots,x_k$ 使得 $\sum_{j=1}^k x_j\bm v_j=\bm 0$。取某个 $x_i\neq 0$，移项并两边同除以 $x_i$，得
+\[
+\bm v_i = -\sum_{j\neq i}\frac{x_j}{x_i}\bm v_j,
+\]
+即 $\bm v_i$ 可由其余向量线性表出。
+
+（充分性）若某 $\bm v_i = \sum_{j\neq i} c_j\bm v_j$，移项得
+\[
+c_1\bm v_1 + \cdots + c_{i-1}\bm v_{i-1} + (-1)\bm v_i + c_{i+1}\bm v_{i+1} + \cdots + c_k\bm v_k = \bm 0.
+\]
+其中 $\bm v_i$ 的系数为 $-1\neq 0$，故系数不全为零，向量组线性相关。
+\end{proof}
+
+\begin{proposition}[列线性无关与解的唯一性]
+设 $A\in\R^{m\times n}$，$\bm b\in\R^m$。若方程组 $A\bm x=\bm b$ 有解，则其解唯一当且仅当 $A$ 的列向量线性无关。
+\end{proposition}
+
+\begin{proof}
+设 $\bm x_1$ 是 $A\bm x=\bm b$ 的一个解。若 $\bm x_2$ 也是解，则
+\[
+A(\bm x_2 - \bm x_1) = A\bm x_2 - A\bm x_1 = \bm b - \bm b = \bm 0.
+\]
+当 $A$ 的列向量线性无关时，$A\bm z=\bm 0$ 仅有零解，故 $\bm x_2-\bm x_1=\bm 0$，即解唯一。反之，若 $A$ 的列向量线性相关，则存在非零向量 $\bm z\neq\bm 0$ 使 $A\bm z=\bm 0$，此时对任意 $t\in\R$ 均有 $A(\bm x_1+t\bm z)=A\bm x_1+tA\bm z=\bm b$，方程组有无穷多个解，与唯一性矛盾。
+\end{proof}
+
+\begin{method}[双视角诊断线性方程组]
+面对具体线性方程组 $A\bm x=\bm b$，建议同时进行两步诊断：
+\begin{enumerate}
+\item \textbf{存在性看列空间}：$\bm b$ 能否写成 $A$ 的各列的线性组合？若各列之间存在明显比例或加减关系，往往可一眼看出右端 $\bm b$ 必须满足的相容条件（如各行相加得零）。
+\item \textbf{唯一性看齐次解}：只需考察 $A\bm x=\bm 0$ 是否有非零解。只要找到一个非零向量 $\bm z$ 使 $A\bm z=\bm 0$，便知若方程有解则必有无穷多解，且方阵情形下 $A$ 必不可逆。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[高维直觉与符号的三个常见误区]
+\begin{enumerate}
+\item \textbf{方程数等于未知数个数未必有唯一解}：$n\times n$ 方程组依然可能无解或有无穷多解，决定性条件是列向量是否线性无关（或方阵是否可逆），而非仅仅“个数匹配”。
+\item \textbf{不要把二维余弦定理直接当作高维证明}：在 $\R^n$ 中，必须先用纯代数方法证明 Cauchy--Schwarz 不等式，再用 $\cos\theta=\frac{\langle\bm v,\bm w\rangle}{\norm{\bm v}\norm{\bm w}}$ 定义夹角；否则会陷入循环论证。
+\item \textbf{区分 $\bm v^{\mathsf T}\bm w$ 与 $\bm v\bm w^{\mathsf T}$}：若 $\bm v,\bm w\in\R^n$ 为列向量，则 $\bm v^{\mathsf T}\bm w$ 是 $1\times 1$ 标量（内积），而 $\bm v\bm w^{\mathsf T}$ 是 $n\times n$ 矩阵（外积），二者维数与意义完全不同。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+坐标空间 $\R^n$ 配备加法与数乘，构成线性组合与张成集合 $\Span(\bm v_1,\ldots,\bm v_m)$ 的舞台；标准内积与范数引入度量，通过纯代数证明的 Cauchy--Schwarz 不等式严格定义高维夹角与正交性。将多个列向量并排为矩阵 $A$ 后，矩阵向量乘法 $A\bm x$ 同时拥有列观点（列向量的线性组合）与行观点（行向量与 $\bm x$ 的内积），从而把线性方程组 $A\bm x=\bm b$ 翻译为行图与列图；齐次方程 $A\bm x=\bm 0$ 是否只有零解，直接刻画了列向量的线性无关性与解的唯一性。
+\end{summary}
