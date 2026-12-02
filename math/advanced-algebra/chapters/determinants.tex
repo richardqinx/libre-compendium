@@ -1,0 +1,387 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{行列式、几何体积与分块行列式}
+
+在前面的章节中，判断方阵可逆需要完整执行高斯消元并计数主元。是否存在一个直接由方阵全部元素构成的标量函数，既能一步判定方阵可逆与否，又精准刻画线性变换对空间体积与定向的伸缩效应？这就是\textbf{行列式}（determinant）。本章从三条公理出发推导出行列式的十条核心性质，借助第四章的对称群 $S_n$ 与符号同态严格证明行列式的存在唯一性与莱布尼茨展开公式，再建立按行（列）展开、拉普拉斯定理、伴随矩阵与克拉默法则，最后讨论几何体积、三维叉积与分块行列式（舒尔补公式）。
+
+\section{行列式的公理化定义与十条基本性质}
+
+在二维平面中，由向量 $\bm u=(a,c)^{\mathsf T}$ 与 $\bm v=(b,d)^{\mathsf T}$ 张成的平行四边形具有\textbf{有向面积} $ad-bc$（$\bm u$ 经逆时针小角转到 $\bm v$ 为正，顺时针为负）。观察这一数值随向量变化所遵循的最本质规律，可以将其抽象为任意域 $\F$ 上 $n$ 阶方阵的公理化定义。
+
+\begin{definition}[行列式的公理化定义]
+设 $\F$ 为域。将 $n$ 阶方阵 $A\in\F^{n\times n}$ 按行写为 $(\bm a^1,\ldots,\bm a^n)$。若函数 $\det:\F^{n\times n}\to\F$（常记作 $\det A$ 或 $\abs{A}$）满足以下三条公理，则称其为\textbf{行列式函数}：
+\begin{enumerate}
+\item \textbf{归一化}：$\det I_n = 1$；
+\item \textbf{交替性}：若 $A$ 有两行相等，则 $\det A = 0$（当 $\operatorname{char}\F\neq 2$ 时，这等价于“交换任意两行，行列式反号”）；
+\item \textbf{多重线性性}：固定其余 $n-1$ 行时，$\det A$ 关于第 $i$ 行 $\bm a^i$ 是线性的（对每个 $1\le i\le n$ 均成立）：
+\[
+\det\begin{pmatrix}\vdots \\ \alpha\bm u + \beta\bm v \\ \vdots\end{pmatrix}
+= \alpha\det\begin{pmatrix}\vdots \\ \bm u \\ \vdots\end{pmatrix}
++ \beta\det\begin{pmatrix}\vdots \\ \bm v \\ \vdots\end{pmatrix}.
+\]
+\end{enumerate}
+\end{definition}
+
+先验证公理 (2) 与 (3) 直接推出\textbf{交换两行反号}（适用于任意特征域）：设第 $i,j$ 行分别为 $\bm u,\bm v$，将两行都替换为 $\bm u+\bm v$，由交替性其行列式为 $0$；按多重线性性展开：
+\[
+0 = \det(\ldots,\bm u+\bm v,\ldots,\bm u+\bm v,\ldots)
+= \underbrace{\det(\ldots,\bm u,\ldots,\bm u,\ldots)}_{=0}
++ \det(\ldots,\bm u,\ldots,\bm v,\ldots)
++ \det(\ldots,\bm v,\ldots,\bm u,\ldots)
++ \underbrace{\det(\ldots,\bm v,\ldots,\bm v,\ldots)}_{=0},
+\]
+故 $\det(\ldots,\bm v,\ldots,\bm u,\ldots) = -\det(\ldots,\bm u,\ldots,\bm v,\ldots)$。反之在 $\operatorname{char}\F\neq 2$ 时，令 $\bm u=\bm v$ 得 $\det A=-\det A \implies 2\det A=0 \implies \det A=0$。
+
+仅凭这三条公理，在尚未写出展开式之前，我们就能严格推出行列式的全部计算性质：
+
+\begin{theorem}[行列式的基本计算性质]
+\label{thm:det-properties}
+设 $\det:\F^{n\times n}\to\F$ 满足上述三条公理，则对任意 $A,B\in\F^{n\times n}$ 成立：
+\begin{enumerate}
+\item[(4)] \textbf{全零行}：若 $A$ 有一行全为零，则 $\det A = 0$；
+\item[(5)] \textbf{倍加不变性}：将第 $j$ 行的 $\lambda$ 倍加到第 $i$ 行（$i\neq j$），行列式不变，即 $\det(E_{ij}(\lambda)A)=\det A$；
+\item[(6)] \textbf{初等矩阵的行列式}：$\det P_{ij}=-1$，$\det E_{ij}(\lambda)=1$，$\det D_i(\lambda)=\lambda$，且对任意初等矩阵 $Q$ 有 $\det(QA)=\det Q\cdot\det A$；
+\item[(7)] \textbf{三角阵行列式}：上三角矩阵或下三角矩阵的行列式等于其主对角元乘积 $\prod_{i=1}^n a_{ii}$；
+\item[(8)] \textbf{可逆判据}：$A$ 可逆当且仅当 $\det A\neq 0$；
+\item[(9)] \textbf{乘积公式}：$\det(AB) = \det A\cdot\det B$；特别地，若 $A$ 可逆，则 $\det(A^{-1})=(\det A)^{-1}$；
+\item[(10)] \textbf{转置不变性}：$\det(A^{\mathsf T}) = \det A$（因此一切关于行的性质全部对称适用于列）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(4) 在多重线性性中令第 $i$ 行乘以标量 $0$，得 $\det(\ldots,0\cdot\bm a^i,\ldots)=0\cdot\det A=0$。
+
+(5) 按第 $i$ 行应用多重线性性与交替性：
+\[
+\det(\ldots,\bm a^i+\lambda\bm a^j,\ldots,\bm a^j,\ldots)
+= \det(\ldots,\bm a^i,\ldots,\bm a^j,\ldots) + \lambda\underbrace{\det(\ldots,\bm a^j,\ldots,\bm a^j,\ldots)}_{=0} = \det A.
+\]
+
+(6) 由公理 (2)、(3) 与性质 (5)，$\det(P_{ij}A)=-\det A$，$\det(E_{ij}(\lambda)A)=\det A$，$\det(D_i(\lambda)A)=\lambda\det A$。分别取 $A=I_n$（$\det I_n=1$）立得三类初等矩阵的行列式，从而统一写作 $\det(QA)=\det Q\cdot\det A$。
+
+(7) 以 $A$ 为上三角矩阵为例。若存在某主对角元 $a_{kk}=0$，则 $A$ 不能找到 $n$ 个主元，经有限次倍加与对换化为行阶梯形 $U$ 时，最后一行必全为零，由 (4) 与 (6) 得 $\det A=\pm\det U=0=\prod_{i=1}^n a_{ii}$。若所有 $a_{ii}\neq 0$，则用约当向上消元（仅用倍加矩阵 $E_{ij}(\lambda)$）可将 $A$ 化为对角阵 $\diag(a_{11},\ldots,a_{nn})$，再由每行提出公因子 $a_{ii}$ 得
+\[
+\det A = \det\diag(a_{11},\ldots,a_{nn}) = a_{11}\cdots a_{nn}\det I_n = \prod_{i=1}^n a_{ii}.
+\]
+下三角矩阵只需向下消元化为对角阵，同理可得。
+
+(8) 对任意 $A\in\F^{n\times n}$，经有限次倍加与对换化为上三角阵 $U=Q_k\cdots Q_1 A$，故 $\det A=\pm\det U=\pm u_{11}\cdots u_{nn}$。由第二章定理，$A$ 可逆 $\iff$ 全部 $n$ 个主元 $u_{ii}\neq 0 \iff \det A\neq 0$。
+
+(9) 若 $A$ 不可逆，则 $\rank(AB)\le\rank(A)<n$，故 $AB$ 亦不可逆，由 (8) 得 $\det(AB)=0=0\cdot\det B=\det A\cdot\det B$。若 $A$ 可逆，则 $A=Q_1\cdots Q_s$ 为有限个初等矩阵乘积。反复应用 (6) 得
+\[
+\det(AB) = \det(Q_1\cdots Q_s B) = (\det Q_1\cdots \det Q_s)\det B = \det(Q_1\cdots Q_s I_n)\det B = \det A\cdot\det B.
+\]
+对 $AA^{-1}=I_n$ 两边取行列式立得 $\det(A^{-1})=(\det A)^{-1}$。
+
+(10) 若 $A$ 不可逆，由行秩等于列秩知 $A^{\mathsf T}$ 亦不可逆，故 $\det(A^{\mathsf T})=0=\det A$。若 $A$ 可逆，写 $A=Q_1\cdots Q_s$，则 $A^{\mathsf T}=Q_s^{\mathsf T}\cdots Q_1^{\mathsf T}$。直接核验三类初等矩阵转置：$P_{ij}^{\mathsf T}=P_{ij}$，$D_i(\lambda)^{\mathsf T}=D_i(\lambda)$，$E_{ij}(\lambda)^{\mathsf T}=E_{ji}(\lambda)$，均有 $\det(Q^{\mathsf T})=\det Q$。由乘积公式 (9) 即得
+\[
+\det(A^{\mathsf T}) = \det Q_s^{\mathsf T}\cdots \det Q_1^{\mathsf T} = \det Q_s\cdots \det Q_1 = \det A. \qedhere
+\]
+\end{proof}
+
+由多重线性性立得数乘伸缩律：$\det(\lambda A) = \lambda^n\det A$（每一行各提出一个因子 $\lambda$，共 $n$ 行！）。
+
+\section{存在唯一性与莱布尼茨展开公式}
+
+上一节的论证假定了满足三条公理的函数 $\det$ 存在。下面结合第四章建立的对称群 $S_n$ 与符号同态 $\operatorname{sgn}$，彻底证明这样的函数\textbf{存在且唯一}，并给出显式展开公式。
+
+\begin{theorem}[行列式的存在唯一性与莱布尼茨（Leibniz）公式]
+\label{thm:leibniz}
+在任意域 $\F$ 上，满足三条公理的行列式函数存在且唯一，并由如下\textbf{莱布尼茨展开公式}显式给出：
+\[
+\det A = \sum_{\sigma\in S_n} \operatorname{sgn}(\sigma)\, a_{1,\sigma(1)} a_{2,\sigma(2)}\cdots a_{n,\sigma(n)}.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{唯一性}：若 $\det_1,\det_2$ 均满足三条公理，则对一切不可逆阵 $A$ 有 $\det_1 A=0=\det_2 A$；对一切可逆阵 $A=Q_1\cdots Q_s$，因每个初等矩阵的行列式已被三条公理唯一确定为 $-1,1,\lambda$，由性质 (9) 得 $\det_1 A = \prod \det_1 Q_r = \prod \det_2 Q_r = \det_2 A$。故行列式函数至多只有一个。
+
+\textbf{存在性}：记右端表达式为 $D(A)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^n a_{i,\sigma(i)}$，逐条验证三条公理：
+\begin{enumerate}
+\item \textbf{归一化}：当 $A=I_n$ 时，$a_{i,\sigma(i)}=\delta_{i,\sigma(i)}$，只有恒等置换 $\sigma=\Id$ 使全部因子为 $1$，其余项均为 $0$，故 $D(I_n)=\operatorname{sgn}(\Id)\cdot 1 = 1$。
+\item \textbf{多重线性性}：在求和的每一项中，第 $r$ 行的元素 $a_{r,\sigma(r)}$ 恰出现一次，其余因子与第 $r$ 行无关，故 $D(A)$ 关于第 $r$ 行显然线性。
+\item \textbf{交替性}：设 $A$ 的第 $p$ 行与第 $q$ 行相同（$p<q$），即对一切 $k$ 有 $a_{pk}=a_{qk}$。令对换 $\pi=(p\,q)\in S_n$。由第四章符号同态定理，左乘/右乘 $\pi$ 给出偶置换集 $A_n$ 到奇置换集 $S_n\setminus A_n$ 的双射 $\sigma\mapsto\sigma\pi$，且 $\operatorname{sgn}(\sigma\pi)=-\operatorname{sgn}(\sigma)$。对比 $\sigma$ 与 $\sigma\pi$ 两项的乘积：
+\[
+a_{p,(\sigma\pi)(p)} a_{q,(\sigma\pi)(q)} = a_{p,\sigma(q)} a_{q,\sigma(p)} = a_{q,\sigma(q)} a_{p,\sigma(p)},
+\]
+而其余 $i\notin\set{p,q}$ 处 $(\sigma\pi)(i)=\sigma(i)$。因此两项数值完全相同而符号相反，成对抵消！于是
+\[
+D(A) = \sum_{\sigma\in A_n} \left[\prod_{i=1}^n a_{i,\sigma(i)} - \prod_{i=1}^n a_{i,(\sigma\pi)(i)}\right] = 0.
+\]
+\end{enumerate}
+综上，$D(A)$ 满足全部三条公理，存在性得证。
+\end{proof}
+
+当 $n=2$ 与 $n=3$ 时，莱布尼茨公式分别包含 $2!=2$ 项与 $3!=6$ 项，即熟悉的二阶、三阶对角线法则。当 $n\ge 4$ 时，$n!$ 项急剧增长（$4!=24$），绝不可照搬三阶对角线法则，而应使用高斯消元或下面介绍的展开法。
+
+\begin{example}[title={范德蒙德（Vandermonde）行列式}]
+证明对任意 $a_1,a_2,\ldots,a_n\in\F$，
+\[
+V(a_1,\ldots,a_n) =
+\det\begin{pmatrix}
+1 & a_1 & a_1^2 & \cdots & a_1^{n-1} \\
+1 & a_2 & a_2^2 & \cdots & a_2^{n-1} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & a_n & a_n^2 & \cdots & a_n^{n-1}
+\end{pmatrix}
+= \prod_{1\le i<j\le n} (a_j - a_i).
+\]
+
+\textbf{证明}：对 $n$ 作数学归纳法。$n=2$ 时 $V(a_1,a_2)=a_2-a_1$ 成立。假设对 $n-1$ 成立。从右向左依次施行列倍加变换：将第 $n-1$ 列乘以 $-a_1$ 加到第 $n$ 列，第 $n-2$ 列乘以 $-a_1$ 加到第 $n-1$ 列，$\ldots$，第 $1$ 列乘以 $-a_1$ 加到第 $2$ 列。列变换不改变行列式，化为
+\[
+V(a_1,\ldots,a_n) =
+\det\begin{pmatrix}
+1 & 0 & 0 & \cdots & 0 \\
+1 & a_2-a_1 & a_2(a_2-a_1) & \cdots & a_2^{n-2}(a_2-a_1) \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+1 & a_n-a_1 & a_n(a_n-a_1) & \cdots & a_n^{n-2}(a_n-a_1)
+\end{pmatrix}.
+\]
+将第一行按第 $1$ 行展开（或由下节余子式公式）并从第 $2,\ldots,n$ 行分别提取公因子 $(a_2-a_1),\ldots,(a_n-a_1)$，得
+\[
+V(a_1,\ldots,a_n) = \prod_{j=2}^n (a_j-a_1)\cdot V(a_2,\ldots,a_n) = \prod_{1\le i<j\le n} (a_j-a_i).
+\]
+特别地，范德蒙德矩阵可逆当且仅当 $a_1,\ldots,a_n$ 互不相同。
+\end{example}
+
+\section{余子式、按行（列）展开与拉普拉斯定理}
+
+\begin{definition}[余子式与代数余子式]
+设 $A\in\F^{n\times n}\ (n\ge 2)$。划去 $A$ 的第 $i$ 行与第 $j$ 列后剩下的 $(n-1)$ 阶子矩阵记作 $A_{ij}$。称 $M_{ij}=\det A_{ij}$ 为元素 $a_{ij}$ 的\textbf{余子式}，称
+\[
+C_{ij} = (-1)^{i+j} M_{ij}
+\]
+为 $a_{ij}$ 的\textbf{代数余子式}。
+\end{definition}
+
+\begin{theorem}[行列式按行（列）展开定理与异行展开恒等式]
+\label{thm:cofactor-expansion}
+对任意 $A\in\F^{n\times n}$ 与任意 $1\le i,j\le n$，成立：
+\begin{align*}
+\sum_{k=1}^n a_{ik} C_{jk} &= \delta_{ij}\det A \qquad \text{（按行展开与异行归零）}, \\
+\sum_{k=1}^n a_{ki} C_{kj} &= \delta_{ij}\det A \qquad \text{（按列展开与异列归零）}.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+先证 $i=j$ 的按第 $i$ 行展开。利用多重线性性将第 $i$ 行拆为 $n$ 个单非零元行之和：$\bm a^i = \sum_{k=1}^n a_{ik}\bm e_k^{\mathsf T}$，于是
+\[
+\det A = \sum_{k=1}^n a_{ik} \det B^{(ik)},
+\]
+其中 $B^{(ik)}$ 是将 $A$ 的第 $i$ 行替换为 $\bm e_k^{\mathsf T}$ 所得的矩阵。将 $B^{(ik)}$ 的第 $i$ 行依次与其上方相邻行交换 $i-1$ 次移至第 $1$ 行，再将第 $k$ 列依次与其左侧相邻列交换 $k-1$ 次移至第 $1$ 列，得到分块矩阵 $\begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm c & A_{ik}\end{pmatrix}$，总共产生符号 $(-1)^{(i-1)+(k-1)}=(-1)^{i+k}$。再将 $\begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm c & A_{ik}\end{pmatrix}$ 视为 $A_{ik}$ 的函数：它关于 $A_{ik}$ 的各行满足多重线性性、交替性，且当 $A_{ik}=I_{n-1}$ 时为下三角阵行列式等于 $1$。由 $(n-1)$ 阶行列式的唯一性，其值必等于 $\det A_{ik}=M_{ik}$！于是 $\det B^{(ik)}=(-1)^{i+k}M_{ik}=C_{ik}$，得
+\[
+\det A = \sum_{k=1}^n a_{ik} C_{ik}.
+\]
+
+再证 $i\neq j$ 的异行归零公式：构造矩阵 $\tilde{A}$，将 $A$ 的第 $j$ 行替换为第 $i$ 行的拷贝（其余行不变）。一方面，$\tilde{A}$ 的第 $i$ 行与第 $j$ 行相同，由交替性得 $\det\tilde{A}=0$；另一方面，将 $\det\tilde{A}$ 按第 $j$ 行展开，由于删去第 $j$ 行后其余各行与 $A$ 完全相同，故 $\tilde{A}$ 第 $j$ 行的代数余子式仍是 $C_{jk}$，从而
+\[
+0 = \det\tilde{A} = \sum_{k=1}^n a_{ik} C_{jk}.
+\]
+对转置矩阵 $A^{\mathsf T}$ 应用上述行公式并利用 $\det(A^{\mathsf T})=\det A$，即得按列展开与异列归零公式。
+\end{proof}
+
+按一行展开可以自然推广为同时按 $k$ 行展开。取定 $k$ 个行指标 $H=\set{i_1<\cdots<i_k}$ 与 $k$ 个列指标 $L=\set{j_1<\cdots<j_k}$，其交叉处构成的 $k$ 阶子矩阵的行列式称为 $k$ 阶\textbf{子式} $A_{H,L}$；划去这 $k$ 行 $k$ 列后剩余的 $(n-k)$ 阶子矩阵的行列式称为余子式 $M_{H,L}$；乘以符号 $(-1)^{(i_1+\cdots+i_k)+(j_1+\cdots+j_k)}$ 得到代数余子式 $C_{H,L}$。
+
+\begin{theorem}[拉普拉斯（Laplace）按 $k$ 行展开定理]
+设 $A\in\F^{n\times n}$，取定任意 $k$ 个行指标 $H=\set{i_1<\cdots<i_k}\ (1\le k\le n-1)$。则
+\[
+\det A = \sum_{L\in\binom{[n]}{k}} A_{H,L} C_{H,L},
+\]
+其中求和遍历 $\set{1,\ldots,n}$ 的全部 $\binom{n}{k}$ 个 $k$ 元子集 $L$。
+\end{theorem}
+
+该定理可通过将莱布尼茨公式中的 $n!$ 个排列按“前 $k$ 行所选列集合 $L$”分组直接证得。特别地，若 $A$ 为分块下三角矩阵 $\begin{pmatrix}B & O \\ C & D\end{pmatrix}$（$B$ 为 $p$ 阶方阵，$D$ 为 $q$ 阶方阵），按前 $p$ 行拉普拉斯展开时只有 $L=\set{1,\ldots,p}$ 对应的子式非零，立即给出 $\det\begin{pmatrix}B&O\\C&D\end{pmatrix}=\det B\cdot\det D$。
+
+\section{伴随矩阵、克拉默法则与秩的子式刻画}
+
+\begin{definition}[伴随矩阵]
+设 $A\in\F^{n\times n}$，$C=(C_{ij})$ 为其代数余子式矩阵。称 $C$ 的转置矩阵为 $A$ 的\textbf{伴随矩阵}（adjugate matrix），记作 $\operatorname{adj}(A)$（传统教材亦记作 $A^*$）：
+\[
+\operatorname{adj}(A) = C^{\mathsf T} = \begin{pmatrix}
+C_{11} & C_{21} & \cdots & C_{n1} \\
+C_{12} & C_{22} & \cdots & C_{n2} \\
+\vdots & \vdots & \ddots & \vdots \\
+C_{1n} & C_{2n} & \cdots & C_{nn}
+\end{pmatrix}.
+\]
+\end{definition}
+
+\begin{theorem}[伴随矩阵基本恒等式与求逆公式]
+\label{thm:adjugate}
+对任意 $n$ 阶方阵 $A\in\F^{n\times n}$（无论可逆与否），恒有
+\[
+A\,\operatorname{adj}(A) = \operatorname{adj}(A)\,A = (\det A)\,I_n.
+\]
+特别地，当 $\det A\neq 0$ 时，$A$ 可逆且
+\[
+A^{-1} = \frac{1}{\det A}\operatorname{adj}(A).
+\]
+\end{theorem}
+
+\begin{proof}
+直接按矩阵乘法的行--列视角计算第 $(i,j)$ 元素并套用\cref{thm:cofactor-expansion}：
+\[
+\bigl(A\,\operatorname{adj}(A)\bigr)_{ij} = \sum_{k=1}^n a_{ik} (\operatorname{adj} A)_{kj} = \sum_{k=1}^n a_{ik} C_{jk} = \delta_{ij}\det A.
+\]
+同理 $\bigl(\operatorname{adj}(A)\,A\bigr)_{ij} = \sum_{k=1}^n C_{ki} a_{kj} = \delta_{ij}\det A$。故 $A\,\operatorname{adj}(A)=\operatorname{adj}(A)\,A=(\det A)I_n$。当 $\det A\neq 0$ 时两边同除以 $\det A$ 即得 $A^{-1}$。
+\end{proof}
+
+由此可立得伴随矩阵的两个经典结论（$n\ge 2$）：
+\begin{itemize}
+\item 当 $A$ 可逆时，对 $\operatorname{adj}(A)=(\det A)A^{-1}$ 取行列式得 $\det(\operatorname{adj} A) = (\det A)^n (\det A)^{-1} = (\det A)^{n-1}$（当 $A$ 不可逆时两侧均为 $0$，故公式对所有方阵恒成立）；
+\item 伴随矩阵的秩满足三分律：
+\[
+\rank\bigl(\operatorname{adj}(A)\bigr) =
+\begin{cases}
+n, & \rank(A)=n, \\
+1, & \rank(A)=n-1, \\
+0, & \rank(A)\le n-2.
+\end{cases}
+\]
+（当 $\rank(A)=n-1$ 时，$A$ 至少有一个非零 $(n-1)$ 阶子式故 $\operatorname{adj}(A)\neq O$，即 $\rank(\operatorname{adj} A)\ge 1$；同时由 $A\,\operatorname{adj}(A)=O$ 知 $\Col(\operatorname{adj} A)\subseteq\Null(A)$，而 $\dim\Null(A)=n-(n-1)=1$，故 $\rank(\operatorname{adj} A)\le 1$，夹逼得 $1$。）
+\end{itemize}
+
+\begin{theorem}[克拉默（Cramer）法则]
+设 $A=[\bm a_1,\ldots,\bm a_n]\in\F^{n\times n}$ 可逆（$\det A\neq 0$），$\bm b\in\F^n$。则线性方程组 $A\bm x=\bm b$ 的唯一解 $\bm x=(x_1,\ldots,x_n)^{\mathsf T}$ 为
+\[
+x_j = \frac{\det B_j}{\det A} \qquad (j=1,2,\ldots,n),
+\]
+其中 $B_j = [\bm a_1,\ldots,\bm a_{j-1},\,\bm b,\,\bm a_{j+1},\ldots,\bm a_n]$ 是将 $A$ 的第 $j$ 列替换为 $\bm b$ 所得的矩阵。
+\end{theorem}
+
+\begin{proof}
+构造矩阵 $X_j = [\bm e_1,\ldots,\bm e_{j-1},\,\bm x,\,\bm e_{j+1},\ldots,\bm e_n]$（将单位阵 $I_n$ 的第 $j$ 列替换为解向量 $\bm x$）。由列--列视角，
+\[
+A X_j = [A\bm e_1,\ldots,A\bm x,\ldots,A\bm e_n] = [\bm a_1,\ldots,\bm b,\ldots,\bm a_n] = B_j.
+\]
+另一方面，将 $\det X_j$ 按第 $j$ 行展开（除 $(j,j)$ 处为 $x_j$ 外，其余各列仅在对应对角位为 $1$），立即得 $\det X_j = x_j$。对 $AX_j=B_j$ 两边取行列式并应用乘积公式，得
+\[
+(\det A)\cdot x_j = \det A\cdot\det X_j = \det B_j \implies x_j = \frac{\det B_j}{\det A}. \qedhere
+\]
+\end{proof}
+
+最后，行列式还为任意长方矩阵的秩提供了一个完全不依赖消元路径的等价刻画：
+
+\begin{theorem}[矩阵秩的最高阶非零子式刻画]
+设 $A\in\F^{m\times n}$ 为非零矩阵。则 $\rank(A)=r$ 当且仅当 $A$ 中存在至少一个不为零的 $r$ 阶子式，且 $A$ 的所有 $(r+1)$ 阶子式（若存在）全为零。
+\end{theorem}
+
+\begin{proof}
+设 $\rank(A)=r$。取 $A$ 的 $r$ 个线性无关列组成 $m\times r$ 列满秩子矩阵 $B$（$\rank(B)=r$）。由行秩等于列秩，$B$ 必有 $r$ 个线性无关的行，取出这 $r$ 行即得 $r\times r$ 可逆子矩阵 $A_{H,L}$，故 $\det A_{H,L}\neq 0$。反之，对任意 $(r+1)\times(r+1)$ 子矩阵 $M$，由于原矩阵 $A$ 的任意 $r+1$ 行必线性相关，它们截断到这 $r+1$ 列后依然线性相关，故 $M$ 不可逆，$\det M=0$。
+\end{proof}
+
+\section{几何体积、三维叉积与分块行列式}
+
+\subsection{有向体积、叉积与混合积}
+
+在 $\R^2$ 中，由 $\bm u,\bm v$ 构成平行四边形的有向面积函数满足归一化、交替性与双线性性，由行列式唯一性必等于 $\det[\bm u,\bm v]$；同理在 $\R^3$ 中，由 $\bm u,\bm v,\bm w$ 构成平行六面体的有向体积必等于 $\det[\bm u,\bm v,\bm w]$（右手系为正，左手系为负，见\cref{fig:determinant-area-volume}）。一般地，对任意方阵 $A\in\R^{n\times n}$，映射 $\bm x\mapsto A\bm x$ 将 $n$ 维单位超立方体映为由 $A$ 的列向量张成的平行多面体，其 $n$ 维体积缩放因子恰为 $\abs{\det A}$，而 $\det A$ 的正负号刻画变换是否保持空间定向。
+
+\lcfigure[caption={行列式的几何意义：(a) 二维平行四边形有向面积 $S=\mathrm{det}[\bm u,\bm v]$ 在剪切 $\bm v\mapsto\bm v+\lambda\bm u$ 下保持不变；(b) 三维平行六面体有向体积等于混合积 $(\bm u\times\bm v)\cdot\bm w=\mathrm{det}[\bm u,\bm v,\bm w]$。},label={fig:determinant-area-volume}]{determinant-area-volume}
+
+在 $\R^3$ 中，行列式还自然引出物理学与立体几何中常用的\textbf{叉积}（向量积）与\textbf{混合积}。对 $\bm u=(u_1,u_2,u_3)^{\mathsf T},\ \bm v=(v_1,v_2,v_3)^{\mathsf T}\in\R^3$，定义叉积为
+\[
+\bm u\times\bm v =
+\begin{pmatrix}
+u_2v_3 - u_3v_2 \\
+u_3v_1 - u_1v_3 \\
+u_1v_2 - u_2v_1
+\end{pmatrix}
+= \det\begin{pmatrix}
+\bm e_1 & \bm e_2 & \bm e_3 \\
+u_1 & u_2 & u_3 \\
+v_1 & v_2 & v_3
+\end{pmatrix}
+\quad\text{（形式按第一行展开）}.
+\]
+对任意第三个向量 $\bm w=(w_1,w_2,w_3)^{\mathsf T}\in\R^3$，将内积 $(\bm u\times\bm v)\cdot\bm w$（称为\textbf{混合积}）按第一行展开，立得
+\[
+(\bm u\times\bm v)\cdot\bm w = \det\begin{pmatrix}\bm w^{\mathsf T} \\ \bm u^{\mathsf T} \\ \bm v^{\mathsf T}\end{pmatrix}
+= \det\begin{pmatrix}\bm u^{\mathsf T} \\ \bm v^{\mathsf T} \\ \bm w^{\mathsf T}\end{pmatrix}
+= \det[\bm u,\bm v,\bm w].
+\]
+由此一眼推出叉积的五条基本性质：
+\begin{enumerate}
+\item 反交换律：$\bm u\times\bm v = -\bm v\times\bm u$；
+\item 正交性：$(\bm u\times\bm v)\cdot\bm u=\det[\bm u,\bm v,\bm u]=0$，$(\bm u\times\bm v)\cdot\bm v=0$，即 $\bm u\times\bm v\perp\bm u,\bm v$；
+\item 线性相关判据：$\bm u\times\bm v=\bm 0 \iff \bm u,\bm v$ 线性相关；
+\item 模长即面积：令 $\bm w=\bm u\times\bm v$，因 $\bm w\perp\bm u,\bm v$，平行六面体高恰为 $\norm{\bm w}$，故 $\norm{\bm w}^2 = (\bm u\times\bm v)\cdot\bm w = S_{\text{底}}\norm{\bm w}\implies \norm{\bm u\times\bm v}=S_{\text{底}}$；
+\item 右手系定向：当 $\bm u,\bm v$ 不共线时，$\det[\bm u,\bm v,\bm u\times\bm v]=\norm{\bm u\times\bm v}^2>0$，故 $(\bm u,\bm v,\bm u\times\bm v)$ 构成右手系。
+\end{enumerate}
+
+\subsection{分块行列式与舒尔补公式}
+
+结合第三章的分块 $LDU$ 分解与拉普拉斯定理，立即得到计算分块矩阵行列式的三大实用公式：
+
+\begin{theorem}[分块矩阵的行列式公式]
+\label{thm:block-det}
+设 $A\in\F^{p\times p},\ D\in\F^{q\times q}$ 为方阵，$B\in\F^{p\times q},\ C\in\F^{q\times p}$。
+\begin{enumerate}
+\item \textbf{分块三角阵}：$\det\begin{pmatrix}A & B \\ O & D\end{pmatrix} = \det\begin{pmatrix}A & O \\ C & D\end{pmatrix} = \det A\cdot\det D$；
+\item \textbf{块行互换矩阵}：$\det\begin{pmatrix}O & I_q \\ I_p & O\end{pmatrix} = (-1)^{pq}$；从而当 $B\in\F^{p\times p},C\in\F^{q\times q}$ 时，$\det\begin{pmatrix}O & B \\ C & O\end{pmatrix} = (-1)^{pq}\det B\cdot\det C$；
+\item \textbf{舒尔补行列式公式}：若 $A$ 可逆，则
+\[
+\det\begin{pmatrix}A & B \\ C & D\end{pmatrix} = \det(A)\det(D - CA^{-1}B);
+\]
+若 $D$ 可逆，则 $\det\begin{pmatrix}A & B \\ C & D\end{pmatrix} = \det(D)\det(A - BD^{-1}C)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 已由拉普拉斯定理直接证得。
+
+(2) 将 $\begin{pmatrix}O & I_q \\ I_p & O\end{pmatrix}$ 下方的 $p$ 行依次逐行上移越过上方的 $q$ 行以化为单位阵 $I_{p+q}$：每行需相邻交换 $q$ 次，共 $p$ 行，合计 $pq$ 次相邻行交换，故行列式为 $(-1)^{pq}$。进一步，$\begin{pmatrix}O & B \\ C & O\end{pmatrix} = \begin{pmatrix}O & I_p \\ I_q & O\end{pmatrix}\begin{pmatrix}C & O \\ O & B\end{pmatrix}$，取行列式立得 $(-1)^{pq}\det B\cdot\det C$。
+
+(3) 由第三章分块 $LDU$ 分解
+\[
+\begin{pmatrix}A & B \\ C & D\end{pmatrix}
+= \begin{pmatrix}I_p & O \\ CA^{-1} & I_q\end{pmatrix}
+  \begin{pmatrix}A & O \\ O & D-CA^{-1}B\end{pmatrix}
+  \begin{pmatrix}I_p & A^{-1}B \\ O & I_q\end{pmatrix},
+\]
+两边取行列式并由 (1) 知两侧分块单位三角阵行列式均为 $1$，立得 $\det(A)\det(D-CA^{-1}B)$。$D$ 可逆的情形同理。
+\end{proof}
+
+\begin{example}[title={西尔维斯特（Sylvester）行列式恒等式}]
+设 $A\in\F^{m\times n},\ B\in\F^{n\times m}$。证明：
+\[
+\det(I_m + AB) = \det(I_n + BA).
+\]
+
+\textbf{证明}：考察 $(m+n)$ 阶分块矩阵 $M=\begin{pmatrix}I_m & -A \\ B & I_n\end{pmatrix}$。分别以左上块 $I_m$ 与右下块 $I_n$ 为主块应用\cref{thm:block-det} 的舒尔补公式：
+\begin{align*}
+\det M &= \det(I_m)\det\bigl(I_n - B I_m^{-1}(-A)\bigr) = \det(I_n + BA), \\
+\det M &= \det(I_n)\det\bigl(I_m - (-A)I_n^{-1}B\bigr) = \det(I_m + AB).
+\end{align*}
+比较两式即证毕！这一恒等式将在第九章证明 $AB$ 与 $BA$ 具有相同非零特征值时大显身手。
+\end{example}
+
+\begin{method}[高阶行列式计算的四种常用技巧]
+\begin{enumerate}
+\item \textbf{消元化三角（最通用）}：灵活结合行/列倍加变换制造尽可能多的零，再按含零最多的行或列展开降阶，或直接化为上三角阵求主元乘积。
+\item \textbf{行和（列和）相等技巧}：若各行元素之和相等，可将后 $n-1$ 列全部加到第 $1$ 列，提取公因子后再化简。
+\item \textbf{三对角与带状递推法}：对三对角等结构化 $n$ 阶行列式 $D_n$，按第一行展开两次建立二阶线性递推关系 $D_n = a D_{n-1} + b D_{n-2}$ 求解。
+\item \textbf{分块舒尔补降阶}：遇到分块矩阵时优先应用\cref{thm:block-det}，将 $(p+q)$ 阶问题化为 $p$ 阶与 $q$ 阶。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[行列式计算与推导中的四个高频错误]
+\begin{enumerate}
+\item \textbf{误以为行列式具有可加性}：一般地 $\det(A+B)\neq\det A+\det B$！多重线性性只针对\textbf{单独某一行（列）}拆分，而 $A+B$ 同时改变了全部 $n$ 行。
+\item \textbf{漏写数乘的阶数次幂}：$\det(\lambda A)=\lambda^n\det A$，切忌误写成 $\lambda\det A$。
+\item \textbf{对一般分块阵套用二阶公式}：只有当特定子块可交换（例如 $AC=CA$ 且 $A$ 可逆，或 $CD=DC$ 等）时，才有 $\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD-BC)$；一般情形必须用舒尔补公式 $\det(A)\det(D-CA^{-1}B)$。
+\item \textbf{混淆块行互换的符号}：$\det\begin{pmatrix}O & I_q \\ I_p & O\end{pmatrix}=(-1)^{pq}$，并非恒为 $-1$（例如 $p=q=2$ 时 $(-1)^4=+1$）。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+行列式由归一化、交替性与多重线性性三条公理唯一刻画，由此直接导出初等变换规则、三角阵对角乘积、可逆判据 $\det A\neq 0$、乘积公式 $\det(AB)=\det A\det B$ 与转置不变性；借助对称群 $S_n$ 的符号同态，莱布尼茨公式彻底确立了存在性。按行（列）展开与拉普拉斯定理打通了余子式、伴随矩阵求逆 $A^{-1}=\frac{1}{\det A}\operatorname{adj}(A)$、克拉默法则以及秩的最高阶非零子式刻画。在几何与分块层面，行列式统一了有向体积、三维叉积/混合积与舒尔补降阶公式。
+\end{summary}
