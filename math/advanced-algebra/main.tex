@@ -8,7 +8,7 @@
 %   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
-\ProvidesFile{main.tex}[2026/11/15 v0.1.0 高等代数讲义]
+\ProvidesFile{main.tex}[2026/12/01 v0.3.0 高等代数讲义]
 \documentclass[
   scope=course,
   profile=standard,
@@ -24,11 +24,21 @@
 }
 \begin{document}
 \maketitle
+\setcounter{tocdepth}{2}
 \tableofcontents
-\input{chapters/ch01}
-\input{chapters/ch02}
-\input{chapters/ch03}
-\input{chapters/ch04}
-\input{chapters/ch05}
-\input{chapters/ch06}
+
+\lcpartintro{本部分将具体矩阵与方程组提升为一般数域上的抽象代数结构，建立线性空间、基底与维数、线性映射、直和分解、商空间与对偶空间的统一理论框架。}
+\part{代数结构与抽象线性空间}
+\input{chapters/linear-maps-quotients-and-duality}
+
+\lcpartintro{本部分在内积结构上发展正交投影、最小二乘、正规算子谱理论、二次型与正定矩阵，并以多重线性映射、张量积与外代数收束全书的几何与代数结构。}
+\part{内积空间、谱理论与多重线性代数}
+\input{chapters/unitary-spaces-and-spectral-theory}
+\input{chapters/quadratic-forms-and-positive-definite}
+
+\lcpartintro{本部分面向数据科学、数值计算与机器学习应用，系统讨论矩阵范数、奇异值分解与主成分分析、矩阵微分与广义逆，以及非线性优化与前馈神经网络的线性代数基础。}
+\part{矩阵分析与机器学习应用}
+\input{chapters/norms-svd-and-pca}
+\input{chapters/matrix-calculus-and-pseudoinverse}
+\input{chapters/optimization-and-neural-networks}
 \end{document}
