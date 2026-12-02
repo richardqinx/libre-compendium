@@ -1,0 +1,496 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{\texorpdfstring{$\lambda$}{λ}-矩阵、Smith 标准形与有理标准形}
+
+上一章在代数闭域（如 $\C$）上建立了 Jordan 标准形，完整刻画了复方阵在相似变换下的分类。然而，若基域 $\F$ 不是代数闭域（例如实数域 $\R$、有理数域 $\Q$ 或有限域 $\mathbb{F}_p$），特征多项式在 $\F[\lambda]$ 中未必能分解为一次因式之积，此时 Jordan 标准形在 $\F$ 上一般并不存在。此外，如何在不先求广义特征向量的情况下，用纯代数算法直接判定两个矩阵是否相似、并求出所有 Jordan 块的阶数？
+
+本章引入以多项式为元素的矩阵——$\lambda$-矩阵，把相似分类问题转化为多项式环 $\F[\lambda]$ 上矩阵的相抵（等价）问题。借由史密斯（Henry John Stephen Smith）标准形、不变因子与初等因子，我们不仅能给出适用于\textbf{任意域} $\F$ 的弗罗贝尼乌斯（Ferdinand Georg Frobenius）有理标准形，还能反过来为复矩阵的 Jordan 标准形提供一条完全算法化、与几何分解相呼应的代数路径。
+
+\section{\texorpdfstring{$\lambda$}{λ}-矩阵及其初等变换}
+
+\begin{definition}[$\lambda$-矩阵与秩]
+设 $\F$ 为域，$\F[\lambda]$ 为 $\F$ 上的一元多项式环。元素取自 $\F[\lambda]$ 的 $m\times n$ 矩阵称为 \textbf{$\lambda$-矩阵}（或\textbf{多项式矩阵}），全体此类矩阵记为 $\F[\lambda]^{m\times n}$，常写作 $A(\lambda) = (a_{ij}(\lambda))_{m\times n}$。
+
+若 $A(\lambda)$ 不全为零，则 $A(\lambda)$ 的非零子式的最高阶数称为 $A(\lambda)$ 的\textbf{秩}，记为 $\rank A(\lambda)$；规定零矩阵的秩为 $0$。
+\end{definition}
+
+注意 $\F[\lambda]$ 是整环而非域，因此 $n$ 阶 $\lambda$-矩阵的可逆性比数域上的矩阵更为严格。
+
+\begin{definition}[可逆 $\lambda$-矩阵（幺模矩阵）]
+设 $A(\lambda) \in \F[\lambda]^{n\times n}$。若存在 $B(\lambda) \in \F[\lambda]^{n\times n}$ 使得
+\[
+A(\lambda)B(\lambda) = B(\lambda)A(\lambda) = I_n,
+\]
+则称 $A(\lambda)$ 为\textbf{可逆 $\lambda$-矩阵}（或\textbf{幺模矩阵}，unimodular matrix），称 $B(\lambda)$ 为其逆矩阵，记为 $A(\lambda)^{-1}$。
+\end{definition}
+
+\begin{proposition}[可逆 $\lambda$-矩阵的行列式判据]\label{prop:unimodular-det}
+设 $A(\lambda) \in \F[\lambda]^{n\times n}$。则 $A(\lambda)$ 在 $\F[\lambda]^{n\times n}$ 中可逆，当且仅当 $\det A(\lambda)$ 为非零常数，即 $\det A(\lambda) \in \F^\times$。
+\end{proposition}
+\begin{proof}
+\emph{必要性。} 若存在 $B(\lambda)\in\F[\lambda]^{n\times n}$ 使得 $A(\lambda)B(\lambda)=I_n$，两边取行列式得
+\[
+\det A(\lambda)\cdot \det B(\lambda) = \det I_n = 1.
+\]
+由于 $\det A(\lambda), \det B(\lambda) \in \F[\lambda]$，比较次数得 $\deg(\det A(\lambda)) + \deg(\det B(\lambda)) = 0$，故 $\det A(\lambda)$ 必为非零常数。
+
+\emph{充分性。} 设 $\det A(\lambda) = c \in \F^\times$。由第七章伴随矩阵公式（该公式仅涉及环上的加、减、乘运算，对任意交换环 $\F[\lambda]$ 均成立），$A(\lambda)$ 的伴随矩阵 $\operatorname{adj} A(\lambda) \in \F[\lambda]^{n\times n}$ 满足
+\[
+A(\lambda)\,\operatorname{adj} A(\lambda) = \bigl(\operatorname{adj} A(\lambda)\bigr) A(\lambda) = c I_n.
+\]
+令 $B(\lambda) = c^{-1}\operatorname{adj} A(\lambda) \in \F[\lambda]^{n\times n}$，即得 $A(\lambda)B(\lambda) = B(\lambda)A(\lambda) = I_n$。
+\end{proof}
+
+类似数域上矩阵的初等变换，我们定义 $\lambda$-矩阵的三类\textbf{初等行变换}：
+\begin{enumerate}
+\item 互换第 $i$ 行与第 $j$ 行；
+\item 用\textbf{非零常数} $c \in \F^\times$ 乘第 $i$ 行；
+\item 将第 $j$ 行乘以任意多项式 $\varphi(\lambda) \in \F[\lambda]$ 后加到第 $i$ 行（$i\ne j$）。
+\end{enumerate}
+把“行”替换为“列”即得三类\textbf{初等列变换}。对单位矩阵 $I_m$ 施行一次初等行（或列）变换得到的矩阵称为\textbf{初等 $\lambda$-矩阵}。易验三类初等 $\lambda$-矩阵的行列式分别为 $-1, c, 1$，均属于 $\F^\times$，因而都是可逆 $\lambda$-矩阵，且其逆仍为同类型的初等 $\lambda$-矩阵。
+
+\begin{pitfall}[不可用非常数多项式数乘某一行或某一列]
+在第二类初等变换中，倍乘因子必须是\textbf{非零常数} $c\in\F^\times$，而不能是非常数多项式 $\varphi(\lambda)$！若将某一行乘以 $\lambda$，行列式将多出一个因子 $\lambda$，该变换在 $\F[\lambda]^{n\times n}$ 中不可逆，会破坏下文的不变因子与相似判定。唯有在第三类“倍加”变换中，才允许乘以任意多项式 $\varphi(\lambda)\in\F[\lambda]$。
+\end{pitfall}
+
+\begin{definition}[$\lambda$-矩阵的等价]
+若 $A(\lambda) \in \F[\lambda]^{m\times n}$ 经过有限次初等行变换与初等列变换化为 $B(\lambda)$，则称 $A(\lambda)$ 与 $B(\lambda)$ \textbf{等价}（或\textbf{相抵}），记作 $A(\lambda) \sim B(\lambda)$。
+\end{definition}
+
+初等变换的可逆性表明，$\sim$ 是 $\F[\lambda]^{m\times n}$ 上的等价关系。下文将证明：任何可逆 $\lambda$-矩阵均可分解为有限个初等 $\lambda$-矩阵之积，因此 $A(\lambda) \sim B(\lambda)$ 恰等价于存在可逆 $\lambda$-矩阵 $P(\lambda)\in\F[\lambda]^{m\times m}$ 与 $Q(\lambda)\in\F[\lambda]^{n\times n}$ 使得 $B(\lambda) = P(\lambda)A(\lambda)Q(\lambda)$。
+
+\section{Smith 标准形与行列式因子}
+
+在主理想整环 $\F[\lambda]$ 中，多项式带余除法（定理~\ref{thm:poly-division}）赋予我们类似整数辗转相除的降次工具，使任意 $\lambda$-矩阵都能经由初等变换化为极其规整的对角形。
+
+\begin{theorem}[史密斯（Smith）标准形]\label{thm:smith-normal-form}
+任意 $A(\lambda) \in \F[\lambda]^{m\times n}$ 均等价于如下形式的对角 $\lambda$-矩阵：
+\[
+S(\lambda) = \begin{pmatrix}
+d_1(\lambda) & & & & & \\
+& d_2(\lambda) & & & & \\
+& & \ddots & & & \\
+& & & d_r(\lambda) & & \\
+& & & & 0 & \\
+& & & & & \ddots
+\end{pmatrix}
+\in \F[\lambda]^{m\times n},
+\]
+其中 $r = \rank A(\lambda)$，每个 $d_i(\lambda) \in \F[\lambda]$ 为首一多项式，且满足整除链
+\[
+d_1(\lambda) \mid d_2(\lambda) \mid \cdots \mid d_r(\lambda).
+\]
+矩阵 $S(\lambda)$ 称为 $A(\lambda)$ 的\textbf{史密斯（Smith）标准形}。
+\end{theorem}
+\begin{proof}
+若 $A(\lambda)=O$，取 $r=0$ 即可。设 $A(\lambda)\ne O$，对矩阵中所有非零元素的最低次数施行良序归纳（或对阶数 $\min(m,n)$ 归纳）。
+
+\textbf{第一步：将左上角元化为能整除全矩阵所有元素的首一多项式。}
+在当前矩阵所有非零元素中，选取一个次数最低的元素 $a_{kl}(\lambda)$，通过互换行与列将其移至 $(1,1)$ 位置，不失一般性仍记为 $a_{11}(\lambda)$。
+\begin{itemize}
+\item 若第一行存在某元 $a_{1j}(\lambda)$（$j\ge 2$）不能被 $a_{11}(\lambda)$ 整除，由带余除法写 $a_{1j}(\lambda) = q(\lambda)a_{11}(\lambda) + r(\lambda)$，其中 $0 \le \deg r(\lambda) < \deg a_{11}(\lambda)$。将第 $1$ 列的 $-q(\lambda)$ 倍加到第 $j$ 列，此时 $(1,j)$ 位置变为 $r(\lambda)\ne 0$，其次数严格低于原 $(1,1)$ 元！将 $r(\lambda)$ 换至 $(1,1)$ 位置重新开始。
+\item 若第一列存在某元 $a_{i1}(\lambda)$（$i\ge 2$）不能被 $a_{11}(\lambda)$ 整除，对称地做行倍加变换，同样得到次数严格更低的非零元素，换至 $(1,1)$ 位置重新开始。
+\item 若第一行与第一列所有元素都能被 $a_{11}(\lambda)$ 整除，则用第三类初等行、列变换将第一行与第一列除 $(1,1)$ 外的元素全部消为 $0$，矩阵化为分块形 $\diag(a_{11}(\lambda), A_1(\lambda))$。此时检查子块 $A_1(\lambda)$：若存在 $a_{ij}(\lambda)$（$i,j\ge 2$）不能被 $a_{11}(\lambda)$ 整除，则将第 $i$ 行加到第 $1$ 行，使 $(1,j)$ 位置出现 $a_{ij}(\lambda)$，再由上述第一行的带余除法消元立得次数严格更低的非零元。
+\end{itemize}
+由于非零多项式的次数为非负整数，每次“次数严格下降”的操作最多发生有限次。因此经过有限步后，必得到如下分块矩阵：
+\[
+\begin{pmatrix} d_1(\lambda) & 0 \\ 0 & A_1(\lambda) \end{pmatrix},
+\]
+其中 $d_1(\lambda)$（经第二类初等变换乘以首项系数的逆而化为首一）整除子块 $A_1(\lambda)$ 中的\textbf{每一个}元素。
+
+\textbf{第二步：对子块递归。}
+若 $A_1(\lambda)=O$，则证明完成；否则对 $A_1(\lambda)$ 重复上述过程。注意对 $A_1(\lambda)$ 施行的任何初等变换所产生的新元素，均为 $A_1(\lambda)$ 原元素的 $\F[\lambda]$-线性组合，因而\textbf{仍然被 $d_1(\lambda)$ 整除}。由对 $\min(m,n)$ 的归纳法，$A_1(\lambda)$ 可等价于 $\diag(d_2(\lambda),\ldots,d_r(\lambda),0,\ldots,0)$，满足 $d_2\mid \cdots \mid d_r$ 且 $d_1 \mid d_2$。最后由初等变换保持秩（下节亦由行列式因子独立印证）知 $r=\rank A(\lambda)$。
+\end{proof}
+
+\begin{corollary}[可逆 $\lambda$-矩阵分解为初等矩阵之积]\label{cor:unimodular-product}
+矩阵 $P(\lambda)\in\F[\lambda]^{n\times n}$ 可逆，当且仅当 $P(\lambda)$ 可表示为有限个初等 $\lambda$-矩阵之积。因此，$A(\lambda)\sim B(\lambda)$ 当且仅当存在可逆 $\lambda$-矩阵 $P(\lambda)\in\F[\lambda]^{m\times m}, Q(\lambda)\in\F[\lambda]^{n\times n}$ 使 $B(\lambda)=P(\lambda)A(\lambda)Q(\lambda)$。
+\end{corollary}
+\begin{proof}
+充分性显然。反之，设 $P(\lambda)$ 可逆，则 $\det P(\lambda)\in\F^\times$。按定理~\ref{thm:smith-normal-form}，存在初等 $\lambda$-矩阵之积 $E_1(\lambda), E_2(\lambda)$ 使 $E_1(\lambda)P(\lambda)E_2(\lambda) = S(\lambda)$ 为 Smith 标准形。两边取行列式，因 $\det E_1, \det E_2, \det P \in \F^\times$，故 $\det S(\lambda) \in \F^\times$。但 $S(\lambda)$ 对角元为首一多项式，其乘积为非零常数当且仅当 $S(\lambda)=I_n$！于是 $P(\lambda) = E_1(\lambda)^{-1}E_2(\lambda)^{-1}$ 为有限个初等 $\lambda$-矩阵之积。
+\end{proof}
+
+现在我们证明 Smith 标准形由 $A(\lambda)$ \textbf{唯一确定}。为此引入行列式因子。
+
+\begin{definition}[行列式因子与不变因子]
+设 $A(\lambda)\in\F[\lambda]^{m\times n}$ 的秩为 $r$。对每个 $k=1,2,\ldots,r$，$A(\lambda)$ 所有 $k$ 阶子式的首一最大公因式称为 $A(\lambda)$ 的 \textbf{$k$ 阶行列式因子}，记为 $D_k(\lambda)$；约定 $D_0(\lambda)=1$。
+
+在 $A(\lambda)$ 的 Smith 标准形中，主对角线上的非零首一多项式 $d_1(\lambda), d_2(\lambda), \ldots, d_r(\lambda)$ 称为 $A(\lambda)$ 的\textbf{不变因子}（invariant factors）。
+\end{definition}
+
+\begin{theorem}[行列式因子的等价不变性与 Smith 标准形的唯一性]\label{thm:det-divisor-invariance}
+若 $A(\lambda) \sim B(\lambda)$，则它们具有相同的秩以及相同的各阶行列式因子 $D_k(\lambda)$（$1\le k\le r$）。此外，$A(\lambda)$ 的不变因子由行列式因子唯一决定：
+\[
+D_k(\lambda) = d_1(\lambda)d_2(\lambda)\cdots d_k(\lambda), \qquad d_k(\lambda) = \frac{D_k(\lambda)}{D_{k-1}(\lambda)} \quad (k=1,2,\ldots,r).
+\]
+特别地，每个 $\lambda$-矩阵的 Smith 标准形是唯一的；$A(\lambda)\sim B(\lambda)$ 当且仅当它们有相同的秩与相同的不变因子（或相同的行列式因子）。
+\end{theorem}
+\begin{proof}
+只需证明一次初等行（或列）变换不改变 $k$ 阶行列式因子 $D_k(\lambda)$。设 $A(\lambda)$ 经一次初等行变换变为 $B(\lambda)$：
+\begin{enumerate}
+\item 互换两行仅改变部分 $k$ 阶子式的符号，子式集合（忽略符号）不变；
+\item 用 $c\in\F^\times$ 乘某行仅使包含该行的 $k$ 阶子式乘以非零常数 $c$，不改变最大公因式；
+\item 将第 $j$ 行的 $\varphi(\lambda)$ 倍加到第 $i$ 行时，按行列式对第 $i$ 行的线性性，$B(\lambda)$ 的任一 $k$ 阶子式要么等于 $A(\lambda)$ 的同名子式，要么是 $A(\lambda)$ 的某两个 $k$ 阶子式的 $\F[\lambda]$-线性组合。故 $A(\lambda)$ 的 $k$ 阶行列式因子 $D_k(A)$ 整除 $B(\lambda)$ 的一切 $k$ 阶子式，从而 $D_k(A) \mid D_k(B)$。由于初等变换可逆，$B(\lambda)$ 亦可经一次初等行变换回到 $A(\lambda)$，故同样有 $D_k(B)\mid D_k(A)$。两者均首一，所以 $D_k(A)=D_k(B)$。
+\end{enumerate}
+初等列变换同理。由此，对于 $A(\lambda)$ 的任一 Smith 标准形 $S(\lambda)=\diag(d_1,\ldots,d_r,0,\ldots,0)$，$S(\lambda)$ 的所有非零 $k$ 阶子式形如 $d_{i_1}(\lambda)d_{i_2}(\lambda)\cdots d_{i_k}(\lambda)$（$1\le i_1<\cdots<i_k\le r$）。因 $d_1\mid d_2\mid \cdots \mid d_r$，对任意 $1\le i_1<\cdots<i_k\le r$ 均有 $d_1\mid d_{i_1}, d_2\mid d_{i_2}, \ldots, d_k\mid d_{i_k}$，故乘积 $d_1d_2\cdots d_k$ 整除所有 $k$ 阶子式，且自身就是最左上方的 $k$ 阶子式！于是
+\[
+D_k(\lambda) = d_1(\lambda)d_2(\lambda)\cdots d_k(\lambda) \qquad (1\le k\le r).
+\]
+作商即得 $d_k(\lambda) = D_k(\lambda)/D_{k-1}(\lambda)$，从而 $d_1,\ldots,d_r$ 与 Smith 标准形均唯一确定。
+\end{proof}
+
+\begin{example}[title={求 Smith 标准形与行列式因子}]
+求 $\lambda$-矩阵
+\[
+A(\lambda) = \begin{pmatrix}
+\lambda - 1 & 0 & 0 \\
+0 & \lambda - 1 & -1 \\
+0 & 0 & \lambda - 1
+\end{pmatrix}
+\]
+的 Smith 标准形、行列式因子与不变因子。
+\begin{solution}
+矩阵中次数最低的非零元是 $(2,3)$ 位置的常数 $-1$。经初等变换：
+\begin{align*}
+A(\lambda)
+&\xrightarrow{r_1\leftrightarrow r_2,\ c_1\leftrightarrow c_3}
+\begin{pmatrix}
+-1 & \lambda-1 & 0 \\
+0 & 0 & \lambda-1 \\
+\lambda-1 & 0 & 0
+\end{pmatrix}
+\xrightarrow{(-1)r_1}
+\begin{pmatrix}
+1 & 1-\lambda & 0 \\
+0 & 0 & \lambda-1 \\
+\lambda-1 & 0 & 0
+\end{pmatrix} \\
+&\xrightarrow{\substack{c_2 + (\lambda-1)c_1 \\ r_3 - (\lambda-1)r_1}}
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 0 & \lambda-1 \\
+0 & (\lambda-1)^2 & 0
+\end{pmatrix}
+\xrightarrow{r_2\leftrightarrow r_3,\ c_2\leftrightarrow c_3}
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & \lambda-1 & 0 \\
+0 & 0 & (\lambda-1)^2
+\end{pmatrix}.
+\end{align*}
+因此 $S(\lambda) = \diag\bigl(1,\, \lambda-1,\, (\lambda-1)^2\bigr)$。不变因子为 $d_1(\lambda)=1,\ d_2(\lambda)=\lambda-1,\ d_3(\lambda)=(\lambda-1)^2$。
+
+我们也可以直接用行列式因子交叉验算：
+\begin{itemize}
+\item $1$ 阶子式包含 $-1$，故 $D_1(\lambda)=1$；
+\item $2$ 阶非零子式为 $(\lambda-1)^2$ 与 $-(\lambda-1)$，其首一最大公因式为 $D_2(\lambda)=\lambda-1$；
+\item $3$ 阶子式即 $\det A(\lambda)=(\lambda-1)^3$，故 $D_3(\lambda)=(\lambda-1)^3$。
+\end{itemize}
+作商立得 $d_1=1,\ d_2=D_2/D_1=\lambda-1,\ d_3=D_3/D_2=(\lambda-1)^2$，与初等变换结果完全吻合。
+\end{solution}
+\end{example}
+
+\section{矩阵相似的 \texorpdfstring{$\lambda$}{λ}-矩阵判据与初等因子}
+
+现在回到核心问题：两个数域 $\F$ 上的 $n$ 阶方阵 $A, B \in \F^{n\times n}$ 何时相似？与 $A$ 相伴的特征矩阵 $\lambda I - A \in \F[\lambda]^{n\times n}$ 显然是 $n$ 阶满秩 $\lambda$-矩阵（其行列式 $\det(\lambda I - A)$ 为 $n$ 次首一多项式）。下面这条基本定理将矩阵的相似关系完全等价地翻译为特征矩阵的等价关系。
+
+\begin{theorem}[矩阵相似与特征矩阵等价]
+设 $A, B \in \F^{n\times n}$。\label{thm:similarity-equiv}则 $A$ 与 $B$ 在域 $\F$ 上相似，当且仅当特征矩阵 $\lambda I - A$ 与 $\lambda I - B$ 在 $\F[\lambda]^{n\times n}$ 中等价，即
+\[
+\exists\, P\in\mathrm{GL}_n(\F),\ B = P^{-1}AP
+\iff
+\lambda I - A \sim \lambda I - B.
+\]
+\end{theorem}
+
+为给出完全严谨的证明，先建立矩阵系数多项式的带余除法。任何 $M(\lambda)\in\F[\lambda]^{n\times n}$ 都可按 $\lambda$ 的幂次整理为矩阵多项式 $M(\lambda) = M_0 + M_1\lambda + \cdots + M_s\lambda^s$（$M_k\in\F^{n\times n}$）。
+
+\begin{lemma}[矩阵多项式的左、右带余除法]\label{lem:matrix-poly-div}
+设 $M(\lambda) \in \F[\lambda]^{n\times n}$，$A \in \F^{n\times n}$。则存在唯一的 $Q_L(\lambda), Q_R(\lambda)\in\F[\lambda]^{n\times n}$ 与常矩阵 $R_L, R_R\in\F^{n\times n}$ 使得
+\[
+M(\lambda) = (\lambda I - A)Q_L(\lambda) + R_L, \qquad M(\lambda) = Q_R(\lambda)(\lambda I - A) + R_R.
+\]
+\end{lemma}
+\begin{proof}
+只证左除法（右除法完全对称）。将 $M(\lambda) = \sum_{k=0}^s \lambda^k M_k$ 与常数矩阵 $R_L = \sum_{k=0}^s A^k M_k$ 作差：
+\[
+M(\lambda) - R_L = \sum_{k=1}^s (\lambda^k I - A^k)M_k
+= (\lambda I - A)\sum_{k=1}^s \left(\sum_{j=0}^{k-1}\lambda^{k-1-j} A^j\right) M_k.
+\]
+取 $Q_L(\lambda) = \sum_{k=1}^s \bigl(\sum_{j=0}^{k-1}\lambda^{k-1-j} A^j\bigr) M_k$ 即证存在性。
+
+若还有 $M(\lambda) = (\lambda I - A)\tilde Q_L(\lambda) + \tilde R_L$，则 $(\lambda I - A)\bigl(Q_L(\lambda)-\tilde Q_L(\lambda)\bigr) = \tilde R_L - R_L$。若 $Q_L - \tilde Q_L \ne O$，设其最高次项为 $\lambda^d C$（$C\ne O$），则左端最高次项为 $\lambda^{d+1}C\ne O$，与右端为常矩阵矛盾！故 $Q_L = \tilde Q_L$ 且 $R_L = \tilde R_L$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:similarity-equiv} 的证明]
+\emph{必要性。} 若 $B = P^{-1}AP$（$P\in\mathrm{GL}_n(\F)$），则 $P$ 与 $P^{-1}$ 均为常数可逆 $\lambda$-矩阵，且
+\[
+\lambda I - B = P^{-1}(\lambda I - A)P,
+\]
+故 $\lambda I - A \sim \lambda I - B$。
+
+\emph{充分性。} 设 $\lambda I - A \sim \lambda I - B$。由推论~\ref{cor:unimodular-product}，存在可逆 $\lambda$-矩阵 $U(\lambda), V(\lambda) \in \F[\lambda]^{n\times n}$ 使得
+\begin{equation}\label{eq:uv-equiv}
+U(\lambda)(\lambda I - A) = (\lambda I - B)V(\lambda).
+\end{equation}
+对 $U(\lambda)$ 关于 $\lambda I - B$ 作左带余除法，并对 $U(\lambda)^{-1}$ 关于 $\lambda I - A$ 作左带余除法（引理~\ref{lem:matrix-poly-div}）：
+\[
+U(\lambda) = (\lambda I - B)Q(\lambda) + U_0, \qquad U(\lambda)^{-1} = (\lambda I - A)S(\lambda) + W_0,
+\]
+其中 $U_0, W_0 \in \F^{n\times n}$ 为常矩阵。将第一式代入~\eqref{eq:uv-equiv} 得
+\[
+(\lambda I - B)\bigl(Q(\lambda)(\lambda I - A) - V(\lambda)\bigr) + U_0(\lambda I - A) = O.
+\]
+另一方面，将 $U_0(\lambda I - A)$ 改写为 $(\lambda I - B)U_0 + (BU_0 - U_0A)$，代入上式有
+\[
+(\lambda I - B)\bigl(Q(\lambda)(\lambda I - A) - V(\lambda) + U_0\bigr) + (BU_0 - U_0A) = O.
+\]
+由于 $BU_0 - U_0A$ 是常矩阵，由左带余除法的唯一性（零矩阵的商与余数均为零），立得
+\begin{equation}\label{eq:bu0-u0a}
+BU_0 = U_0A.
+\end{equation}
+还需证明常矩阵 $U_0$ 可逆。由~\eqref{eq:uv-equiv} 与 $U(\lambda)^{-1}U(\lambda)=I$ 可得
+\[
+I = U(\lambda)^{-1}U(\lambda) = \bigl((\lambda I - A)S(\lambda) + W_0\bigr)U(\lambda).
+\]
+而由~\eqref{eq:bu0-u0a} 易验证 $U_0(\lambda I - A) = (\lambda I - B)U_0$；对 $U(\lambda)U(\lambda)^{-1}=I$ 代入两式并利用 $U_0(\lambda I - A) = (\lambda I - B)U_0$：
+\begin{align*}
+I = U(\lambda)U(\lambda)^{-1}
+&= \bigl((\lambda I - B)Q(\lambda) + U_0\bigr)\bigl((\lambda I - A)S(\lambda) + W_0\bigr) \\
+&= (\lambda I - B)\bigl[Q(\lambda)U(\lambda)^{-1} + U_0 S(\lambda)\bigr] + U_0 W_0.
+\end{align*}
+再次由对 $\lambda I - B$ 的左带余除法唯一性（$I = (\lambda I - B)\cdot O + I$），得 $U_0 W_0 = I$！因此 $U_0 \in \mathrm{GL}_n(\F)$ 可逆，结合~\eqref{eq:bu0-u0a} 即得 $B = U_0 A U_0^{-1}$。
+\end{proof}
+
+定理~\ref{thm:similarity-equiv} 立即带来一个极为深刻且实用的推论：
+
+\begin{corollary}[相似性的域扩张不变性]\label{cor:similarity-field-ext}
+设 $\F \subseteq \mathbb{K}$ 为域扩张（例如 $\Q \subseteq \R \subseteq \C$），$A, B \in \F^{n\times n}$。若 $A$ 与 $B$ 在大域 $\mathbb{K}$ 上相似，则它们必然已经在小域 $\F$ 上相似。
+\end{corollary}
+\begin{proof}
+对 $\lambda I - A$ 与 $\lambda I - B$ 在 $\F[\lambda]$ 上化为 Smith 标准形，所得初等变换在 $\mathbb{K}[\lambda]$ 中同样有效，故两矩阵在 $\F[\lambda]$ 与 $\mathbb{K}[\lambda]$ 中的不变因子完全相同。由 $A,B$ 在 $\mathbb{K}$ 上相似及定理~\ref{thm:similarity-equiv}，$\lambda I - A$ 与 $\lambda I - B$ 在 $\mathbb{K}[\lambda]$ 中等价，从而具有相同的不变因子；由此它们在 $\F[\lambda]$ 中亦等价，再由定理~\ref{thm:similarity-equiv} 即知 $A,B$ 在 $\F$ 上相似。
+\end{proof}
+
+对于特征矩阵 $\lambda I - A$ 的不变因子 $d_1(\lambda) \mid d_2(\lambda) \mid \cdots \mid d_n(\lambda)$（为方便起见，常把全部 $n$ 个对角元写出，其中前面若干个可能等于 $1$），它们与特征多项式、极小多项式之间有极简洁的联系：
+
+\begin{proposition}[不变因子与特征多项式、极小多项式]\label{prop:inv-char-min}
+设 $A\in\F^{n\times n}$，$\lambda I - A$ 的不变因子为 $d_1(\lambda)\mid d_2(\lambda)\mid \cdots \mid d_n(\lambda)$。则：
+\begin{enumerate}
+\item 特征多项式为所有不变因子之积：$\chi_A(\lambda) = \det(\lambda I - A) = d_1(\lambda)d_2(\lambda)\cdots d_n(\lambda)$；
+\item 极小多项式恰为最后一个（最大的）不变因子：$m_A(\lambda) = d_n(\lambda)$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第 (1) 条由 $D_n(\lambda) = d_1(\lambda)\cdots d_n(\lambda)$ 且 $D_n(\lambda)$ 为唯一的 $n$ 阶子式 $\det(\lambda I - A)$（已首一）立得。
+
+下证第 (2) 条。由伴随矩阵公式，
+\[
+(\lambda I - A)\,\operatorname{adj}(\lambda I - A) = \chi_A(\lambda) I_n.
+\]
+$\operatorname{adj}(\lambda I - A)$ 的元素恰为 $\lambda I - A$ 的全体 $n-1$ 阶代数余子式，其首一最大公因式正是 $D_{n-1}(\lambda)$。令 $B(\lambda) = \operatorname{adj}(\lambda I - A) / D_{n-1}(\lambda) \in \F[\lambda]^{n\times n}$，则 $B(\lambda)$ 各元素的最大公因式为 $1$（即 $B(\lambda)$ 不被任何非常数多项式整除），且
+\[
+(\lambda I - A)B(\lambda) = \frac{D_n(\lambda)}{D_{n-1}(\lambda)} I_n = d_n(\lambda) I_n.
+\]
+对 $d_n(\lambda)I_n$ 关于 $\lambda I - A$ 做左带余除法，因 $d_n(\lambda)I_n - d_n(A)$ 被 $\lambda I - A$ 左整除，而左端 $(\lambda I - A)B(\lambda)$ 余数为 $O$，故 $d_n(A)=O$，从而 $m_A(\lambda) \mid d_n(\lambda)$。
+
+反之，由 $m_A(A)=O$ 及引理~\ref{lem:matrix-poly-div}，存在 $C(\lambda)\in\F[\lambda]^{n\times n}$ 使 $m_A(\lambda)I_n = (\lambda I - A)C(\lambda)$。设 $d_n(\lambda) = m_A(\lambda)q(\lambda)$，则
+\[
+(\lambda I - A)B(\lambda) = d_n(\lambda)I_n = q(\lambda)m_A(\lambda)I_n = (\lambda I - A)\bigl(q(\lambda)C(\lambda)\bigr).
+\]
+在整环 $\F[\lambda]$ 上左乘 $\operatorname{adj}(\lambda I - A)$ 并消去非零多项式 $\chi_A(\lambda)$，得 $B(\lambda) = q(\lambda)C(\lambda)$。因 $B(\lambda)$ 各元素互素，必有 $q(\lambda)\in\F^\times$，又 $m_A, d_n$ 均首一，故 $m_A(\lambda) = d_n(\lambda)$。
+\end{proof}
+
+由唯一分解定理（定理~\ref{thm:ufd}），每个非常数不变因子 $d_i(\lambda)$ 都可在 $\F[\lambda]$ 中唯一分解为互异首一不可约多项式的幂次之积。
+
+\begin{definition}[初等因子]
+将 $A(\lambda) \in \F[\lambda]^{m\times n}$ 的每个\textbf{非常数}不变因子 $d_i(\lambda)$ 在 $\F[\lambda]$ 中分解为互异首一不可约多项式的幂次乘积：
+\[
+d_i(\lambda) = p_{i1}(\lambda)^{e_{i1}} p_{i2}(\lambda)^{e_{i2}} \cdots p_{it_i}(\lambda)^{e_{it_i}} \qquad (e_{ij}\ge 1).
+\]
+把所有非常数不变因子分解出的全部不可约多项式幂 $p_{ij}(\lambda)^{e_{ij}}$ 收集成一个多重集（相同者按出现次数重复计入），称为 $A(\lambda)$ 在域 $\F$ 上的\textbf{初等因子}（elementary divisors）。当 $A(\lambda)=\lambda I - A$ 时，也简称为矩阵 $A$ 在域 $\F$ 上的初等因子。
+\end{definition}
+
+由于 $d_1 \mid d_2 \mid \cdots \mid d_r$，不变因子与初等因子之间是一一对应的：
+\begin{itemize}
+\item \textbf{不变因子 $\to$ 初等因子}：将每个非常数 $d_i(\lambda)$ 在 $\F[\lambda]$ 中作不可约分解，保留所有素幂因子（计重数）。
+\item \textbf{初等因子 $\to$ 不变因子}：从最大的不变因子 $d_r(\lambda)$ 倒序构造——对每个出现的不可约多项式 $p(\lambda)$，在剩余的初等因子中取 $p(\lambda)$ 的最高次幂（若已用完则取 $1$）相乘，即得 $d_r(\lambda)$；划去已取用的因子，重复此步骤依次得 $d_{r-1}(\lambda), \ldots, d_1(\lambda)$，余下的位置补 $1$。
+\end{itemize}
+
+\begin{method}[用初等因子直接读取复矩阵的 Jordan 标准形]
+对于复矩阵 $A\in\C^{n\times n}$，$\C[\lambda]$ 中的首一不可约多项式全为一次式 $\lambda - \lambda_0$。一个 $k$ 阶 Jordan 块 $J_k(\lambda_0)$ 的特征矩阵为
+\[
+\lambda I_k - J_k(\lambda_0) = \begin{pmatrix}
+\lambda-\lambda_0 & -1 & & \\
+& \lambda-\lambda_0 & \ddots & \\
+& & \ddots & -1 \\
+& & & \lambda-\lambda_0
+\end{pmatrix}.
+\]
+其 $(k-1)$ 阶子式中包含右上角 $(k-1)\times(k-1)$ 三角块（行列式为 $(-1)^{k-1}$），故 $D_{k-1}(\lambda)=1$，而 $D_k(\lambda)=(\lambda-\lambda_0)^k$。从而 $\lambda I_k - J_k(\lambda_0)$ 的 Smith 标准形恰为 $\diag\bigl(1,\ldots,1,(\lambda-\lambda_0)^k\bigr)$，其\textbf{唯一}初等因子为 $(\lambda-\lambda_0)^k$！
+
+由于分块对角矩阵 $\diag(A_1(\lambda), A_2(\lambda))$ 的初等因子多重集等于各子块初等因子多重集的并集，我们立刻得到：
+\begin{quote}
+\emph{复矩阵 $A$ 的初等因子 $(\lambda-\lambda_1)^{k_1}, \ldots, (\lambda-\lambda_t)^{k_t}$ 与其 Jordan 标准形中的 Jordan 块 $J_{k_1}(\lambda_1), \ldots, J_{k_t}(\lambda_t)$ 构成严格的一一对应！}
+\end{quote}
+特别地，结合定理~\ref{thm:similarity-equiv}，这为第十章 Jordan 标准形的唯一性提供了第二条完全独立的纯代数证明，且给出一条不求广义特征向量即可确定所有 Jordan 块阶数的直接算法。
+\end{method}
+
+\section{友矩阵与 Frobenius 有理标准形}
+
+现在我们去掉“$\F$ 为代数闭域”的限制，在\textbf{任意域} $\F$ 上为每个不变因子构造一个标准块，使分块对角矩阵与原矩阵在 $\F$ 上相似。
+
+\begin{definition}[友矩阵]
+设 $f(\lambda) = \lambda^k + c_{k-1}\lambda^{k-1} + \cdots + c_1\lambda + c_0 \in \F[\lambda]$ 为 $k$ 次首一多项式（$k\ge 1$）。定义 $f(\lambda)$ 的\textbf{友矩阵}（companion matrix）为 $k\times k$ 矩阵
+\[
+C(f) = \begin{pmatrix}
+0 & 0 & \cdots & 0 & -c_0 \\
+1 & 0 & \cdots & 0 & -c_1 \\
+0 & 1 & \cdots & 0 & -c_2 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \cdots & 1 & -c_{k-1}
+\end{pmatrix} \in \F^{k\times k}
+\]
+（当 $k=1$ 时，$f(\lambda)=\lambda+c_0$，规定 $C(f)=(-c_0)$）。
+\end{definition}
+
+友矩阵的几何意义十分鲜明：若线性算子 $\mathcal{A}$ 在循环基 $v, \mathcal{A}v, \ldots, \mathcal{A}^{k-1}v$ 下满足 $\mathcal{A}^k v = -c_0 v - c_1\mathcal{A}v - \cdots - c_{k-1}\mathcal{A}^{k-1}v$，则 $\mathcal{A}$ 在该基下的矩阵恰为 $C(f)$！
+
+\begin{lemma}[友矩阵特征矩阵的 Smith 标准形]\label{lem:companion-smith}
+对任意 $k$ 次首一多项式 $f(\lambda) = \lambda^k + c_{k-1}\lambda^{k-1} + \cdots + c_1\lambda + c_0 \in \F[\lambda]$，特征矩阵 $\lambda I_k - C(f)$ 的 Smith 标准形为
+\[
+\lambda I_k - C(f) \sim \diag\bigl(1, 1, \ldots, 1, f(\lambda)\bigr).
+\]
+因此，$\chi_{C(f)}(\lambda) = m_{C(f)}(\lambda) = f(\lambda)$。
+\end{lemma}
+\begin{proof}
+当 $k=1$ 时，$\lambda I_1 - C(f) = (\lambda + c_0) = (f(\lambda))$，显然成立。设 $k\ge 2$，写出特征矩阵：
+\[
+\lambda I_k - C(f) = \begin{pmatrix}
+\lambda & 0 & \cdots & 0 & c_0 \\
+-1 & \lambda & \cdots & 0 & c_1 \\
+0 & -1 & \ddots & \vdots & c_2 \\
+\vdots & \vdots & \ddots & \lambda & \vdots \\
+0 & 0 & \cdots & -1 & \lambda + c_{k-1}
+\end{pmatrix}.
+\]
+其左下方的 $(k-1)\times(k-1)$ 子块（删去第 $1$ 行与第 $k$ 列）是主对角元全为 $-1$ 的上三角矩阵，行列式为 $(-1)^{k-1}\in\F^\times$，故 $D_{k-1}(\lambda) = 1$（从而 $D_1=\cdots=D_{k-1}=1$）。
+
+为求 $D_k(\lambda)=\det(\lambda I_k - C(f))$，依次将第 $2$ 行的 $\lambda$ 倍、第 $3$ 行的 $\lambda^2$ 倍、$\ldots$、第 $k$ 行的 $\lambda^{k-1}$ 倍全部加到第 $1$ 行，第 $1$ 行即化为
+\[
+\bigl(0,\ 0,\ \ldots,\ 0,\ c_0 + c_1\lambda + \cdots + c_{k-1}\lambda^{k-1} + \lambda^k\bigr) = \bigl(0,\ \ldots,\ 0,\ f(\lambda)\bigr).
+\]
+按第 $1$ 行展开，余子式为 $(-1)^{1+k}(-1)^{k-1} = 1$，故 $D_k(\lambda) = f(\lambda)$。由定理~\ref{thm:det-divisor-invariance}，不变因子恰为 $1,\ldots,1,f(\lambda)$，再由命题~\ref{prop:inv-char-min} 得 $\chi_{C(f)} = m_{C(f)} = f$。
+\end{proof}
+
+\begin{theorem}[弗罗贝尼乌斯（Frobenius）有理标准形]\label{thm:frobenius-rational-form}
+设 $\F$ 为任意域，$A\in\F^{n\times n}$。记 $\lambda I - A$ 的全部\textbf{非常数}不变因子为
+\[
+d_s(\lambda) \mid d_{s+1}(\lambda) \mid \cdots \mid d_n(\lambda) \qquad (\deg d_i \ge 1).
+\]
+则 $A$ 在域 $\F$ 上相似于分块对角矩阵
+\[
+F = \diag\bigl(C(d_s),\, C(d_{s+1}),\, \ldots,\, C(d_n)\bigr) \in \F^{n\times n},
+\]
+称为 $A$ 的\textbf{弗罗贝尼乌斯（Frobenius）有理标准形}（rational canonical form）。此外，满足整除链条件的此类有理标准形由 $A$ 唯一确定。
+\end{theorem}
+\begin{proof}
+首先验证阶数匹配：$\sum_{i=s}^n \deg d_i = \deg\bigl(\prod_{i=s}^n d_i\bigr) = \deg \chi_A = n$，故 $F\in\F^{n\times n}$。由引理~\ref{lem:companion-smith}，每个子块满足 $\lambda I - C(d_i) \sim \diag(1,\ldots,1,d_i(\lambda))$。将所有子块的等价变换拼成整体分块对角变换，再经适当的行、列置换将全部 $1$ 移至左上角，便有
+\[
+\lambda I - F \sim \diag\bigl(1,\ldots,1, d_s(\lambda), d_{s+1}(\lambda), \ldots, d_n(\lambda)\bigr).
+\]
+此恰为 $\lambda I - A$ 的 Smith 标准形，故 $\lambda I - A \sim \lambda I - F$。由定理~\ref{thm:similarity-equiv}，$A$ 与 $F$ 在 $\F$ 上相似。
+
+唯一性：若 $A$ 还相似于 $F'=\diag(C(g_1),\ldots,C(g_t))$ 且 $g_1\mid\cdots\mid g_t$（均为非常数首一多项式），则 $\lambda I - F' \sim \lambda I - A$，由 Smith 标准形的唯一性（定理~\ref{thm:det-divisor-invariance}），$(g_1,\ldots,g_t)$ 必与 $(d_s,\ldots,d_n)$ 完全一致，故 $F'=F$。
+\end{proof}
+
+名称中的“有理（rational）”二字含义深刻：求出 $F$ 与相似变换矩阵 $P$ 的全过程只需要在基域 $\F$ 中做加、减、乘、除四则运算（有理运算），\textbf{完全不需要求解多项式方程的根或作任何域扩张}！
+
+\begin{example}[title={同矩阵的有理标准形与 Jordan 标准形对比}]
+考虑有理数域 $\Q$ 上的 $4$ 阶矩阵
+\[
+A = \begin{pmatrix}
+0 & -1 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & -1 \\
+0 & 0 & 1 & 0
+\end{pmatrix} \in \Q^{4\times 4}.
+\]
+求 $A$ 在 $\Q$ 上的不变因子、初等因子与 Frobenius 有理标准形，并求 $A$ 在 $\C$ 上的初等因子与 Jordan 标准形。
+\begin{solution}
+写出特征矩阵
+\[
+\lambda I - A = \begin{pmatrix}
+\lambda & 1 & 0 & 0 \\
+-1 & \lambda & 0 & 0 \\
+0 & -1 & \lambda & 1 \\
+0 & 0 & -1 & \lambda
+\end{pmatrix}.
+\]
+观察其右上 $3\times 3$ 附近子式：删去第 $2$ 行与第 $1$ 列，或直接删去第 $1$ 行与第 $4$ 列，检查 $3$ 阶子式！删去第 $1$ 行与第 $4$ 列得子阵
+\[
+\begin{pmatrix}
+-1 & \lambda & 0 \\
+0 & -1 & \lambda \\
+0 & 0 & -1
+\end{pmatrix},
+\]
+其行列式为 $-1 \in \Q^\times$！这一发现极为省力：立即推出 $D_3(\lambda) = 1$，从而 $D_1(\lambda)=D_2(\lambda)=D_3(\lambda)=1$！
+
+再计算 $4$ 阶行列式：按分块下三角结构，$\det(\lambda I - A) = (\lambda^2+1)(\lambda^2+1) = (\lambda^2+1)^2$。因此：
+\begin{itemize}
+\item \textbf{不变因子}：$d_1=d_2=d_3=1$，$d_4(\lambda) = (\lambda^2+1)^2 = \lambda^4 + 2\lambda^2 + 1$；
+\item \textbf{在 $\Q$（或 $\R$）上的初等因子}：因 $\lambda^2+1$ 在 $\Q[\lambda]$ 与 $\R[\lambda]$ 中不可约，唯一初等因子为 $(\lambda^2+1)^2$；
+\item \textbf{Frobenius 有理标准形}（仅含一个 $4\times 4$ 友矩阵块）：
+\[
+F = C\bigl(\lambda^4 + 2\lambda^2 + 1\bigr) = \begin{pmatrix}
+0 & 0 & 0 & -1 \\
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & -2 \\
+0 & 0 & 1 & 0
+\end{pmatrix};
+\]
+\item \textbf{在 $\C$ 上的初等因子与 Jordan 标准形}：在 $\C[\lambda]$ 中 $d_4(\lambda) = (\lambda - \ii)^2(\lambda + \ii)^2$，故复初等因子为 $(\lambda - \ii)^2$ 与 $(\lambda + \ii)^2$，对应两个 $2$ 阶 Jordan 块：
+\[
+J = \diag\bigl(J_2(\ii),\, J_2(-\ii)\bigr)
+= \begin{pmatrix}
+\ii & 1 & 0 & 0 \\
+0 & \ii & 0 & 0 \\
+0 & 0 & -\ii & 1 \\
+0 & 0 & 0 & -\ii
+\end{pmatrix}.
+\]
+\end{itemize}
+可以看到：在 $\Q$ 上 $A$ 的有理标准形完全保留了有理系数，而在 $\C$ 上分解出共轭复特征值 $\pm\ii$ 后便化为更精细的 Jordan 块。
+\end{solution}
+\end{example}
+
+至此，第三部分关于一般域与代数闭域上的算子标准形体系全部合拢。下表总结了三种核心相似标准形的适用范围与结构特征：
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{标准形} & \textbf{基域要求} & \textbf{基本对角块} & \textbf{存在条件与分类不变量} \\
+\midrule
+对角形 & 任意域 $\F$ & $1\times 1$ 标量 $(\lambda_i)$ & $m_A(\lambda)$ 在 $\F[\lambda]$ 中无重根且全部分解为一次式 \\
+Jordan 标准形 & 代数闭域（或 $\chi_A$ 全分裂） & Jordan 块 $J_k(\lambda_0)$ & 总是存在；由复初等因子 $(\lambda-\lambda_0)^k$ 唯一决定 \\
+Frobenius 有理标准形 & \textbf{任意域 $\F$} & 友矩阵 $C(d_i)$ & 总是存在；由不变因子链 $d_s\mid\cdots\mid d_n$ 唯一决定 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{summary}[本章要点]
+\begin{enumerate}
+\item \textbf{$\lambda$-矩阵与幺模矩阵}：$A(\lambda)\in\F[\lambda]^{n\times n}$ 可逆当且仅当 $\det A(\lambda)\in\F^\times$，等价于可分解为有限个初等 $\lambda$-矩阵之积（第二类变换只能乘以非零常数）。
+\item \textbf{Smith 标准形与行列式因子}：任意 $\lambda$-矩阵等价于唯一的 Smith 标准形 $\diag(d_1,\ldots,d_r,0,\ldots,0)$，满足 $d_1\mid\cdots\mid d_r$ 且 $d_k=D_k/D_{k-1}$。
+\item \textbf{相似判据与域扩张不变性}：$A,B\in\F^{n\times n}$ 相似当且仅当 $\lambda I - A \sim \lambda I - B$（不变因子或初等因子相同）；相似性不因域扩张而改变。
+\item \textbf{极小多项式与标准形统一}：$\chi_A = d_1\cdots d_n$，$m_A = d_n$。任意域上 $A$ 唯一相似于 Frobenius 有理标准形 $\diag(C(d_s),\ldots,C(d_n))$；在 $\C$ 上初等因子 $(\lambda-\lambda_0)^k$ 与 Jordan 块 $J_k(\lambda_0)$ 一一对应。
+\end{enumerate}
+\end{summary}

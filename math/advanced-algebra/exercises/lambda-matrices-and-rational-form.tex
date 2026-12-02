@@ -1,0 +1,224 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+判断下列 $\lambda$-矩阵在 $\Q[\lambda]^{2\times 2}$ 中是否可逆；若可逆，求出其逆矩阵：
+\[
+A(\lambda) = \begin{pmatrix} \lambda^2 + 1 & \lambda \\ \lambda & 1 \end{pmatrix}, \qquad
+B(\lambda) = \begin{pmatrix} \lambda + 1 & \lambda \\ 2 & \lambda + 1 \end{pmatrix}.
+\]
+\begin{solution}
+计算行列式：
+\begin{itemize}
+\item $\det A(\lambda) = (\lambda^2+1)\cdot 1 - \lambda^2 = 1 \in \Q^\times$，故 $A(\lambda)$ 可逆。由二阶伴随矩阵公式得
+\[
+A(\lambda)^{-1} = \begin{pmatrix} 1 & -\lambda \\ -\lambda & \lambda^2+1 \end{pmatrix}.
+\]
+\item $\det B(\lambda) = (\lambda+1)^2 - 2\lambda = \lambda^2 + 1 \notin \Q^\times$，故 $B(\lambda)$ 在 $\Q[\lambda]^{2\times 2}$ 中不可逆（尽管其行列式在 $\Q[\lambda]$ 中非零，它在有理函数域 $\Q(\lambda)$ 上可逆，但在多项式环上不可逆）。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+求 $\lambda$-矩阵
+\[
+M(\lambda) = \begin{pmatrix}
+\lambda^2 - 1 & \lambda - 1 & 0 \\
+0 & \lambda^2 - \lambda & \lambda - 1 \\
+0 & 0 & (\lambda - 1)^2
+\end{pmatrix}
+\]
+的各阶行列式因子 $D_1(\lambda), D_2(\lambda), D_3(\lambda)$、不变因子及 Smith 标准形。
+\begin{solution}
+直接观察各阶子式：
+\begin{itemize}
+\item $1$ 阶子式为 $\lambda^2-1,\ \lambda-1,\ \lambda(\lambda-1),\ (\lambda-1)^2$，均被 $\lambda-1$ 整除且含 $\lambda-1$ 本身，故 $D_1(\lambda) = \lambda - 1$。
+\item $2$ 阶非零子式包括：左上角 $(\lambda^2-1)\lambda(\lambda-1) = \lambda(\lambda+1)(\lambda-1)^2$，右下角 $\lambda(\lambda-1)^3$，第 $1,2$ 行与第 $1,3$ 列子式 $(\lambda^2-1)(\lambda-1) = (\lambda+1)(\lambda-1)^2$，第 $1,3$ 行与第 $1,3$ 列子式 $(\lambda^2-1)(\lambda-1)^2$，第 $1,3$ 行与第 $2,3$ 列子式 $(\lambda-1)^3$。注意 $\gcd\bigl(\lambda+1,\, \lambda-1\bigr)=1$，故所有 $2$ 阶子式的首一最大公因式为 $D_2(\lambda) = (\lambda-1)^2$。
+\item $3$ 阶子式即 $\det M(\lambda) = \lambda(\lambda+1)(\lambda-1)^4$，故 $D_3(\lambda) = \lambda(\lambda+1)(\lambda-1)^4$。
+\end{itemize}
+作商得不变因子：
+\[
+d_1(\lambda) = \lambda - 1, \qquad
+d_2(\lambda) = \frac{D_2}{D_1} = \lambda - 1, \qquad
+d_3(\lambda) = \frac{D_3}{D_2} = \lambda(\lambda+1)(\lambda-1)^2.
+\]
+因此 Smith 标准形为 $\diag\bigl(\lambda-1,\, \lambda-1,\, \lambda(\lambda+1)(\lambda-1)^2\bigr)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+已知某 $6$ 阶复矩阵 $A\in\C^{6\times 6}$ 的初等因子为
+\[
+\lambda,\quad \lambda^2,\quad \lambda - 1,\quad (\lambda - 1)^2.
+\]
+求 $A$ 的全部不变因子 $d_1,\ldots,d_6$、特征多项式 $\chi_A(\lambda)$、极小多项式 $m_A(\lambda)$，并写出 $A$ 的 Jordan 标准形与 Frobenius 有理标准形。
+\begin{solution}
+按倒序每次取每个不可约因子的最高次幂构造不变因子：
+\begin{itemize}
+\item $d_6(\lambda) = \lambda^2(\lambda - 1)^2$；
+\item 划去 $\lambda^2$ 与 $(\lambda-1)^2$ 后剩余 $\lambda,\ \lambda-1$，故 $d_5(\lambda) = \lambda(\lambda - 1)$；
+\item 所有初等因子用完，余下补 $1$：$d_1=d_2=d_3=d_4=1$。
+\end{itemize}
+由此得 $\chi_A(\lambda) = d_5 d_6 = \lambda^3(\lambda-1)^3$，$m_A(\lambda) = d_6(\lambda) = \lambda^2(\lambda-1)^2$。
+
+\textbf{Jordan 标准形}（与初等因子一一对应）：
+\[
+J = \diag\bigl(J_1(0),\, J_2(0),\, J_1(1),\, J_2(1)\bigr).
+\]
+\textbf{Frobenius 有理标准形}：由非常数不变因子 $d_5(\lambda) = \lambda^2 - \lambda$ 与 $d_6(\lambda) = \lambda^4 - 2\lambda^3 + \lambda^2$ 得
+\[
+F = \diag\bigl(C(d_5),\, C(d_6)\bigr), \qquad
+C(d_5) = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix}, \qquad
+C(d_6) = \begin{pmatrix}
+0 & 0 & 0 & 0 \\
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & -1 \\
+0 & 0 & 1 & 2
+\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+利用 $\lambda$-矩阵与 Smith 标准形证明：在任意域 $\F$ 上，任一方阵 $A\in\F^{n\times n}$ 都与其转置矩阵 $A^{\mathsf T}$ 相似。
+\begin{solution}
+由于转置操作 $(\lambda I - A)^{\mathsf T} = \lambda I - A^{\mathsf T}$ 将每个 $k$ 阶子式映射为其转置（行列式不变），特征矩阵 $\lambda I - A$ 与 $\lambda I - A^{\mathsf T}$ 具有完全相同的各阶行列式因子 $D_k(\lambda)$（$1\le k\le n$）。由行列式因子的等价不变性与 Smith 标准形唯一性定理，两者具有相同的 Smith 标准形，从而 $\lambda I - A \sim \lambda I - A^{\mathsf T}$。再由矩阵相似与特征矩阵等价定理，必存在可逆矩阵 $P\in\mathrm{GL}_n(\F)$ 使得 $A^{\mathsf T} = P^{-1}AP$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\F^{n\times n}$。证明下列三个条件等价：
+\begin{enumerate}
+\item $A$ 的极小多项式等于特征多项式：$m_A(\lambda) = \chi_A(\lambda)$；
+\item $\lambda I - A$ 的前 $n-1$ 个不变因子全为 $1$（即 $A$ 相似于单个友矩阵 $C(\chi_A)$）；
+\item 存在向量 $v\in\F^n$ 使得 $\{v, Av, \ldots, A^{n-1}v\}$ 构成 $\F^n$ 的一组基（此时称 $A$ 为\textbf{循环矩阵/非减损矩阵}，nonderogatory matrix）。
+\end{enumerate}
+\begin{solution}
+$(1)\iff(2)$：由不变因子与特征多项式、极小多项式的关系，$\chi_A = d_1\cdots d_n$ 且 $m_A = d_n$。故 $m_A = \chi_A \iff d_1\cdots d_{n-1} = 1 \iff d_1=\cdots=d_{n-1}=1$。此时唯一非常数不变因子为 $d_n=\chi_A$，由 Frobenius 有理标准形定理 知 $A$ 相似于单个友矩阵 $C(\chi_A)$。
+
+$(2)\implies(3)$：若存在 $P\in\mathrm{GL}_n(\F)$ 使 $P^{-1}AP = C(\chi_A)$，取 $v = P e_1$（$e_1$ 为第一标准基向量）。由友矩阵定义，$C(\chi_A)^k e_1 = e_{k+1}$（$0\le k\le n-1$），故 $A^k v = P C(\chi_A)^k e_1 = P e_{k+1}$。因 $P$ 可逆，$\{v, Av, \ldots, A^{n-1}v\}$ 为 $\F^n$ 的一组基。
+
+$(3)\implies(1)$：若 $\{v, Av, \ldots, A^{n-1}v\}$ 线性无关，则对任意次数严格小于 $n$ 的非零多项式 $g(\lambda) = \sum_{k=0}^{n-1} a_k\lambda^k$，均有 $g(A)v = \sum_{k=0}^{n-1} a_k A^k v \ne 0$，从而 $g(A)\ne O$。故 $\deg m_A \ge n$；又 $m_A \mid \chi_A$ 且二者均首一，必有 $m_A = \chi_A$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+列出所有具有特征多项式 $\chi_A(\lambda) = (\lambda^2 + 1)^2 (\lambda - 2)^2$ 的 $6$ 阶实矩阵 $A\in\R^{6\times 6}$ 的全部可能的不变因子组（即 $\R^{6\times 6}$ 中互不相似的等价类个数），并对每类写出极小多项式。
+\begin{solution}
+在 $\R[\lambda]$ 中，首一不可约因子为 $p_1(\lambda)=\lambda^2+1$（重数 $2$）与 $p_2(\lambda)=\lambda-2$（重数 $2$）。
+\begin{itemize}
+\item $p_1$ 的初等因子划分有两种：$\{p_1^2\}$ 或 $\{p_1, p_1\}$；
+\item $p_2$ 的初等因子划分有两种：$\{p_2^2\}$ 或 $\{p_2, p_2\}$。
+\end{itemize}
+两者独立组合，共有 $2\times 2 = 4$ 个实相似等价类（记非常数不变因子与极小多项式 $m_A=d_6$）：
+\begin{enumerate}
+\item 初等因子 $\{p_1^2, p_2^2\}$：非常数不变因子 $d_6 = (\lambda^2+1)^2(\lambda-2)^2$，$m_A = (\lambda^2+1)^2(\lambda-2)^2$；
+\item 初等因子 $\{p_1^2, p_2, p_2\}$：非常数不变因子 $d_5 = \lambda-2,\ d_6 = (\lambda^2+1)^2(\lambda-2)$，$m_A = (\lambda^2+1)^2(\lambda-2)$；
+\item 初等因子 $\{p_1, p_1, p_2^2\}$：非常数不变因子 $d_5 = \lambda^2+1,\ d_6 = (\lambda^2+1)(\lambda-2)^2$，$m_A = (\lambda^2+1)(\lambda-2)^2$；
+\item 初等因子 $\{p_1, p_1, p_2, p_2\}$：非常数不变因子 $d_5 = (\lambda^2+1)(\lambda-2),\ d_6 = (\lambda^2+1)(\lambda-2)$，$m_A = (\lambda^2+1)(\lambda-2)$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求矩阵
+\[
+A = \begin{pmatrix}
+1 & 1 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 2
+\end{pmatrix} \in \Q^{3\times 3}
+\]
+的 Frobenius 有理标准形 $F$，并显式求出一个可逆矩阵 $P\in\mathrm{GL}_3(\Q)$ 使得 $P^{-1}AP = F$。
+\begin{solution}
+由分块结构，$A = \diag(J_2(1), (2))$，其初等因子为 $(\lambda-1)^2$ 与 $\lambda-2$。因两者互素，唯一的非常数不变因子为
+\[
+d_3(\lambda) = (\lambda-1)^2(\lambda-2) = \lambda^3 - 4\lambda^2 + 5\lambda - 2,
+\]
+故 Frobenius 有理标准形为单个 $3\times 3$ 友矩阵：
+\[
+F = C(d_3) = \begin{pmatrix}
+0 & 0 & 2 \\
+1 & 0 & -5 \\
+0 & 1 & 4
+\end{pmatrix}.
+\]
+为求 $P$，按习题 5 的构造只需找一个循环向量 $v\in\Q^3$ 使 $\{v, Av, A^2v\}$ 线性无关。取 $v = (0, 1, 1)^{\mathsf T}$（在两个根子空间中均含最高阶分量），计算得
+\[
+Av = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix}, \qquad
+A^2 v = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix}.
+\]
+令
+\[
+P = \begin{pmatrix} v & Av & A^2v \end{pmatrix} = \begin{pmatrix}
+0 & 1 & 2 \\
+1 & 1 & 1 \\
+1 & 2 & 4
+\end{pmatrix}.
+\]
+计算 $\det P = -1\cdot(4-1) + 2\cdot(2-1) = -1 \ne 0$，故 $P$ 可逆。再验证 $A^3 v = (3, 1, 8)^{\mathsf T} = 2v - 5Av + 4A^2v$，即 $AP = PF$，从而 $P^{-1}AP = F$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\Q^{n\times n}$ 满足 $A^3 = I_n$，且 $1$ 不是 $A$ 的特征值。证明：$n$ 必为偶数，且 $A$ 在 $\Q$ 上相似于分块对角矩阵 $\diag(C, C, \ldots, C)$，其中 $C = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$。
+\begin{solution}
+由 $A^3 - I_n = O$ 知 $m_A(\lambda) \mid (\lambda^3 - 1) = (\lambda - 1)(\lambda^2 + \lambda + 1)$。因 $1$ 不是 $A$ 的特征值，$\lambda - 1$ 不整除 $m_A(\lambda)$，故 $m_A(\lambda) \mid (\lambda^2 + \lambda + 1)$。由于 $\lambda^2 + \lambda + 1$ 在 $\Q[\lambda]$ 中不可约，必有 $m_A(\lambda) = \lambda^2 + \lambda + 1$。
+
+因为最大不变因子 $d_n(\lambda) = m_A(\lambda) = \lambda^2 + \lambda + 1$ 不可约，每个非常数不变因子 $d_i(\lambda)$（$d_i \mid d_n$）都只能等于 $\lambda^2 + \lambda + 1$！设非常数不变因子共有 $k$ 个，则 $\chi_A(\lambda) = (\lambda^2 + \lambda + 1)^k$，比较次数得 $n = 2k$ 为偶数。由 Frobenius 有理标准形定理，$A$ 在 $\Q$ 上相似于 $k$ 个友矩阵块 $C(\lambda^2+\lambda+1) = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}$ 组成的分块对角矩阵。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\C^{n\times n}$ 为实系数方阵（即 $A\in\R^{n\times n}$）。证明：若存在复可逆矩阵 $P\in\mathrm{GL}_n(\C)$ 使得 $P^{-1}AP$ 为实对角矩阵，则存在实可逆矩阵 $Q\in\mathrm{GL}_n(\R)$ 使得 $Q^{-1}AQ = P^{-1}AP$；进一步，直接利用 $P = P_1 + \ii P_2$（$P_1, P_2\in\R^{n\times n}$）给出一个不借助 $\lambda$-矩阵的初等证明。
+\begin{solution}
+\textbf{方法一（$\lambda$-矩阵法）：} 记 $D = P^{-1}AP \in \R^{n\times n}$。$A$ 与 $D$ 同属 $\R^{n\times n}$ 且在 $\C$ 上相似，由相似性的域扩张不变性，$A$ 与 $D$ 必在 $\R$ 上相似，即存在 $Q\in\mathrm{GL}_n(\R)$ 使 $Q^{-1}AQ = D$。
+
+\textbf{方法二（初等构造法）：} 已知 $AP = PD$。将 $P$ 分解为实部与虚部 $P = P_1 + \ii P_2$（$P_1, P_2\in\R^{n\times n}$），比较实部与虚部得
+\[
+A P_1 = P_1 D, \qquad A P_2 = P_2 D.
+\]
+对任意 $t\in\R$，令 $Q(t) = P_1 + t P_2 \in \R^{n\times n}$，则显然恒有 $A Q(t) = Q(t) D$。考虑实系数多项式 $f(t) = \det(P_1 + t P_2) \in \R[t]$：因为 $f(\ii) = \det(P_1 + \ii P_2) = \det P \ne 0$，故 $f(t)$ 不是零多项式！由于 $\R$ 是无限域，必存在某个实数 $t_0\in\R$ 使得 $f(t_0)\ne 0$。取 $Q = P_1 + t_0 P_2 \in \mathrm{GL}_n(\R)$，即得 $Q^{-1}AQ = D$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\F^{n\times n}$，$n\ge 1$，特征矩阵 $\lambda I - A$ 的非常数不变因子为 $d_s(\lambda)\mid \cdots \mid d_n(\lambda)$。证明：与 $A$ 可交换的全体矩阵构成的中心化子空间 $\mathcal{Z}(A) = \set{X\in\F^{n\times n} \mid AX = XA}$ 的维数满足
+\[
+\dim_{\F}\mathcal{Z}(A) \ge n,
+\]
+且等号成立当且仅当 $A$ 的极小多项式等于特征多项式（即 $A$ 为非减损矩阵，此时每个与 $A$ 可交换的矩阵都是 $A$ 的多项式）。
+\begin{solution}
+相似变换 $X \mapsto P^{-1}XP$ 诱导中心化子空间的线性同构 $\mathcal{Z}(A) \cong \mathcal{Z}(F)$，故不妨设 $A = F = \diag\bigl(C(d_s), \ldots, C(d_n)\bigr)$ 为 Frobenius 有理标准形，记各块阶数为 $k_i = \deg d_i$（$i=s,\ldots,n$），满足 $\sum_{i=s}^n k_i = n$。
+
+先看单个友矩阵块 $C(f)$（$f$ 为 $k$ 次首一多项式）。设 $X\in\F^{k\times k}$ 满足 $C(f)X = X C(f)$，记 $X$ 的第一列为 $x_1 = Xe_1$。由 $C(f)^j e_1 = e_{j+1}$（$0\le j\le k-1$），得 $X$ 的第 $j+1$ 列被 $x_1$ 唯一决定：
+\[
+Xe_{j+1} = X C(f)^j e_1 = C(f)^j X e_1 = C(f)^j x_1.
+\]
+又因 $\{e_1, C(f)e_1, \ldots, C(f)^{k-1}e_1\}$ 是 $\F^k$ 的基，存在唯一多项式 $g(\lambda)$（$\deg g < k$）使 $x_1 = g(C(f))e_1$，从而对所有 $j$ 有 $Xe_{j+1} = C(f)^j g(C(f))e_1 = g(C(f))e_{j+1}$，即 $X = g(C(f))$。故 $\mathcal{Z}(C(f)) = \F[C(f)]$，维数恰为 $k = \deg f$。
+
+一般地，将与 $F$ 可交换的矩阵按 $F$ 的分块方式分块为 $X = (X_{ij})_{s\le i,j\le n}$，则 $FX = XF$ 等价于
+\[
+C(d_i) X_{ij} = X_{ij} C(d_j) \qquad (\forall\, s\le i,j\le n).
+\]
+类似上述推理，$X_{ij}$ 的全部列由其第一列 $u = X_{ij}e_1 \in \F^{k_i}$ 唯一决定，而 $u$ 可行当且仅当 $d_j(C(d_i)) u = 0$。
+\begin{itemize}
+\item 当 $i=j$ 时，$d_i(C(d_i))=O$，故 $u$ 可在 $\F^{k_i}$ 中任取，贡献维数 $k_i$。
+\item 当 $i < j$ 时，因 $d_i \mid d_j$，仍有 $d_j(C(d_i)) = O$，故 $u$ 同样可在 $\F^{k_i}$ 中任取，贡献维数 $k_i$！
+\item 当 $i > j$ 时，$d_j \mid d_i$，写 $d_i = d_j q$，则 $\ker d_j(C(d_i)) = \im q(C(d_i))$ 的维数为 $\deg d_j = k_j$（因为 $C(d_i)$ 循环，其极小多项式为 $d_i=d_j q$，由零化关系知 $\dim\ker d_j(C(d_i)) = k_j$）。
+\end{itemize}
+汇总所有块的自由度，得精确维数公式（弗罗贝尼乌斯中心化子维数公式）：
+\[
+\dim_{\F}\mathcal{Z}(A) = \sum_{i=s}^n \sum_{j=s}^n \min(k_i, k_j) = \sum_{i=s}^n (2n - 2i + 1)\, k_i \ge \sum_{i=s}^n k_i = n.
+\]
+等号成立当且仅当只有一个非常数不变因子（即 $s=n$），亦即 $d_n = \chi_A$（$m_A = \chi_A$）。此时 $\dim_{\F}\mathcal{Z}(A) = n = \dim_{\F}\F[A]$，而 $\F[A]\subseteq\mathcal{Z}(A)$，故 $\mathcal{Z}(A) = \F[A]$，即每个与 $A$ 可交换的矩阵皆为 $A$ 的多项式。
+\end{solution}
+\end{exercise}
