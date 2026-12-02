@@ -1,0 +1,288 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{代数基础：群、环与域}
+
+第一部分的所有计算都立足于具体的实数数组 $\R^n$ 与实矩阵 $\R^{m\times n}$。然而，线性代数的真正威力在于其结论并不依赖于“实数”或“列向量”的外在形式：多项式、连续函数、矩阵本身，乃至编码理论中只含 $0$ 和 $1$ 的有限集合，都遵循同一套线性规律。要看清这一共性，必须引入近世代数的基本语言——\textbf{群、环与域}。本章与离散数学中的代数系统衔接，专门提炼高等代数最核心的代数基础设施：经典矩阵群、对称群 $S_n$ 与符号同态（为行列式奠基）、环与主理想整环（为多项式环 $\F[x]$ 与算子标准形奠基），以及一般域与域的特征（为抽象线性空间与二次型奠基）。
+
+\section{群、子群与经典矩阵群}
+
+\begin{definition}[群与阿贝尔群]
+设 $G$ 为非空集合，其上配备一个二元运算 $\cdot : G\times G \to G$（简称乘法，常省略乘号写为 $ab$）。若满足以下三条公理，则称 $(G,\cdot)$ 为一个\textbf{群}（group）：
+\begin{enumerate}
+\item \textbf{结合律}：对任意 $a,b,c\in G$，$(ab)c = a(bc)$；
+\item \textbf{单位元}：存在元素 $e\in G$，使对任意 $a\in G$ 均有 $ea = ae = a$；
+\item \textbf{逆元}：对任意 $a\in G$，存在元素 $a^{-1}\in G$，使 $aa^{-1}=a^{-1}a=e$。
+\end{enumerate}
+若运算还满足\textbf{交换律}（对任意 $a,b\in G$ 有 $ab=ba$），则称 $G$ 为\textbf{交换群}或\textbf{阿贝尔（Abel）群}；此时运算常写作加法 $+$，单位元写作 $0$，逆元写作 $-a$。
+\end{definition}
+
+直接由三条公理可推出群的若干基本法则：
+\begin{itemize}
+\item \textbf{单位元唯一}：若 $e,e'$ 均为单位元，则 $e = ee' = e'$；
+\item \textbf{逆元唯一}：若 $b,c$ 均为 $a$ 的逆元，则 $b = b(ac) = (ba)c = c$；
+\item \textbf{消去律}：$ab=ac\implies b=c$（两边左乘 $a^{-1}$），$ba=ca\implies b=c$（两边右乘 $a^{-1}$）；
+\item \textbf{反序律}：$(ab)^{-1}=b^{-1}a^{-1}$，且 $(a^{-1})^{-1}=a$。
+\end{itemize}
+
+\begin{definition}[子群]
+设 $(G,\cdot)$ 为群，$H\subseteq G$ 为非空子集。若 $H$ 关于 $G$ 的运算自身也构成群，则称 $H$ 为 $G$ 的\textbf{子群}，记作 $H\le G$。
+\end{definition}
+
+\begin{proposition}[子群的一步判别法]
+群 $G$ 的非空子集 $H$ 是子群，当且仅当对任意 $a,b\in H$，均有 $ab^{-1}\in H$。
+\end{proposition}
+
+\begin{proof}
+（必要性）若 $H\le G$，对任意 $a,b\in H$ 有 $b^{-1}\in H$，进而由运算封闭性得 $ab^{-1}\in H$。
+
+（充分性）因 $H$ 非空，任取 $x\in H$，取 $a=b=x$ 得 $e=xx^{-1}\in H$。再对任意 $b\in H$，取 $a=e$ 得 $b^{-1}=eb^{-1}\in H$。最后对任意 $a,b\in H$，因 $b^{-1}\in H$，有 $ab = a(b^{-1})^{-1}\in H$（封闭性）。结合律自动继承自 $G$，故 $H\le G$。
+\end{proof}
+
+线性代数中最自然、最重要的非交换群正是各类\textbf{矩阵群}：
+\begin{enumerate}
+\item \textbf{一般线性群} $\mathrm{GL}_n(\R) = \set{A\in\R^{n\times n} : A\text{ 可逆}}$。由第二章结论，矩阵乘法满足结合律，单位矩阵 $I_n$ 为单位元，可逆矩阵的乘积与逆仍可逆，故 $\mathrm{GL}_n(\R)$ 对矩阵乘法构成群（$n\ge 2$ 时非交换）。
+\item \textbf{正交群} $\mathrm{O}(n) = \set{Q\in\R^{n\times n} : Q^{\mathsf T}Q = I_n}$。验证它是 $\mathrm{GL}_n(\R)$ 的子群：$I_n\in\mathrm{O}(n)$ 故非空；若 $Q_1,Q_2\in\mathrm{O}(n)$，则 $Q_2^{-1}=Q_2^{\mathsf T}$ 且
+\[
+(Q_1Q_2^{-1})^{\mathsf T}(Q_1Q_2^{-1}) = Q_2 Q_1^{\mathsf T}Q_1 Q_2^{\mathsf T} = Q_2 I_n Q_2^{\mathsf T} = I_n,
+\]
+故 $Q_1Q_2^{-1}\in\mathrm{O}(n)$。第三章定义的全体 $n$ 阶置换矩阵又构成 $\mathrm{O}(n)$ 的一个阶为 $n!$ 的有限子群。
+\item \textbf{可逆上三角群} $B_n(\R)$ 与\textbf{单位下三角群} $U_n(\R)$：它们分别是 $\mathrm{GL}_n(\R)$ 的子群，这正是第三章证明 $LU$ 分解唯一性的代数背景。
+\item 后续引入行列式与复内积后，还将遇到\textbf{特殊线性群} $\mathrm{SL}_n(\R)=\set{A\in\mathrm{GL}_n(\R):\det A=1}$ 与\textbf{酉群} $\mathrm{U}(n)=\set{U\in\C^{n\times n}:U^{\mathsf H}U=I_n}$。
+\end{enumerate}
+
+\section{对称群 $S_n$、轮换分解与符号同态}
+
+置换矩阵背后的抽象群是\textbf{对称群}，它将在第七章直接决定行列式的定义与全部展开性质。
+
+\begin{definition}[对称群、轮换与对换]
+有限集合 $\set{1,2,\ldots,n}$ 到自身的全体双射在映射复合运算 $(\sigma\rho)(k)=\sigma(\rho(k))$ 下构成一个 $n!$ 阶群，称为 $n$ 次\textbf{对称群}（或置换群），记作 $S_n$。
+
+设 $i_1,i_2,\ldots,i_k$ 是 $\set{1,\ldots,n}$ 中 $k$ 个互不相同的元素。若置换 $\sigma\in S_n$ 将 $i_1\mapsto i_2\mapsto\cdots\mapsto i_k\mapsto i_1$ 且固定其余所有元素，则称 $\sigma$ 为一个 $k$-\textbf{轮换}，记作 $(i_1\,i_2\,\cdots\,i_k)$。特别地，$2$-轮换 $(i\,j)$ 称为\textbf{对换}（它仅交换 $i$ 与 $j$ 的位置）。
+\end{definition}
+
+容易看出，任何置换 $\sigma\in S_n$ 都可把 $\set{1,\ldots,n}$ 划分为若干互不相交的轨道，因此\textbf{每个置换均可表示为两两不相交轮换的乘积}（在不计轮换先后顺序与 $1$-轮换的意义下唯一）。进一步，每个 $k$-轮换都可拆成 $k-1$ 个对换的乘积：
+\[
+(i_1\,i_2\,\cdots\,i_k) = (i_1\,i_k)\cdots (i_1\,i_3)(i_1\,i_2),
+\]
+（从右向左逐一验证映射复合即可：$i_1\mapsto i_2$，$i_2\mapsto i_1\mapsto i_3$，$\ldots$，$i_k\mapsto i_1$）。因此\textbf{对换生成整个对称群 $S_n$}。
+
+同一个置换写成对换乘积的方式并不唯一，例如 $(1\,2)=(1\,3)(2\,3)(1\,3)$。但无论怎样分解，对换个数的\textbf{奇偶性}恒定不变。为了给这一经典事实及符号乘积公式一个完全严密且零跳跃的证明，我们引入判别多项式。
+
+\begin{definition}[逆序数与置换的符号]
+对置换 $\sigma\in S_n$，若指标对 $(i,j)$ 满足 $1\le i<j\le n$ 但 $\sigma(i)>\sigma(j)$，则称其构成一个\textbf{逆序}。逆序的总数称为 $\sigma$ 的\textbf{逆序数}，记作 $\tau(\sigma)$。定义 $\sigma$ 的\textbf{符号}为
+\[
+\operatorname{sgn}(\sigma) = (-1)^{\tau(\sigma)} \in \set{1,-1}.
+\]
+符号为 $+1$（即 $\tau(\sigma)$ 为偶数）的置换称为\textbf{偶置换}，符号为 $-1$（即 $\tau(\sigma)$ 为奇数）的置换称为\textbf{奇置换}。
+\end{definition}
+
+\begin{theorem}[符号同态定理与对换奇偶不变性]
+\label{thm:sgn-hom}
+符号映射 $\operatorname{sgn}: S_n \to \set{1,-1}$ 满足：
+\begin{enumerate}
+\item 对任意 $\sigma,\rho\in S_n$，有 $\operatorname{sgn}(\sigma\rho) = \operatorname{sgn}(\sigma)\operatorname{sgn}(\rho)$，且 $\operatorname{sgn}(\sigma^{-1})=\operatorname{sgn}(\sigma)$；
+\item 任意对换 $(a\,b)\ (a\neq b)$ 均为奇置换，即 $\operatorname{sgn}((a\,b))=-1$；
+\item 若 $\sigma$ 可写成 $t$ 个对换的乘积，则 $\operatorname{sgn}(\sigma)=(-1)^t$，从而 $t$ 与 $\tau(\sigma)$ 必具有相同的奇偶性。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+引入 $n$ 个独立变元 $x_1,\ldots,x_n$ 的交错乘积（范德蒙德多项式）
+\[
+\Delta(x_1,\ldots,x_n) = \prod_{1\le i<j\le n} (x_j - x_i).
+\]
+对任意 $\sigma\in S_n$，定义它对多项式 $f(x_1,\ldots,x_n)$ 的作用为 $(\sigma\cdot f)(x_1,\ldots,x_n)=f(x_{\sigma(1)},\ldots,x_{\sigma(n)})$。直接检验可得结合作用律：对任意 $\sigma,\rho\in S_n$，
+\[
+\bigl((\sigma\rho)\cdot f\bigr)(x_1,\ldots,x_n) = f(x_{\sigma(\rho(1))},\ldots,x_{\sigma(\rho(n))}) = \bigl(\sigma\cdot(\rho\cdot f)\bigr)(x_1,\ldots,x_n).
+\]
+现计算 $\sigma\cdot\Delta$：
+\[
+(\sigma\cdot\Delta)(x_1,\ldots,x_n) = \prod_{1\le i<j\le n} (x_{\sigma(j)} - x_{\sigma(i)}).
+\]
+由于 $\sigma$ 是双射，当 $(i,j)$ 遍历全部 $\binom{n}{2}$ 个无序对时，无序对 $\set{\sigma(i),\sigma(j)}$ 恰好不重不漏地遍历全部 $\binom{n}{2}$ 个无序对。若 $(i,j)$ 为顺序（$\sigma(i)<\sigma(j)$），因子 $(x_{\sigma(j)}-x_{\sigma(i)})$ 与 $\Delta$ 中对应因子同号；若 $(i,j)$ 为逆序（$\sigma(i)>\sigma(j)$），该因子恰为 $\Delta$ 中对应因子的相反数。因为共有 $\tau(\sigma)$ 个逆序对，故精确成立
+\[
+\sigma\cdot\Delta = (-1)^{\tau(\sigma)}\Delta = \operatorname{sgn}(\sigma)\Delta.
+\]
+
+(1) 将上述恒等式用于复合置换 $\sigma\rho$：
+\[
+\operatorname{sgn}(\sigma\rho)\Delta = (\sigma\rho)\cdot\Delta = \sigma\cdot(\rho\cdot\Delta)
+= \sigma\cdot\bigl(\operatorname{sgn}(\rho)\Delta\bigr)
+= \operatorname{sgn}(\rho)(\sigma\cdot\Delta)
+= \operatorname{sgn}(\sigma)\operatorname{sgn}(\rho)\Delta.
+\]
+由于 $\Delta$ 不是零多项式，比较系数立得 $\operatorname{sgn}(\sigma\rho)=\operatorname{sgn}(\sigma)\operatorname{sgn}(\rho)$。取 $\rho=\sigma^{-1}$ 及 $\operatorname{sgn}(\Id)=1$ 即得 $\operatorname{sgn}(\sigma^{-1})=\operatorname{sgn}(\sigma)$。
+
+(2) 设 $1\le a<b\le n$，考虑对换 $\pi=(a\,b)$ 对 $\Delta$ 的作用：
+\begin{itemize}
+\item 因子 $(x_b-x_a)$ 变为 $(x_a-x_b)=-(x_b-x_a)$，贡献一个负号；
+\item 对任意 $k\notin\set{a,b}$，两因子之积 $(x_k-x_a)(x_k-x_b)$ 在交换 $x_a,x_b$ 后完全不变；
+\item 其余不含 $a,b$ 的因子完全不变。
+\end{itemize}
+故 $\pi\cdot\Delta = -\Delta$，从而 $\operatorname{sgn}((a\,b))=-1$。
+
+(3) 若 $\sigma=\pi_1\pi_2\cdots\pi_t$（每个 $\pi_r$ 为对换），反复应用 (1) 与 (2) 得 $\operatorname{sgn}(\sigma)=\prod_{r=1}^t\operatorname{sgn}(\pi_r)=(-1)^t$。
+\end{proof}
+
+记全体偶置换构成的集合为 $A_n = \set{\sigma\in S_n : \operatorname{sgn}(\sigma)=1}$，称为 $n$ 次\textbf{交错群}。当 $n\ge 2$ 时，$A_n$ 是 $S_n$ 的阶为 $\frac{n!}{2}$ 的子群。同时，将每个置换 $\sigma\in S_n$ 对应到以 $\bm e_{\sigma(1)},\ldots,\bm e_{\sigma(n)}$ 为各列的置换矩阵 $P_\sigma$，由 $P_\sigma P_\rho \bm e_j = P_\sigma \bm e_{\rho(j)} = \bm e_{\sigma(\rho(j))} = P_{\sigma\rho}\bm e_j$ 可知 $P_\sigma P_\rho = P_{\sigma\rho}$，即 $S_n$ 与 $n$ 阶置换矩阵群具有完全相同的乘法结构。
+
+\section{环、整环与理想}
+
+群只包含一种二元运算；当集合同时配备“加法”与“乘法”两种相容运算时，便得到\textbf{环}。
+
+\begin{definition}[环、交换环与含幺环]
+设 $R$ 为非空集合，配备加法 $+$ 与乘法 $\cdot$ 两种二元运算。若满足：
+\begin{enumerate}
+\item $(R,+)$ 构成一个阿贝尔群（加法单位元记为 $0$）；
+\item 乘法满足结合律：$(ab)c = a(bc)$；
+\item 乘法对加法满足左、右分配律：$a(b+c)=ab+ac$，$(a+b)c=ac+bc$，
+\end{enumerate}
+则称 $(R,+,\cdot)$ 为一个\textbf{环}（ring）。若乘法还满足交换律，称为\textbf{交换环}；若存在乘法单位元 $1\in R$（$1\cdot a=a\cdot 1=a$），称为\textbf{含幺环}。
+\end{definition}
+
+在含幺环 $R$ 中，若元素 $u\in R$ 存在乘法逆元 $u^{-1}\in R$（$uu^{-1}=u^{-1}u=1$），称 $u$ 为 $R$ 的\textbf{可逆元}（或单位）。若非零元素 $a\in R$ 存在非零元素 $b\in R$ 使 $ab=0$（或 $ba=0$），则称 $a$ 为\textbf{零因子}。
+
+\begin{definition}[整环]
+一个交换含幺环 $R$（要求 $1\neq 0$）若不含任何零因子（即对任意 $a,b\in R$，$ab=0\implies a=0$ 或 $b=0$），则称为\textbf{整环}（integral domain）。
+\end{definition}
+
+高等代数中会频繁遇到两类截然不同的环：
+\begin{itemize}
+\item \textbf{方阵环} $M_n(\R)=\R^{n\times n}$：在矩阵加法与矩阵乘法下是含幺环（幺元 $I_n$），但当 $n\ge 2$ 时\textbf{既非交换环，又存在大量零因子}（如幂零矩阵 $N^2=O$）；其全体可逆元恰为一般线性群 $\mathrm{GL}_n(\R)$。
+\item \textbf{整数环 $\Z$ 与一元多项式环 $\F[x]$}：二者都是\textbf{整环}，因此满足乘法消去律（$ab=ac$ 且 $a\neq 0 \implies b=c$）。
+\end{itemize}
+
+在群论中，用来构造商群的特殊子集是正规子群；在环论中，扮演对应角色的是\textbf{理想}。
+
+\begin{definition}[理想与主理想]
+设 $R$ 为环，$I\subseteq R$ 为非空子集。若 $I$ 满足：
+\begin{enumerate}
+\item $(I,+)$ 是 $(R,+)$ 的子群（即对任意 $a,b\in I$ 有 $a-b\in I$）；
+\item \textbf{乘法吸收性}：对任意 $a\in I$ 与任意 $r\in R$，均有 $ra\in I$ 且 $ar\in I$，
+\end{enumerate}
+则称 $I$ 为 $R$ 的一个\textbf{理想}（ideal），记作 $I\trianglelefteq R$。
+
+在交换含幺环 $R$ 中，由单个元素 $a\in R$ 生成的理想 $(a) = aR = \set{ar : r\in R}$ 称为\textbf{主理想}。若整环 $R$ 中的每一个理想都是主理想，则称 $R$ 为\textbf{主理想整环}（PID）。
+\end{definition}
+
+\begin{example}[title={整数环 $\Z$ 是主理想整环}]
+证明：$\Z$ 的任意理想 $I$ 都形如 $d\Z = \set{kd:k\in\Z}$，其中 $d\ge 0$。
+
+\textbf{证明}：若 $I=\set{0}$，取 $d=0$ 即得 $I=0\Z$。若 $I\neq\set{0}$，则 $I$ 中必含非零整数 $a$，从而 $-a\in I$，故 $I$ 中必含正整数。由正整数的良序原理，取 $I$ 中最小的正整数记为 $d$。因 $d\in I$ 且 $I$ 对乘法吸收，故 $d\Z\subseteq I$。反之，对任意 $x\in I$，由整数带余除法写 $x=qd+r$，其中 $q,r\in\Z$ 且 $0\le r<d$。因 $x\in I$ 且 $qd\in I$，有 $r = x-qd\in I$。若 $r>0$ 则与 $d$ 是 $I$ 中最小正整数矛盾，故必有 $r=0$，即 $x=qd\in d\Z$。从而 $I=d\Z$。
+\end{example}
+
+这套“最小元 + 带余除法”的论证机制极具普适性：第八章中，我们只需把“最小正整数”替换为“最低次首一非零多项式”，便能一字不差地证明一元多项式环 $\F[x]$ 也是主理想整环，并由此自然引出最大公因式、Bézout 等式以及线性算子的极小多项式！
+
+\section{域、数域与域的特征}
+
+如果把整环中“允许加、减、乘”进一步加强为“允许对一切非零元做除法”，就得到线性代数最基础的标量舞台——\textbf{域}。
+
+\begin{definition}[域]
+设 $\F$ 是含幺交换环且 $1\neq 0$。若 $\F$ 中每一个非零元素都存在乘法逆元（即 $\F\setminus\set{0}$ 对乘法构成阿贝尔群），则称 $\F$ 为一个\textbf{域}（field）。
+\end{definition}
+
+任何域必是整环：若 $ab=0$ 且 $a\neq 0$，两边同乘 $a^{-1}$ 立即得 $b=0$。反之，无限整环（如 $\Z$）未必是域，但有限整环却自动成域：
+
+\begin{proposition}[有限整环必为域]
+\label{prop:finite-domain-field}
+设 $R$ 为有限整环（元素个数有限），则 $R$ 必为域。
+\end{proposition}
+
+\begin{proof}
+任取非零元 $a\in R\setminus\set{0}$，构造左乘映射 $L_a: R\to R,\ x\mapsto ax$。因为 $R$ 无零因子，若 $L_a(x)=L_a(y)$，则 $a(x-y)=0\implies x=y$，故 $L_a$ 是单射。由于 $R$ 是有限集，从有限集到自身的单射必是满射！特别地，必存在 $b\in R$ 使 $L_a(b)=ab=1$，即 $a$ 可逆。
+\end{proof}
+
+最常见的两类域是\textbf{数域}（复数域 $\C$ 的子域）与\textbf{有限域}：
+\begin{enumerate}
+\item \textbf{常见数域}：有理数域 $\Q$、实数域 $\R$、复数域 $\C$，以及二次扩域 $\Q(\sqrt{2})=\set{a+b\sqrt{2}:a,b\in\Q}$（检验非零元逆元：$\frac{1}{a+b\sqrt{2}}=\frac{a}{a^2-2b^2}-\frac{b}{a^2-2b^2}\sqrt{2}\in\Q(\sqrt{2})$，因为 $\sqrt{2}$ 无理保证了 $a^2-2b^2\neq 0$）。
+\item \textbf{模 $p$ 剩余类域 $\F_p = \Z/p\Z$}：设 $m\ge 2$ 为整数，模 $m$ 剩余类环 $\Z/m\Z=\set{\bar{0},\bar{1},\ldots,\overline{m-1}}$ 在模 $m$ 加法与乘法下构成交换含幺环。若 $m$ 为合数 $m=ab\ (1<a,b<m)$，则 $\bar{a}\bar{b}=\bar{0}$ 而 $\bar{a},\bar{b}\neq\bar{0}$，存在零因子故不是域；若 $m=p$ 为素数，则由素数整除性 $p\mid ab\implies p\mid a$ 或 $p\mid b$，知 $\Z/p\Z$ 无零因子，成为有限整环，由\cref{prop:finite-domain-field} 必为域，记作 $\F_p$。特别地，二元域 $\F_2=\set{0,1}$（满足 $1+1=0$）上的向量空间 $\F_2^n$ 是数字逻辑电路与线性纠错码的数学基础。
+\end{enumerate}
+
+\begin{definition}[域的特征]
+在域 $\F$ 中，对正整数 $k$ 记 $k\cdot 1_{\F}=\underbrace{1_{\F}+\cdots+1_{\F}}_{k\text{ 个}}$。若存在正整数 $k$ 使 $k\cdot 1_{\F}=0$，则称满足此条件的最小正整数为 $\F$ 的\textbf{特征}，记作 $\operatorname{char}\F$；若对一切正整数 $k$ 均有 $k\cdot 1_{\F}\neq 0$，则称 $\F$ 的特征为 $0$，记作 $\operatorname{char}\F=0$。
+\end{definition}
+
+\begin{proposition}[域的特征必为 $0$ 或素数]
+对任意域 $\F$，若 $\operatorname{char}\F\neq 0$，则 $\operatorname{char}\F$ 必为一个素数 $p$。
+\end{proposition}
+
+\begin{proof}
+设 $\operatorname{char}\F=m>0$。因 $1_{\F}\neq 0$，必有 $m\ge 2$。反证法：假设 $m$ 为合数，写 $m=ab$（$1<a,b<m$）。由环的分配律，
+\[
+(a\cdot 1_{\F})(b\cdot 1_{\F}) = (ab)\cdot 1_{\F} = m\cdot 1_{\F} = 0.
+\]
+因域无零因子，必有 $a\cdot 1_{\F}=0$ 或 $b\cdot 1_{\F}=0$，这与 $m$ 是使 $k\cdot 1_{\F}=0$ 成立的\textbf{最小}正整数矛盾。故 $m$ 必为素数。
+\end{proof}
+
+例如，$\operatorname{char}\Q=\operatorname{char}\R=\operatorname{char}\C=0$，而 $\operatorname{char}\F_p=p$。在线性代数中，域的特征并非冷僻细节：当 $\operatorname{char}\F=2$ 时，$2\cdot 1_{\F}=0$，一切涉及“除以 $2$”的公式（例如将方阵拆为对称部与反对称部 $A=\frac{1}{2}(A+A^{\mathsf T})+\frac{1}{2}(A-A^{\mathsf T})$，或从二次型交叉项折半恢复对称矩阵）都会失效。因此后续涉及对称双线性型与二次型的一般域陈述时，常常显式要求 $\operatorname{char}\F\neq 2$。
+
+\section{同态、同构与商结构}
+
+代数研究的核心不仅在于单个集合上的运算，更在于\textbf{保持运算的映射}——它把不同外观的代数对象统一起来。
+
+\begin{definition}[同态、核、像与同构]
+\begin{enumerate}
+\item 设 $(G,\cdot),(H,\circ)$ 为群。若映射 $\varphi:G\to H$ 满足对任意 $a,b\in G$ 有 $\varphi(ab)=\varphi(a)\circ\varphi(b)$，称 $\varphi$ 为\textbf{群同态}；定义其\textbf{核}与\textbf{像}分别为
+\[
+\ker\varphi = \set{a\in G : \varphi(a)=e_H},\qquad
+\im\varphi = \set{\varphi(a) : a\in G}.
+\]
+\item 设 $R,S$ 为环。若映射 $\psi:R\to S$ 同时保持加法与乘法（$\psi(a+b)=\psi(a)+\psi(b)$ 且 $\psi(ab)=\psi(a)\psi(b)$；对含幺环通常再要求 $\psi(1_R)=1_S$），称 $\psi$ 为\textbf{环同态}，其核为 $\ker\psi=\set{a\in R:\psi(a)=0_S}$。
+\item 既是同态又是双射的映射称为\textbf{同构}（isomorphism）；若存在从 $A$ 到 $B$ 的同构，则称 $A$ 与 $B$ 同构，记作 $A\cong B$。
+\end{enumerate}
+\end{definition}
+
+容易直接验证两条贯穿全部代数学的通用事实：
+\begin{itemize}
+\item \textbf{单射的核判据}：群同态 $\varphi$（或环同态 $\psi$）是单射，当且仅当其核平凡（$\ker\varphi=\set{e_G}$，或 $\ker\psi=\set{0_R}$）。事实上，若 $\varphi(a)=\varphi(b)$，则 $\varphi(ab^{-1})=e_H\implies ab^{-1}\in\ker\varphi$，故核平凡立即推出 $a=b$。
+\item \textbf{核的结构与商结构}：群同态的核必为正规子群，环同态的核必为理想。反之，给定环 $R$ 的任意理想 $I\trianglelefteq R$，定义等价关系 $a\equiv b\pmod I \iff a-b\in I$，全体陪集 $a+I$ 构成的集合记为\textbf{商环} $R/I$，按 $(a+I)+(b+I)=(a+b)+I$ 与 $(a+I)(b+I)=ab+I$ 良定义出环结构（理想的吸收性恰好保证了乘法与代表元选取无关！）。例如 $\Z/m\Z$ 正是 $\Z$ 对主理想 $m\Z$ 的商环。
+\end{itemize}
+
+\begin{example}[title={复数域的实矩阵实现}]
+考虑全体形如 $\begin{pmatrix}a & -b \\ b & a\end{pmatrix}\ (a,b\in\R)$ 的二阶实矩阵集合 $K\subseteq M_2(\R)$。定义映射
+\[
+\psi: \C \to K,\qquad \psi(a+b\ii) = \begin{pmatrix}a & -b \\ b & a\end{pmatrix}.
+\]
+容易直接验证 $\psi$ 是双射且保持加法与乘法：
+\[
+\psi\bigl((a+b\ii)(c+d\ii)\bigr)
+= \begin{pmatrix}ac-bd & -(ad+bc) \\ ad+bc & ac-bd\end{pmatrix}
+= \begin{pmatrix}a & -b \\ b & a\end{pmatrix}
+  \begin{pmatrix}c & -d \\ d & c\end{pmatrix}
+= \psi(a+b\ii)\psi(c+d\ii).
+\]
+因此 $\C \cong K$（域同构）。几何上，令 $a+b\ii = r(\cos\theta+\ii\sin\theta)$，则 $\psi(a+b\ii)=r\begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$，揭示了复数乘法本质上就是二维平面上的“缩放 + 旋转”！
+\end{example}
+
+至此，我们用\cref{fig:algebraic-hierarchy} 将本章建立的代数结构谱系收束起来：下一章的\textbf{线性空间}，本质上就是一个加法阿贝尔群 $(V,+)$ 配备了一个域 $\F$ 的相容数乘作用；而\textbf{线性映射}就是保持这两种结构的同态，其核、像与商空间将完整继承本章的代数蓝图。
+
+\lcfigure[caption={代数结构谱系与线性空间定位：从群逐步强化为阿贝尔群、环、整环与域；将阿贝尔群 $(V,+)$ 与域 $\F$ 的标量数乘结合，即得到一般数域上的线性空间。},label={fig:algebraic-hierarchy}]{algebraic-hierarchy}
+
+\begin{method}[快速检验代数结构（群/环/域）的核验清单]
+\begin{enumerate}
+\item \textbf{验证子群}：只需确认非空（通常检查单位元 $e\in H$）及 $a,b\in H\implies ab^{-1}\in H$，无需重复验证结合律。
+\item \textbf{验证子环或理想}：子环检查非空、减法封闭与乘法封闭；理想需把“内部乘法封闭”升级为“与大环 $R$ 任意元素相乘仍落回 $I$”。
+\item \textbf{验证有限集合是否为域}：先验证交换含幺环（$1\neq 0$），再只需验证无零因子即可，利用\cref{prop:finite-domain-field} 免去逐个找逆元的麻烦。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[初学群环域时的三个高频误区]
+\begin{enumerate}
+\item \textbf{混淆“无零因子”与“每个非零元可逆”}：整环 $\Z$ 与 $\F[x]$ 均无零因子，但绝大多数非零元没有乘法逆元；只有\textbf{有限}整环才自动成为域。
+\item \textbf{置换复合顺序颠倒}：本书统一采用映射复合习惯 $(\sigma\rho)(k)=\sigma(\rho(k))$（从右向左作用），与矩阵左乘向量 $(P_\sigma P_\rho)\bm x = P_\sigma(P_\rho\bm x)$ 完全一致。
+\item \textbf{在正特征域上套用实数习惯}：在 $\F_2$ 中 $1+1=0$，因此 $x=-x$ 且“$2x=0\implies x=0$”不再成立；任何涉及除以 $2$ 的定理在 $\operatorname{char}\F=2$ 时必须单独审视。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+群 $(G,\cdot)$ 抽象了可逆变换的复合结构，线性代数中体现为经典矩阵群（$\mathrm{GL}_n,\mathrm{O}(n),B_n,U_n$）与对称群 $S_n$；借助交错多项式 $\Delta$ 建立的符号同态 $\operatorname{sgn}:S_n\to\set{\pm 1}$ 严格证明了对换奇偶不变性。环 $(R,+,\cdot)$ 同时配备加法与乘法，按是否存在零因子分化出矩阵环 $M_n(\R)$ 与整环（$\Z,\F[x]$），其中带余除法导出主理想整环结构。进一步要求非零元均可逆即得域 $\F$（数域与有限域 $\F_p$），其特征必为 $0$ 或素数 $p$。同态、核、同构与商结构为下一章抽象线性空间与商空间奠定了统一语言。
+\end{summary}

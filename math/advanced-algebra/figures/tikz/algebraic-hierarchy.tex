@@ -1,0 +1,37 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{tikzpicture}[>=Latex]
+  \tikzset{
+    nodebox/.style={draw=lc-ink, thick, rounded corners=4pt, fill=lc-subtle,
+                    minimum width=2.45cm, minimum height=0.88cm, align=center, font=\small},
+    lbl/.style={font=\scriptsize, text=lc-note, align=center}
+  }
+
+  % Top chain: Group -> Abelian Group -> Ring -> Domain -> Field
+  \node[nodebox, draw=lc-vector, fill=lc-vector!10] (grp) at (0,2.2) {\textbf{群} $(G,\cdot)$\\ \scriptsize $\mathrm{GL}_n, S_n, \mathrm{O}(n)$};
+  \node[nodebox, draw=lc-vector, fill=lc-vector!14] (ab) at (3.3,2.2) {\textbf{阿贝尔群} $(V,+)$\\ \scriptsize 加法交换};
+  \node[nodebox, draw=lc-curve3, fill=lc-curve3!10] (ring) at (6.7,2.2) {\textbf{环} $(R,+,\cdot)$\\ \scriptsize $M_n(\R), \Z, \F[x]$};
+  \node[nodebox, draw=lc-curve4, fill=lc-curve4!12] (dom) at (10.1,2.2) {\textbf{整环}\\ \scriptsize 无零因子 $\Z,\F[x]$};
+  \node[nodebox, draw=lc-curve2, fill=lc-curve2!12] (fld) at (10.1,0.0) {\textbf{域} $\F$\\ \scriptsize $\Q,\R,\C,\F_p$};
+
+  % Vector space combining Abelian Group and Field
+  \node[nodebox, draw=lc-thm, fill=lc-thm!12, minimum width=3.6cm, minimum height=1.0cm] (vs) at (5.0,0.0)
+    {\textbf{线性空间} $(V, +, \F)$\\ \scriptsize 阿贝尔群 + 域的数乘作用};
+
+  \draw[->, thick, lc-ink] (grp) -- node[above, lbl] {交换律} (ab);
+  \draw[->, thick, lc-ink] (ab) -- node[above, lbl] {加乘法与分配律} (ring);
+  \draw[->, thick, lc-ink] (ring) -- node[above, lbl] {交换含幺无零因子} (dom);
+  \draw[->, thick, lc-ink] (dom) -- node[right, lbl] {非零元均可逆} (fld);
+
+  \draw[->, very thick, lc-thm] (ab.south) -- (3.3,0.95) -| (vs.north);
+  \draw[->, very thick, lc-thm] (fld.west) -- node[above, lbl] {标量数乘} (vs.east);
+\end{tikzpicture}

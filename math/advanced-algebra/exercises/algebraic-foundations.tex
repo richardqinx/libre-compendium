@@ -1,0 +1,165 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+判断下列集合关于给定运算是否构成群；若构成群，指出单位元与逆元；若不构成群，指出破坏了哪条公理：
+\begin{enumerate}
+\item 全体非零有理数 $\Q\setminus\set{0}$ 关于普通乘法；
+\item 全体实对称矩阵关于矩阵乘法；
+\item 全体 $n$ 阶可逆对角矩阵关于矩阵乘法。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item \textbf{构成阿贝尔群}：乘法封闭、满足结合律与交换律，单位元为 $1$，$q\neq 0$ 的逆元为 $q^{-1}$。
+\item \textbf{不构成群}：一则零矩阵不可逆，二则即使限制为可逆对称矩阵，乘法仍不封闭（一般地 $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}=BA\neq AB$，例如 $\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&2\end{pmatrix}=\begin{pmatrix}1&2\\1&0\end{pmatrix}$ 不对称）。
+\item \textbf{构成阿贝尔群}：两可逆对角阵乘积仍为可逆对角阵且满足交换律，单位元为 $I_n$，$\diag(d_1,\ldots,d_n)$ 的逆元为 $\diag(d_1^{-1},\ldots,d_n^{-1})$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+在对称群 $S_6$ 中，设置换 $\sigma$ 将 $(1,2,3,4,5,6)$ 依次映至 $(4,1,3,6,2,5)$。
+\begin{enumerate}
+\item 将 $\sigma$ 分解为两两不相交的轮换之积；
+\item 将 $\sigma$ 写成若干对换的乘积；
+\item 分别用逆序数 $\tau(\sigma)$ 与对换个数计算 $\operatorname{sgn}(\sigma)$，验证二者一致。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 追踪轨道：$1\mapsto 4\mapsto 6\mapsto 5\mapsto 2\mapsto 1$，$3\mapsto 3$。故不相交轮换分解为 $\sigma=(1\,4\,6\,5\,2)$（$3$ 为不动点）。
+\item 将 $5$-轮换拆为 $4$ 个对换：$\sigma=(1\,2)(1\,5)(1\,6)(1\,4)$。
+\item 计算排列 $413625$ 的逆序数：以各元素为右侧元素的逆序分别有 $4>1,3,2$（$3$ 个）、$3>2$（$1$ 个）、$6>2,5$（$2$ 个），总计 $\tau(\sigma)=3+1+2=6$，故 $\operatorname{sgn}(\sigma)=(-1)^6=+1$。由对换个数 $t=4$ 得 $(-1)^4=+1$，二者一致，$\sigma$ 为偶置换。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+写出模 $5$ 剩余类域 $\F_5=\set{0,1,2,3,4}$ 中每个非零元素的乘法逆元，并在 $\F_5$ 上求解二元线性方程组
+\[
+\begin{cases}
+2x + 3y = 1, \\
+4x + y = 2.
+\end{cases}
+\]
+\begin{solution}
+在 $\F_5$ 中：$1^{-1}=1$，$2\cdot 3=6\equiv 1\Rightarrow 2^{-1}=3,\ 3^{-1}=2$，$4\cdot 4=16\equiv 1\Rightarrow 4^{-1}=4$。
+
+对增广矩阵在 $\F_5$ 中做高斯消元：先将第一行乘以 $2^{-1}=3$，得 $x+4y=3$（因为 $3\cdot 3=9\equiv 4$）；再将第二行减去第一行的 $4$ 倍（等价于加上第一行，因为 $-4\equiv 1\pmod 5$）：
+\[
+(4+1)x + (1+4)y = 2+3 \implies 0x + 0y = 0 \pmod 5.
+\]
+两方程在 $\F_5$ 上等价！因此自由变量 $y=t\in\F_5$，回代得 $x=3-4t=3+t\pmod 5$，方程组在 $\F_5^2$ 中恰有 $5$ 个解：$(3,0),(4,1),(0,2),(1,3),(2,4)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $H_n(\R)$ 为全体 $n$ 阶单位上三角实矩阵（主对角元全为 $1$ 的上三角矩阵）的集合。证明 $H_n(\R)$ 是 $\mathrm{GL}_n(\R)$ 的子群。
+\begin{solution}
+首先 $I_n\in H_n(\R)$，故非空。设 $A,B\in H_n(\R)$。由第二章习题结论，$B$ 为主对角元全为 $1$ 的上三角矩阵，故 $B$ 可逆且 $B^{-1}$ 仍为主对角元全为 $1$ 的上三角矩阵，即 $B^{-1}\in H_n(\R)$。又两个上三角矩阵的乘积 $AB^{-1}$ 仍为上三角矩阵，且其主对角元为 $(AB^{-1})_{ii}=a_{ii}(B^{-1})_{ii}=1\cdot 1=1$，故 $AB^{-1}\in H_n(\R)$。由子群的一步判别法，$H_n(\R)\le \mathrm{GL}_n(\R)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $R=\Z/6\Z=\set{\bar{0},\bar{1},\bar{2},\bar{3},\bar{4},\bar{5}}$。
+\begin{enumerate}
+\item 找出 $R$ 中全部可逆元与全部零因子；
+\item 列出 $R$ 的全部理想，并说明为什么 $R$ 不是整环。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 可逆元为与 $6$ 互素的剩余类：$\bar{1},\bar{5}$（$\bar{1}^2=\bar{1},\ \bar{5}^2=\bar{1}$）。零因子为非零且与 $6$ 不互素的剩余类：$\bar{2},\bar{3},\bar{4}$（因为 $\bar{2}\cdot\bar{3}=\bar{0}$，$\bar{4}\cdot\bar{3}=\bar{0}$）。
+\item 因为 $R$ 含零因子 $\bar{2},\bar{3}$，故不是整环。$R$ 的加法子群均自动吸收乘法，对应 $6$ 的四个正因子 $1,2,3,6$，共有 $4$ 个理想：
+\[
+(\bar{0})=\set{\bar{0}},\quad
+(\bar{3})=\set{\bar{0},\bar{3}},\quad
+(\bar{2})=\set{\bar{0},\bar{2},\bar{4}},\quad
+(\bar{1})=R.
+\]
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+证明集合 $\Q(\sqrt{3})=\set{a+b\sqrt{3}:a,b\in\Q}$ 关于实数加法与乘法构成一个数域，并求 $(2-\sqrt{3})^{-1}$。
+\begin{solution}
+易见 $0,1\in\Q(\sqrt{3})$，且对任意 $x=a+b\sqrt{3},\ y=c+d\sqrt{3}\in\Q(\sqrt{3})$：
+\[
+x-y = (a-c)+(b-d)\sqrt{3}\in\Q(\sqrt{3}),\qquad
+xy = (ac+3bd)+(ad+bc)\sqrt{3}\in\Q(\sqrt{3}),
+\]
+故 $\Q(\sqrt{3})$ 是 $\R$ 的含幺子环（交换且 $1\neq 0$）。对任意非零元 $a+b\sqrt{3}\neq 0$，必有 $a^2-3b^2\neq 0$（否则若 $b\neq 0$ 则 $\sqrt{3}=\pm a/b\in\Q$ 矛盾，若 $b=0$ 则 $a=0$ 矛盾）。于是
+\[
+(a+b\sqrt{3})^{-1} = \frac{a-b\sqrt{3}}{a^2-3b^2} = \frac{a}{a^2-3b^2} - \frac{b}{a^2-3b^2}\sqrt{3}\in\Q(\sqrt{3}).
+\]
+故 $\Q(\sqrt{3})$ 为数域。特别地，$(2-\sqrt{3})^{-1}=\frac{2+\sqrt{3}}{4-3}=2+\sqrt{3}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $n\ge 2$，证明：矩阵环 $M_n(\R)$ 没有非平凡的双边理想，即 $M_n(\R)$ 的理想只有零理想 $\set{O}$ 与 $M_n(\R)$ 本身（这样的环称为单环）。
+\begin{solution}
+设 $I\trianglelefteq M_n(\R)$ 为非零理想，取非零矩阵 $A=(a_{ij})\in I$，则存在某元素 $a_{pq}\neq 0$。记 $E_{rs}$ 为第 $(r,s)$ 元为 $1$、其余全为 $0$ 的矩阵单位。容易验证乘法法则 $E_{rp} A E_{qs} = a_{pq} E_{rs}$。由于 $I$ 对左乘与右乘均吸收，对任意 $1\le r,s\le n$ 有
+\[
+E_{rs} = \left(\frac{1}{a_{pq}}E_{rp}\right) A E_{qs} \in I.
+\]
+特别地，单位矩阵 $I_n = \sum_{r=1}^n E_{rr}\in I$。再由吸收性，对任意 $B\in M_n(\R)$ 有 $B = B I_n\in I$，故 $I = M_n(\R)$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $\varphi: G\to H$ 为群同态。
+\begin{enumerate}
+\item 证明 $\ker\varphi$ 是 $G$ 的\textbf{正规子群}（即对任意 $k\in\ker\varphi$ 与 $g\in G$，均有 $gkg^{-1}\in\ker\varphi$）；
+\item （群第一同构定理）定义左陪集集合 $G/\ker\varphi = \set{g\ker\varphi : g\in G}$ 上的乘法为 $(g_1\ker\varphi)(g_2\ker\varphi)=(g_1g_2)\ker\varphi$。证明该乘法良定义（与代表元无关），且映射 $\bar{\varphi}(g\ker\varphi)=\varphi(g)$ 给出群同构 $G/\ker\varphi \cong \im\varphi$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 首先由 $\varphi(e_G)=\varphi(e_G e_G)=\varphi(e_G)^2$ 消去得 $\varphi(e_G)=e_H$，故 $e_G\in\ker\varphi$。若 $a,b\in\ker\varphi$，则 $\varphi(ab^{-1})=\varphi(a)\varphi(b)^{-1}=e_H e_H^{-1}=e_H$，故 $\ker\varphi\le G$。再对任意 $k\in\ker\varphi,\ g\in G$，
+\[
+\varphi(gkg^{-1}) = \varphi(g)\varphi(k)\varphi(g)^{-1} = \varphi(g)e_H\varphi(g)^{-1} = e_H,
+\]
+故 $gkg^{-1}\in\ker\varphi$。
+\item 记 $K=\ker\varphi$。若 $g_1K=g_1'K$ 且 $g_2K=g_2'K$，则存在 $k_1,k_2\in K$ 使 $g_1'=g_1k_1,\ g_2'=g_2k_2$。于是
+\[
+g_1'g_2' = g_1 k_1 g_2 k_2 = g_1 g_2 (g_2^{-1}k_1 g_2)k_2.
+\]
+由 $K$ 的正规性，$g_2^{-1}k_1 g_2\in K$，故 $(g_2^{-1}k_1 g_2)k_2\in K$，即 $g_1'g_2'K = g_1g_2K$，乘法良定义。显然 $G/K$ 对该乘法成群。再检查 $\bar{\varphi}$：若 $g_1K=g_2K$，则 $g_2^{-1}g_1\in K\Rightarrow \varphi(g_1)=\varphi(g_2)$，故 $\bar{\varphi}$ 良定义；反之 $\bar{\varphi}(g_1K)=\bar{\varphi}(g_2K)\Rightarrow \varphi(g_2^{-1}g_1)=e_H\Rightarrow g_1K=g_2K$，故单射；满射到 $\im\varphi$ 且保持乘法 $\bar{\varphi}(g_1Kg_2K)=\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)$，从而 $G/K\cong\im\varphi$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设域 $\F$ 的特征为素数 $p$（$\operatorname{char}\F=p$）。
+\begin{enumerate}
+\item 证明对任意 $a,b\in\F$，成立\textbf{弗罗贝尼乌斯（Frobenius）恒等式}：
+\[
+(a+b)^p = a^p + b^p;
+\]
+\item 证明映射 $\Phi:\F\to\F,\ \Phi(a)=a^p$ 是域 $\F$ 到自身的单射环同态；特别地，当 $\F$ 为有限域时，$\Phi$ 是自同构。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由交换环上的二项式定理，$(a+b)^p = a^p + b^p + \sum_{k=1}^{p-1}\binom{p}{k}a^k b^{p-k}$。对每个 $1\le k\le p-1$，整数 $\binom{p}{k}=\frac{p!}{k!(p-k)!}$ 中分子含素因子 $p$，而分母 $k!(p-k)!$ 中所有因子均严格小于 $p$，与 $p$ 互素，故 $p\mid \binom{p}{k}$。在特征 $p$ 的域中 $p\cdot 1_{\F}=0$，从而所有中间项系数 $\binom{p}{k}\cdot 1_{\F}=0$，得 $(a+b)^p = a^p+b^p$。
+\item 结合 (1) 与交换律 $(ab)^p = a^p b^p$ 以及 $1^p=1$，立知 $\Phi$ 为环同态。若 $\Phi(a)=a^p=0$，因域无零因子必有 $a=0$，故 $\ker\Phi=\set{0}$，$\Phi$ 为单射。当 $\F$ 有限时，有限集到自身的单射必为满射，故 $\Phi$ 为自同构。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $n\ge 2$，证明对称群 $S_n$ 中偶置换与奇置换的个数相等，均为 $\frac{n!}{2}$。
+\begin{solution}
+记 $A_n$ 为全体偶置换之集，$B_n=S_n\setminus A_n$ 为全体奇置换之集。因 $n\ge 2$，固定一个对换 $\pi=(1\,2)\in S_n$（$\operatorname{sgn}(\pi)=-1$），构造左乘映射
+\[
+f: A_n \to B_n,\qquad f(\sigma) = \pi\sigma.
+\]
+对任意 $\sigma\in A_n$，由符号同态定理，$\operatorname{sgn}(\pi\sigma)=\operatorname{sgn}(\pi)\operatorname{sgn}(\sigma)=(-1)\cdot 1=-1$，故 $\pi\sigma\in B_n$，映射良定义。若 $f(\sigma_1)=f(\sigma_2)$，即 $\pi\sigma_1=\pi\sigma_2$，由群消去律得 $\sigma_1=\sigma_2$（单射）。对任意 $\tau\in B_n$，令 $\sigma=\pi^{-1}\tau=\pi\tau$，则 $\operatorname{sgn}(\sigma)=(-1)(-1)=+1$ 即 $\sigma\in A_n$，且 $f(\sigma)=\pi^2\tau=\tau$（满射）。因此 $f$ 是双射，$|A_n|=|B_n|$。结合 $|A_n|+|B_n|=|S_n|=n!$，得 $|A_n|=|B_n|=\frac{n!}{2}$。
+\end{solution}
+\end{exercise}
