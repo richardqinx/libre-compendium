@@ -465,3 +465,50 @@ B((1,0,1)^{\mathsf T},(1,0,1)^{\mathsf T})=0,
 \end{solution}
 \end{exercise}
 
+\begin{exercise}[level=standard]
+求实对称矩阵
+\[
+A = \begin{pmatrix}
+1 & 2 & -1 \\
+2 & 8 & 2 \\
+-1 & 2 & 11
+\end{pmatrix}
+\]
+的 $LDL^{\mathsf T}$ 分解与 Cholesky 分解 $A = RR^{\mathsf T}$，并由此判定其正定性。
+\begin{solution}
+第一步主元 $d_1=1>0$，$\ell_{21}=2,\ \ell_{31}=-1$。消元后右下 $2\times 2$ Schur 补为
+\[
+\begin{pmatrix} 8 & 2 \\ 2 & 11 \end{pmatrix} - \begin{pmatrix} 2 \\ -1 \end{pmatrix}\begin{pmatrix} 2 & -1 \end{pmatrix}
+= \begin{pmatrix} 4 & 4 \\ 4 & 10 \end{pmatrix}.
+\]
+第二步主元 $d_2=4>0$，$\ell_{32}=1$，最终主元 $d_3 = 10 - 4\cdot 1^2 = 6 > 0$。全部主元均严格为正，故 $A>0$，且
+\[
+L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 1 & 1 \end{pmatrix}, \qquad
+D = \diag(1, 4, 6), \qquad
+R = L D^{1/2} = \begin{pmatrix}
+1 & 0 & 0 \\
+2 & 2 & 0 \\
+-1 & 2 & \sqrt{6}
+\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求平面二次曲线 $5x_1^2 + 4x_1x_2 + 2x_2^2 = 6$ 对应椭圆的两个主轴方向与半轴长度。
+\begin{solution}
+将方程写成 $\frac{1}{6}x^{\mathsf T}Ax = 1$ 或直接对 $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ 正交对角化。特征多项式为 $(\lambda-5)(\lambda-2)-4 = \lambda^2 - 7\lambda + 6 = (\lambda-6)(\lambda-1)$，特征值为 $\lambda_1=6,\ \lambda_2=1$：
+\begin{itemize}
+\item $\lambda_1=6$ 对应单位特征向量 $u_1 = \frac{1}{\sqrt{5}}(2, 1)^{\mathsf T}$；
+\item $\lambda_2=1$ 对应单位特征向量 $u_2 = \frac{1}{\sqrt{5}}(-1, 2)^{\mathsf T}$。
+\end{itemize}
+在主轴坐标 $y=U^{\mathsf T}x$ 下，方程化为 $6y_1^2 + y_2^2 = 6$，即 $\frac{y_1^2}{1^2} + \frac{y_2^2}{(\sqrt{6})^2} = 1$。故短半轴长为 $1$（沿 $u_1$ 方向），长半轴长为 $\sqrt{6}$（沿 $u_2$ 方向）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & a \end{pmatrix}$。验证 $A$ 的三个顺序主子式分别为 $1, 0, 0$（对任意 $a\in\R$ 均非负），并求使 $A$ 半正定的全部实数 $a$ 的集合。
+\begin{solution}
+直接计算顺序主子式：$\Delta_1 = 1,\ \Delta_2 = 1-1 = 0,\ \Delta_3 = 0$，无论 $a$ 取何值均非负。但检查全部主子式中的 $1$ 阶主子式 $A[\{3\},\{3\}] = a$ 可知，若 $a < 0$ 则 $A$ 不半正定（取 $x=(0,0,1)^{\mathsf T}$ 得 $x^{\mathsf T}Ax = a < 0$）。反之，当 $a \ge 0$ 时，二次型为 $x^{\mathsf T}Ax = (x_1+x_2)^2 + a x_3^2 \ge 0$，故 $A$ 半正定当且仅当 $a \ge 0$。
+\end{solution}
+\end{exercise}

@@ -11,15 +11,18 @@
 
 \chapter{二次型、对称双线性型与正定矩阵}
 
-\section{研究范围与预备事实}
+上一章在酉空间与正交变换框架下证明了实对称矩阵的谱定理（定理~\ref{thm:real-normal-forms}）：每个实对称矩阵 $A\in\R^{n\times n}$ 的特征值全为实数，且存在实正交矩阵 $U\in O(n)$ 使 $U^{\mathsf T}AU=\diag(\lambda_1,\ldots,\lambda_n)$。本章以此为出发点，在更一般的\textbf{可逆相合变换} $P^{\mathsf T}AP$ 下系统研究实二次型、对称双线性型、Sylvester 惯性定理以及正定矩阵的多重等价判据。
 
-本章主要在实数域 $\R$ 上讨论二次型、实对称矩阵和对称双线性型。若把结论推广到一般数域 $\F$，至少应假设 $\operatorname{char}\F\ne 2$，因为从交叉项系数恢复对称矩阵以及极化公式都需要除以 $2$。正定、负定、正惯性指数等带有大小关系的概念只在有序域上有意义，本章统一放在 $\R$ 上陈述。
+\section{实数域设定与前置理论衔接}
 
-对矩阵 $A=(a_{ij})\in\R^{n\times n}$，若 $A^{\mathsf T}=A$，则称 $A$ 为实对称矩阵。实对称矩阵具有两个基本性质：其特征值均为实数；存在正交矩阵 $U$ 使
-\[
- U^{\mathsf T}AU=\diag(\lambda_1,\ldots,\lambda_n).
-\]
-这里 $U^{-1}=U^{\mathsf T}$，$\lambda_i$ 为 $A$ 的全部特征值，按代数重数计数。
+本章统一在实数域 $\R$ 上讨论二次型、实对称矩阵和对称双线性型。若把“交叉项系数折半”与极化公式推广到一般域 $\F$，只需假设特征 $\operatorname{char}\F\ne 2$（此时 $2$ 可逆）；而正定、半正定、惯性指数等涉及不等号与符号的概念，则本质上依赖于 $\R$ 的有序域结构。
+
+回顾前几章已建立的三条支柱，它们将在本章汇合：
+\begin{itemize}
+\item \textbf{第三章对称消元与 $LDU$ 分解}：当对称矩阵 $A$ 无需行交换即可完成消元时，其 $LDU$ 分解自动对称化为 $A=LDL^{\mathsf T}$，各主元 $d_k$ 的正负号直接决定二次型的符号；
+\item \textbf{第十二章列满秩矩阵与 $QR$ 分解}：任意列满秩矩阵 $B\in\R^{m\times n}$ 给出 $B^{\mathsf T}B>0$，而对其做 $QR$ 分解 $B=Q\tilde R$ 立得 $B^{\mathsf T}B=\tilde R^{\mathsf T}\tilde R$；
+\item \textbf{第十三章实对称谱定理}：正交相似 $U^{\mathsf T}AU=\Lambda$ 既是相似变换也是特殊的相合变换，它不仅刻画主轴方向与椭球半轴，还保证了正特征值个数与正惯性指数的精确一致。
+\end{itemize}
 
 \section{二次型及其对称矩阵}
 
@@ -763,6 +766,53 @@ QQ^{\mathsf T}
 故 $Q$ 是正交矩阵。下三角正交矩阵的各列两两正交且长度为 $1$：从最后一列开始，该列只有最后一个分量可能非零，故其绝对值为 $1$；再利用它与前面各列正交，可依次推出最后一行的其余元素为零。逐阶重复，得到 $Q$ 必为对角矩阵，且每个对角元为 $\pm1$。由于 $R,S$ 的对角元均为正，$Q=R^{-1}S$ 的对角元也为正，因此 $Q=I$，从而 $R=S$。
 \end{proof}
 
+\begin{remark}[主元判据与上三角记号 $A = \tilde R^{\mathsf T}\tilde R$]
+上述证明同时给出了数值线性代数中最常用的\textbf{主元判据}：实对称矩阵 $A$ 正定，当且仅当无换行主元的高斯消元得以进行且全部主元 $d_1,\ldots,d_n$ 严格为正（此时 $A=LDL^{\mathsf T}$）。
+
+此外，若记 $\tilde R = R^{\mathsf T} = D^{1/2}L^{\mathsf T}$（对角元为正的\textbf{上三角}矩阵），则 Cholesky 分解写作 $A = \tilde R^{\mathsf T}\tilde R$。若已知 $A = B^{\mathsf T}B$（$B$ 列满秩），对 $B$ 作第十二章的精简 $QR$ 分解 $B = Q\tilde R$（$Q^{\mathsf T}Q = I_n$，$\tilde R$ 上三角且对角元为正），则
+\[
+A = B^{\mathsf T}B = \tilde R^{\mathsf T}Q^{\mathsf T}Q\tilde R = \tilde R^{\mathsf T}\tilde R,
+\]
+这表明 $B$ 的 $QR$ 因子 $\tilde R$ 与 $A = B^{\mathsf T}B$ 的上三角 Cholesky 因子完全重合！
+\end{remark}
+
+\begin{example}[title={对称矩阵的 $LDL^{\mathsf T}$ 与 Cholesky 分解}]
+用主元判据检验
+\[
+A = \begin{pmatrix}
+4 & 2 & -2 \\
+2 & 5 & 1 \\
+-2 & 1 & 6
+\end{pmatrix}
+\]
+的正定性，并求其 $A = LDL^{\mathsf T}$ 与 Cholesky 分解 $A = R R^{\mathsf T}$。
+\begin{solution}
+对 $A$ 施行无换行的消元：第一步主元 $d_1=4>0$，乘子为 $\ell_{21}=1/2,\ \ell_{31}=-1/2$，消去第一列下三角元后右下 $2\times 2$ Schur 补为
+\[
+A_1 = \begin{pmatrix} 5 & 1 \\ 1 & 6 \end{pmatrix} - \frac{1}{4}\begin{pmatrix} 4 & -4 \\ -4 & 4 \end{pmatrix}
+= \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}.
+\]
+第二步主元 $d_2=4>0$，乘子 $\ell_{32}=2/4=1/2$，最终第三步主元为 $d_3 = 5 - \frac{2^2}{4} = 4 > 0$。全部主元 $d_1=d_2=d_3=4>0$，故 $A>0$，且
+\[
+L = \begin{pmatrix}
+1 & 0 & 0 \\
+1/2 & 1 & 0 \\
+-1/2 & 1/2 & 1
+\end{pmatrix}, \qquad
+D = \diag(4, 4, 4).
+\]
+取 $D^{1/2}=\diag(2,2,2)$，得唯一对角元为正的下三角 Cholesky 因子
+\[
+R = L D^{1/2} = \begin{pmatrix}
+2 & 0 & 0 \\
+1 & 2 & 0 \\
+-1 & 1 & 2
+\end{pmatrix}.
+\]
+直接验证乘积 $RR^{\mathsf T} = A$ 成立。
+\end{solution}
+\end{example}
+
 \begin{remark}
 顺序主子式仅有 $n$ 个：左上角 $1,2,\ldots,n$ 阶主子式。主子式则由任意相同的行、列指标集选出。Sylvester 判据表明，检验实对称矩阵正定只需检查顺序主子式；“所有主子式均正”虽等价，但计算量更大。
 \end{remark}
@@ -876,6 +926,14 @@ x^{\mathsf T}Ax\ge c\lVert x\rVert^2
 \begin{proof}
 若 $A>0$，则 $\lambda_{\min}>0$，Rayleigh 商定理给出结论。反之，该不等式对每个非零 $x$ 给出 $x^{\mathsf T}Ax>0$。取最小特征值对应的单位特征向量，可知任何可行的 $c$ 都不超过 $\lambda_{\min}$。
 \end{proof}
+
+\begin{method}[正定二次曲面的椭球几何与主轴]
+当实对称矩阵 $A>0$ 时，等值面 $x^{\mathsf T}Ax = 1$ 在 $\R^n$ 中定义了一个以原点为中心的\textbf{椭球面}。由第十三章实对称谱定理取正交矩阵 $U = (u_1,\ldots,u_n)$ 使 $U^{\mathsf T}AU = \diag(\lambda_1,\ldots,\lambda_n)$（$\lambda_i>0$），在主轴坐标 $y = U^{\mathsf T}x$ 下方程化为标准椭球方程
+\[
+\lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2 = 1 \iff \sum_{i=1}^n \frac{y_i^2}{(1/\sqrt{\lambda_i})^2} = 1.
+\]
+因此，椭球的第 $i$ 条\textbf{主轴方向}恰为单位特征向量 $u_i$，对应的\textbf{半轴长度}为 $1/\sqrt{\lambda_i}$：特征值越大，椭球在该方向越“扁窄”（曲率越大）；特征值越小，半轴越长。第五部分的主成分分析（PCA）正是在协方差矩阵上利用这一椭球主轴几何。
+\end{method}
 
 \begin{theorem}[Schur 补正定判据]
 设
