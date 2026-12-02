@@ -1,0 +1,205 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+求矩阵
+\[
+A = \begin{pmatrix}
+4 & -2 \\
+1 & 1
+\end{pmatrix}
+\]
+的特征值、特征向量、可逆矩阵 $P$ 与对角矩阵 $\Lambda$（使 $P^{-1}AP=\Lambda$），并由此计算 $A^k\ (k\ge 1)$。
+\begin{solution}
+特征多项式为
+\[
+p_A(x) = \det\begin{pmatrix}x-4 & 2 \\ -1 & x-1\end{pmatrix} = (x-4)(x-1)+2 = x^2-5x+6 = (x-2)(x-3).
+\]
+故特征值为 $\lambda_1=2,\ \lambda_2=3$。分别求特征向量：
+\begin{itemize}
+\item $\lambda_1=2$：$(2I-A)=\begin{pmatrix}-2&2\\-1&1\end{pmatrix}$，得特征向量 $\bm v_1=(1,1)^{\mathsf T}$；
+\item $\lambda_2=3$：$(3I-A)=\begin{pmatrix}-1&2\\-1&2\end{pmatrix}$，得特征向量 $\bm v_2=(2,1)^{\mathsf T}$。
+\end{itemize}
+取 $P=\begin{pmatrix}1&2\\1&1\end{pmatrix}$，则 $P^{-1}=\begin{pmatrix}-1&2\\1&-1\end{pmatrix}$，$\Lambda=\diag(2,3)$。于是
+\[
+A^k = P\Lambda^k P^{-1}
+= \begin{pmatrix}1&2\\1&1\end{pmatrix}\begin{pmatrix}2^k&0\\0&3^k\end{pmatrix}\begin{pmatrix}-1&2\\1&-1\end{pmatrix}
+= \begin{pmatrix}2\cdot 3^k - 2^k & 2\cdot 2^k - 2\cdot 3^k \\ 3^k - 2^k & 2\cdot 2^k - 3^k\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+设 $3$ 阶方阵 $A$ 的三个特征值为 $2,\ -2,\ 1$，令 $B = A^2 + A + I_3$。求 $\tr(B)$ 与 $\det B$。
+\begin{solution}
+对任意特征值 $\lambda$，$f(A)=A^2+A+I_3$ 的对应特征值为 $f(\lambda)=\lambda^2+\lambda+1$（按代数重数对应，在复数域上三角化即可严格确认）。依次代入 $\lambda=2,-2,1$ 得 $B$ 的三个特征值为：
+\[
+2^2+2+1 = 7,\qquad (-2)^2+(-2)+1 = 3,\qquad 1^2+1+1 = 3.
+\]
+因此 $\tr(B)=7+3+3=13$，$\det B = 7\cdot 3\cdot 3 = 63$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+设列向量 $\bm u,\bm v\in\R^n$ 非零，考虑矩阵 $A = I_n + \bm u\bm v^{\mathsf T}$。求 $A$ 的全部特征值及其代数重数与几何重数，并讨论 $A$ 何时可对角化。
+\begin{solution}
+先求秩-$1$ 矩阵 $M=\bm u\bm v^{\mathsf T}$ 的特征值：
+\begin{itemize}
+\item $\Null(M) = \set{\bm x : \bm v^{\mathsf T}\bm x=0}$ 是 $(n-1)$ 维子空间，故 $0$ 是 $M$ 的特征值且 $\operatorname{GM}(0)=n-1$；
+\item 计算 $M\bm u = (\bm v^{\mathsf T}\bm u)\bm u$，故 $\alpha = \bm v^{\mathsf T}\bm u$ 是特征值，特征向量为 $\bm u$。由 $\tr(M)=\bm v^{\mathsf T}\bm u=\alpha$，知 $M$ 的全部特征值为 $\alpha$（$1$ 个）与 $0$（$n-1$ 个）。
+\end{itemize}
+于是 $A=I_n+M$ 的全部特征值为 $1+\alpha$ 与 $1$（$(n-1)$ 重）。
+\begin{itemize}
+\item 若 $\alpha=\bm v^{\mathsf T}\bm u\neq 0$，则 $1+\alpha\neq 1$，$\operatorname{GM}(1)=n-1=\operatorname{AM}(1)$ 且 $\operatorname{GM}(1+\alpha)=1=\operatorname{AM}(1+\alpha)$，故 $A$ \textbf{可对角化}；
+\item 若 $\alpha=\bm v^{\mathsf T}\bm u=0$，则 $A$ 只有唯一特征值 $1$（$\operatorname{AM}(1)=n$），但 $E_1(A)=\Null(M)$ 维数为 $n-1 < n$，故 $A$ \textbf{不可对角化}。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设矩阵
+\[
+A = \begin{pmatrix}
+3 & 2 & -2 \\
+-k & -1 & k \\
+4 & 2 & -3
+\end{pmatrix}.
+\]
+问实参数 $k$ 取何值时，$A$ 在 $\R$ 上可对角化？
+\begin{solution}
+计算特征多项式（将第 $3$ 列加到第 $1$ 列便于提公因子）：
+\begin{align*}
+p_A(x) &= \det\begin{pmatrix}x-3 & -2 & 2 \\ k & x+1 & -k \\ -4 & -2 & x+3\end{pmatrix}
+= \det\begin{pmatrix}x-1 & -2 & 2 \\ 0 & x+1 & -k \\ x-1 & -2 & x+3\end{pmatrix} \\
+&= \det\begin{pmatrix}x-1 & -2 & 2 \\ 0 & x+1 & -k \\ 0 & 0 & x+1\end{pmatrix}
+= (x-1)(x+1)^2.
+\end{align*}
+特征值为 $\lambda_1=1$（单重）与 $\lambda_2=-1$（二重）。因此 $A$ 可对角化当且仅当 $\operatorname{GM}(-1)=2$，即 $\rank(-I_3-A)=3-2=1$。写出
+\[
+-I_3 - A = \begin{pmatrix}-4 & -2 & 2 \\ k & 0 & -k \\ -4 & -2 & 2\end{pmatrix}.
+\]
+第 $1$、$3$ 行成比例（相等），要使矩阵秩为 $1$，当且仅当第 $2$ 行 $(k,0,-k)$ 与第 $1$ 行 $(-4,-2,2)$ 成比例；因第 $1$ 行第 $2$ 分量为 $-2\neq 0$ 而第 $2$ 行第 $2$ 分量为 $0$，故必有 $k=0$。因此 $A$ 可对角化当且仅当 $k=0$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求矩阵
+\[
+A = \begin{pmatrix}
+2 & 1 & 0 \\
+0 & 2 & 0 \\
+0 & 0 & 2
+\end{pmatrix},\qquad
+B = \begin{pmatrix}
+2 & 1 & 0 \\
+0 & 2 & 1 \\
+0 & 0 & 2
+\end{pmatrix}
+\]
+的特征多项式与极小多项式，并判断它们是否相似。
+\begin{solution}
+$A$ 与 $B$ 均为对角元全为 $2$ 的上三角阵，故特征多项式相同：$p_A(x)=p_B(x)=(x-2)^3$。因此极小多项式必为 $(x-2)^k\ (1\le k\le 3)$。
+
+计算 $A-2I_3=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}\neq O$，而 $(A-2I_3)^2=O$，故 $m_A(x)=(x-2)^2$。
+
+计算 $B-2I_3=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$，$(B-2I_3)^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}\neq O$，$(B-2I_3)^3=O$，故 $m_B(x)=(x-2)^3$。
+
+因相似矩阵必有相同的极小多项式，而 $m_A\neq m_B$，故 $A$ 与 $B$ 不相似（尽管它们的特征多项式完全相同！）。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A = \begin{pmatrix}1 & 2 \\ 3 & 4\end{pmatrix}$。利用凯莱--哈密顿定理，计算 $A^{-1}$ 以及 $A^4 - 5A^3 - A^2 + 3A + 2I_2$。
+\begin{solution}
+特征多项式为 $p_A(x) = x^2 - 5x - 2$。由 Cayley--Hamilton 定理，$A^2 - 5A - 2I_2 = O$。
+\begin{itemize}
+\item 求逆：$A(A-5I_2)=2I_2 \implies A^{-1}=\frac{1}{2}(A-5I_2)=\frac{1}{2}\begin{pmatrix}-4&2\\3&-1\end{pmatrix}=\begin{pmatrix}-2&1\\\frac{3}{2}&-\frac{1}{2}\end{pmatrix}$。
+\item 降次求多项式：用带余除法将 $f(x)=x^4-5x^3-x^2+3x+2$ 除以 $p_A(x)=x^2-5x-2$：
+\[
+x^4-5x^3-x^2+3x+2 = (x^2+1)(x^2-5x-2) + (8x+4).
+\]
+代入 $A$ 并利用 $p_A(A)=O$，得
+\[
+f(A) = 8A + 4I_2 = \begin{pmatrix}12 & 16 \\ 24 & 36\end{pmatrix}.
+\]
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $n$ 阶方阵 $A$ 满足每一行元素之和均为 $\lambda$。证明：$\lambda$ 必为 $A$ 的特征值。进一步，若 $A$ 为概率转移（Markov）矩阵（所有元素非负且每行之和为 $1$），证明 $A$ 的任意复特征值 $\mu\in\C$ 均满足 $\abs{\mu}\le 1$。
+\begin{solution}
+取全 $1$ 列向量 $\bm 1=(1,1,\ldots,1)^{\mathsf T}\neq\bm 0$，由每行之和为 $\lambda$ 立得 $A\bm 1=\lambda\bm 1$，故 $\lambda$ 是 $A$ 的特征值。
+
+当 $A$ 为 Markov 矩阵（$a_{ij}\ge 0,\ \sum_j a_{ij}=1$）时，设 $A\bm v=\mu\bm v$（$\bm v=(v_1,\ldots,v_n)^{\mathsf T}\in\C^n\setminus\set{\bm 0}$）。取模长最大的分量下标 $k$ 使 $\abs{v_k}=\max_{1\le j\le n}\abs{v_j}>0$。比较第 $k$ 分量并取绝对值，利用三角不等式：
+\[
+\abs{\mu}\abs{v_k} = \abs{\mu v_k} = \abs{\sum_{j=1}^n a_{kj}v_j} \le \sum_{j=1}^n a_{kj}\abs{v_j} \le \left(\sum_{j=1}^n a_{kj}\right)\abs{v_k} = \abs{v_k}.
+\]
+两边除以正数 $\abs{v_k}$，立得 $\abs{\mu}\le 1$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+证明：两个全为 $1$ 的秩-$1$ 矩阵与如下 $n$ 阶矩阵相似：
+\[
+A = \begin{pmatrix}
+1 & 1 & \cdots & 1 \\
+1 & 1 & \cdots & 1 \\
+\vdots & \vdots & \ddots & \vdots \\
+1 & 1 & \cdots & 1
+\end{pmatrix},\qquad
+B = \begin{pmatrix}
+0 & 0 & \cdots & 0 & 1 \\
+0 & 0 & \cdots & 0 & 2 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \cdots & 0 & n
+\end{pmatrix}.
+\]
+\begin{solution}
+两矩阵的秩均为 $1$，且迹均为 $\tr(A)=\tr(B)=n$。因此它们的特征值完全相同：特征值 $n$（单重）与特征值 $0$（$(n-1)$ 重）。
+\begin{itemize}
+\item 对 $A$：$\operatorname{GM}(0)=n-\rank(A)=n-1=\operatorname{AM}(0)$，$\operatorname{GM}(n)=1=\operatorname{AM}(n)$，故 $A$ 可对角化，与 $\Lambda=\diag(n,0,\ldots,0)$ 相似；
+\item 对 $B$：同样 $\operatorname{GM}(0)=n-\rank(B)=n-1=\operatorname{AM}(0)$，$\operatorname{GM}(n)=1=\operatorname{AM}(n)$（特征向量 $(1,2,\ldots,n)^{\mathsf T}$ 满足 $B(1,\ldots,n)^{\mathsf T}=n(1,\ldots,n)^{\mathsf T}$），故 $B$ 也与同一个对角阵 $\Lambda$ 相似。
+\end{itemize}
+由相似关系的传递性，立得 $A$ 与 $B$ 相似。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\F^{n\times n}$ 为幂等矩阵（满足 $A^2=A$），且假设 $\operatorname{char}\F=0$。
+\begin{enumerate}
+\item 证明 $A$ 必在 $\F$ 上可对角化，且其特征值只能为 $0$ 或 $1$；
+\item 证明 $\rank(A) = \tr(A)$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 由 $A^2-A=O$ 知多项式 $g(x)=x(x-1)$ 零化 $A$，故极小多项式 $m_A(x)\mid x(x-1)$。因此 $m_A(x)$ 只能是 $x$、$x-1$ 或 $x(x-1)$，无论哪种情形均分裂为互异一次因式之积。由对角化的极小多项式判据，$A$ 必可对角化，且所有特征值均在 $\set{0,1}$ 中。
+\item 设 $P^{-1}AP=\diag(I_r, O_{n-r})$，其中 $r=\rank(A)$。由迹的相似不变性，$\tr(A)=\tr(\diag(I_r,O_{n-r}))=r=\rank(A)$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\C^{n\times n}$ 为任意复方阵，$f(x)\in\C[x]$ 为一元多项式。利用极小多项式证明：$f(A)$ 可逆，当且仅当 $\gcd(f(x), m_A(x)) = 1$（等价地，对 $A$ 的每一个特征值 $\lambda$ 均有 $f(\lambda)\neq 0$）。
+\begin{solution}
+（充分性）若 $\gcd(f,m_A)=1$，由 Bézout 等式存在 $u(x),v(x)\in\C[x]$ 使 $u(x)f(x)+v(x)m_A(x)=1$。代入 $A$ 并利用 $m_A(A)=O$，得
+\[
+u(A)f(A) = I_n.
+\]
+由方阵的单侧逆定理，立知 $f(A)$ 可逆（且逆矩阵恰好是 $A$ 的多项式 $u(A)$！）。
+
+（必要性）反证法：若 $\gcd(f,m_A)\neq 1$，在代数闭域 $\C$ 上 $f$ 与 $m_A$ 必有公共根 $\lambda\in\C$。因 $\lambda$ 是 $m_A$ 的根，故 $\lambda$ 是 $A$ 的特征值，取非零特征向量 $\bm v\neq\bm 0$ 使 $A\bm v=\lambda\bm v$。于是
+\[
+f(A)\bm v = f(\lambda)\bm v = 0\cdot\bm v = \bm 0,
+\]
+故 $f(A)$ 不可逆，矛盾！
+\end{solution}
+\end{exercise}

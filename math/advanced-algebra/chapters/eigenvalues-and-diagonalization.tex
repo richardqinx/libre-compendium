@@ -1,0 +1,330 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{特征值、相似与对角化}
+
+前面两章分别备齐了行列式与一元多项式环 $\F[x]$ 两套工具。从本章开始，我们直面线性算子的核心结构问题：给定有限维线性空间 $V$ 上的线性变换 $T\in\End(V)$（或方阵 $A\in\F^{n\times n}$），如何选取一组最优基底，使 $T$ 的矩阵表示尽可能简单？最理想的情形是\textbf{对角化}——找到由\textbf{特征向量}组成的基。本章系统建立特征值、特征多项式、相似不变量与可对角化判据，并用第八章的 PID 理论严格证明\textbf{凯莱--哈密顿定理}、\textbf{极小多项式}及其对角化与同时对角化判据。
+
+\section{特征值、特征向量与特征多项式}
+
+在实际问题中，我们常需考察线性动力系统 $\bm u_{k+1}=A\bm u_k$ 的长期演化 $\bm u_k = A^k\bm u_0$（例如马尔可夫（Markov）链转移矩阵 $A=\begin{pmatrix}0.8&0.2\\0.3&0.7\end{pmatrix}$ 的高次幂极限）。直接连乘矩阵 $A^k$ 既繁琐又看不清规律；但若能找到在某些方向上只作纯伸缩（不旋转）的特殊向量 $A\bm v = \lambda\bm v$，则迭代立即化为标量乘方 $A^k\bm v = \lambda^k\bm v$。
+
+\begin{definition}[特征值、特征向量与特征子空间]
+设 $A\in\F^{n\times n}$ 为域 $\F$ 上的 $n$ 阶方阵。若存在标量 $\lambda\in\F$ 与\textbf{非零}向量 $\bm v\in\F^n\setminus\set{\bm 0}$ 使得
+\[
+A\bm v = \lambda\bm v,
+\]
+则称 $\lambda$ 为 $A$ 的一个\textbf{特征值}（eigenvalue），$\bm v$ 为属于特征值 $\lambda$ 的\textbf{特征向量}（eigenvector）。所有满足 $A\bm v=\lambda\bm v$ 的向量（含零向量）构成的线性子空间
+\[
+E_\lambda(A) = \Null(\lambda I_n - A) = \set{\bm v\in\F^n : (\lambda I_n - A)\bm v = \bm 0}
+\]
+称为属于特征值 $\lambda$ 的\textbf{特征子空间}。对抽象线性变换 $T\in\End(V)$，定义完全相同：$E_\lambda(T)=\ker(\lambda\Id_V - T)$。
+\end{definition}
+
+注意定义中的两个基本点：特征值 $\lambda$ \textbf{可以为 $0$}（$0$ 是特征值当且仅当 $\Null(A)\neq\set{\bm 0}$，即 $A$ 不可逆），但特征向量\textbf{绝不能为零向量}。
+
+由第七章行列式的可逆判据，齐次方程组 $(\lambda I_n - A)\bm v = \bm 0$ 存在非零解，当且仅当 $\det(\lambda I_n - A) = 0$。
+
+\begin{definition}[特征多项式]
+对 $A\in\F^{n\times n}$，称关于不定元 $x$ 的多项式
+\[
+p_A(x) = \det(x I_n - A) \in \F[x]
+\]
+为矩阵 $A$ 的\textbf{特征多项式}，称方程 $p_A(x)=0$ 为\textbf{特征方程}。
+\end{definition}
+
+\begin{proposition}[特征多项式的展开系数、迹与行列式]
+\label{prop:charpoly-coeff}
+设 $A=(a_{ij})\in\F^{n\times n}$。特征多项式 $p_A(x)$ 是 $n$ 次首一多项式，展开为
+\[
+p_A(x) = x^n - \tr(A)x^{n-1} + \cdots + (-1)^n \det A,
+\]
+其中 $\tr(A)=\sum_{i=1}^n a_{ii}$ 为矩阵 $A$ 的迹。若 $p_A(x)$ 在域 $\F$（或扩域 $\C$）上完全分裂为 $p_A(x)=\prod_{i=1}^n (x-\lambda_i)$，则
+\[
+\sum_{i=1}^n \lambda_i = \tr(A),\qquad \prod_{i=1}^n \lambda_i = \det A.
+\]
+\end{proposition}
+
+\begin{proof}
+由莱布尼茨公式，$p_A(x)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^n (x\delta_{i,\sigma(i)}-a_{i,\sigma(i)})$。若置换 $\sigma\neq\Id$，则至少有两个下标满足 $\sigma(i)\neq i$，故该项至多含 $n-2$ 个形如 $(x-a_{ii})$ 的因子，次数不超过 $n-2$。因此 $x^n$ 与 $x^{n-1}$ 项完全来自恒等置换 $\sigma=\Id$ 对应的主对角线乘积：
+\[
+\prod_{i=1}^n (x - a_{ii}) = x^n - \left(\sum_{i=1}^n a_{ii}\right)x^{n-1} + \cdots = x^n - \tr(A)x^{n-1} + \cdots.
+\]
+常数项由代入 $x=0$ 直接得出：$p_A(0)=\det(-A)=(-1)^n\det A$。当 $p_A(x)=\prod_{i=1}^n(x-\lambda_i)$ 时，按韦达（Vieta）定理比较 $x^{n-1}$ 项与常数项系数，即得 $\sum\lambda_i=\tr(A)$ 与 $\prod\lambda_i=\det A$。
+\end{proof}
+
+若 $A\bm v=\lambda\bm v$，反复左乘 $A$ 得 $A^k\bm v=\lambda^k\bm v$，故对任意多项式 $f(x)=\sum c_k x^k\in\F[x]$ 均有
+\[
+f(A)\bm v = f(\lambda)\bm v,
+\]
+即 $f(\lambda)$ 是 $f(A)$ 的特征值（特征向量仍为 $\bm v$）。特别地，若 $A$ 是实矩阵（$A\in\R^{n\times n}$）且 $\lambda\in\C\setminus\R$ 是其复特征值、$\bm v\in\C^n$ 为对应复特征向量，对 $A\bm v=\lambda\bm v$ 两边取复共轭得 $A\bar{\bm v}=\bar{\lambda}\bar{\bm v}$，故实矩阵的非实复特征值与复特征向量均\textbf{共轭成对出现}。
+
+\section{矩阵相似与可对角化充要条件}
+
+在第六章中，同一线性变换在不同基下的矩阵表示通过相似变换 $B=P^{-1}AP$ 联系起来。
+
+\begin{proposition}[相似矩阵的不变量]
+若 $A,B\in\F^{n\times n}$ 相似（存在 $P\in\mathrm{GL}_n(\F)$ 使 $B=P^{-1}AP$），则 $A$ 与 $B$ 具有相同的特征多项式（从而相同的特征值及代数重数）、相同的迹、相同的行列式与相同的秩。
+\end{proposition}
+
+\begin{proof}
+计算 $B$ 的特征多项式并利用行列式乘积公式：
+\[
+p_B(x) = \det(xI_n - P^{-1}AP) = \det\bigl(P^{-1}(xI_n - A)P\bigr) = (\det P)^{-1}\det(xI_n - A)\det P = p_A(x).
+\]
+由\cref{prop:charpoly-coeff} 立即得 $\tr(B)=\tr(A)$ 与 $\det B=\det A$；由可逆矩阵不改变秩知 $\rank(B)=\rank(A)$。
+\end{proof}
+
+若 $A$ 与某个对角矩阵 $\Lambda=\diag(\lambda_1,\ldots,\lambda_n)$ 相似（$P^{-1}AP=\Lambda$），称 $A$ 在域 $\F$ 上\textbf{可对角化}。改写 $AP=P\Lambda$ 并按列拆开（$P=[\bm v_1,\ldots,\bm v_n]$），立知 $A$ 可对角化当且仅当 $A$ 拥有 $n$ 个线性无关的特征向量（它们构成 $P$ 的各列）。
+
+\begin{theorem}[互异特征值对应的特征向量线性无关]
+\label{thm:distinct-eigenvectors}
+设 $\lambda_1,\ldots,\lambda_k\in\F$ 是 $A\in\F^{n\times n}$ 的 $k$ 个互不相同的特征值，$\bm v_i\in E_{\lambda_i}(A)\setminus\set{\bm 0}$ 为对应特征向量。则 $\bm v_1,\ldots,\bm v_k$ 线性无关。
+\end{theorem}
+
+\begin{proof}
+对 $k$ 作数学归纳法。$k=1$ 时 $\bm v_1\neq\bm 0$ 显然线性无关。假设任意 $k-1$ 个互异特征值的特征向量线性无关，考察
+\[
+c_1\bm v_1 + c_2\bm v_2 + \cdots + c_k\bm v_k = \bm 0.
+\]
+将上式两端同时左乘 $A$，得 $c_1\lambda_1\bm v_1 + c_2\lambda_2\bm v_2 + \cdots + c_k\lambda_k\bm v_k = \bm 0$；再将原式乘以 $\lambda_k$ 后与新式相减，消去第 $k$ 项：
+\[
+c_1(\lambda_1-\lambda_k)\bm v_1 + c_2(\lambda_2-\lambda_k)\bm v_2 + \cdots + c_{k-1}(\lambda_{k-1}-\lambda_k)\bm v_{k-1} = \bm 0.
+\]
+由归纳假设，$\bm v_1,\ldots,\bm v_{k-1}$ 线性无关，故对每个 $1\le i\le k-1$ 有 $c_i(\lambda_i-\lambda_k)=0$。因特征值互异（$\lambda_i\neq\lambda_k$），立得 $c_1=\cdots=c_{k-1}=0$；代回原式得 $c_k\bm v_k=\bm 0$，又 $\bm v_k\neq\bm 0$ 故 $c_k=0$。
+\end{proof}
+
+由此立得重要充分条件：若 $n$ 阶方阵 $A$ 有 $n$ 个互不相同的特征值（在 $\F$ 中），则 $A$ 必在 $\F$ 上可对角化。但存在重特征值时，$A$ 也可能可对角化（如单位矩阵 $I_n$）或不可对角化（如 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$）。决定性判据在于比较两种重数。
+
+设 $\lambda_0\in\F$ 是 $A$ 的特征值。称 $(x-\lambda_0)$ 在 $p_A(x)$ 中的重数（即最大整数 $k$ 使 $(x-\lambda_0)^k\mid p_A(x)$）为 $\lambda_0$ 的\textbf{代数重数}，记作 $\operatorname{AM}(\lambda_0)$；称特征子空间的维数 $\dim E_{\lambda_0}(A) = n - \rank(\lambda_0 I_n - A)$ 为 $\lambda_0$ 的\textbf{几何重数}，记作 $\operatorname{GM}(\lambda_0)$。
+
+\begin{theorem}[几何重数不超过代数重数与对角化充要条件]
+\label{thm:diag-am-gm}
+设 $A\in\F^{n\times n}$。
+\begin{enumerate}
+\item 对 $A$ 的任意特征值 $\lambda_0\in\F$，恒有 $1 \le \operatorname{GM}(\lambda_0) \le \operatorname{AM}(\lambda_0)$；
+\item $A$ 在域 $\F$ 上可对角化，当且仅当 $p_A(x)$ 在 $\F[x]$ 中完全分裂为一次因式之积，且对每个互异特征值 $\lambda_i$ 均有 $\operatorname{GM}(\lambda_i)=\operatorname{AM}(\lambda_i)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 记 $g=\operatorname{GM}(\lambda_0)=\dim E_{\lambda_0}(A)\ge 1$。取 $E_{\lambda_0}(A)$ 的一组基 $\bm v_1,\ldots,\bm v_g$，扩充为 $\F^n$ 的基 $\bm v_1,\ldots,\bm v_g,\bm u_1,\ldots,\bm u_{n-g}$，拼成可逆矩阵 $P=[\bm v_1,\ldots,\bm v_g,\bm u_1,\ldots,\bm u_{n-g}]$。因为 $A\bm v_j=\lambda_0\bm v_j$，矩阵 $P^{-1}AP$ 具有分块上三角形式
+\[
+P^{-1}AP = \begin{pmatrix}\lambda_0 I_g & B \\ O & C\end{pmatrix}.
+\]
+由相似不变性与分块三角阵行列式公式，
+\[
+p_A(x) = \det(xI_n - P^{-1}AP) = \det\begin{pmatrix}(x-\lambda_0)I_g & -B \\ O & xI_{n-g}-C\end{pmatrix} = (x-\lambda_0)^g \det(xI_{n-g}-C).
+\]
+故 $(x-\lambda_0)^g\mid p_A(x)$，即 $g=\operatorname{GM}(\lambda_0)\le \operatorname{AM}(\lambda_0)$。
+
+(2) 设 $A$ 的全部互异特征值为 $\lambda_1,\ldots,\lambda_s\in\F$。由\cref{thm:distinct-eigenvectors} 易推广知特征子空间之和 $\sum_{i=1}^s E_{\lambda_i}(A)$ 必为直和 $\bigoplus_{i=1}^s E_{\lambda_i}(A)$，其维数为 $\sum_{i=1}^s \operatorname{GM}(\lambda_i)$。一方面，
+\[
+\sum_{i=1}^s \operatorname{GM}(\lambda_i) \le \sum_{i=1}^s \operatorname{AM}(\lambda_i) \le \deg p_A = n.
+\]
+$A$ 可对角化 $\iff \bigoplus_{i=1}^s E_{\lambda_i}(A) = \F^n \iff \sum_{i=1}^s \operatorname{GM}(\lambda_i) = n$，这恰好等价于上述两个不等式同时取等：$\sum_{i=1}^s\operatorname{AM}(\lambda_i)=n$（即 $p_A$ 在 $\F[x]$ 上完全分裂）且每个 $\operatorname{GM}(\lambda_i)=\operatorname{AM}(\lambda_i)$。
+\end{proof}
+
+\begin{example}[title={对角化求解斐波那契（Fibonacci）数列通项}]
+设斐波那契数列满足 $F_0=0,\ F_1=1$ 及 $F_{k+1}=F_k+F_{k-1}\ (k\ge 1)$。求 $F_k$ 的闭式通项公式。
+
+\textbf{解}：令状态向量 $\bm u_k = \begin{pmatrix}F_{k+1}\\F_k\end{pmatrix}$，则递推关系化为一阶矩阵迭代 $\bm u_{k+1} = A\bm u_k$，其中
+\[
+A = \begin{pmatrix}1 & 1 \\ 1 & 0\end{pmatrix},\qquad \bm u_0 = \begin{pmatrix}1 \\ 0\end{pmatrix}.
+\]
+计算特征多项式 $p_A(x) = x^2 - x - 1 = 0$，得两个互异实特征值
+\[
+\lambda_1 = \frac{1+\sqrt{5}}{2},\qquad \lambda_2 = \frac{1-\sqrt{5}}{2},
+\]
+满足 $\lambda_1-\lambda_2=\sqrt{5}$。对应特征向量为 $\bm v_1=(\lambda_1,1)^{\mathsf T}$ 与 $\bm v_2=(\lambda_2,1)^{\mathsf T}$。将初值 $\bm u_0=(1,0)^{\mathsf T}$ 在基 $(\bm v_1,\bm v_2)$ 下展开：
+\[
+\bm u_0 = \frac{1}{\lambda_1-\lambda_2}(\bm v_1 - \bm v_2) = \frac{1}{\sqrt{5}}(\bm v_1 - \bm v_2).
+\]
+直接左乘 $A^k$：
+\[
+\begin{pmatrix}F_{k+1} \\ F_k\end{pmatrix} = A^k\bm u_0
+= \frac{1}{\sqrt{5}}(\lambda_1^k\bm v_1 - \lambda_2^k\bm v_2)
+= \frac{1}{\sqrt{5}}\begin{pmatrix}\lambda_1^{k+1}-\lambda_2^{k+1} \\ \lambda_1^k - \lambda_2^k\end{pmatrix}.
+\]
+取第二分量即得比内（Binet）公式：$F_k = \frac{1}{\sqrt{5}}\left[\left(\frac{1+\sqrt{5}}{2}\right)^k - \left(\frac{1-\sqrt{5}}{2}\right)^k\right]$。
+\end{example}
+
+\begin{example}[title={$AB$ 与 $BA$ 的特征多项式关系}]
+设 $A\in\F^{m\times n},\ B\in\F^{n\times m}$。证明：
+\[
+x^n \det(xI_m - AB) = x^m \det(xI_n - BA),
+\]
+从而 $AB$ 与 $BA$ 具有完全相同的\textbf{非零特征值}（连同代数重数）。
+
+\textbf{证明}：利用第七章的西尔维斯特行列式恒等式 $\det(I_m + UV)=\det(I_n + VU)$。在有理函数域（或对任意非零 $x$）中令 $U = -x^{-1}A,\ V=B$：
+\[
+\det(I_m - x^{-1}AB) = \det(I_n - x^{-1}BA).
+\]
+两边同乘以 $x^{m+n}$，利用数乘伸缩律 $x^m\det(I_m-x^{-1}AB)=\det(xI_m-AB)$，立得
+\[
+x^n \det(xI_m - AB) = x^m \det(xI_n - BA).
+\]
+比较两端非零根及其重数，即知 $AB$ 与 $BA$ 具有相同的非零特征值与代数重数。
+\end{example}
+
+\section{凯莱--哈密顿定理}
+
+一个极其深刻且令人惊讶的定理断言：每个方阵都是自身特征多项式的根！
+
+\begin{theorem}[凯莱--哈密顿（Cayley--Hamilton）定理]
+\label{thm:cayley-hamilton}
+设 $A\in\F^{n\times n}$ 是任意域 $\F$ 上的 $n$ 阶方阵，其特征多项式为 $p_A(x)=\det(xI_n-A)=x^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0$。则将矩阵 $A$ 代入 $p_A(x)$ 恒得零矩阵：
+\[
+p_A(A) = A^n + c_{n-1}A^{n-1} + \cdots + c_1 A + c_0 I_n = O.
+\]
+\end{theorem}
+
+\begin{proof}
+切忌把 $x=A$ 直接代入 $\det(xI_n-A)$ 得到“$\det(AI_n-A)=\det O=0$”——那只是标量 $0$ 而非矩阵 $O$，属于非法代入！严格证明必须先在多项式系数矩阵环中进行展开。
+
+记矩阵 $M(x) = xI_n - A$。其每个元素都是 $x$ 的次数不超过 $1$ 的多项式，因此其伴随矩阵 $\operatorname{adj}(xI_n - A)$ 的每个元素都是 $x$ 的次数不超过 $n-1$ 的多项式。按 $x$ 的幂次整理，可将 $\operatorname{adj}(xI_n-A)$ 写成矩阵系数多项式：
+\[
+\operatorname{adj}(xI_n - A) = B_{n-1}x^{n-1} + B_{n-2}x^{n-2} + \cdots + B_1 x + B_0,
+\]
+其中 $B_0,B_1,\ldots,B_{n-1}\in\F^{n\times n}$ 为常矩阵。由第七章伴随矩阵基本恒等式（注意该恒等式仅依赖环的交换律，在整环 $\F[x]$ 上完全成立！）：
+\[
+\operatorname{adj}(xI_n - A)\cdot(xI_n - A) = \det(xI_n - A)\,I_n = p_A(x)\,I_n.
+\]
+展开两端并按 $x$ 的幂次合并：
+\begin{align*}
+\text{左端} &= B_{n-1} x^n + (B_{n-2}-B_{n-1}A)x^{n-1} + \cdots + (B_0 - B_1 A)x - B_0 A, \\
+\text{右端} &= I_n x^n + c_{n-1} I_n x^{n-1} + \cdots + c_1 I_n x + c_0 I_n.
+\end{align*}
+逐次比较 $x^n,x^{n-1},\ldots,x^1,x^0$ 的矩阵系数，得到 $n+1$ 个纯常矩阵等式：
+\[
+\begin{cases}
+B_{n-1} = I_n, \\
+B_{n-2} - B_{n-1}A = c_{n-1}I_n, \\
+\qquad\vdots \\
+B_0 - B_1 A = c_1 I_n, \\
+-B_0 A = c_0 I_n.
+\end{cases}
+\]
+将上述各等式从上到下依次\textbf{右乘} $A^n, A^{n-1}, \ldots, A^1, I_n$，然后全部相加：
+\begin{align*}
+\text{左端之和} &= B_{n-1}A^n + (B_{n-2}A^{n-1}-B_{n-1}A^n) + \cdots + (B_0 A - B_1 A^2) - B_0 A = O, \\
+\text{右端之和} &= A^n + c_{n-1}A^{n-1} + \cdots + c_1 A + c_0 I_n = p_A(A).
+\end{align*}
+望远镜求和使左端精确归零，故 $p_A(A)=O$。
+\end{proof}
+
+Cayley--Hamilton 定理立刻给出一个计算威力巨大的推论：对任意 $n$ 阶方阵 $A$，其一切高次幂 $A^k\ (k\ge n)$ 都可利用带余除法 $x^k = q(x)p_A(x)+r(x)$ 化为 $A^k = r(A)$（次数不超过 $n-1$ 的多项式）；当 $A$ 可逆（$c_0=(-1)^n\det A\neq 0$）时，移项除以 $-c_0$ 即可把 $A^{-1}$ 表示为 $A$ 的 $(n-1)$ 次多项式：
+\[
+A^{-1} = -\frac{1}{c_0}\left(A^{n-1} + c_{n-1}A^{n-2} + \cdots + c_1 I_n\right).
+\]
+
+\section{极小多项式与对角化的多项式判据}
+
+既然特征多项式 $p_A(x)$ 满足 $p_A(A)=O$，自然要问：还有没有次数更低的非零多项式也能把 $A$ 映成零矩阵？这正是第八章 PID 理论大放异彩的时刻！
+
+\begin{definition}[零化理想与极小多项式]
+设 $A\in\F^{n\times n}$（或有限维空间上的线性变换 $T\in\End(V)$）。考察所有零化 $A$ 的多项式集合
+\[
+I_A = \set{f(x)\in\F[x] : f(A) = O}.
+\]
+显然 $I_A$ 是 $\F[x]$ 的一个理想（若 $f(A)=O$ 且 $g\in\F[x]$，则 $(gf)(A)=g(A)f(A)=O$）。由\cref{thm:cayley-hamilton}，$p_A(x)\in I_A$，故 $I_A$ 是\textbf{非零理想}。由第八章\cref{thm:fx-pid}（$\F[x]$ 为 PID），存在\textbf{唯一}的首一多项式 $m_A(x)\in I_A$ 生成整个零化理想 $I_A=(m_A(x))$。称 $m_A(x)$ 为 $A$ 的\textbf{极小多项式}（minimal polynomial）。
+\end{definition}
+
+按生成元的定义，极小多项式 $m_A(x)$ 由两条性质唯一刻画：
+\begin{enumerate}
+\item $m_A(x)$ 首一，且 $m_A(A)=O$；
+\item 对任意 $f(x)\in\F[x]$，$f(A)=O \iff m_A(x)\mid f(x)$。
+\end{enumerate}
+
+\begin{proposition}[极小多项式与特征多项式的根完全相同]
+\label{prop:minpoly-roots}
+设 $A\in\F^{n\times n}$。则：
+\begin{enumerate}
+\item $m_A(x) \mid p_A(x)$，特别地 $1\le \deg m_A \le n$；
+\item 标量 $\lambda\in\F$（或任意扩域中）是 $m_A(x)$ 的根，当且仅当 $\lambda$ 是 $p_A(x)$ 的根（即 $A$ 的特征值）；
+\item 相似矩阵具有相同的极小多项式；若 $W\le V$ 为 $T$-不变子空间，则 $m_{T|_W}(x)\mid m_T(x)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) 因 $p_A(A)=O$，由极小多项式整除性立得 $m_A\mid p_A$。
+
+(2) 若 $m_A(\lambda)=0$，由 $m_A\mid p_A$ 立即得 $p_A(\lambda)=0$。反之，若 $\lambda$ 是 $A$ 的特征值，取非零特征向量 $\bm v\neq\bm 0$ 使 $A\bm v=\lambda\bm v$，则
+\[
+\bm 0 = m_A(A)\bm v = m_A(\lambda)\bm v.
+\]
+因 $\bm v\neq\bm 0$，必有 $m_A(\lambda)=0$。
+
+(3) 若 $B=P^{-1}AP$，则对任意 $f\in\F[x]$ 有 $f(B)=P^{-1}f(A)P$，故 $f(B)=O\iff f(A)=O$，两零化理想相同，从而 $m_B=m_A$。对不变子空间 $W$，$m_T(T)=0\implies m_T(T|_W)=0\implies m_{T|_W}\mid m_T$。
+\end{proof}
+
+例如，对角矩阵 $\Lambda=\diag(\lambda_1,\ldots,\lambda_n)$ 的极小多项式是 $\prod (x-\mu_j)$（仅取所有\textbf{互异}对角元，每个均取一次幂！）。这一观察其实是对角化的充要条件：
+
+\begin{theorem}[对角化的极小多项式判据]
+\label{thm:diag-minpoly}
+设 $V$ 为域 $\F$ 上的有限维线性空间，$T\in\End(V)$。则 $T$ 在 $\F$ 上可对角化，当且仅当其极小多项式 $m_T(x)$ 在 $\F[x]$ 中分解为若干\textbf{互不相同的一次因式}之积：
+\[
+m_T(x) = (x-\lambda_1)(x-\lambda_2)\cdots(x-\lambda_s) \qquad (\lambda_1,\ldots,\lambda_s\in\F\text{ 互异}).
+\]
+\end{theorem}
+
+\begin{proof}
+（必要性）若 $T$ 可对角化，设其互异特征值为 $\lambda_1,\ldots,\lambda_s\in\F$，记 $g(x)=\prod_{i=1}^s(x-\lambda_i)$。对 $V$ 的任意特征基向量 $v\in E_{\lambda_k}(T)$，因 $(T-\lambda_k\Id)v=0$ 且各因子可交换，有 $g(T)v=0$。既然 $g(T)$ 在一组基上全为零，必有 $g(T)=0$，故 $m_T\mid g$。另一方面，由\cref{prop:minpoly-roots}，每个 $\lambda_i$ 都是 $m_T$ 的根，故 $g\mid m_T$。二者均首一，从而 $m_T=g$。
+
+（充分性）设 $m_T(x)=\prod_{i=1}^s(x-\lambda_i)$（$\lambda_i$ 互异）。记 $M_i(x) = \prod_{j\neq i}(x-\lambda_j)$。因 $M_1,\ldots,M_s$ 没有公共根，它们的最大公因式为 $1$。由第八章多多项式互素分解（Bézout 等式），存在 $u_1,\ldots,u_s\in\F[x]$ 使
+\[
+u_1(x)M_1(x) + u_2(x)M_2(x) + \cdots + u_s(x)M_s(x) = 1.
+\]
+代入算子 $T$，得恒等算子分解 $\sum_{i=1}^s u_i(T)M_i(T) = \Id_V$。对任意 $v\in V$，记 $v_i = u_i(T)M_i(T)v$，则 $v = v_1+\cdots+v_s$。检验每个 $v_i$ 的归属：
+\[
+(T - \lambda_i\Id)v_i = u_i(T)\bigl((T-\lambda_i\Id)M_i(T)\bigr)v = u_i(T)m_T(T)v = 0,
+\]
+故 $v_i\in E_{\lambda_i}(T)$！因此 $V = \sum_{i=1}^s E_{\lambda_i}(T) = \bigoplus_{i=1}^s E_{\lambda_i}(T)$，$T$ 可对角化。
+\end{proof}
+
+\begin{corollary}[不变子空间限制与同时对角化定理]
+\begin{enumerate}
+\item 若 $T\in\End(V)$ 可对角化且 $W\le V$ 是 $T$-不变子空间，则限制算子 $T|_W$ 仍可对角化；
+\item 两个可对角化方阵 $A,B\in\F^{n\times n}$ 可以\textbf{同时对角化}（存在同一个可逆矩阵 $P$ 使 $P^{-1}AP$ 与 $P^{-1}BP$ 均为对角阵），当且仅当 $AB = BA$。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 由\cref{prop:minpoly-roots} 知 $m_{T|_W}\mid m_T$。既然 $m_T$ 无重根且在 $\F[x]$ 上完全分裂，它的因式 $m_{T|_W}$ 必然也无重根且完全分裂，由\cref{thm:diag-minpoly} 立知 $T|_W$ 可对角化。
+
+(2) 必要性：若 $A=P\Lambda_1 P^{-1},\ B=P\Lambda_2 P^{-1}$，因对角阵可交换，立得 $AB=P\Lambda_1\Lambda_2 P^{-1}=P\Lambda_2\Lambda_1 P^{-1}=BA$。
+
+充分性：设 $AB=BA$ 且 $A,B$ 均可对角化。因 $A$ 可对角化，$\F^n=\bigoplus_{i=1}^s E_{\lambda_i}(A)$。对任意 $\bm v\in E_{\lambda_i}(A)$，
+\[
+A(B\bm v) = B(A\bm v) = B(\lambda_i\bm v) = \lambda_i(B\bm v),
+\]
+故 $B\bm v\in E_{\lambda_i}(A)$，即每个特征子空间 $E_{\lambda_i}(A)$ 都是 $B$-不变子空间！由 (1)，$B$ 在每个 $E_{\lambda_i}(A)$ 上的限制 $B|_{E_{\lambda_i}(A)}$ 都可对角化，因此每个 $E_{\lambda_i}(A)$ 都存在一组由 $B$ 的特征向量组成的基——而这些向量同时位于 $E_{\lambda_i}(A)$ 中，自动也是 $A$ 的特征向量！将各 $E_{\lambda_i}(A)$ 的这组共同特征基合并，即得 $\F^n$ 的一组由 $A$ 与 $B$ 的公共特征向量组成的基，拼成矩阵 $P$ 即同时对角化 $A$ 与 $B$。
+\end{proof}
+
+\begin{method}[求极小多项式与判断对角化的实用流程]
+\begin{enumerate}
+\item 先求特征多项式 $p_A(x)=\det(xI_n-A)$ 并在 $\F[x]$ 中分解为 $p_A(x)=\prod_{i=1}^s (x-\lambda_i)^{e_i}$（若在 $\F[x]$ 上不能完全分裂，立即断定在 $\F$ 上不可对角化）。
+\item 若所有 $e_i=1$（无重根），则 $m_A(x)=p_A(x)$ 且 $A$ 必可对角化。
+\item 若存在重根 $e_i\ge 2$，一方面可用 $\operatorname{GM}(\lambda_i)=n-\rank(\lambda_i I_n-A)$ 是否等于 $e_i$ 判定对角化；另一方面，按 $m_A\mid p_A$ 且含全部互异因子，只需检验 $g(x)=\prod_{i=1}^s(x-\lambda_i)$ 是否满足 $g(A)=O$（满足即可对角化，否则逐次提高重根幂次直至零化 $A$）。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[特征值与 Cayley--Hamilton 中的三个高频误区]
+\begin{enumerate}
+\item \textbf{把 $x=A$ 直接代入 $\det(xI_n-A)$ 伪证 Cayley--Hamilton}：$\det(xI_n-A)$ 是多项式，而 $A$ 是矩阵，不能直接写“$p_A(A)=\det(AI_n-A)=0$”，因为左端是 $n\times n$ 矩阵、右端是标量 $0$，且行列式不能对矩阵变元直接求值。
+\item \textbf{误以为 $AB$ 或 $A+B$ 的特征值等于各自特征值的积或和}：仅当 $A,B$ 拥有公共特征向量（例如可交换且可对角化）时才对对应特征值成立；一般矩阵完全不成立（例如 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\ B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ 的特征值全为 $0$，但 $AB$ 有特征值 $1$，$A+B$ 有特征值 $\pm 1$）。
+\item \textbf{忘记同时对角化需要两个矩阵都可对角化}：仅有 $AB=BA$ 不足以同时对角化（例如令 $A=B=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，显然可交换但不可对角化）。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+特征值与特征向量由特征多项式 $p_A(x)=\det(xI_n-A)$ 刻画，其系数直接编码迹 $\tr(A)$ 与行列式 $\det A$ 且在相似变换下不变。互异特征值的特征向量线性无关，且恒有 $1\le\operatorname{GM}(\lambda)\le\operatorname{AM}(\lambda)$，可对角化等价于特征多项式完全分裂且几何重数等于代数重数。利用多项式矩阵伴随恒等式严格证明了 Cayley--Hamilton 定理 $p_A(A)=O$，进而借助 $\F[x]$ 的 PID 结构定义极小多项式 $m_A(x)$，以“$m_A$ 无重根且完全分裂”给出对角化的多项式充要判据，并一举推出不变子空间限制可对角化与交换矩阵同时对角化定理。
+\end{summary}
