@@ -9,9 +9,9 @@
 % - Creative Commons Attribution-ShareAlike 4.0 International License
 %   (see LICENSE-CC-BY-SA-4.0).
 
-\chapter{复内积空间、Hermite 矩阵与 Fourier 分析}
+\chapter{复内积空间、正规算子与 Fourier 分析}
 
-本章把标量域扩展到复数域 $\C$。对复矩阵 $A$，记
+上一章在实数域 $\R$ 上建立了欧氏空间、正交投影与正交矩阵理论；本章把标量域自然扩展到复数域 $\C$，建立复内积空间、舒尔（Issai Schur）酉三角化、正规算子谱定理及其在实对称/实正交/实反对称矩阵上的精确推论，并将酉正交结构应用于离散 Fourier 变换与快速 Fourier 变换。对复矩阵 $A$，记
 \[
 A^{\mathsf H}=\overline A^{\mathsf T}
 \]
@@ -393,14 +393,22 @@ A^{\mathsf H}A
 \]
 所以 $A$ 正规。
 
-反向证明对维数归纳。复数域上特征多项式有根，取单位特征向量 $u_1$。正规性保证
-$u_1^\perp$ 是 $A$-不变子空间：若 $x\perp u_1$，则正规矩阵满足
-$\ker(A-\lambda I)=\ker(A^{\mathsf H}-\overline\lambda I)$，从而
+反向证明对维数归纳。首先说明：对任意正规矩阵 $A$ 与任意 $\lambda\in\C$，矩阵 $B = A - \lambda I$ 仍满足 $B^{\mathsf H}B = BB^{\mathsf H}$，因而对一切 $x\in\C^n$ 有
+\[
+\norm{(A-\lambda I)x}_2^2
+=\langle Bx, Bx\rangle
+=\langle B^{\mathsf H}Bx, x\rangle
+=\langle BB^{\mathsf H}x, x\rangle
+=\norm{(A^{\mathsf H}-\overline\lambda I)x}_2^2,
+\]
+故 $\ker(A-\lambda I)=\ker(A^{\mathsf H}-\overline\lambda I)$。现在对 $n$ 归纳：复数域上特征多项式必有根 $\lambda$，取单位特征向量 $u_1$（$Au_1=\lambda u_1$），由上式立得 $A^{\mathsf H}u_1=\overline\lambda u_1$。于是对任意 $x\in u_1^\perp$（$\langle u_1, x\rangle=0$），有
 \[
 \langle u_1,Ax\rangle
 =\langle A^{\mathsf H}u_1,x\rangle
-=\lambda\langle u_1,x\rangle=0.
+=\langle \overline\lambda u_1, x\rangle
+=\lambda\langle u_1,x\rangle=0
 \]
+（因内积对第一变元共轭线性），故 $u_1^\perp$ 是 $A$-不变子空间。
 限制算子仍正规。由归纳假设，在 $u_1^\perp$ 中存在标准正交特征向量基，与 $u_1$ 合并即得结论。
 \end{proof}
 
@@ -428,7 +436,7 @@ $\ker(A-\lambda I)=\ker(A^{\mathsf H}-\overline\lambda I)$，从而
 \]
 更一般地，
 \[
-\lambda_k=max_{\substack{S\subseteq\C^n\\\dim S=k}}
+\lambda_k=\max_{\substack{S\subseteq\C^n\\\dim S=k}}
 \min_{\substack{x\in S\\x\ne0}}
 \frac{x^{\mathsf H}Ax}{x^{\mathsf H}x}
 =
@@ -450,6 +458,29 @@ $u_n,u_1$ 处取到。
 对一般 $k$，取 $S_0=\operatorname{span}\{u_1,\ldots,u_k\}$，该空间上 Rayleigh 商的最小值为 $\lambda_k$。任意 $k$ 维子空间 $S$ 与
 $\operatorname{span}\{u_k,\ldots,u_n\}$ 非零相交，在交空间中可找到 Rayleigh 商不超过 $\lambda_k$ 的向量，故第一式成立。第二式同理，取
 $L_0=\operatorname{span}\{u_k,\ldots,u_n\}$ 并作互补的维数相交论证。
+\end{proof}
+
+\begin{corollary}[柯西（Cauchy）交错定理]\label{cor:cauchy-interlacing}
+设 $A\in\C^{n\times n}$ 为 Hermite 矩阵，$B\in\C^{(n-1)\times(n-1)}$ 是 $A$ 删去第 $i$ 行与第 $i$ 列所得的主子阵。记 $A$ 的特征值为 $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$，$B$ 的特征值为 $\mu_1\ge\mu_2\ge\cdots\ge\mu_{n-1}$，则它们严格交错：
+\[
+\lambda_1 \ge \mu_1 \ge \lambda_2 \ge \mu_2 \ge \cdots \ge \mu_{n-1} \ge \lambda_n.
+\]
+\end{corollary}
+\begin{proof}
+记 $V_0 = \set{x\in\C^n \mid x_i = 0}$，则 $\dim V_0 = n-1$，且 $B$ 的 Rayleigh 商恰为 $A$ 的 Rayleigh 商在 $V_0$ 上的限制。由 Courant--Fischer 极小极大原理（上述定理），对每个 $1\le k\le n-1$：
+\begin{itemize}
+\item 每个 $k$ 维子空间 $S\subseteq V_0$ 也是 $\C^n$ 的 $k$ 维子空间，故
+\[
+\mu_k = \max_{\substack{S\subseteq V_0\\\dim S=k}} \min_{0\ne x\in S} \frac{x^{\mathsf H}Ax}{x^{\mathsf H}x}
+\le \max_{\substack{S\subseteq \C^n\\\dim S=k}} \min_{0\ne x\in S} \frac{x^{\mathsf H}Ax}{x^{\mathsf H}x} = \lambda_k;
+\]
+\item 另一方面，每个 $(n-k)$ 维子空间 $L\subseteq V_0$ 也是 $\C^n$ 的 $(n-(k+1)+1)$ 维子空间，故
+\[
+\mu_k = \min_{\substack{L\subseteq V_0\\\dim L=n-k}} \max_{0\ne x\in L} \frac{x^{\mathsf H}Ax}{x^{\mathsf H}x}
+\ge \min_{\substack{L\subseteq \C^n\\\dim L=n-k}} \max_{0\ne x\in L} \frac{x^{\mathsf H}Ax}{x^{\mathsf H}x} = \lambda_{k+1}.
+\]
+\end{itemize}
+合并即得 $\lambda_k \ge \mu_k \ge \lambda_{k+1}$。
 \end{proof}
 
 \begin{theorem}[Schur 酉三角化定理]
@@ -483,6 +514,70 @@ $TT^{\mathsf H}$ 与 $T^{\mathsf H}T$ 的第 $(1,1)$ 项：
 \]
 故第一行的严格上三角元全为零。删去第一行列后重复此论证，得到全部严格上三角元为零。
 \end{proof}
+
+将复正规算子谱定理限制到实数域，便得到三类最重要实矩阵的\textbf{实正交标准形}：
+
+\begin{theorem}[实对称、实正交与实反对称矩阵的正交标准形]\label{thm:real-normal-forms}
+设 $A\in\R^{n\times n}$ 为实方阵，则存在实正交矩阵 $Q\in O(n)$ 使得：
+\begin{enumerate}
+\item \textbf{实对称矩阵}（$A^{\mathsf T}=A$）：$Q^{\mathsf T}AQ = \diag(\lambda_1,\ldots,\lambda_n)$，其中 $\lambda_i\in\R$；
+\item \textbf{实正交矩阵}（$A^{\mathsf T}A=I_n$）：$Q^{\mathsf T}AQ$ 化为如下分块对角标准形：
+\[
+Q^{\mathsf T}AQ = \diag\bigl(I_p,\ -I_q,\ R(\theta_1),\ \ldots,\ R(\theta_r)\bigr),
+\qquad
+R(\theta_j) = \begin{pmatrix} \cos\theta_j & -\sin\theta_j \\ \sin\theta_j & \cos\theta_j \end{pmatrix}
+\]
+（$\theta_j\in(0,\pi)$），表明任意 $n$ 维正交变换在适当标准正交基下分解为若干两两正交平面上的二维旋转与反射；
+\item \textbf{实反对称矩阵}（$A^{\mathsf T}=-A$）：$Q^{\mathsf T}AQ$ 化为如下分块对角标准形：
+\[
+Q^{\mathsf T}AQ = \diag\left(0,\ldots,0,\ \begin{pmatrix} 0 & -b_1 \\ b_1 & 0 \end{pmatrix},\ \ldots,\ \begin{pmatrix} 0 & -b_r \\ b_r & 0 \end{pmatrix}\right) \qquad (b_j > 0).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+这三类矩阵在 $\C$ 上均满足 $A^{\mathsf H}A = AA^{\mathsf H}$（正规），故可在 $\C^n$ 上酉对角化。关键在于把共轭成对的复特征向量重组为实正交平面：
+\begin{itemize}
+\item 若 $A$ 有实特征值 $\lambda\in\R$，则齐次实方程组 $(A-\lambda I)x=0$ 有非零实解，取实单位特征向量 $q_1\in\R^n$。由正规性，$q_1^\perp \subseteq \R^n$ 是 $A$-不变实子空间，对维数归纳即先剥离全部实特征值（对实对称矩阵，全部特征值皆为实数，故 (1) 直接得证）。
+\item 若 $A$ 有非实复特征值 $\lambda = a + b\ii$（$b > 0$），取复单位特征向量 $w = u + \ii v$（$u,v\in\R^n$）。因 $A$ 为实矩阵，取共轭得 $A\overline w = \overline\lambda\overline w$。由 $\lambda\ne\overline\lambda$ 及正规矩阵不同特征值特征向量正交，有
+\[
+0 = \langle w, \overline w\rangle = (u-\ii v)^{\mathsf T}(u-\ii v) = (\norm{u}_2^2 - \norm{v}_2^2) - 2\ii u^{\mathsf T}v,
+\]
+从而 $\norm{u}_2 = \norm{v}_2 = 1/\sqrt{2}$ 且 $u \perp v$！令实标准正交向量 $q_1 = \sqrt{2}\,u,\ q_2 = \sqrt{2}\,v$，比较 $A(u+\ii v) = (a+b\ii)(u+\ii v)$ 的实部与虚部得
+\[
+A q_1 = a q_1 - b q_2, \qquad A q_2 = b q_1 + a q_2.
+\]
+因此二维实平面 $W = \Span\{q_1, q_2\}$ 是 $A$-不变子空间，且 $A|_W$ 在标准正交基 $\{q_1, q_2\}$ 下的矩阵为 $\begin{pmatrix} a & b \\ -b & a \end{pmatrix}$（交换 $q_1, q_2$ 顺序即得 $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$）。再由正规性，$W^\perp\subseteq\R^n$ 亦为 $A$-不变子空间，对维数归纳即证：
+\begin{itemize}
+\item 对实正交矩阵，$|\lambda|=1$，故 $a=\cos\theta,\ b=\sin\theta$（$\theta\in(0,\pi)$），实特征值只能为 $\pm 1$，即得 (2)；
+\item 对实反对称矩阵，特征值全为纯虚数（$a=0$），实特征值只能为 $0$，即得 (3)。
+\end{itemize}
+\end{itemize}
+\end{proof}
+
+\begin{example}[title={三维旋转矩阵的旋转轴与旋转角}]
+求三维特殊正交矩阵
+\[
+A = \begin{pmatrix}
+0 & 0 & 1 \\
+1 & 0 & 0 \\
+0 & 1 & 0
+\end{pmatrix} \in SO(3)
+\]
+的实正交标准形 $Q^{\mathsf T}AQ = \diag(1, R(\theta))$，并确定其旋转轴与旋转角。
+\begin{solution}
+计算特征多项式 $\chi_A(\lambda) = \lambda^3 - 1 = (\lambda-1)(\lambda^2+\lambda+1)$，特征值为 $1$ 与 $\mathrm{e}^{\pm 2\pi\ii/3} = -\frac{1}{2}\pm\frac{\sqrt{3}}{2}\ii$。
+\begin{itemize}
+\item 对应实特征值 $\lambda_1=1$：解 $(A-I)x=0$ 得实单位特征向量（即旋转轴方向）$q_1 = \frac{1}{\sqrt{3}}(1, 1, 1)^{\mathsf T}$。
+\item 对应平面 $q_1^\perp = \set{x\in\R^3 \mid x_1+x_2+x_3=0}$：任取其中单位向量 $q_2 = \frac{1}{\sqrt{2}}(1, -1, 0)^{\mathsf T}$，再用叉积（或正交化）取右手系单位向量 $q_3 = q_1\times q_2 = \frac{1}{\sqrt{6}}(1, 1, -2)^{\mathsf T}$。
+\end{itemize}
+直接计算 $A q_2 = \frac{1}{\sqrt{2}}(0, 1, -1)^{\mathsf T}$，验证其在 $\{q_2, q_3\}$ 下的坐标：
+\[
+\langle q_2, Aq_2\rangle = -\frac{1}{2} = \cos\frac{2\pi}{3}, \qquad
+\langle q_3, Aq_2\rangle = \frac{3}{2\sqrt{3}} = \frac{\sqrt{3}}{2} = \sin\frac{2\pi}{3}.
+\]
+令 $Q = (q_1\;\; q_2\;\; q_3) \in SO(3)$，则 $Q^{\mathsf T}AQ = \diag\bigl(1,\, R(2\pi/3)\bigr)$。几何上，$A$ 是绕轴 $(1,1,1)^{\mathsf T}$ 逆时针旋转 $120^\circ$（$\frac{2\pi}{3}$）的刚体旋转。
+\end{solution}
+\end{example}
 
 \begin{theorem}[复矩阵的奇异值分解]
 任意 $A\in\C^{m\times n}$ 都存在酉矩阵

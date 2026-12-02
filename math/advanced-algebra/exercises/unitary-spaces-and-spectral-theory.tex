@@ -727,3 +727,104 @@ F_nx=(nc,0,\ldots,0)^{\mathsf T}
 \end{solution}
 \end{exercise}
 
+\begin{exercise}[level=basic]
+设 $A\in\C^{n\times n}$ 为正规矩阵（$A^{\mathsf H}A = AA^{\mathsf H}$）。利用复谱定理证明：
+\begin{enumerate}
+\item $A$ 是 Hermite 矩阵 $\iff$ $A$ 的全部特征值均为实数；
+\item $A$ 是酉矩阵 $\iff$ $A$ 的全部特征值的模均为 $1$；
+\item $A$ 是斜 Hermite 矩阵 $\iff$ $A$ 的全部特征值均为纯虚数（或 $0$）。
+\end{enumerate}
+并举一个反例说明：若去掉“$A$ 正规”的前提，上述结论 (1) 不再成立。
+\begin{solution}
+由复谱定理，存在酉矩阵 $U$ 使 $A = U\Lambda U^{\mathsf H}$，其中 $\Lambda = \diag(\lambda_1,\ldots,\lambda_n)$。
+\begin{enumerate}
+\item $A^{\mathsf H} = A \iff U\Lambda^{\mathsf H}U^{\mathsf H} = U\Lambda U^{\mathsf H} \iff \overline{\lambda_i} = \lambda_i\ (\forall i) \iff \lambda_i\in\R\ (\forall i)$。
+\item $A^{\mathsf H}A = I \iff U(\Lambda^{\mathsf H}\Lambda)U^{\mathsf H} = I \iff |\lambda_i|^2 = 1\ (\forall i) \iff |\lambda_i|=1\ (\forall i)$。
+\item $A^{\mathsf H} = -A \iff \overline{\lambda_i} = -\lambda_i\ (\forall i) \iff \operatorname{Re}\lambda_i = 0\ (\forall i)$。
+\end{enumerate}
+反例：取非正规实矩阵 $B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$，其特征值全为实数 $1$，但 $B^{\mathsf H} \ne B$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\C^{n\times n}$。证明下列 Schur 不等式：
+\[
+\sum_{i=1}^n |\lambda_i|^2 \le \tr(A^{\mathsf H}A) = \sum_{i=1}^n\sum_{j=1}^n |a_{ij}|^2,
+\]
+其中 $\lambda_1,\ldots,\lambda_n$ 为 $A$ 的全部特征值（计代数重数），且等号成立当且仅当 $A$ 是正规矩阵。
+\begin{solution}
+由 Schur 酉三角化定理，存在酉矩阵 $U$ 使 $T = U^{\mathsf H}AU$ 为上三角矩阵，且主对角元为 $t_{ii} = \lambda_i$。由于酉相似保持 Frobenius 范数平方 $\tr(A^{\mathsf H}A)$：
+\[
+\tr(A^{\mathsf H}A) = \tr(U T^{\mathsf H}T U^{\mathsf H}) = \tr(T^{\mathsf H}T) = \sum_{i=1}^n |t_{ii}|^2 + \sum_{1\le i<j\le n} |t_{ij}|^2 = \sum_{i=1}^n |\lambda_i|^2 + \sum_{1\le i<j\le n} |t_{ij}|^2 \ge \sum_{i=1}^n |\lambda_i|^2.
+\]
+等号成立当且仅当所有严格上三角元 $t_{ij}=0$（$i<j$），即 $T$ 为对角矩阵，这等价于 $A = UTU^{\mathsf H}$ 可酉相似对角化，亦即 $A$ 为正规矩阵。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\R^{n\times n}$ 为实反对称矩阵（$A^{\mathsf T}=-A$）。利用实反对称矩阵的正交标准形证明：
+\begin{enumerate}
+\item $\rank(A)$ 必为偶数；
+\item 若 $n$ 为奇数，则 $\det(A) = 0$；若 $n$ 为偶数，则 $\det(A) \ge 0$。
+\end{enumerate}
+\begin{solution}
+由实反对称矩阵的正交标准形定理，存在实正交矩阵 $Q\in O(n)$ 使
+\[
+Q^{\mathsf T}AQ = \diag\left(0,\ldots,0,\ \begin{pmatrix} 0 & -b_1 \\ b_1 & 0 \end{pmatrix},\ \ldots,\ \begin{pmatrix} 0 & -b_r \\ b_r & 0 \end{pmatrix}\right) \qquad (b_j > 0).
+\]
+每个 $2\times 2$ 块的秩为 $2$、行列式为 $b_j^2 > 0$。
+\begin{enumerate}
+\item 正交相似保持秩，故 $\rank(A) = 2r$ 必为偶数。
+\item 当 $n$ 为奇数时，$2r < n$，标准形中至少有一个零对角块，故 $\det(A) = 0$；当 $n$ 为偶数时，若 $2r < n$ 则 $\det(A)=0$，若 $2r=n$ 则 $\det(A) = \det(Q^{\mathsf T}AQ) = \prod_{j=1}^r b_j^2 > 0$，总有 $\det(A) \ge 0$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\C^{n\times n}$ 为 Hermite 矩阵，特征值为 $\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$。证明：
+\begin{enumerate}
+\item $A$ 的任一主对角元 $a_{ii}$ 满足 $\lambda_n \le a_{ii} \le \lambda_1$；
+\item 若 $A$ 的某个 $(n-1)$ 阶主子阵 $B$ 的全部特征值均大于 $0$，则 $A$ 至少有 $n-1$ 个正特征值。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 取标准基向量 $e_i$，则 $a_{ii} = e_i^{\mathsf H}A e_i = \frac{e_i^{\mathsf H}Ae_i}{e_i^{\mathsf H}e_i}$ 为 $A$ 在 $e_i$ 处的 Rayleigh 商。由 Rayleigh--Ritz 原理，立得 $\lambda_n \le a_{ii} \le \lambda_1$。
+\item 记 $B$ 的特征值为 $\mu_1\ge\cdots\ge\mu_{n-1} > 0$。由 Cauchy 交错定理，
+\[
+\lambda_1 \ge \mu_1 \ge \lambda_2 \ge \mu_2 \ge \cdots \ge \lambda_{n-1} \ge \mu_{n-1} > 0,
+\]
+故 $\lambda_1,\lambda_2,\ldots,\lambda_{n-1}$ 全部严格大于 $0$，即 $A$ 至少有 $n-1$ 个正特征值。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+（Weyl 特征值扰动不等式）设 $A, B\in\C^{n\times n}$ 为两个 Hermite 矩阵，特征值均按降序排列：$\lambda_1(M)\ge\lambda_2(M)\ge\cdots\ge\lambda_n(M)$。利用 Courant--Fischer 极小极大原理证明：对任意 $1\le k\le n$，有
+\[
+\lambda_k(A) + \lambda_n(B) \le \lambda_k(A+B) \le \lambda_k(A) + \lambda_1(B).
+\]
+由此推出 $\abs{\lambda_k(A+B) - \lambda_k(A)} \le \norm{B}_2$（其中 $\norm{B}_2 = \max_j |\lambda_j(B)|$）。
+\begin{solution}
+对任意非零向量 $x\in\C^n$，由 Rayleigh--Ritz 原理有
+\[
+\lambda_n(B) \le \frac{x^{\mathsf H}Bx}{x^{\mathsf H}x} \le \lambda_1(B).
+\]
+因此在 $x$ 处 $A+B$ 的 Rayleigh 商满足
+\[
+\frac{x^{\mathsf H}Ax}{x^{\mathsf H}x} + \lambda_n(B)
+\le \frac{x^{\mathsf H}(A+B)x}{x^{\mathsf H}x}
+\le \frac{x^{\mathsf H}Ax}{x^{\mathsf H}x} + \lambda_1(B).
+\]
+对每个 $k$ 维子空间 $S\subseteq\C^n$，在 $S\setminus\{0\}$ 上取最小值保持不等号方向：
+\[
+\min_{0\ne x\in S}\frac{x^{\mathsf H}Ax}{x^{\mathsf H}x} + \lambda_n(B)
+\le \min_{0\ne x\in S}\frac{x^{\mathsf H}(A+B)x}{x^{\mathsf H}x}
+\le \min_{0\ne x\in S}\frac{x^{\mathsf H}Ax}{x^{\mathsf H}x} + \lambda_1(B).
+\]
+再对所有 $k$ 维子空间 $S$ 取最大值，由 Courant--Fischer 极小极大原理立得
+\[
+\lambda_k(A) + \lambda_n(B) \le \lambda_k(A+B) \le \lambda_k(A) + \lambda_1(B).
+\]
+移项得 $\lambda_n(B) \le \lambda_k(A+B) - \lambda_k(A) \le \lambda_1(B)$。因 $-\norm{B}_2 \le \lambda_n(B) \le \lambda_1(B) \le \norm{B}_2$，即得 $\abs{\lambda_k(A+B) - \lambda_k(A)} \le \norm{B}_2$。
+\end{solution}
+\end{exercise}
