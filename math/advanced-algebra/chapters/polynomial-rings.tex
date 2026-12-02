@@ -1,0 +1,318 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{一元多项式环}
+
+从第九章起，我们将把多项式 $f(x)$ 作用到线性变换 $T$ 上，研究 $f(T)$ 的核与像。这一动作实际上把多项式环 $\F[x]$ 的整除、互素与因式分解结构直接翻译成了线性空间的直和分解！本章在第四章环与域的基础上，系统建立一般域 $\F$ 上一元多项式环 $\F[x]$ 的带余除法、主理想整环（PID）结构、最大公因式与 Bézout 等式、唯一因式分解定理、形式导数与重因式判别，以及复、实、有理系数多项式的完整分解理论。
+
+\section{一元多项式环 $\F[x]$ 与带余除法}
+
+\begin{definition}[一元多项式环与次数]
+设 $\F$ 为一个域，$x$ 是一个形式不定元。形如
+\[
+f(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n \qquad (a_i\in\F,\ n\ge 0)
+\]
+的有限形式和称为域 $\F$ 上的一元\textbf{多项式}；全体此类多项式按常规的同类项相加与分配律展开相乘构成交换含幺环，记作 $\F[x]$。
+
+若 $f\neq 0$ 且 $a_n\neq 0$，称 $n$ 为 $f$ 的\textbf{次数}，记作 $\deg f = n$，称 $a_n$ 为\textbf{首项系数}；若 $a_n=1$，称 $f$ 为\textbf{首一多项式}（monic polynomial）。特别约定零多项式的次数为 $\deg 0 = -\infty$（满足 $-\infty + n = -\infty$ 与 $-\infty < n$）。
+\end{definition}
+
+注意区分\textbf{形式多项式}与\textbf{多项式函数}：两个形式多项式相等，当且仅当它们所有同次项的系数逐一相等。在有限域上二者可以不同——例如在 $\F_2$ 上，非零多项式 $f(x)=x^2+x\in\F_2[x]$ 对一切 $a\in\F_2=\set{0,1}$ 均满足 $f(a)=0$，与零函数诱导同一映射。不过我们马上会看到，在无限域（如 $\Q,\R,\C$）上二者是一一对应的。
+
+\begin{proposition}[次数法则与 $\F[x]$ 的整环性质]
+对任意 $f,g\in\F[x]$，成立：
+\begin{enumerate}
+\item $\deg(fg) = \deg f + \deg g$；
+\item $\deg(f+g) \le \max\set{\deg f, \deg g}$，且当 $\deg f\neq\deg g$ 时等号成立；
+\item $\F[x]$ 是\textbf{整环}（无零因子），其全体可逆元（单位）恰好是非零常数多项式 $\F^\times = \F\setminus\set{0}$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+若 $f=0$ 或 $g=0$，结论按 $-\infty$ 约定显然成立。设 $f,g$ 均非零，首项分别为 $a_m x^m\ (a_m\neq 0)$ 与 $b_n x^n\ (b_n\neq 0)$。乘积 $fg$ 的最高次项为 $a_m b_n x^{m+n}$；因 $\F$ 为域无零因子，必有 $a_m b_n\neq 0$，故 $fg\neq 0$ 且 $\deg(fg)=m+n$。这同时证明了 $\F[x]$ 无零因子。若 $fg=1$，则 $\deg f+\deg g = \deg 1 = 0$，因非零多项式次数非负，必有 $\deg f=\deg g=0$，即 $f,g\in\F^\times$。
+\end{proof}
+
+$\F[x]$ 与整数环 $\Z$ 共享同一个决定性的算术引擎——\textbf{带余除法}。
+
+\begin{theorem}[多项式带余除法]
+\label{thm:poly-division}
+设 $f(x),g(x)\in\F[x]$ 且 $g(x)\neq 0$。则存在\textbf{唯一}的商式 $q(x)\in\F[x]$ 与余式 $r(x)\in\F[x]$，使得
+\[
+f(x) = q(x)g(x) + r(x),\qquad \deg r < \deg g.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{存在性}：若 $\deg f<\deg g$（含 $f=0$），直接取 $q=0,\ r=f$ 即可。下设 $\deg f=n\ge m=\deg g$，对 $n=\deg f$ 作强数学归纳法。设 $f(x)=a_n x^n+\cdots$，$g(x)=b_m x^m+\cdots\ (b_m\neq 0)$。令
+\[
+f_1(x) = f(x) - \frac{a_n}{b_m}x^{n-m} g(x).
+\]
+最高次项 $a_n x^n$ 精确抵消，故 $\deg f_1 < n$。由归纳假设，存在 $q_1,r\in\F[x]$ 使 $f_1 = q_1 g + r$ 且 $\deg r<\deg g$。令 $q(x) = \frac{a_n}{b_m}x^{n-m} + q_1(x)$，即得 $f = qg+r$。
+
+\textbf{唯一性}：若另有一组 $f=q_1g+r_1=q_2g+r_2$（$\deg r_1,\deg r_2<\deg g$），移项得
+\[
+(q_1 - q_2)g = r_2 - r_1.
+\]
+若 $q_1\neq q_2$，则左端次数 $\deg((q_1-q_2)g)=\deg(q_1-q_2)+\deg g\ge \deg g$，而右端次数 $\deg(r_2-r_1)\le\max\set{\deg r_1,\deg r_2}<\deg g$，矛盾！故必有 $q_1=q_2$，进而 $r_1=r_2$。
+\end{proof}
+
+\begin{corollary}[余数定理、因式定理与根的个数上界]
+设 $f(x)\in\F[x]$，$a\in\F$。
+\begin{enumerate}
+\item $f(x)$ 除以 $(x-a)$ 的余式等于常数 $f(a)$；
+\item $(x-a)\mid f(x)$ 当且仅当 $f(a)=0$（即 $a$ 是 $f$ 的根）；
+\item 若 $f(x)\neq 0$ 且 $\deg f=n$，则 $f$ 在域 $\F$ 中至多有 $n$ 个互不相同的根（按重数计数亦不超过 $n$ 个）。特别地，若 $\F$ 为无限域且两多项式 $f,g\in\F[x]$ 对一切 $a\in\F$ 有 $f(a)=g(a)$，则 $f=g$。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 由带余除法写 $f(x)=q(x)(x-a)+r$，因 $\deg r<1$ 故 $r\in\F$ 为常数；代入 $x=a$ 即得 $r=f(a)$。(2) 立即由 (1) 得出。(3) 对次数 $n$ 归纳：$n=0$ 时非零常数无根。若 $a$ 是 $f$ 的根，由 (2) 写 $f(x)=(x-a)q(x)$（$\deg q=n-1$）。对任意 $b\neq a$，因域无零因子，$f(b)=0\iff q(b)=0$；由归纳假设 $q$ 至多有 $n-1$ 个根，故 $f$ 至多有 $n$ 个根。对无限域上处处相等的 $f,g$，差 $f-g$ 有无穷多个根，必为零多项式。
+\end{proof}
+
+\section{整除、最大公因式与主理想整环结构}
+
+若存在 $q(x)\in\F[x]$ 使 $f=qg$，称 $g$ \textbf{整除} $f$，记作 $g\mid f$。若 $f\mid g$ 且 $g\mid f$，则存在非零常数 $c\in\F^\times$ 使 $f=cg$，称 $f$ 与 $g$ \textbf{相伴}。
+
+\begin{theorem}[$\F[x]$ 是主理想整环（PID）]
+\label{thm:fx-pid}
+设 $I\trianglelefteq\F[x]$ 是多项式环 $\F[x]$ 的任意非零理想。则存在\textbf{唯一}的首一多项式 $d(x)\in I$ 使得
+\[
+I = \bigl(d(x)\bigr) = \set{q(x)d(x) : q(x)\in\F[x]}.
+\]
+\end{theorem}
+
+\begin{proof}
+因 $I$ 非零，在 $I\setminus\set{0}$ 中取一个次数最低的非零多项式，除以它的首项系数使其首一，记为 $d(x)\in I$。由理想的吸收性，$(d)\subseteq I$。反之，任取 $f\in I$，由\cref{thm:poly-division} 写 $f=qd+r$（$\deg r<\deg d$）。因 $f\in I$ 且 $qd\in I$，有 $r=f-qd\in I$。若 $r\neq 0$，则 $r$ 是 $I$ 中次数严格低于 $d$ 的非零多项式，与 $d$ 的选取矛盾！故 $r=0$，即 $f=qd\in(d)$，从而 $I=(d)$。
+
+唯一性：若另有首一多项式 $d_1$ 使 $(d_1)=(d)$，则 $d\mid d_1$ 且 $d_1\mid d$，故 $d_1=cd\ (c\in\F^\times)$；比较首项系数 $1=c\cdot 1$ 得 $c=1$，即 $d_1=d$。
+\end{proof}
+
+\begin{theorem}[最大公因式与裴蜀（Bézout）等式]
+\label{thm:poly-bezout}
+设 $f,g\in\F[x]$ 不全为零。则存在唯一的首一多项式 $d(x)\in\F[x]$，同时满足：
+\begin{enumerate}
+\item $d\mid f$ 且 $d\mid g$（$d$ 是公因式）；
+\item 若 $h\mid f$ 且 $h\mid g$，则 $h\mid d$（任何公因式都整除 $d$）。
+\end{enumerate}
+称 $d$ 为 $f,g$ 的（首一）\textbf{最大公因式}，记作 $d=\gcd(f,g)$。进一步，存在多项式 $u(x),v(x)\in\F[x]$ 满足\textbf{裴蜀（Bézout）等式}：
+\[
+u(x)f(x) + v(x)g(x) = d(x).
+\]
+\end{theorem}
+
+\begin{proof}
+考察由 $f,g$ 生成的理想 $I = \set{u(x)f(x)+v(x)g(x) : u,v\in\F[x]}$。因 $f,g$ 不全为零，$I$ 是非零理想。由\cref{thm:fx-pid}，存在唯一首一多项式 $d(x)\in I$ 使 $I=(d)$。
+\begin{itemize}
+\item 因 $d\in I$，按 $I$ 的定义立知存在 $u,v\in\F[x]$ 使 $uf+vg=d$（Bézout 等式）；
+\item 因 $f=1\cdot f+0\cdot g\in I=(d)$ 且 $g\in I=(d)$，故 $d\mid f$ 且 $d\mid g$；
+\item 若 $h\mid f$ 且 $h\mid g$，则由 $d=uf+vg$ 立知 $h\mid d$。
+\end{itemize}
+唯一性：若 $d_1,d_2$ 均为首一最大公因式，则 $d_1\mid d_2$ 且 $d_2\mid d_1$，从而 $d_1=d_2$。
+\end{proof}
+
+实际计算 $\gcd(f,g)$ 及 Bézout 系数 $u,v$ 使用\textbf{欧几里得（Euclid）辗转相除法}：利用 $f=qg+r \implies \gcd(f,g)=\gcd(g,r)$，反复作带余除法直至余式为零，最后一个非零余式首一化即为 $\gcd(f,g)$；自下而上回代余式即可读出 $u,v$。
+
+当 $\gcd(f,g)=1$ 时，称 $f$ 与 $g$ \textbf{互素}。由\cref{thm:poly-bezout} 立即得到互素的四条黄金推论：
+\begin{enumerate}
+\item $f,g$ 互素 $\iff$ 存在 $u,v\in\F[x]$ 使 $uf+vg=1$；
+\item \textbf{欧几里得引理}：若 $f\mid gh$ 且 $\gcd(f,g)=1$，则 $f\mid h$（将 $uf+vg=1$ 两边乘 $h$ 得 $uhf+v(gh)=h$，左端两项均被 $f$ 整除）；
+\item 若 $f\mid h,\ g\mid h$ 且 $\gcd(f,g)=1$，则 $fg\mid h$；
+\item \textbf{多个多项式互素分解}：若 $f_1,\ldots,f_s$ 两两互素，令 $M_i = \prod_{j\neq i} f_j$，则 $\gcd(M_1,\ldots,M_s)=1$，故存在 $u_1,\ldots,u_s\in\F[x]$ 使得
+\[
+u_1(x)M_1(x) + u_2(x)M_2(x) + \cdots + u_s(x)M_s(x) = 1.
+\]
+（这一恒等式正是第十章证明广义特征子空间\textbf{准素分解}的直接武器！）
+\end{enumerate}
+
+\section{不可约多项式与唯一因式分解定理}
+
+在整数环 $\Z$ 中，算术基本定理把每个大于 $1$ 的整数唯一分解为素数乘积；在多项式环 $\F[x]$ 中，扮演素数角色的是\textbf{不可约多项式}。
+
+\begin{definition}[不可约多项式]
+设 $p(x)\in\F[x]$ 满足 $\deg p\ge 1$。若 $p(x)$ 不能表示为两个次数严格小于 $\deg p$ 的多项式（在 $\F[x]$ 中）的乘积，即
+\[
+p = gh\ (g,h\in\F[x]) \implies \deg g = 0 \text{ 或 } \deg h = 0,
+\]
+则称 $p(x)$ 为域 $\F$ 上的\textbf{不可约多项式}；否则称为\textbf{可约多项式}。
+\end{definition}
+
+务必牢记：\textbf{不可约性强烈依赖于所在域 $\F$}。例如：
+\begin{itemize}
+\item $x^2-2$ 在 $\Q[x]$ 上不可约，在 $\R[x]$ 上可约：$(x-\sqrt{2})(x+\sqrt{2})$；
+\item $x^2+1$ 在 $\R[x]$ 上不可约，在 $\C[x]$ 上可约：$(x-\ii)(x+\ii)$；
+\item $x^2+1$ 在 $\F_2[x]$ 上甚至可约：$x^2+1 = (x+1)^2$（因 $\operatorname{char}\F_2=2$）！
+\end{itemize}
+
+\begin{lemma}[不可约多项式的素性]
+\label{lem:irred-prime}
+设 $p(x)\in\F[x]$ 不可约。若 $p\mid fg$，则 $p\mid f$ 或 $p\mid g$。一般地，若 $p\mid f_1f_2\cdots f_k$，则至少存在某个 $i$ 使 $p\mid f_i$。
+\end{lemma}
+
+\begin{proof}
+设 $p\mid fg$ 且 $p\nmid f$。考察 $d=\gcd(p,f)$：因 $d\mid p$ 且 $p$ 不可约，$d$ 只能是 $1$ 或 $p$ 的首一相伴；但 $p\nmid f$ 排除了后者，故 $\gcd(p,f)=1$。由欧几里得引理立得 $p\mid g$。有限多个因子由归纳法即证。
+\end{proof}
+
+\begin{theorem}[$\F[x]$ 的唯一因式分解定理]
+\label{thm:ufd}
+设 $f(x)\in\F[x]$ 且 $\deg f\ge 1$。则 $f(x)$ 可以分解为
+\[
+f(x) = c\, p_1(x)^{e_1} p_2(x)^{e_2}\cdots p_s(x)^{e_s},
+\]
+其中 $c\in\F^\times$ 为 $f$ 的首项系数，$p_1,\ldots,p_s\in\F[x]$ 为两两不同的首一不可约多项式，$e_1,\ldots,e_s\ge 1$ 为正整数。且在不计因式排列顺序的意义下，这一分解是\textbf{唯一}的。
+\end{theorem}
+
+\begin{proof}
+\textbf{存在性}：对 $\deg f=n\ge 1$ 作强归纳法。$n=1$ 时一次多项式自动不可约，提首项系数即得。设对所有次数 $<n$ 的非常数多项式成立。若 $f$ 本身不可约，提首项系数即得；若 $f$ 可约，写 $f=gh$（$1\le\deg g,\deg h<n$），由归纳假设将 $g,h$ 分别分解为首一不可约多项式之积再合并同类幂次即可。
+
+\textbf{唯一性}：设 $f = c q_1\cdots q_k = c' r_1\cdots r_l$ 为两组首一不可约因式分解（允许重复）。比较首项系数立得 $c=c'$，消去得 $q_1\cdots q_k = r_1\cdots r_l$。对 $k$ 归纳：因 $q_1\mid r_1\cdots r_l$，由\cref{lem:irred-prime} 知 $q_1$ 整除某个 $r_j$；二者均首一不可约，故 $q_1=r_j$。在整环 $\F[x]$ 中两边消去 $q_1$，对剩余的 $k-1$ 个因子应用归纳假设即得两组因式一一对应相同。
+\end{proof}
+
+\section{重因式与形式导数判别}
+
+若不可约多项式 $p(x)$ 满足 $p^k\mid f$ 且 $p^{k+1}\nmid f$（$k\ge 1$），称 $p$ 是 $f$ 的 $k$ \textbf{重因式}；当 $k\ge 2$ 时称为\textbf{重因式}。不经因式分解，仅用辗转相除法即可判定多项式是否含重因式，工具就是纯代数的\textbf{形式导数}。
+
+\begin{definition}[形式导数]
+对多项式 $f(x)=\sum_{i=0}^n a_i x^i\in\F[x]$，定义其\textbf{形式导数}为
+\[
+f'(x) = \sum_{i=1}^n i a_i x^{i-1} \in \F[x] \qquad (\text{常数多项式的导数为 } 0).
+\]
+\end{definition}
+
+形式导数不涉及任何微积分极限，对任意域 $\F$ 均有定义，且直接按系数展开可验证线性性 $(\alpha f+\beta g)'=\alpha f'+\beta g'$ 与莱布尼茨法则 $(fg)'=f'g+fg'$，进而对任意正整数 $k$ 有 $(p^k)'=k p^{k-1}p'$。
+
+\begin{theorem}[重因式的形式导数判别法]
+\label{thm:multiple-factor}
+设域 $\F$ 的特征 $\operatorname{char}\F=0$，$f(x)\in\F[x]$ 为非常数多项式。
+\begin{enumerate}
+\item 不可约多项式 $p(x)$ 是 $f(x)$ 的 $k$ 重因式（$k\ge 1$），当且仅当 $p^{k-1}\mid f'$ 且 $p^k\nmid f'$；
+\item $f(x)$ 没有重因式，当且仅当 $\gcd(f,f')=1$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 写 $f(x)=p(x)^k g(x)$，其中 $p\nmid g$。求形式导数得
+\[
+f' = k p^{k-1} p' g + p^k g' = p^{k-1}(k p' g + p g').
+\]
+首先可见 $p^{k-1}\mid f'$。其次检验 $p$ 是否整除括号内的 $k p' g + p g'$：因为 $\operatorname{char}\F=0$ 且 $\deg p\ge 1$，常数 $k\neq 0$ 且 $p'$ 非零（$\deg p' = \deg p - 1 < \deg p$），故 $p\nmid p'$；又 $p\nmid g$，由\cref{lem:irred-prime} 知 $p\nmid k p' g$，从而 $p\nmid (k p' g + p g')$。因此 $p^k\nmid f'$。反之，若 $p$ 是 $f$ 的 $m$ 重因式，则按已证方向 $p^{m-1}\mid f'$ 且 $p^m\nmid f'$，故 $m=k$。
+
+(2) $f$ 有重因式 $\iff$ 存在不可约多项式 $p$ 满足 $k\ge 2$，由 (1) 等价于 $p\mid f$ 且 $p\mid f'$，即 $\gcd(f,f')\neq 1$。
+\end{proof}
+
+注意：在特征 $p>0$ 的域上，若 $f(x)=x^p-a$，则 $f'(x)=p x^{p-1}=0$，此时可能出现不可约多项式满足 $p'=0$（不可分情形），这也是定理要求 $\operatorname{char}\F=0$ 的原因。
+
+\section{复、实与有理系数多项式的分解}
+
+不同数域上的不可约多项式面貌迥异，下面依次考察线性代数最核心的三个数域：$\C,\ \R,\ \Q$。
+
+\subsection{复数域 $\C[x]$ 与实数域 $\R[x]$}
+
+\begin{theorem}[代数基本定理（高斯定理）]
+每一个次数 $\ge 1$ 的复系数多项式 $f(x)\in\C[x]$ 在复数域 $\C$ 中至少有一个根。
+\end{theorem}
+
+（代数基本定理的标准证明需借助复分析中的 Liouville 定理或拓扑/实分析论证，此处作为已知基石引用。）由此结合因式定理与唯一分解定理立得：
+\begin{itemize}
+\item $\C[x]$ 中的不可约多项式恰为全体\textbf{一次多项式}；
+\item 每个 $n$ 次复多项式在 $\C[x]$ 中完全分解为 $f(x)=c(x-\lambda_1)\cdots(x-\lambda_n)$（称为\textbf{代数闭域}性质）。
+\end{itemize}
+
+转到实数域 $\R[x]$：若 $f(x)=\sum_{i=0}^n a_i x^i\in\R[x]$ 有非实复根 $\alpha\in\C\setminus\R$，对 $f(\alpha)=0$ 两边取复共轭并利用 $\overline{a_i}=a_i$，得 $f(\bar{\alpha})=\overline{f(\alpha)}=0$，即\textbf{非实复根必共轭成对出现}。于是
+\[
+(x-\alpha)(x-\bar{\alpha}) = x^2 - 2(\operatorname{Re}\alpha)x + \abs{\alpha}^2 \in \R[x]
+\]
+整除 $f(x)$，且该二次因式的判别式 $\Delta = 4(\operatorname{Re}\alpha)^2 - 4\abs{\alpha}^2 = -4(\operatorname{Im}\alpha)^2 < 0$。对商式 $f(x)/\bigl((x-\alpha)(x-\bar{\alpha})\bigr)\in\R[x]$ 归纳即得：
+
+\begin{theorem}[实系数多项式的不可约分解]
+$\R[x]$ 中的不可约多项式恰好是全体\textbf{一次多项式}与判别式 $b^2-4ac<0$ 的\textbf{二次多项式}。每个非常数实系数多项式均可唯一分解为实一次因式与无实根实二次因式的乘积。
+\end{theorem}
+
+\subsection{有理数域 $\Q[x]$：高斯引理与艾森斯坦判别法}
+
+在有理数域 $\Q[x]$ 上存在任意高次的不可约多项式，判定其不可约性往往转化到整系数多项式环 $\Z[x]$ 中进行。
+
+称非零整系数多项式 $f(x)=a_0+a_1x+\cdots+a_nx^n\in\Z[x]$ 为\textbf{本原多项式}（primitive polynomial），若其系数的最大公因数 $\gcd(a_0,a_1,\ldots,a_n)=1$。
+
+\begin{lemma}[高斯（Gauss）引理]
+\label{lem:gauss}
+两个本原多项式的乘积仍是本原多项式。由此推出：若整系数多项式 $f(x)\in\Z[x]$ 在 $\Q[x]$ 中可分解为两个低次有理多项式之积，则它必可在 $\Z[x]$ 中分解为两个同次数的整系数多项式之积。
+\end{lemma}
+
+\begin{proof}
+设 $g(x)=\sum_{i=0}^m b_i x^i$ 与 $h(x)=\sum_{j=0}^n c_j x^j$ 均为本原多项式。反证法：假设 $gh$ 不是本原的，则存在素数 $p$ 整除 $gh$ 的全部系数。因 $g,h$ 本原，必存在最小下标 $r$ 使 $p\nmid b_r$，以及最小下标 $s$ 使 $p\nmid c_s$。考察 $gh$ 中 $x^{r+s}$ 项的系数：
+\[
+d_{r+s} = b_r c_s + \sum_{i<r} b_i c_{r+s-i} + \sum_{j<s} b_{r+s-j} c_j.
+\]
+按 $r,s$ 的最小性，右端两个求和中的每一项均被 $p$ 整除，且左端 $p\mid d_{r+s}$，从而推出 $p\mid b_r c_s$。但 $p$ 为素数且 $p\nmid b_r,\ p\nmid c_s$，矛盾！故 $gh$ 必为本原多项式。
+
+第二部分：若 $f=GH\ (G,H\in\Q[x])$，提取正有理常数使 $G=\alpha g,\ H=\beta h$（$g,h\in\Z[x]$ 本原），并写 $f=c f_0$（$c\in\Z,\ f_0\in\Z[x]$ 本原）。由 $c f_0 = (\alpha\beta)(gh)$ 及 $f_0,gh$ 均本原，比较两侧系数的最大公因数得 $\alpha\beta = \pm c\in\Z$，故 $f = (\pm c g)h$ 即为 $\Z[x]$ 中的分解。
+\end{proof}
+
+由高斯引理立得两个极实用的判定工具：
+\begin{enumerate}
+\item \textbf{有理根定理}：若既约分数 $r/s\ (\gcd(r,s)=1,\ s>0)$ 是 $f(x)=\sum_{i=0}^n a_i x^i\in\Z[x]$ 的根，代入并同乘 $s^n$ 得 $a_n r^n + a_{n-1}r^{n-1}s + \cdots + a_0 s^n = 0$，立即推出 $r\mid a_0$ 且 $s\mid a_n$。
+\item \textbf{艾森斯坦（Eisenstein）不可约判别法}：
+\end{enumerate}
+
+\begin{theorem}[艾森斯坦（Eisenstein）判别法]
+\label{thm:eisenstein}
+设 $f(x)=a_0+a_1x+\cdots+a_nx^n\in\Z[x]\ (n\ge 1)$。若存在素数 $p$ 同时满足：
+\[
+p \nmid a_n,\qquad p \mid a_i\ (i=0,1,\ldots,n-1),\qquad p^2 \nmid a_0,
+\]
+则 $f(x)$ 在有理数域 $\Q[x]$ 上不可约。
+\end{theorem}
+
+\begin{proof}
+反证法。若 $f$ 在 $\Q[x]$ 上可约，由\cref{lem:gauss} 可写 $f(x)=g(x)h(x)$，其中 $g(x)=\sum_{i=0}^r b_i x^i,\ h(x)=\sum_{j=0}^s c_j x^j\in\Z[x]$ 且 $r,s\ge 1,\ r+s=n$。
+
+考察常数项 $a_0=b_0 c_0$：因 $p\mid a_0$ 但 $p^2\nmid a_0$，素数 $p$ 恰整除 $b_0$ 与 $c_0$ 中的\textbf{一个}。不妨设 $p\mid b_0$ 且 $p\nmid c_0$。另一方面，因 $p\nmid a_n = b_r c_s$，故 $p\nmid b_r$。于是存在最小下标 $k\ (1\le k\le r < n)$ 使得 $p\nmid b_k$（而 $p\mid b_0,\ldots,b_{k-1}$）。考察 $f$ 的 $x^k$ 项系数：
+\[
+a_k = b_k c_0 + b_{k-1}c_1 + \cdots + b_0 c_k.
+\]
+因 $k<n$，由假设 $p\mid a_k$；又 $b_{k-1},\ldots,b_0$ 均被 $p$ 整除，故推出 $p\mid b_k c_0$，与 $p\nmid b_k$ 且 $p\nmid c_0$ 矛盾！故 $f$ 在 $\Q[x]$ 上不可约。
+\end{proof}
+
+\begin{example}[title={用平移变换 + Eisenstein 判别法证明分圆多项式不可约}]
+设 $p$ 为素数，证明 $p$ 次分圆多项式
+\[
+\Phi_p(x) = x^{p-1} + x^{p-2} + \cdots + x + 1 = \frac{x^p - 1}{x - 1}
+\]
+在 $\Q[x]$ 上不可约。
+
+\textbf{证明}：直接对 $\Phi_p(x)$ 用 Eisenstein 判别法不适用（系数全为 $1$），但作可逆平移替换 $x = y + 1$ 不改变多项式在 $\Q[x]$ 上的可约性！展开 $\Phi_p(y+1)$：
+\[
+\Phi_p(y+1) = \frac{(y+1)^p - 1}{y}
+= \frac{1}{y}\sum_{k=1}^p \binom{p}{k} y^k
+= y^{p-1} + \binom{p}{p-1} y^{p-2} + \cdots + \binom{p}{2} y + p.
+\]
+检验素数 $p$：首项系数为 $1$（$p\nmid 1$）；对一切 $1\le k\le p-1$ 均有 $p\mid\binom{p}{k}$；常数项为 $p$（$p^2\nmid p$）。由\cref{thm:eisenstein}，$\Phi_p(y+1)$ 在 $\Q[y]$ 上不可约，从而 $\Phi_p(x)$ 在 $\Q[x]$ 上不可约。
+\end{example}
+
+\begin{method}[多项式分解与互素运算的操作策略]
+\begin{enumerate}
+\item \textbf{求 $\gcd$ 与 Bézout 系数}：在手算辗转相除法时，可在每一步自由乘以非零常数消去分数，只到最后一步再把末个非零余式首一化，能大幅减少算术出错。
+\item \textbf{判别 $\Q[x]$ 上不可约性}：二、三次多项式只需用有理根定理检查是否有一次因式；四次及以上可依次尝试 Eisenstein 判别法、平移替换 $x\mapsto x+c$ 后再用 Eisenstein，或模某个素数 $p$ 降到 $\F_p[x]$ 检验。
+\item \textbf{分离重因式}：在特征 $0$ 域上，只需计算 $d=\gcd(f,f')$，商式 $f/d$ 即与 $f$ 具有完全相同的不可约因式且全部降为单重因式（无平方因子部分）。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[多项式理论中的三个常见陷阱]
+\begin{enumerate}
+\item \textbf{误以为“无根”就等于“不可约”}：只在次数为 $2$ 或 $3$ 时成立！次数 $\ge 4$ 时可以分解为两个二次不可约多项式之积，例如 $x^4+4 = (x^2+2x+2)(x^2-2x+2)$ 无任何实根，却在 $\Q[x]$ 与 $\R[x]$ 上均可约。
+\item \textbf{混淆不同数域的不可约性}：写“$p(x)$ 不可约”必须明确所在系数域 $\F$；特别地，特征多项式在 $\R[x]$ 上可能无法完全分裂为一次因式，但在 $\C[x]$ 上一定可以。
+\item \textbf{忘记 $\deg 0 = -\infty$ 的特殊性}：带余除法中要求除式 $g\neq 0$，而余式 $r$ 可以是 $0$（正因 $\deg 0=-\infty<\deg g$ 才把整除纳入带余除法的统一表述）。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+一元多项式环 $\F[x]$ 是配备带余除法的整环，由此导出每个非零理想都由唯一首一多项式生成（PID 结构），进而一步建立最大公因式 $\gcd(f,g)$、Bézout 等式与欧几里得互素引理。不可约多项式的素性保证了唯一因式分解定理（UFD）；形式导数在不分解的前提下通过 $\gcd(f,f')=1$ 判别重因式。最后在 $\C,\R,\Q$ 上分别落地为代数基本定理、实一次/二次不可约分类、高斯引理与 Eisenstein 判别法，为接下来三章的极小多项式、准素分解、Jordan 标准形与 $\lambda$-矩阵提供全套代数引擎。
+\end{summary}
