@@ -1,0 +1,38 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{tikzpicture}[>=Latex, node distance=0.8cm]
+  \tikzset{
+    box/.style={draw=lc-ink, thick, rounded corners=4pt, fill=lc-subtle,
+                minimum width=2.9cm, minimum height=1.15cm, align=center, font=\small},
+    cost/.style={font=\footnotesize, text=lc-note, align=center}
+  }
+
+  \node[box, draw=lc-vector, fill=lc-vector!10] (lu)
+    {\textbf{阶段 1：因子分解}\\ $PA = LU$};
+  \node[box, draw=lc-curve3, fill=lc-curve3!10, right=1.35cm of lu] (fwd)
+    {\textbf{阶段 2：前向代换}\\ 解 $L\bm c = P\bm b$};
+  \node[box, draw=lc-curve2, fill=lc-curve2!10, right=1.35cm of fwd] (bwd)
+    {\textbf{阶段 3：后向回代}\\ 解 $U\bm x = \bm c$};
+
+  \draw[->, very thick, lc-ink] (lu) -- node[above, font=\footnotesize] {$P,L,U$} (fwd);
+  \draw[->, very thick, lc-ink] (fwd) -- node[above, font=\footnotesize] {$\bm c$} (bwd);
+
+  \node[cost, below=0.25cm of lu] {仅依赖 $A$\\ $\approx \tfrac{2}{3}n^3$ 次浮点运算};
+  \node[cost, below=0.25cm of fwd] {下三角逐行求解\\ $\approx n^2$ 次浮点运算};
+  \node[cost, below=0.25cm of bwd] {上三角自下回代\\ $\approx n^2$ 次浮点运算};
+
+  \draw[dashed, lc-method, thick, rounded corners=5pt]
+    ([xshift=-0.22cm, yshift=0.28cm]fwd.north west) rectangle
+    ([xshift=0.22cm, yshift=-1.05cm]bwd.south east);
+  \node[font=\footnotesize\bfseries, text=lc-method, above=0.32cm of $(fwd.north)!0.5!(bwd.north)$]
+    {更换不同右端项 $\bm b^{(k)}$ 时仅重复此框（$O(n^2)$）};
+\end{tikzpicture}

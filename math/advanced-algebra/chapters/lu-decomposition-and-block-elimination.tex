@@ -1,0 +1,453 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{LU 分解与分块消元}
+
+上一章将高斯消元写成了一系列初等矩阵左乘系数矩阵 $A$ 得到上三角矩阵 $U$ 的过程。若把这些消元矩阵的逆按正确顺序合并为一个下三角矩阵 $L$，就得到数值线性代数中最基础的矩阵分解——\textbf{$LU$ 分解}。本章系统建立 $LU/LDU$ 分解的存在唯一性与计算复杂度分析，引入矩阵转置与对称矩阵的 $LDL^{\mathsf T}$ 分解，借助置换矩阵将分解推广到任意可逆方阵的 $PA=LU$ 形式，最后将标量消元提升为分块消元与\textbf{舒尔补（Schur complement）}理论。
+
+\section{矩阵的 $LU$ 分解与 $LDU$ 分解}
+
+\subsection{从无行交换消元到 $A=LU$}
+
+假设 $n$ 阶方阵 $A$ 在高斯消元过程中\textbf{不需要行交换}便能依次找到 $n$ 个非零主元 $u_{11},\ldots,u_{nn}$。第 $1$ 步用主元 $u_{11}$ 消去第 $1$ 列主元下方的全部元素，相当于依次左乘消元矩阵 $E_{21}(-\ell_{21}),\ldots,E_{n1}(-\ell_{n1})$；记它们的乘积为 $M_1$。由于每步只把第 $1$ 行的倍数加到下方各行，第 $1$ 行本身保持不变，容易验证
+\[
+M_1 = E_{n1}(-\ell_{n1})\cdots E_{21}(-\ell_{21})
+= \begin{pmatrix}
+1 & 0 & \cdots & 0 \\
+-\ell_{21} & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+-\ell_{n1} & 0 & \cdots & 1
+\end{pmatrix}.
+\]
+一般地，第 $k$ 步（$1\le k\le n-1$）用第 $k$ 个主元消去第 $k$ 列对角线下方元素，对应左乘下三角矩阵
+\[
+M_k = I_n - \bm \ell_k \bm e_k^{\mathsf T},
+\]
+其中列向量 $\bm \ell_k = (0,\ldots,0,\ell_{k+1,k},\ldots,\ell_{nk})^{\mathsf T}$ 的前 $k$ 个分量为 $0$，$\ell_{ik}\ (i>k)$ 为消去第 $i$ 行第 $k$ 列元素时所用的\textbf{乘子}（第 $i$ 行减去第 $k$ 行的 $\ell_{ik}$ 倍）。
+
+消元完毕后，我们得到
+\[
+M_{n-1}\cdots M_2 M_1 A = U,
+\]
+其中 $U$ 为主对角元均非零的上三角矩阵。由于 $\bm e_k^{\mathsf T}\bm \ell_k = 0$，直接展开乘积可得
+\[
+(I_n - \bm \ell_k\bm e_k^{\mathsf T})(I_n + \bm \ell_k\bm e_k^{\mathsf T})
+= I_n - \bm \ell_k(\bm e_k^{\mathsf T}\bm \ell_k)\bm e_k^{\mathsf T} = I_n,
+\]
+因此 $M_k^{-1} = I_n + \bm \ell_k\bm e_k^{\mathsf T}$。两边依次左乘 $M_{n-1}^{-1},\ldots,M_1^{-1}$，得 $A = LU$，其中
+\[
+L = M_1^{-1} M_2^{-1} \cdots M_{n-1}^{-1}
+= (I_n + \bm \ell_1\bm e_1^{\mathsf T})(I_n + \bm \ell_2\bm e_2^{\mathsf T})\cdots (I_n + \bm \ell_{n-1}\bm e_{n-1}^{\mathsf T}).
+\]
+
+\begin{theorem}[$LU$ 分解中乘子的无干扰叠加性]
+\label{thm:lu-multipliers}
+上述矩阵 $L = M_1^{-1}M_2^{-1}\cdots M_{n-1}^{-1}$ 是一个\textbf{单位下三角矩阵}（主对角元全为 $1$），且其严格下三角部分的第 $(i,k)$ 元（$i>k$）恰好等于消元乘子 $\ell_{ik}$：
+\[
+L = I_n + \sum_{k=1}^{n-1} \bm \ell_k\bm e_k^{\mathsf T}
+= \begin{pmatrix}
+1 & 0 & \cdots & 0 \\
+\ell_{21} & 1 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+\ell_{n1} & \ell_{n2} & \cdots & 1
+\end{pmatrix}.
+\]
+\end{theorem}
+
+\begin{proof}
+关键观察在于：只要 $j < k$，向量 $\bm \ell_k$ 的前 $k$ 个分量全为零，而 $\bm e_j^{\mathsf T}$ 仅在第 $j$ 个位置为 $1$（$j<k$），因此必有
+\[
+\bm e_j^{\mathsf T}\bm \ell_k = 0 \qquad (1\le j < k \le n-1).
+\]
+对 $m=1,2,\ldots,n-1$ 归纳证明 $M_1^{-1}\cdots M_m^{-1} = I_n + \sum_{j=1}^m \bm \ell_j\bm e_j^{\mathsf T}$。当 $m=1$ 时显然成立。假设对 $m-1$ 成立，则右乘 $M_m^{-1}=I_n+\bm \ell_m\bm e_m^{\mathsf T}$ 得
+\begin{align*}
+\left(I_n + \sum_{j=1}^{m-1} \bm \ell_j\bm e_j^{\mathsf T}\right)(I_n + \bm \ell_m\bm e_m^{\mathsf T})
+&= I_n + \sum_{j=1}^{m-1} \bm \ell_j\bm e_j^{\mathsf T} + \bm \ell_m\bm e_m^{\mathsf T}
+   + \sum_{j=1}^{m-1} \bm \ell_j(\bm e_j^{\mathsf T}\bm \ell_m)\bm e_m^{\mathsf T} \\
+&= I_n + \sum_{j=1}^{m} \bm \ell_j\bm e_j^{\mathsf T}.
+\end{align*}
+取 $m=n-1$ 即证毕。
+\end{proof}
+
+注意这一神奇性质之所以只在 $L = M_1^{-1}\cdots M_{n-1}^{-1}$ 中成立，而不适用于正向乘积 $M_{n-1}\cdots M_1$，原因正是反序后索引满足 $j<k$，使交叉项 $\bm e_j^{\mathsf T}\bm \ell_k$ 全部归零！在正向乘积中，较后步的消元会作用于已经被前面步骤改写过的行，从而产生额外乘积项。
+
+\subsection{$LU$ 与 $LDU$ 分解的唯一性}
+
+将 $U$ 的每一行除以各自的非零主元 $u_{ii}$，可将 $U$ 进一步写成 $U = D\tilde{U}$，其中 $D=\diag(u_{11},\ldots,u_{nn})$ 为主元对角阵，$\tilde{U}$ 为主对角元全为 $1$ 的\textbf{单位上三角矩阵}。由此得到结构更加对称的 \textbf{$LDU$ 分解}：
+\[
+A = L D \tilde{U}.
+\]
+
+\begin{theorem}[可逆方阵 $LU$ 与 $LDU$ 分解的唯一性]
+\label{thm:lu-uniqueness}
+设 $A\in\R^{n\times n}$ 可逆。若 $A$ 存在 $LU$ 分解 $A=LU$（其中 $L$ 为单位下三角矩阵，$U$ 为上三角矩阵），则 $L$ 与 $U$ 唯一确定。进而 $A$ 的 $LDU$ 分解 $A=LD\tilde{U}$（$L$ 单位下三角、$D$ 可逆对角、$\tilde{U}$ 单位上三角）也唯一确定。
+\end{theorem}
+
+\begin{proof}
+设 $A=L_1U_1=L_2U_2$ 为两组 $LU$ 分解。因 $A$ 可逆，由可逆矩阵乘积性质知 $L_1,L_2,U_1,U_2$ 均可逆。两边左乘 $L_2^{-1}$、右乘 $U_1^{-1}$，得
+\[
+L_2^{-1} L_1 = U_2 U_1^{-1}.
+\]
+一方面，单位下三角矩阵的逆与乘积仍为单位下三角矩阵，故左端 $L_2^{-1}L_1$ 是单位下三角矩阵；另一方面，上三角矩阵的逆与乘积仍为上三角矩阵，故右端 $U_2U_1^{-1}$ 是上三角矩阵。一个矩阵同时是单位下三角矩阵与上三角矩阵，必为单位矩阵 $I_n$！因此
+\[
+L_2^{-1}L_1 = I_n \implies L_1 = L_2,\qquad U_2 U_1^{-1} = I_n \implies U_1 = U_2.
+\]
+对 $LDU$ 分解，由 $A=L(D\tilde{U})$ 及上述唯一性立知 $L$ 与 $U=D\tilde{U}$ 唯一；又因 $\tilde{U}$ 主对角元全为 $1$，$D$ 必为 $U$ 的主对角元对角阵，从而 $D$ 唯一，$\tilde{U}=D^{-1}U$ 也唯一。
+\end{proof}
+
+\subsection{基于 $LU$ 分解求解方程组与运算复杂度}
+
+一旦完成分解 $A=LU$（或后文的 $PA=LU$），求解线性方程组 $A\bm x=\bm b$ 即可拆分为两个极快的三步流程（见\cref{fig:lu-elimination-pipeline}）：
+\[
+A\bm x = \bm b \iff L(U\bm x) = \bm b \iff
+\begin{cases}
+L\bm c = \bm b & \text{（前向代换求 $\bm c$）}, \\
+U\bm x = \bm c & \text{（后向回代求 $\bm x$）}.
+\end{cases}
+\]
+
+\lcfigure[caption={基于 $PA=LU$ 分解求解线性方程组的三阶段计算流水线：分解阶段占 $O(n^3)$ 主导开销，但与右端项无关；求解不同 $\bm b^{(k)}$ 时只需重复 $O(n^2)$ 的前向代换与后向回代。},label={fig:lu-elimination-pipeline}]{lu-elimination-pipeline}
+
+我们来精确统计高斯消元（$LU$ 分解）与三角代换的浮点运算次数（以一次乘法加一次减法记为 $1$ 组乘加，合 $2$ 次浮点运算 FLOPs）：
+\begin{itemize}
+\item \textbf{$LU$ 分解开销}：第 $k$ 步消元（$k=1,\ldots,n-1$）需要对右下角 $(n-k)\times(n-k)$ 子矩阵的每个元素做一次乘加更新，外加计算 $n-k$ 个乘子的除法。令 $j=n-k$，总乘加次数为
+\[
+\sum_{k=1}^{n-1} (n-k)^2 = \sum_{j=1}^{n-1} j^2 = \frac{(n-1)n(2n-1)}{6} \approx \frac{1}{3}n^3,
+\]
+即约 $\frac{2}{3}n^3$ 次浮点运算。
+\item \textbf{前向代换与后向回代开销}：解下三角方程组 $L\bm c=\bm b$ 时，第 $i$ 行只需 $i-1$ 次乘加，总计 $\sum_{i=1}^n (i-1)=\frac{n(n-1)}{2}\approx \frac{1}{2}n^2$ 次乘加；解上三角方程组 $U\bm x=\bm c$ 同样需约 $\frac{1}{2}n^2$ 次乘加。两者合计仅约 $n^2$ 次乘加（约 $2n^2$ 次浮点运算）。
+\end{itemize}
+当 $n=1000$ 时，$\frac{1}{3}n^3 \approx 3.3\times 10^8$ 而 $n^2 = 10^6$，分解开销比代换开销大两个数量级以上。因此当同一个系数矩阵 $A$ 需要针对大量不同右端项 $\bm b^{(1)},\ldots,\bm b^{(m)}$ 反复求解时，先做一次 $LU$ 分解并缓存 $L,U$，收益极为显著。
+
+\section{矩阵的转置与对称矩阵的 $LDL^{\mathsf T}$ 分解}
+
+\subsection{转置的定义与基本运算律}
+
+\begin{definition}[矩阵的转置]
+设 $A=(a_{ij})\in\R^{m\times n}$。将 $A$ 的行与列互换得到的 $n\times m$ 矩阵称为 $A$ 的\textbf{转置矩阵}，记作 $A^{\mathsf T}$，其元素定义为
+\[
+(A^{\mathsf T})_{ij} = a_{ji} \qquad (1\le i\le n,\ 1\le j\le m).
+\]
+\end{definition}
+
+按列写法看，若 $A=[\bm a_1,\ldots,\bm a_n]$，则 $A^{\mathsf T}$ 的第 $j$ 行正是 $\bm a_j^{\mathsf T}$。
+
+\begin{proposition}[转置的四条核心性质]
+当各矩阵运算有意义时，恒有：
+\begin{enumerate}
+\item $(A^{\mathsf T})^{\mathsf T} = A$；
+\item $(A+B)^{\mathsf T} = A^{\mathsf T}+B^{\mathsf T}$，$(\lambda A)^{\mathsf T} = \lambda A^{\mathsf T}$；
+\item \textbf{乘积转置反序律}：$(AB)^{\mathsf T} = B^{\mathsf T}A^{\mathsf T}$；一般地，$(A_1A_2\cdots A_k)^{\mathsf T}=A_k^{\mathsf T}\cdots A_1^{\mathsf T}$；
+\item 若方阵 $A$ 可逆，则 $A^{\mathsf T}$ 也可逆，且 $(A^{\mathsf T})^{-1} = (A^{-1})^{\mathsf T}$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)、(2) 由定义逐元立得。
+
+(3) 设 $A\in\R^{m\times n},\ B\in\R^{n\times p}$，则 $(AB)^{\mathsf T}$ 与 $B^{\mathsf T}A^{\mathsf T}$ 均为 $p\times m$ 矩阵。对任意 $1\le i\le p,\ 1\le j\le m$，
+\[
+\bigl((AB)^{\mathsf T}\bigr)_{ij} = (AB)_{ji} = \sum_{k=1}^n a_{jk}b_{ki}
+= \sum_{k=1}^n (B^{\mathsf T})_{ik}(A^{\mathsf T})_{kj} = (B^{\mathsf T}A^{\mathsf T})_{ij}.
+\]
+
+(4) 对 $AA^{-1}=I_n$ 与 $A^{-1}A=I_n$ 两边取转置，利用 (3) 与 $I_n^{\mathsf T}=I_n$ 得
+\[
+(A^{-1})^{\mathsf T}A^{\mathsf T} = I_n,\qquad A^{\mathsf T}(A^{-1})^{\mathsf T} = I_n,
+\]
+故 $A^{\mathsf T}$ 可逆且 $(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}$。
+\end{proof}
+
+结合内积记号 $\langle \bm x,\bm y\rangle = \bm x^{\mathsf T}\bm y$，乘积转置反序律立即给出贯穿全书的\textbf{伴随移位恒等式}：对任意 $A\in\R^{m\times n},\ \bm x\in\R^n,\ \bm y\in\R^m$，
+\[
+\langle A\bm x, \bm y\rangle = (A\bm x)^{\mathsf T}\bm y = \bm x^{\mathsf T}A^{\mathsf T}\bm y = \langle \bm x, A^{\mathsf T}\bm y\rangle.
+\]
+矩阵 $A$ 从内积的一侧移到另一侧时，恰好变为其转置 $A^{\mathsf T}$。
+
+\subsection{对称矩阵与 $A=LDL^{\mathsf T}$ 分解}
+
+\begin{definition}[对称矩阵与反对称矩阵]
+设 $A\in\R^{n\times n}$ 为方阵。若 $A^{\mathsf T}=A$（即对一切 $i,j$ 有 $a_{ij}=a_{ji}$），称 $A$ 为\textbf{对称矩阵}；若 $A^{\mathsf T}=-A$（特别地，主对角元全为零），称 $A$ 为\textbf{反对称矩阵}。
+\end{definition}
+
+对称矩阵在物理、统计与优化中无处不在，其基本构造与性质包括：
+\begin{itemize}
+\item 对任意长方矩阵 $R\in\R^{m\times n}$，乘积 $R^{\mathsf T}R\in\R^{n\times n}$ 与 $RR^{\mathsf T}\in\R^{m\times m}$ 必为对称矩阵（由 $(R^{\mathsf T}R)^{\mathsf T}=R^{\mathsf T}(R^{\mathsf T})^{\mathsf T}=R^{\mathsf T}R$）；
+\item 任意方阵 $A\in\R^{n\times n}$ 均可唯一分解为一个对称矩阵与一个反对称矩阵之和：
+\[
+A = \frac{1}{2}(A+A^{\mathsf T}) + \frac{1}{2}(A-A^{\mathsf T});
+\]
+\item 可逆对称矩阵的逆仍为对称矩阵：$(A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}=A^{-1}$。
+\end{itemize}
+
+\begin{theorem}[对称矩阵的 $LDL^{\mathsf T}$ 分解]
+\label{thm:ldlt}
+设 $A\in\R^{n\times n}$ 为可逆对称矩阵。若 $A$ 存在无行交换的 $LDU$ 分解 $A=LD\tilde{U}$，则必有 $\tilde{U}=L^{\mathsf T}$，即
+\[
+A = L D L^{\mathsf T}.
+\]
+\end{theorem}
+
+\begin{proof}
+对等式 $A=LD\tilde{U}$ 两边取转置，并利用 $A^{\mathsf T}=A$ 与 $D^{\mathsf T}=D$，得
+\[
+A = A^{\mathsf T} = (LD\tilde{U})^{\mathsf T} = \tilde{U}^{\mathsf T} D^{\mathsf T} L^{\mathsf T} = \tilde{U}^{\mathsf T} D L^{\mathsf T}.
+\]
+注意到 $\tilde{U}^{\mathsf T}$ 是单位下三角矩阵，$L^{\mathsf T}$ 是单位上三角矩阵。由\cref{thm:lu-uniqueness} 中可逆方阵 $LDU$ 分解的唯一性，立即得出 $L=\tilde{U}^{\mathsf T}$，亦即 $\tilde{U}=L^{\mathsf T}$。
+\end{proof}
+
+$LDL^{\mathsf T}$ 分解在计算上有巨大优势：消元过程中每一步产生的右下角剩余子矩阵自动保持对称，因此只需计算和存储矩阵的一半元素，浮点运算次数与存储空间均降至一般 $LU$ 分解的一半（约 $\frac{1}{6}n^3$ 次乘加）。
+
+\begin{example}[title={三阶对称矩阵的 $LDL^{\mathsf T}$ 分解}]
+求对称矩阵
+\[
+A = \begin{pmatrix}
+1 & 4 & 5 \\
+4 & 2 & 6 \\
+5 & 6 & 3
+\end{pmatrix}
+\]
+的 $LU$ 分解与 $LDL^{\mathsf T}$ 分解。
+
+\textbf{解}：第一步，以主元 $u_{11}=1$ 消去第 $1$ 列下方元素，乘子为 $\ell_{21}=4,\ \ell_{31}=5$：
+\[
+A \xrightarrow{\substack{r_2\leftarrow r_2-4r_1\\ r_3\leftarrow r_3-5r_1}}
+\begin{pmatrix}
+1 & 4 & 5 \\
+0 & -14 & -14 \\
+0 & -14 & -22
+\end{pmatrix}.
+\]
+右下角 $2\times 2$ 子块 $\begin{pmatrix}-14&-14\\-14&-22\end{pmatrix}$ 果然仍是对称矩阵。第二步，以主元 $u_{22}=-14$ 消去 $a^{(1)}_{32}=-14$，乘子为 $\ell_{32}=\frac{-14}{-14}=1$：
+\[
+\xrightarrow{r_3\leftarrow r_3-r_2}
+\begin{pmatrix}
+1 & 4 & 5 \\
+0 & -14 & -14 \\
+0 & 0 & -8
+\end{pmatrix} = U.
+\]
+直接将乘子 $\ell_{21}=4,\ \ell_{31}=5,\ \ell_{32}=1$ 填入单位下三角矩阵 $L$，并将 $U$ 的主对角元提取为 $D=\diag(1,-14,-8)$，即得
+\[
+A = \underbrace{\begin{pmatrix}1 & 0 & 0 \\ 4 & 1 & 0 \\ 5 & 1 & 1\end{pmatrix}}_{L}
+\underbrace{\begin{pmatrix}1 & 0 & 0 \\ 0 & -14 & 0 \\ 0 & 0 & -8\end{pmatrix}}_{D}
+\underbrace{\begin{pmatrix}1 & 4 & 5 \\ 0 & 1 & 1 \\ 0 & 0 & 1\end{pmatrix}}_{L^{\mathsf T}}.
+\]
+\end{example}
+
+\section{置换矩阵与带行交换的 $PA=LU$ 分解}
+
+并非每个可逆矩阵都能直接做无行交换的 $LU$ 分解。最简单的例子就是交换矩阵 $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$：若 $A=LU$，则 $a_{11}=1\cdot u_{11}=0\Rightarrow u_{11}=0$，导致 $U$ 不可逆，矛盾。因此一般可逆矩阵的消元必须允许行交换，这就需要引入一般的\textbf{置换矩阵}。
+
+\begin{definition}[置换矩阵]
+设 $P\in\R^{n\times n}$。若 $P$ 的每一行与每一列均恰有一个元素为 $1$、其余元素全为 $0$，则称 $P$ 为 $n$ 阶\textbf{置换矩阵}。等价地，置换矩阵是对单位矩阵 $I_n$ 的行作某种重排得到的矩阵。
+\end{definition}
+
+$n$ 阶置换矩阵共有 $n!$ 个（对应 $\set{1,\ldots,n}$ 的全部全排列）。当 $n=2$ 时有 $2!=2$ 个；当 $n=3$ 时有 $3!=6$ 个。置换矩阵具有三条优美的代数性质：
+\begin{enumerate}
+\item \textbf{左乘换行，右乘换列}：若 $P$ 是把 $I_n$ 的第 $k$ 行放到第 $i_k$ 行得到的矩阵，则 $PA$ 是对 $A$ 的行作相同重排；
+\item \textbf{封闭性}：两个置换矩阵的乘积仍是置换矩阵（连续两次行重排等价于一次行重排）；
+\item \textbf{正交性（$P^{-1}=P^{\mathsf T}$）}：任一置换矩阵 $P$ 均可逆，且其逆恰好等于其转置 $P^{\mathsf T}$。
+\end{enumerate}
+验证第 $3$ 条十分直接：$P^{\mathsf T}$ 的第 $j$ 列即 $P$ 的第 $j$ 行的转置；因为 $P$ 的不同行在唯一非零元所在的列位置互不相同，故 $(PP^{\mathsf T})_{ij}$ 当 $i=j$ 时为 $1\cdot 1=1$，当 $i\neq j$ 时为 $0$，即 $PP^{\mathsf T}=I_n$，由单侧逆定理知 $P^{-1}=P^{\mathsf T}$。
+
+\begin{theorem}[任意可逆方阵的 $PA=LU$ 分解]
+\label{thm:pa-lu}
+对任意可逆方阵 $A\in\R^{n\times n}$，均存在置换矩阵 $P$、单位下三角矩阵 $L$ 与可逆上三角矩阵 $U$，使得
+\[
+PA = LU.
+\]
+\end{theorem}
+
+\begin{proof}
+对矩阵阶数 $n$ 作数学归纳法。当 $n=1$ 时，$A=(a_{11})\neq 0$，取 $P=L=(1),\ U=(a_{11})$ 即可。
+
+假设结论对 $n-1$ 阶可逆方阵成立。设 $A\in\R^{n\times n}$ 可逆，则 $A$ 的第 $1$ 列必不全为零（否则 $A\bm e_1=\bm 0$ 与 $A$ 可逆矛盾）。选取第 $1$ 列中某个非零元所在行（数值计算中通常取绝对值最大者以抑制舍入误差，称为\textbf{列主元选取}），用对换矩阵 $P_1$ 将该行换至第 $1$ 行，记
+\[
+P_1 A = \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm v & B\end{pmatrix},
+\]
+其中 $u_{11}\neq 0$，$\bm v,\bm w\in\R^{n-1}$，$B\in\R^{(n-1)\times(n-1)}$。令乘子向量 $\bm \ell = \bm v / u_{11}\in\R^{n-1}$，执行第 $1$ 步消元：
+\[
+\begin{pmatrix}1 & \bm 0^{\mathsf T} \\ -\bm \ell & I_{n-1}\end{pmatrix} P_1 A
+= \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & B - \bm \ell\bm w^{\mathsf T}\end{pmatrix}.
+\]
+记 $A_1 = B - \bm \ell\bm w^{\mathsf T}\in\R^{(n-1)\times(n-1)}$。由于左端是三个可逆矩阵的乘积，右端分块上三角矩阵可逆，从而 $A_1$ 必为 $n-1$ 阶可逆矩阵。由归纳假设，存在 $n-1$ 阶置换矩阵 $\tilde{P}$、单位下三角矩阵 $L_1$ 与可逆上三角矩阵 $U_1$，使得 $\tilde{P}A_1 = L_1U_1$。
+
+构造 $n$ 阶置换矩阵 $P_2 = \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm 0 & \tilde{P}\end{pmatrix}$ 并令 $P = P_2 P_1$（置换矩阵乘积仍为置换矩阵）。由分块乘法验证：
+\begin{align*}
+PA = P_2(P_1 A)
+&= \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm 0 & \tilde{P}\end{pmatrix}
+   \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm \ell & I_{n-1}\end{pmatrix}
+   \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & A_1\end{pmatrix} \\
+&= \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & \tilde{P}\end{pmatrix}
+   \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & A_1\end{pmatrix}
+= \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & I_{n-1}\end{pmatrix}
+  \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & \tilde{P}A_1\end{pmatrix} \\
+&= \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & I_{n-1}\end{pmatrix}
+   \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm 0 & L_1\end{pmatrix}
+   \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & U_1\end{pmatrix}
+= \underbrace{\begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & L_1\end{pmatrix}}_{L}
+  \underbrace{\begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & U_1\end{pmatrix}}_{U}.
+\end{align*}
+显然 $L$ 为单位下三角矩阵，$U$ 为可逆上三角矩阵，归纳完成。
+\end{proof}
+
+\cref{thm:pa-lu} 的证明同时揭示了一个极实用的手算规则：若在消元中途交换了下方两行，则不仅要交换增广矩阵的当前行，还要\textbf{同步交换 $L$ 中已填入的对应两行乘子}（即 $\bm \ell$ 变为 $\tilde{P}\bm \ell$），这等价于“先用总置换 $P$ 一次性把行排好，再做无行交换的 $LU$ 分解”。
+
+\begin{example}[title={带行交换的 $PA=LU$ 分解演算}]
+求矩阵
+\[
+A = \begin{pmatrix}
+1 & 2 & 3 \\
+2 & 4 & 5 \\
+1 & 1 & 1
+\end{pmatrix}
+\]
+的 $PA=LU$ 分解。
+
+\textbf{解}：先用第 $1$ 行消去第 $2$、$3$ 行的第 $1$ 列，乘子为 $\ell_{21}=2,\ \ell_{31}=1$：
+\[
+A \xrightarrow{\substack{r_2\leftarrow r_2-2r_1\\ r_3\leftarrow r_3-r_1}}
+\begin{pmatrix}
+1 & 2 & 3 \\
+0 & 0 & -1 \\
+0 & -1 & -2
+\end{pmatrix}.
+\]
+此时第 $(2,2)$ 主元位置为 $0$，需交换第 $2$、$3$ 行（$P=P_{23}$）。同步交换已记录的第 $1$ 列乘子 $(\ell_{21},\ell_{31})=(2,1)\mapsto(1,2)$，并继续观察上三角形态：
+\[
+U = \begin{pmatrix}
+1 & 2 & 3 \\
+0 & -1 & -2 \\
+0 & 0 & -1
+\end{pmatrix},\qquad
+L = \begin{pmatrix}
+1 & 0 & 0 \\
+1 & 1 & 0 \\
+2 & 0 & 1
+\end{pmatrix},\qquad
+P = P_{23} = \begin{pmatrix}
+1 & 0 & 0 \\
+0 & 0 & 1 \\
+0 & 1 & 0
+\end{pmatrix}.
+\]
+直接验算：$PA = \begin{pmatrix}1&2&3\\1&1&1\\2&4&5\end{pmatrix}$，$LU = \begin{pmatrix}1&0&0\\1&1&0\\2&0&1\end{pmatrix}\begin{pmatrix}1&2&3\\0&-1&-2\\0&0&-1\end{pmatrix} = \begin{pmatrix}1&2&3\\1&1&1\\2&4&5\end{pmatrix} = PA$，精确吻合。
+\end{example}
+
+\section{分块消元与舒尔补}
+
+高斯消元不仅可以逐个元素进行，还可以把矩阵划分为子块，以\textbf{整块矩阵}作为“主元”执行消元。
+
+设分块方阵
+\[
+M = \begin{pmatrix}A & B \\ C & D\end{pmatrix},
+\]
+其中 $A\in\R^{p\times p},\ D\in\R^{q\times q}$ 为方阵，$B\in\R^{p\times q},\ C\in\R^{q\times p}$。假设左上块 $A$ 可逆，仿照标量消元矩阵 $E_{21}(-c/a)$ 的思路，构造分块单位下三角矩阵 $\begin{pmatrix}I_p & O \\ -CA^{-1} & I_q\end{pmatrix}$ 并左乘 $M$：
+\[
+\begin{pmatrix}I_p & O \\ -CA^{-1} & I_q\end{pmatrix}
+\begin{pmatrix}A & B \\ C & D\end{pmatrix}
+= \begin{pmatrix}A & B \\ O & D - CA^{-1}B\end{pmatrix}.
+\]
+由此自然引出矩阵分析与优化中极其重要的概念——舒尔补。
+
+\begin{definition}[舒尔补（Schur complement）]
+在上述分块矩阵 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 中，若 $A$ 可逆，称 $q\times q$ 矩阵
+\[
+S = D - C A^{-1} B
+\]
+为子块 $A$ 在 $M$ 中的\textbf{舒尔补}（记作 $M/A$）。类似地，若 $D$ 可逆，称 $A-BD^{-1}C$ 为 $D$ 在 $M$ 中的舒尔补。
+\end{definition}
+
+对上面的分块上三角化继续右乘分块单位上三角矩阵 $\begin{pmatrix}I_p & -A^{-1}B \\ O & I_q\end{pmatrix}$ 以消去右上块 $B$，再将两侧三角矩阵求逆移至右端，立得 $M$ 的\textbf{分块 $LDU$ 分解}：
+\[
+\begin{pmatrix}A & B \\ C & D\end{pmatrix}
+= \begin{pmatrix}I_p & O \\ CA^{-1} & I_q\end{pmatrix}
+  \begin{pmatrix}A & O \\ O & S\end{pmatrix}
+  \begin{pmatrix}I_p & A^{-1}B \\ O & I_q\end{pmatrix}.
+\]
+
+\begin{theorem}[舒尔补可逆性与 Banachiewicz 分块求逆公式]
+\label{thm:schur-inverse}
+设 $M=\begin{pmatrix}A&B\\C&D\end{pmatrix}$ 中 $A\in\R^{p\times p}$ 可逆，$S=D-CA^{-1}B$ 为 $A$ 的舒尔补。则：
+\begin{enumerate}
+\item $M$ 可逆当且仅当舒尔补 $S$ 可逆；
+\item 当 $S$ 可逆时，$M^{-1}$ 由如下分块公式给出：
+\[
+M^{-1} = \begin{pmatrix}
+A^{-1} + A^{-1}B S^{-1} C A^{-1} & -A^{-1}B S^{-1} \\
+-S^{-1} C A^{-1} & S^{-1}
+\end{pmatrix}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+由分块 $LDU$ 分解 $M = L_{\mathrm b} D_{\mathrm b} U_{\mathrm b}$，其中 $L_{\mathrm b}=\begin{pmatrix}I_p & O \\ CA^{-1} & I_q\end{pmatrix}$ 与 $U_{\mathrm b}=\begin{pmatrix}I_p & A^{-1}B \\ O & I_q\end{pmatrix}$ 显然可逆（逆矩阵分别为 $\begin{pmatrix}I_p & O \\ -CA^{-1} & I_q\end{pmatrix}$ 与 $\begin{pmatrix}I_p & -A^{-1}B \\ O & I_q\end{pmatrix}$）。因此 $M$ 可逆当且仅当分块对角阵 $D_{\mathrm b}=\begin{pmatrix}A&O\\O&S\end{pmatrix}$ 可逆，而已知 $A$ 可逆，故这等价于 $S$ 可逆。
+
+当 $S$ 可逆时，按乘积求逆反序律直接展开 $M^{-1}=U_{\mathrm b}^{-1} D_{\mathrm b}^{-1} L_{\mathrm b}^{-1}$：
+\begin{align*}
+M^{-1}
+&= \begin{pmatrix}I_p & -A^{-1}B \\ O & I_q\end{pmatrix}
+   \begin{pmatrix}A^{-1} & O \\ O & S^{-1}\end{pmatrix}
+   \begin{pmatrix}I_p & O \\ -CA^{-1} & I_q\end{pmatrix} \\
+&= \begin{pmatrix}A^{-1} & -A^{-1}BS^{-1} \\ O & S^{-1}\end{pmatrix}
+   \begin{pmatrix}I_p & O \\ -CA^{-1} & I_q\end{pmatrix} \\
+&= \begin{pmatrix}
+A^{-1} + A^{-1}BS^{-1}CA^{-1} & -A^{-1}BS^{-1} \\
+-S^{-1}CA^{-1} & S^{-1}
+\end{pmatrix}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{example}[title={鞍点矩阵的分块 $LDL^{\mathsf T}$ 分解与可逆性}]
+设 $A\in\R^{m\times n}$，考虑 $(m+n)$ 阶对称\textbf{鞍点矩阵}（在最小二乘、拉格朗日乘子法与有限元中频繁出现）：
+\[
+K = \begin{pmatrix}I_m & A \\ A^{\mathsf T} & O\end{pmatrix}.
+\]
+求 $K$ 的分块 $LDL^{\mathsf T}$ 分解，并证明 $K$ 可逆当且仅当 $A^{\mathsf T}A$ 可逆。
+
+\textbf{解}：左上块 $I_m$ 可逆，其舒尔补为 $S = O - A^{\mathsf T}I_m^{-1}A = -A^{\mathsf T}A$。直接套用分块 $LDU$ 分解公式得
+\[
+K = \begin{pmatrix}I_m & O \\ A^{\mathsf T} & I_n\end{pmatrix}
+    \begin{pmatrix}I_m & O \\ O & -A^{\mathsf T}A\end{pmatrix}
+    \begin{pmatrix}I_m & A \\ O & I_n\end{pmatrix}
+  = L_{\mathrm b} D_{\mathrm b} L_{\mathrm b}^{\mathsf T}.
+\]
+由\cref{thm:schur-inverse}，$K$ 可逆当且仅当舒尔补 $-A^{\mathsf T}A$ 可逆，即当且仅当 $A^{\mathsf T}A$ 可逆。且在 $A^{\mathsf T}A$ 可逆时，立得
+\[
+K^{-1} = \begin{pmatrix}
+I_m - A(A^{\mathsf T}A)^{-1}A^{\mathsf T} & A(A^{\mathsf T}A)^{-1} \\
+(A^{\mathsf T}A)^{-1}A^{\mathsf T} & -(A^{\mathsf T}A)^{-1}
+\end{pmatrix}.
+\]
+后面研究正交投影与最小二乘时，将会再次认出左上角 $I_m - A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ 正是残差投影矩阵！
+\end{example}
+
+\begin{method}[手算与编程中的 $PA=LU$ 分解清单]
+\begin{enumerate}
+\item \textbf{无行交换情形}：消元中只要用第 $k$ 行乘以 $-\ell_{ik}$ 加到第 $i$ 行（$i>k$），就立即把\textbf{正号乘子 $+\ell_{ik}$} 记入 $L$ 的 $(i,k)$ 位置；消元结束后上三角阵即 $U$。
+\item \textbf{有行交换情形}：每当交换第 $k$ 行与第 $r$ 行（$r>k$）时，同步做三件事：交换当前矩阵的第 $k,r$ 行；交换置换矩阵 $P$（初始为 $I_n$）的第 $k,r$ 行；交换 $L$ 中\textbf{前 $k-1$ 列}的第 $k,r$ 行元素。
+\item \textbf{核验习惯}：分解完成后务必顺手核对 $LU$ 是否等于 $PA$，耗时极短却能排除几乎所有符号错误。
+\end{enumerate}
+\end{method}
+
+\begin{pitfall}[$LU$ 分解与转置中的三个易错点]
+\begin{enumerate}
+\item \textbf{把消元矩阵的负号抄进 $L$}：消元矩阵 $E_{ik}(-\ell_{ik})$ 中带负号，但 $L$ 是消元矩阵的\textbf{逆}之乘积，因此 $L$ 的下三角元素是 $+\ell_{ik}$ 而非 $-\ell_{ik}$。
+\item \textbf{行交换后忘记同步交换 $L$ 的已有乘子}：只换 $A$ 和 $P$ 而不换 $L$ 中已经写好的严格下三角部分，会导致 $LU\neq PA$。
+\item \textbf{对非对称或需行交换的矩阵强套 $LDL^{\mathsf T}$}：$A=LDL^{\mathsf T}$ 既要求 $A^{\mathsf T}=A$，又要求无行交换。若对称矩阵出现零主元（例如 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$），必须改用对称置换 $PAP^{\mathsf T}$ 或 $2\times 2$ 块对角阵（Bunch--Kaufman 分解）。
+\end{enumerate}
+\end{pitfall}
+
+\begin{summary}[本章知识链]
+无行交换高斯消元将乘子无干扰地装入单位下三角阵 $L$，得到唯一分解 $A=LU$ 与 $A=LD\tilde{U}$，把 $O(n^3)$ 的消元与 $O(n^2)$ 的三角代换彻底解耦。引入转置反序律 $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$ 后，对称矩阵自动满足 $\tilde{U}=L^{\mathsf T}$，化简为计算量减半的 $A=LDL^{\mathsf T}$。借助满足 $P^{-1}=P^{\mathsf T}$ 的置换矩阵，任意可逆方阵均可分解为 $PA=LU$。最后将消元推广至分块矩阵，引出舒尔补 $S=D-CA^{-1}B$、分块 $LDU$ 分解与 Banachiewicz 求逆公式。
+\end{summary}

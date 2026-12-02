@@ -1,0 +1,278 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+求矩阵
+\[
+A = \begin{pmatrix}
+2 & 4 & -2 \\
+4 & 9 & -3 \\
+-2 & -3 & 7
+\end{pmatrix}
+\]
+的 $LU$ 分解与 $LDU$ 分解，并利用该分解求解方程组 $A\bm x=(2,8,10)^{\mathsf T}$。
+\begin{solution}
+第一步消去第 $1$ 列，乘子 $\ell_{21}=2,\ \ell_{31}=-1$：
+\[
+A \xrightarrow{\substack{r_2\leftarrow r_2-2r_1\\ r_3\leftarrow r_3+r_1}}
+\begin{pmatrix}2 & 4 & -2 \\ 0 & 1 & 1 \\ 0 & 1 & 5\end{pmatrix}.
+\]
+第二步消去第 $2$ 列，乘子 $\ell_{32}=1$：
+\[
+\xrightarrow{r_3\leftarrow r_3-r_2}
+\begin{pmatrix}2 & 4 & -2 \\ 0 & 1 & 1 \\ 0 & 0 & 4\end{pmatrix} = U.
+\]
+于是
+\[
+L = \begin{pmatrix}1 & 0 & 0 \\ 2 & 1 & 0 \\ -1 & 1 & 1\end{pmatrix},\qquad
+D = \diag(2,1,4),\qquad
+\tilde{U} = \begin{pmatrix}1 & 2 & -1 \\ 0 & 1 & 1 \\ 0 & 0 & 1\end{pmatrix}.
+\]
+注意因 $A$ 对称，果然有 $\tilde{U}=L^{\mathsf T}$。解 $L\bm c=(2,8,10)^{\mathsf T}$：
+\[
+c_1 = 2,\qquad c_2 = 8 - 2(2) = 4,\qquad c_3 = 10 + 2 - 4 = 8.
+\]
+再回代解 $U\bm x=(2,4,8)^{\mathsf T}$：
+\[
+x_3 = \frac{8}{4} = 2,\qquad x_2 = 4 - 2 = 2,\qquad x_1 = \frac{2 - 4(2) + 2(2)}{2} = -1.
+\]
+故唯一解为 $\bm x=(-1,2,2)^{\mathsf T}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+确定实数 $c$ 取何值时，矩阵
+\[
+A = \begin{pmatrix}
+1 & 2 & 3 \\
+2 & c & 8 \\
+3 & 6 & 10
+\end{pmatrix}
+\]
+不存在无行交换的 $LU$ 分解；当 $c=4$ 时，求出其 $PA=LU$ 分解。
+\begin{solution}
+消去第 $1$ 列，乘子 $\ell_{21}=2,\ \ell_{31}=3$：
+\[
+A \to \begin{pmatrix}
+1 & 2 & 3 \\
+0 & c-4 & 2 \\
+0 & 0 & 1
+\end{pmatrix}.
+\]
+当 $c=4$ 时，$(2,2)$ 位置出现零主元，无法在不换行情况下得到三个非零主元，故不存在无行交换的可逆 $LU$ 分解（且此时下方 $(3,2)$ 亦为 $0$，实际上 $A$ 本身只有两个主元，不可逆！注意 $r_3-3r_1=(0,0,1)$、$r_2-2r_1=(0,0,2)$，故 $c=4$ 时 $A$ 奇异）。
+
+若仅做行阶梯分解（允许 $U$ 奇异）：当 $c=4$ 时已无需行交换即可写成 $A=LU$，其中 $L=\begin{pmatrix}1&0&0\\2&1&0\\3&0&1\end{pmatrix}$，$U=\begin{pmatrix}1&2&3\\0&0&2\\0&0&1\end{pmatrix}$；继续消去第 $3$ 行第 $3$ 列（$r_3\leftarrow r_3-\frac{1}{2}r_2$）得 $U'=\begin{pmatrix}1&2&3\\0&0&2\\0&0&0\end{pmatrix}$，对应 $L'=\begin{pmatrix}1&0&0\\2&1&0\\3&\frac{1}{2}&1\end{pmatrix}$，满足 $I_3 A = L'U'$，可见 $A$ 不可逆。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+求三阶对称矩阵
+\[
+A = \begin{pmatrix}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 2
+\end{pmatrix}
+\]
+的 $LDL^{\mathsf T}$ 分解。
+\begin{solution}
+第一步以主元 $d_1=2$ 消去 $a_{21}=-1$，乘子 $\ell_{21}=-\frac{1}{2},\ \ell_{31}=0$：
+\[
+A \to \begin{pmatrix}2 & -1 & 0 \\ 0 & \frac{3}{2} & -1 \\ 0 & -1 & 2\end{pmatrix}.
+\]
+第二步以主元 $d_2=\frac{3}{2}$ 消去 $-1$，乘子 $\ell_{32}=-\frac{2}{3}$：
+\[
+\to \begin{pmatrix}2 & -1 & 0 \\ 0 & \frac{3}{2} & -1 \\ 0 & 0 & \frac{4}{3}\end{pmatrix} = U.
+\]
+提取主元对角阵 $D=\diag(2,\frac{3}{2},\frac{4}{3})$，即得
+\[
+A = \begin{pmatrix}1 & 0 & 0 \\ -\frac{1}{2} & 1 & 0 \\ 0 & -\frac{2}{3} & 1\end{pmatrix}
+    \begin{pmatrix}2 & 0 & 0 \\ 0 & \frac{3}{2} & 0 \\ 0 & 0 & \frac{4}{3}\end{pmatrix}
+    \begin{pmatrix}1 & -\frac{1}{2} & 0 \\ 0 & 1 & -\frac{2}{3} \\ 0 & 0 & 1\end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求出下述矩阵的 $PA=LU$ 分解（采用列主元或首次遇零换行均可，并验算 $PA=LU$）：
+\[
+A = \begin{pmatrix}
+0 & 2 & 1 \\
+1 & -2 & -3 \\
+-1 & 1 & 2
+\end{pmatrix}.
+\]
+\begin{solution}
+第 $1$ 列主元位置为 $0$，先交换第 $1$、$2$ 行（$P_1=P_{12}$）：
+\[
+P_1 A = \begin{pmatrix}
+1 & -2 & -3 \\
+0 & 2 & 1 \\
+-1 & 1 & 2
+\end{pmatrix}.
+\]
+消去第 $1$ 列，乘子 $\ell_{21}=0,\ \ell_{31}=-1$：
+\[
+\xrightarrow{r_3\leftarrow r_3+r_1}
+\begin{pmatrix}
+1 & -2 & -3 \\
+0 & 2 & 1 \\
+0 & -1 & -1
+\end{pmatrix}.
+\]
+第 $2$ 列主元为 $2\neq 0$，无需继续换行，乘子 $\ell_{32}=-\frac{1}{2}$：
+\[
+\xrightarrow{r_3\leftarrow r_3+\frac{1}{2}r_2}
+\begin{pmatrix}
+1 & -2 & -3 \\
+0 & 2 & 1 \\
+0 & 0 & -\frac{1}{2}
+\end{pmatrix} = U.
+\]
+于是
+\[
+P = \begin{pmatrix}0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1\end{pmatrix},\qquad
+L = \begin{pmatrix}1 & 0 & 0 \\ 0 & 1 & 0 \\ -1 & -\frac{1}{2} & 1\end{pmatrix},\qquad
+U = \begin{pmatrix}1 & -2 & -3 \\ 0 & 2 & 1 \\ 0 & 0 & -\frac{1}{2}\end{pmatrix}.
+\]
+验算：$LU = \begin{pmatrix}1&-2&-3\\0&2&1\\-1&1&2\end{pmatrix} = PA$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+证明：任意方阵 $A\in\R^{n\times n}$ 可以\textbf{唯一}地表示为一个对称矩阵 $S$ 与一个反对称矩阵 $K$ 之和（即 $A=S+K,\ S^{\mathsf T}=S,\ K^{\mathsf T}=-K$）。
+\begin{solution}
+（存在性）令 $S=\frac{1}{2}(A+A^{\mathsf T})$，$K=\frac{1}{2}(A-A^{\mathsf T})$。则 $S+K=A$，且
+\[
+S^{\mathsf T} = \frac{1}{2}(A^{\mathsf T}+A) = S,\qquad
+K^{\mathsf T} = \frac{1}{2}(A^{\mathsf T}-A) = -K.
+\]
+（唯一性）设另有一组分解 $A=S_1+K_1$，其中 $S_1^{\mathsf T}=S_1,\ K_1^{\mathsf T}=-K_1$。两边取转置得 $A^{\mathsf T}=S_1-K_1$。将两式相加、相减分别除以 $2$，立得
+\[
+S_1 = \frac{1}{2}(A+A^{\mathsf T}) = S,\qquad K_1 = \frac{1}{2}(A-A^{\mathsf T}) = K.
+\]
+故分解唯一。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $P$ 为 $n$ 阶置换矩阵，满足 $P$ 对应的排列将 $1\to 2\to 3\to \cdots\to n\to 1$ 循环移动（即 $P\bm e_1=\bm e_2,\ \ldots,\ P\bm e_{n-1}=\bm e_n,\ P\bm e_n=\bm e_1$）。
+\begin{enumerate}
+\item 写出 $n=4$ 时的矩阵 $P$ 及其转置 $P^{\mathsf T}$；
+\item 证明对任意正整数 $n$，均有 $P^n = I_n$ 且 $P^{n-1}=P^{\mathsf T}$。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 当 $n=4$ 时，
+\[
+P = \begin{pmatrix}0&0&0&1\\1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix},\qquad
+P^{\mathsf T} = \begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\1&0&0&0\end{pmatrix}.
+\]
+\item 对任意标准基向量 $\bm e_j$，每左乘一次 $P$ 下标循环加 $1$（模 $n$），故左乘 $n$ 次后回到自身：$P^n\bm e_j=\bm e_j\ (j=1,\ldots,n)$。由列--列视角，矩阵 $P^n$ 的各列依次为 $\bm e_1,\ldots,\bm e_n$，即 $P^n=I_n$。因此 $P^{n-1}P=I_n$，故 $P^{n-1}=P^{-1}=P^{\mathsf T}$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\R^{n\times n}$ 为\textbf{三对角矩阵}（当 $\abs{i-j}>1$ 时 $a_{ij}=0$），且 $A$ 存在无行交换的 $LU$ 分解 $A=LU$。
+\begin{enumerate}
+\item 证明 $L$ 为双对角下三角矩阵（仅主对角线与紧邻其下的次对角线非零），$U$ 为双对角上三角矩阵（仅主对角线与紧邻其上的次对角线非零）；
+\item 估算三对角矩阵 $LU$ 分解及求解 $A\bm x=\bm b$ 的总浮点运算量阶数。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 第 $k$ 步消元时，当前第 $k$ 列主元下方仅第 $k+1$ 行可能非零，其余第 $k+2,\ldots,n$ 行均为零，故只需计算单个乘子 $\ell_{k+1,k}=a^{(k)}_{k+1,k}/u_{kk}$，其余 $\ell_{ik}=0\ (i\ge k+2)$。同时用第 $k$ 行消去第 $k+1$ 行时，第 $k$ 行仅在第 $k$ 与 $k+1$ 列非零，故只更新第 $(k+1,k+1)$ 元素，绝不在带状区域外产生新非零元（无填充 fill-in）。从而 $L$ 与 $U$ 均为双对角矩阵。
+\item 每步消元只需 $1$ 次除法、$1$ 次乘法与 $1$ 次减法，共 $n-1$ 步，总计约 $3n$ 次浮点运算；前向与后向代换各需约 $2n$ 次浮点运算，总复杂度为 $O(n)$（即著名的 Thomas 追赶法），远优于稠密矩阵的 $O(n^3)$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\R^{n\times n}$ 为可逆方阵。证明：$A$ 存在无行交换的 $LU$ 分解（$L$ 为单位下三角阵，$U$ 为可逆上三角阵），当且仅当 $A$ 的所有 $k$ 阶\textbf{顺序主子矩阵} $A_k$（由 $A$ 的前 $k$ 行、前 $k$ 列构成，$k=1,2,\ldots,n$）全部可逆。
+\begin{solution}
+（必要性）设 $A=LU$，将 $A,L,U$ 在第 $k$ 行与第 $k$ 列处分块为
+\[
+\begin{pmatrix}A_k & A_{12} \\ A_{21} & A_{22}\end{pmatrix}
+= \begin{pmatrix}L_k & O \\ L_{21} & L_{22}\end{pmatrix}
+  \begin{pmatrix}U_k & U_{12} \\ O & U_{22}\end{pmatrix}.
+\]
+由分块乘法得左上块 $A_k = L_k U_k$。因 $L$ 为单位下三角阵、$U$ 为可逆上三角阵，其顺序主子块 $L_k,U_k$ 的主对角元均非零，故二者均可逆，从而 $A_k=L_k U_k$ 可逆。
+
+（充分性）对阶数 $n$ 归纳。$n=1$ 时 $A=A_1$ 可逆，取 $L=(1),U=A$ 即可。设对 $n-1$ 阶成立，将 $A$ 写为 $A=\begin{pmatrix}A_{n-1} & \bm b \\ \bm c^{\mathsf T} & a_{nn}\end{pmatrix}$。由条件 $A_{n-1}$ 及其一切顺序主子矩阵均可逆，故由归纳假设 $A_{n-1}=L_{n-1}U_{n-1}$（$L_{n-1}$ 单位下三角，$U_{n-1}$ 可逆上三角）。利用可逆性唯一解出列向量 $\bm u = L_{n-1}^{-1}\bm b$ 与行向量 $\bm \ell^{\mathsf T} = \bm c^{\mathsf T}U_{n-1}^{-1}$，令 $u_{nn}=a_{nn}-\bm \ell^{\mathsf T}\bm u$，直接分块验证：
+\[
+\begin{pmatrix}L_{n-1} & \bm 0 \\ \bm \ell^{\mathsf T} & 1\end{pmatrix}
+\begin{pmatrix}U_{n-1} & \bm u \\ \bm 0^{\mathsf T} & u_{nn}\end{pmatrix}
+= \begin{pmatrix}L_{n-1}U_{n-1} & L_{n-1}\bm u \\ \bm \ell^{\mathsf T}U_{n-1} & \bm \ell^{\mathsf T}\bm u + u_{nn}\end{pmatrix}
+= \begin{pmatrix}A_{n-1} & \bm b \\ \bm c^{\mathsf T} & a_{nn}\end{pmatrix} = A.
+\]
+又因 $A$ 可逆，右端上三角阵必可逆，从而 $u_{nn}\neq 0$。归纳完成。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+（Woodbury 矩阵求逆恒等式）设 $A\in\R^{p\times p}$ 与 $C\in\R^{q\times q}$ 均可逆，$U\in\R^{p\times q},\ V\in\R^{q\times p}$。利用分块消元（分别对左上块与右下块取舒尔补）证明：当 $A+UCV$ 与 $C^{-1}+VA^{-1}U$ 可逆时，成立
+\[
+(A + UCV)^{-1} = A^{-1} - A^{-1}U(C^{-1} + VA^{-1}U)^{-1}VA^{-1}.
+\]
+\begin{solution}
+构造 $(p+q)$ 阶分块矩阵
+\[
+M = \begin{pmatrix}A & U \\ -V & C^{-1}\end{pmatrix}.
+\]
+\textbf{方法一}（以左上块 $A$ 为主块）：舒尔补为 $S_A = C^{-1} - (-V)A^{-1}U = C^{-1}+VA^{-1}U$。由 Banachiewicz 分块求逆公式，$M^{-1}$ 的左上 $p\times p$ 块为
+\[
+(M^{-1})_{11} = A^{-1} + A^{-1}U S_A^{-1}(-V)A^{-1}
+= A^{-1} - A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1}.
+\]
+\textbf{方法二}（以右下块 $C^{-1}$ 为主块）：舒尔补为 $S_{C^{-1}} = A - U(C^{-1})^{-1}(-V) = A+UCV$。对 $M$ 做右下块消元得
+\[
+M = \begin{pmatrix}I_p & UC \\ O & I_q\end{pmatrix}
+    \begin{pmatrix}A+UCV & O \\ O & C^{-1}\end{pmatrix}
+    \begin{pmatrix}I_p & O \\ -CV & I_q\end{pmatrix}.
+\]
+求逆后取左上 $p\times p$ 块，得
+\[
+(M^{-1})_{11} = (A+UCV)^{-1}.
+\]
+比较同一矩阵 $M^{-1}$ 的左上块，即得 Woodbury 恒等式。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设对称分块矩阵 $M=\begin{pmatrix}A & B \\ B^{\mathsf T} & D\end{pmatrix}$ 中 $A\in\R^{p\times p}$ 可逆，舒尔补为 $S=D-B^{\mathsf T}A^{-1}B$。证明对任意向量 $\bm x\in\R^p,\ \bm y\in\R^q$，有二次型配方恒等式
+\[
+\begin{pmatrix}\bm x^{\mathsf T} & \bm y^{\mathsf T}\end{pmatrix}
+\begin{pmatrix}A & B \\ B^{\mathsf T} & D\end{pmatrix}
+\begin{pmatrix}\bm x \\ \bm y\end{pmatrix}
+= (\bm x + A^{-1}B\bm y)^{\mathsf T} A (\bm x + A^{-1}B\bm y) + \bm y^{\mathsf T} S \bm y.
+\]
+\begin{solution}
+因 $M$ 对称，$A^{\mathsf T}=A$ 且 $C=B^{\mathsf T}$。由对称分块 $LDL^{\mathsf T}$ 分解，
+\[
+M = \begin{pmatrix}I_p & O \\ B^{\mathsf T}A^{-1} & I_q\end{pmatrix}
+    \begin{pmatrix}A & O \\ O & S\end{pmatrix}
+    \begin{pmatrix}I_p & A^{-1}B \\ O & I_q\end{pmatrix}.
+\]
+注意到左端块矩阵恰为右端块矩阵的转置：
+\[
+\begin{pmatrix}I_p & A^{-1}B \\ O & I_q\end{pmatrix}^{\mathsf T}
+= \begin{pmatrix}I_p & O \\ B^{\mathsf T}(A^{-1})^{\mathsf T} & I_q\end{pmatrix}
+= \begin{pmatrix}I_p & O \\ B^{\mathsf T}A^{-1} & I_q\end{pmatrix}.
+\]
+记 $\bm z = \begin{pmatrix}I_p & A^{-1}B \\ O & I_q\end{pmatrix}\begin{pmatrix}\bm x \\ \bm y\end{pmatrix} = \begin{pmatrix}\bm x + A^{-1}B\bm y \\ \bm y\end{pmatrix}$，代入即得
+\[
+\begin{pmatrix}\bm x^{\mathsf T} & \bm y^{\mathsf T}\end{pmatrix} M \begin{pmatrix}\bm x \\ \bm y\end{pmatrix}
+= \bm z^{\mathsf T}\begin{pmatrix}A & O \\ O & S\end{pmatrix}\bm z
+= (\bm x + A^{-1}B\bm y)^{\mathsf T} A (\bm x + A^{-1}B\bm y) + \bm y^{\mathsf T} S \bm y.
+\]
+该恒等式是后续用舒尔补刻画分块矩阵正定性的关键工具。
+\end{solution}
+\end{exercise}
