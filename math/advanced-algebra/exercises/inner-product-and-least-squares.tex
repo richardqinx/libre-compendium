@@ -1,0 +1,241 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+在欧氏空间 $C[-1,1]$（配备内积 $\langle f, g\rangle = \int_{-1}^1 f(t)g(t)\,\dd t$）中，对多项式基 $\{1, t, t^2\}$ 施行 Gram--Schmidt 正交化，求出一组标准正交基（所得正交多项式在常数倍意义下即前三阶 Legendre 多项式）。
+\begin{solution}
+记 $v_0(t)=1,\ v_1(t)=t,\ v_2(t)=t^2$。
+\begin{itemize}
+\item $u_0(t) = 1$，$\langle u_0, u_0\rangle = \int_{-1}^1 1\,\dd t = 2$，故 $q_0(t) = \frac{1}{\sqrt{2}}$。
+\item 因 $\langle t, 1\rangle = \int_{-1}^1 t\,\dd t = 0$，故 $u_1(t) = t$，$\langle u_1, u_1\rangle = \int_{-1}^1 t^2\,\dd t = \frac{2}{3}$，从而 $q_1(t) = \sqrt{\frac{3}{2}}\,t$。
+\item 计算 $\langle t^2, 1\rangle = \frac{2}{3}$，$\langle t^2, t\rangle = 0$，故
+\[
+u_2(t) = t^2 - \frac{\langle t^2, 1\rangle}{\langle 1, 1\rangle}\cdot 1 = t^2 - \frac{1}{3}.
+\]
+计算其范数平方：
+\[
+\langle u_2, u_2\rangle = \int_{-1}^1 \left(t^2 - \frac{1}{3}\right)^2\dd t = \int_{-1}^1 \left(t^4 - \frac{2}{3}t^2 + \frac{1}{9}\right)\dd t = \frac{2}{5} - \frac{4}{9} + \frac{2}{9} = \frac{8}{45}.
+\]
+故 $\norm{u_2} = \frac{2\sqrt{2}}{3\sqrt{5}} = \frac{2\sqrt{10}}{15}$，单位化得 $q_2(t) = \sqrt{\frac{5}{8}}(3t^2 - 1)$。
+\end{itemize}
+所求标准正交基为 $\left\{\frac{1}{\sqrt{2}},\ \sqrt{\frac{3}{2}}\,t,\ \sqrt{\frac{5}{8}}(3t^2 - 1)\right\}$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+设 $W = \Span\{(1, 1, 1, 1)^{\mathsf T},\ (1, -1, 1, -1)^{\mathsf T}\} \subseteq \R^4$。求 $\R^4$ 到 $W$ 上的正交投影矩阵 $P$、$W^\perp$ 的一组标准正交基，以及向量 $b = (2, 0, 4, 2)^{\mathsf T}$ 到 $W$ 的距离。
+\begin{solution}
+注意两个生成向量已经正交：$(1,1,1,1)\cdot(1,-1,1,-1) = 0$，且长度均为 $2$。单位化得 $W$ 的标准正交基
+\[
+q_1 = \frac{1}{2}(1, 1, 1, 1)^{\mathsf T}, \qquad q_2 = \frac{1}{2}(1, -1, 1, -1)^{\mathsf T}.
+\]
+令 $Q = (q_1\;\; q_2)$，正交投影矩阵为
+\[
+P = QQ^{\mathsf T} = \frac{1}{4}\begin{pmatrix} 1 & 1 \\ 1 & -1 \\ 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & -1 & 1 & -1 \end{pmatrix}
+= \frac{1}{2}\begin{pmatrix}
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1
+\end{pmatrix}.
+\]
+解齐次方程 $Q^{\mathsf T}x=0$（即 $x_1+x_3=0,\ x_2+x_4=0$），得 $W^\perp$ 的一组标准正交基：
+\[
+q_3 = \frac{1}{\sqrt{2}}(1, 0, -1, 0)^{\mathsf T}, \qquad q_4 = \frac{1}{\sqrt{2}}(0, 1, 0, -1)^{\mathsf T}.
+\]
+对 $b = (2, 0, 4, 2)^{\mathsf T}$，投影 $p = Pb = (3, 1, 3, 1)^{\mathsf T}$，残差 $e = b - p = (-1, -1, 1, 1)^{\mathsf T}$，故 $b$ 到 $W$ 的距离为 $\norm{e}_2 = \sqrt{1+1+1+1} = 2$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+证明：若 $P\in\R^{m\times m}$ 为某子空间 $W$ 上的正交投影矩阵，则 $I_m - P$ 是 $W^\perp$ 上的正交投影矩阵，且 $P$ 的全部特征值只能为 $0$ 或 $1$，满足 $\tr(P) = \rank(P) = \dim W$。
+\begin{solution}
+已知 $P^2=P=P^{\mathsf T}$。直接检验 $Q = I_m - P$：
+\[
+Q^{\mathsf T} = I_m - P^{\mathsf T} = Q, \qquad Q^2 = I_m - 2P + P^2 = I_m - P = Q,
+\]
+故 $I_m - P$ 是 $\Col(I_m - P)$ 上的正交投影矩阵。又 $x\in\Col(I_m - P) \iff Px=0 \iff x\in\Null(P) = \Col(P)^\perp = W^\perp$，故 $I_m - P$ 恰为 $W^\perp$ 上的正交投影矩阵。
+
+若 $Pv = \lambda v$（$v\ne 0$），则 $P^2 v = Pv \implies (\lambda^2 - \lambda)v = 0 \implies \lambda \in \{0, 1\}$。由于 $\R^m = W \oplus W^\perp$，取 $W$ 的基（特征值 $1$）与 $W^\perp$ 的基（特征值 $0$）拼成 $\R^m$ 的基，在此基下 $P$ 相似于 $\diag(I_k, O_{m-k})$（$k=\dim W$），故 $\tr(P) = k = \rank(P) = \dim W$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\R^{m\times n}$ 为任意矩阵，$b\in\R^m$，用纯代数方法证明最小二乘问题 $\min_{x\in\R^n}\norm{Ax-b}_2^2$ 的解集合恰为正规方程 $A^{\mathsf T}Ax = A^{\mathsf T}b$ 的解集合，并说明当 $A$ 列不满秩时，所有最小二乘解具有相同的投影 $A\hat x$，且其中欧氏范数 $\norm{\hat x}_2$ 最小的唯一解位于行空间 $\Col(A^{\mathsf T})$ 中。
+\begin{solution}
+设 $\hat x$ 为正规方程的任一解（即 $A^{\mathsf T}(A\hat x - b)=0$）。对任意 $x\in\R^n$，令 $h = x - \hat x$，展开：
+\[
+\norm{Ax - b}_2^2 = \norm{(A\hat x - b) + Ah}_2^2
+= \norm{A\hat x - b}_2^2 + 2h^{\mathsf T}A^{\mathsf T}(A\hat x - b) + \norm{Ah}_2^2
+= \norm{A\hat x - b}_2^2 + \norm{Ah}_2^2 \ge \norm{A\hat x - b}_2^2.
+\]
+等号成立当且仅当 $Ah = 0 \iff Ax = A\hat x$，此时 $A^{\mathsf T}Ax = A^{\mathsf T}A\hat x = A^{\mathsf T}b$。这同时证明了：所有最小二乘解满足正规方程，且给出完全相同的投影向量 $p = A\hat x$。
+
+进一步，按正交直和 $\R^n = \Col(A^{\mathsf T}) \oplus \Null(A)$，将任一最小二乘解 $\hat x$ 唯一分解为 $\hat x = x_{\mathrm r} + x_{\mathrm n}$（$x_{\mathrm r}\in\Col(A^{\mathsf T}),\ x_{\mathrm n}\in\Null(A)$）。则 $A x_{\mathrm r} = A\hat x = p$，故 $x_{\mathrm r}$ 仍是最小二乘解，且由勾股定理 $\norm{\hat x}_2^2 = \norm{x_{\mathrm r}}_2^2 + \norm{x_{\mathrm n}}_2^2 \ge \norm{x_{\mathrm r}}_2^2$，等号成立当且仅当 $x_{\mathrm n}=0$，即 $\hat x = x_{\mathrm r}\in\Col(A^{\mathsf T})$。因 $A$ 限制在 $\Col(A^{\mathsf T})$ 上是单射，满足 $Ax_{\mathrm r}=p$ 的 $x_{\mathrm r}\in\Col(A^{\mathsf T})$ 唯一。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $v_1,\ldots,v_k$ 是欧氏空间 $V$ 中的向量组，$G = (\langle v_i, v_j\rangle)_{k\times k}$ 为其 Gram 矩阵。证明：
+\begin{enumerate}
+\item $\det G \ge 0$，且 $\det G > 0$ 当且仅当 $v_1,\ldots,v_k$ 线性无关；
+\item （Hadamard 不等式的 Gram 形式）$\det G \le \norm{v_1}^2 \norm{v_2}^2 \cdots \norm{v_k}^2$，且当各 $v_i\ne 0$ 时等号成立当且仅当 $v_1,\ldots,v_k$ 两两正交。
+\end{enumerate}
+\begin{solution}
+不妨在有限维子空间 $W = \Span\{v_1,\ldots,v_k\}$ 中取一组标准正交基，将每个 $v_j$ 写为坐标列向量并拼成矩阵 $A = (v_1,\ldots,v_k)$。此时标准点积与原内积一致，故 $G = A^{\mathsf T}A$。
+\begin{enumerate}
+\item 若 $v_1,\ldots,v_k$ 线性相关，则 $\rank G = \rank(A^{\mathsf T}A) = \rank A < k$，故 $\det G = 0$。若 $v_1,\ldots,v_k$ 线性无关，则 $A$ 列满秩，有精简 QR 分解 $A = QR$（$Q^{\mathsf T}Q = I_k$，$r_{ii} > 0$），于是
+\[
+G = A^{\mathsf T}A = R^{\mathsf T}Q^{\mathsf T}QR = R^{\mathsf T}R \implies \det G = (\det R)^2 = \prod_{i=1}^k r_{ii}^2 > 0.
+\]
+\item 若 $v_1,\ldots,v_k$ 线性相关，$\det G = 0 \le \prod_{i=1}^k \norm{v_i}^2$ 显然成立。若线性无关，由 $A = QR$ 与 $Q$ 保范数，对每列 $j$ 有
+\[
+\norm{v_j}^2 = \norm{Q r_j}_2^2 = \norm{r_j}_2^2 = \sum_{i=1}^j r_{ij}^2 \ge r_{jj}^2.
+\]
+连乘即得 $\det G = \prod_{j=1}^k r_{jj}^2 \le \prod_{j=1}^k \norm{v_j}^2$。当各 $v_j\ne 0$ 时，等号成立当且仅当所有非对角元 $r_{ij} = 0$（$i<j$），即 $R$ 为对角阵，等价于 $v_j = r_{jj}q_j$ 两两正交。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+对矩阵
+\[
+A = \begin{pmatrix}
+3 & 1 \\
+4 & 2 \\
+0 & 2
+\end{pmatrix}
+\]
+利用 Householder 反射求其完全 QR 分解 $A = \tilde Q \begin{pmatrix} R \\ O \end{pmatrix}$（要求 $R$ 的对角元全为正数）。
+\begin{solution}
+\textbf{第一步（消去第一列对角以下元素）：} 第一列 $x = (3, 4, 0)^{\mathsf T}$，$\norm{x}_2 = 5$。为使反射后第一元素为正（或先取符号再调整），取 $u_1 = x - 5e_1 = (-2, 4, 0)^{\mathsf T}$（或按标准正号取 $v_1 = x + 5e_1 = (8, 4, 0)^{\mathsf T}$ 后再乘 $-1$）。这里直接取 $u_1 = (-1, 2, 0)^{\mathsf T}$，则 $u_1^{\mathsf T}u_1 = 5$：
+\[
+H_1 = I_3 - \frac{2}{5}\begin{pmatrix} 1 & -2 & 0 \\ -2 & 4 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+= \frac{1}{5}\begin{pmatrix}
+3 & 4 & 0 \\
+4 & -3 & 0 \\
+0 & 0 & 5
+\end{pmatrix}.
+\]
+计算
+\[
+H_1 A = \frac{1}{5}\begin{pmatrix}
+3 & 4 & 0 \\
+4 & -3 & 0 \\
+0 & 0 & 5
+\end{pmatrix}\begin{pmatrix}
+3 & 1 \\ 4 & 2 \\ 0 & 2
+\end{pmatrix}
+= \begin{pmatrix}
+5 & 11/5 \\
+0 & -2/5 \\
+0 & 2
+\end{pmatrix}.
+\]
+
+\textbf{第二步（对右下 $2\times 1$ 向量 $(-2/5, 2)^{\mathsf T}$ 构造 Householder 反射）：} 记 $y = (-2/5, 2)^{\mathsf T} = \frac{2}{5}(-1, 5)^{\mathsf T}$，$\norm{y}_2 = \frac{2\sqrt{26}}{5}$。取 $u_2 = y - \norm{y}_2 e_1$ 或直接构造二维反射将 $y$ 映为 $+\norm{y}_2 e_1$（亦可取旋转/反射使对角元为正）：令单位向量 $w = \frac{1}{\sqrt{26}}(-1, 5)^{\mathsf T}$ 与其正交向量 $w_\perp = \frac{1}{\sqrt{26}}(5, 1)^{\mathsf T}$，则
+\[
+\tilde H_2 = \frac{1}{\sqrt{26}}\begin{pmatrix} -1 & 5 \\ 5 & 1 \end{pmatrix}
+\]
+恰是对称正交矩阵（行列式为 $-1$，即为 Householder 反射！），且 $\tilde H_2 y = \bigl(\frac{2\sqrt{26}}{5}, 0\bigr)^{\mathsf T}$。令 $H_2 = \diag(1, \tilde H_2)$，得
+\[
+H_2 H_1 A = \begin{pmatrix}
+5 & 11/5 \\
+0 & 2\sqrt{26}/5 \\
+0 & 0
+\end{pmatrix}, \qquad
+\tilde Q = H_1 H_2 = \frac{1}{5\sqrt{26}}\begin{pmatrix}
+3\sqrt{26} & -4 & 20 \\
+4\sqrt{26} & 3 & -15 \\
+0 & 25 & 5
+\end{pmatrix}.
+\]
+易验 $\tilde Q^{\mathsf T}\tilde Q = I_3$，$R$ 上三角且对角元均为正，且 $\tilde Q\binom{R}{O} = A$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $Q\in O(n)$ 为正交矩阵，$n$ 为奇数且 $\det Q = 1$（即 $Q\in SO(n)$）。证明：$1$ 必是 $Q$ 的特征值（即三维及奇数维空间中的任何旋转必存在旋转轴）。
+\begin{solution}
+利用 $Q^{\mathsf T}Q = I_n$ 与 $\det Q = 1$ 计算 $\det(I_n - Q)$：
+\begin{align*}
+\det(I_n - Q)
+&= \det(Q^{\mathsf T}Q - Q) = \det(Q^{\mathsf T} - I_n)\det Q \\
+&= \det\bigl((Q - I_n)^{\mathsf T}\bigr) = \det(Q - I_n) = (-1)^n \det(I_n - Q).
+\end{align*}
+因为 $n$ 为奇数，$(-1)^n = -1$，故 $\det(I_n - Q) = -\det(I_n - Q)$，从而 $\det(I_n - Q) = 0$。这说明 $1$ 必是 $Q$ 的特征值，对应的非零实特征向量即旋转轴方向。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+（加权最小二乘法）设观测模型 $Ax \approx b$（$A\in\R^{m\times n}$ 列满秩）中各次观测的方差不相等，给定对称正定权重矩阵 $W = \diag(w_1,\ldots,w_m)$（$w_i > 0$）。求使加权残差平方和
+\[
+J(x) = (Ax - b)^{\mathsf T}W(Ax - b) = \sum_{i=1}^m w_i \bigl((Ax)_i - b_i\bigr)^2
+\]
+最小的唯一解 $\hat x_W$，并说明它在加权内积 $\langle u, v\rangle_W = u^{\mathsf T}Wv$ 下的几何意义。
+\begin{solution}
+令 $W^{1/2} = \diag(\sqrt{w_1},\ldots,\sqrt{w_m})$，则 $W^{1/2}$ 对称可逆且 $(W^{1/2})^2 = W$，目标函数化为标准欧氏最小二乘问题：
+\[
+J(x) = \norm{W^{1/2}Ax - W^{1/2}b}_2^2.
+\]
+由于 $W^{1/2}$ 可逆且 $A$ 列满秩，矩阵 $\tilde A = W^{1/2}A$ 仍然列满秩。由最小二乘正规方程 $\tilde A^{\mathsf T}\tilde A \hat x_W = \tilde A^{\mathsf T}(W^{1/2}b)$，代回即得加权正规方程：
+\[
+(A^{\mathsf T}W A)\hat x_W = A^{\mathsf T}W b \implies \hat x_W = (A^{\mathsf T}W A)^{-1}A^{\mathsf T}W b.
+\]
+几何上，加权正规方程恰为 $A^{\mathsf T}W(b - A\hat x_W) = 0$，即在加权内积 $\langle u, v\rangle_W = u^{\mathsf T}Wv$ 下，残差 $e_W = b - A\hat x_W$ 与列空间 $\Col(A)$ 正交，从而 $A\hat x_W$ 正是 $b$ 在加权欧氏空间 $(\R^m, \langle\cdot,\cdot\rangle_W)$ 中到 $\Col(A)$ 的正交投影。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $A\in\R^{m\times n}$ 列满秩，求证：存在实数 $C > 0$ 使得对所有 $x\in\R^n$ 有 $\norm{Ax}_2 \ge C\norm{x}_2$。进一步，设 $A = QR$ 为精简 QR 分解，若 $A$ 与 $A + \Delta A$ 均列满秩，简述如何利用 Householder 变换将分块最小二乘问题 $\min_x \bigl(\norm{Ax-b}_2^2 + \lambda\norm{x}_2^2\bigr)$（岭回归 / Tikhonov 正则化，$\lambda > 0$）转化为无须形成 $A^{\mathsf T}A + \lambda I_n$ 的 QR 求解问题。
+\begin{solution}
+\textbf{第一部分：} 因 $A$ 列满秩，$A = QR$ 中 $R\in\R^{n\times n}$ 可逆。对任意 $x\in\R^n$，利用 $Q$ 保欧氏范数，
+\[
+\norm{x}_2 = \norm{R^{-1}Rx}_2 \le \norm{R^{-1}}_F \norm{Rx}_2 = \norm{R^{-1}}_F \norm{QRx}_2 = \norm{R^{-1}}_F \norm{Ax}_2
+\]
+（其中 $\norm{M}_F = \sqrt{\sum m_{ij}^2}$ 为 Frobenius 范数，由 Cauchy--Schwarz 不等式易证 $\norm{My}_2 \le \norm{M}_F\norm{y}_2$）。取 $C = 1/\norm{R^{-1}}_F > 0$，即得 $\norm{Ax}_2 \ge C\norm{x}_2$。
+
+\textbf{第二部分：} 注意目标函数可改写为 $(m+n)\times n$ 增广系统的标准最小二乘问题：
+\[
+\norm{Ax - b}_2^2 + \lambda\norm{x}_2^2 = \norm{\begin{pmatrix} A \\ \sqrt{\lambda} I_n \end{pmatrix} x - \begin{pmatrix} b \\ 0 \end{pmatrix}}_2^2.
+\]
+由于 $\lambda > 0$，增广矩阵 $\tilde A = \begin{pmatrix} A \\ \sqrt{\lambda} I_n \end{pmatrix} \in \R^{(m+n)\times n}$ 恒列满秩（即使原矩阵 $A$ 秩亏！）。先对 $A$ 做 QR 分解得 $R$，再对 $2n\times n$ 矩阵 $\begin{pmatrix} R \\ \sqrt{\lambda} I_n \end{pmatrix}$ 施加一系列 Householder 反射（或 Givens 旋转）将其化为上三角矩阵 $\tilde R$，同时将同一正交变换作用于 $\begin{pmatrix} Q^{\mathsf T}b \\ 0 \end{pmatrix}$ 得前 $n$ 分量 $\tilde c$，最后回代解 $\tilde R\hat x_\lambda = \tilde c$ 即可，全程避免计算 $A^{\mathsf T}A + \lambda I_n$ 导致的精度损失。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+（Cayley 变换）设 $K\in\R^{n\times n}$ 是实反对称矩阵（$K^{\mathsf T} = -K$）。证明：
+\begin{enumerate}
+\item $I_n + K$ 与 $I_n - K$ 均可逆；
+\item 矩阵 $Q = (I_n - K)(I_n + K)^{-1}$ 必为特殊正交矩阵（$Q\in SO(n)$），且 $-1$ 不是 $Q$ 的特征值；
+\item 反之，任意不含特征值 $-1$ 的正交矩阵 $Q\in O(n)$ 均可唯一地写成 $Q = (I_n - K)(I_n + K)^{-1}$ 的形式，其中 $K = (I_n - Q)(I_n + Q)^{-1}$ 为反对称矩阵。
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}
+\item 若 $(I_n + K)x = 0$（$x\in\R^n$），左乘 $x^{\mathsf T}$ 得 $x^{\mathsf T}x + x^{\mathsf T}Kx = 0$。但因 $K^{\mathsf T}=-K$，$x^{\mathsf T}Kx = (x^{\mathsf T}Kx)^{\mathsf T} = x^{\mathsf T}K^{\mathsf T}x = -x^{\mathsf T}Kx \implies x^{\mathsf T}Kx = 0$。故 $\norm{x}_2^2 = 0 \implies x=0$，因此 $I_n+K$ 可逆。将 $K$ 换为 $-K$ 即知 $I_n - K$ 亦可逆。
+\item 注意 $I_n - K$ 与 $I_n + K$ 可交换，故 $I_n - K$ 与 $(I_n + K)^{-1}$ 亦可交换。计算
+\begin{align*}
+Q^{\mathsf T}Q
+&= \bigl((I_n + K)^{-1}\bigr)^{\mathsf T}(I_n - K)^{\mathsf T}(I_n - K)(I_n + K)^{-1} \\
+&= (I_n - K)^{-1}(I_n + K)(I_n - K)(I_n + K)^{-1} \\
+&= (I_n - K)^{-1}(I_n - K)(I_n + K)(I_n + K)^{-1} = I_n,
+\end{align*}
+故 $Q\in O(n)$。又因 $I_n + Q = \bigl((I_n + K) + (I_n - K)\bigr)(I_n + K)^{-1} = 2(I_n + K)^{-1}$ 可逆，故 $-1$ 不是 $Q$ 的特征值。再由连续路径 $Q(t) = (I_n - tK)(I_n + tK)^{-1} \in O(n)$（$t\in[0,1]$），$\det Q(t) \in \{\pm 1\}$ 连续且 $\det Q(0) = \det I_n = 1$，必恒有 $\det Q(1) = 1$，即 $Q\in SO(n)$。
+\item 若 $Q\in O(n)$ 且 $-1$ 不是其特征值，则 $I_n + Q$ 可逆，令 $K = (I_n - Q)(I_n + Q)^{-1}$。验证反对称性：
+\[
+K^{\mathsf T} = (I_n + Q^{\mathsf T})^{-1}(I_n - Q^{\mathsf T})
+= (I_n + Q^{-1})^{-1}(I_n - Q^{-1})
+= (Q + I_n)^{-1}Q\cdot Q^{-1}(Q - I_n) = -(I_n + Q)^{-1}(I_n - Q) = -K
+\]
+（最后一步用到 $I_n - Q$ 与 $(I_n + Q)^{-1}$ 可交换）。最后由 $I_n + K = 2(I_n + Q)^{-1}$ 与 $I_n - K = 2Q(I_n + Q)^{-1}$ 即得 $(I_n - K)(I_n + K)^{-1} = Q$；唯一性由 $Q(I_n+K) = I_n - K \iff (I_n + Q)K = I_n - Q$ 唯一解出 $K$ 保证。
+\end{enumerate}
+\end{solution}
+\end{exercise}

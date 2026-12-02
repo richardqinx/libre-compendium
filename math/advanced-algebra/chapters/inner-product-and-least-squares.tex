@@ -1,0 +1,401 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{欧氏空间、正交投影与最小二乘}
+
+在前三部分中，我们在线性空间上研究了维数、线性映射、行列式与算子标准形，这些概念只依赖向量加法与数乘，属于纯粹的仿射与代数结构，尚未引入“长度”“夹角”与“垂直”等度量几何量。
+
+本章从实内积出发建立\textbf{欧氏空间}理论：首先在公理化框架下推导柯西--施瓦茨不等式与 Gram--Schmidt 正交化；随后揭示四个基本子空间之间的精确正交补关系；在此基础上建立正交投影矩阵与列满秩最小二乘法，解决无解超定方程组的最佳逼近问题；最后研究正交矩阵、Gram--Schmidt 与 Householder 反射给出的 QR 分解，为下一章的复内积空间、正规算子谱理论以及第五部分的奇异值分解奠定几何与数值基石。
+
+\section{欧氏空间、范数与 Gram--Schmidt 正交化}
+
+\begin{definition}[实内积与欧氏空间]
+设 $V$ 是实数域 $\R$ 上的线性空间。若映射 $\langle \cdot, \cdot \rangle\colon V\times V \to \R$ 对任意 $u,v,w\in V$ 与 $a,b\in\R$ 满足：
+\begin{enumerate}
+\item \textbf{对称性}：$\langle u, v\rangle = \langle v, u\rangle$；
+\item \textbf{线性性}：$\langle au + bv, w\rangle = a\langle u, w\rangle + b\langle v, w\rangle$（结合对称性，对第二变元亦线性，即双线性）；
+\item \textbf{正定性}：$\langle v, v\rangle \ge 0$，且 $\langle v, v\rangle = 0 \iff v = 0$，
+\end{enumerate}
+则称 $\langle \cdot, \cdot \rangle$ 为 $V$ 上的一个\textbf{内积}，配备该内积的实线性空间 $(V, \langle\cdot,\cdot\rangle)$ 称为\textbf{欧氏空间}（Euclidean space）。
+\end{definition}
+
+欧氏空间不限于几何向量空间 $\R^n$：
+\begin{itemize}
+\item \textbf{标准点积}：在 $\R^n$ 上定义 $\langle x, y\rangle = x^{\mathsf T}y = \sum_{i=1}^n x_i y_i$。
+\item \textbf{加权内积}：对任意正数 $w_1,\ldots,w_n > 0$，$\langle x, y\rangle_w = \sum_{i=1}^n w_i x_i y_i$ 也是 $\R^n$ 上的内积；更一般地，对任意对称正定矩阵 $W\in\R^{n\times n}$（第十四章详述），$\langle x,y\rangle_W = x^{\mathsf T}Wy$ 定义内积。
+\item \textbf{Frobenius 内积}：在矩阵空间 $\R^{m\times n}$ 上，定义 $\langle A, B\rangle_F = \tr(A^{\mathsf T}B) = \sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ij}$。
+\item \textbf{连续函数空间内积}：在 $C[a,b]$ 上，定义 $\langle f, g\rangle = \int_a^b f(t)g(t)\,\dd t$（正定性由非负连续函数积分为零必恒为零保证）。
+\end{itemize}
+
+由内积自然诱导\textbf{欧氏范数}（长度）$\norm{v} = \sqrt{\langle v, v\rangle}$ 与距离 $d(u,v) = \norm{u-v}$。度量几何的核心基石是以下不等式。
+
+\begin{theorem}[柯西--施瓦茨（Cauchy--Schwarz）不等式]\label{thm:euclid-cauchy-schwarz}
+在任意欧氏空间 $V$ 中，对任意 $u, v\in V$ 均有
+\[
+\abs{\langle u, v\rangle} \le \norm{u}\,\norm{v},
+\]
+且等号成立当且仅当 $u$ 与 $v$ 线性相关。
+\end{theorem}
+\begin{proof}
+若 $v=0$，两端均为 $0$，且 $u, 0$ 线性相关，结论显然。设 $v\ne 0$，对任意实数 $t\in\R$，由内积的正定性与双线性性有
+\[
+0 \le \langle u + tv, u + tv\rangle = \norm{v}^2 t^2 + 2\langle u,v\rangle t + \norm{u}^2.
+\]
+这是关于实变量 $t$ 的开口向上二次函数，恒非负当且仅当判别式非正：
+\[
+\Delta = 4\langle u,v\rangle^2 - 4\norm{u}^2\norm{v}^2 \le 0 \iff \abs{\langle u,v\rangle} \le \norm{u}\,\norm{v}.
+\]
+等号成立当且仅当 $\Delta=0$，即上述二次函数存在实零点 $t_0\in\R$ 使 $\norm{u + t_0 v}^2 = 0$，由正定性这等价于 $u + t_0 v = 0$，亦即 $u$ 与 $v$ 线性相关。
+\end{proof}
+
+由此立刻得到范数的三角不等式、平行四边形恒等式与夹角定义：
+\begin{itemize}
+\item \textbf{三角不等式}：$\norm{u+v}^2 = \norm{u}^2 + 2\langle u,v\rangle + \norm{v}^2 \le (\norm{u}+\norm{v})^2 \implies \norm{u+v} \le \norm{u} + \norm{v}$；
+\item \textbf{平行四边形恒等式}：$\norm{u+v}^2 + \norm{u-v}^2 = 2\norm{u}^2 + 2\norm{v}^2$；
+\item \textbf{极化恒等式}：$\langle u,v\rangle = \frac{1}{4}\bigl(\norm{u+v}^2 - \norm{u-v}^2\bigr)$（表明内积完全由范数决定）；
+\item \textbf{夹角}：对非零向量 $u,v$，因 $-1 \le \frac{\langle u,v\rangle}{\norm{u}\norm{v}} \le 1$，可唯一定义夹角 $\theta\in[0,\pi]$ 使 $\cos\theta = \frac{\langle u,v\rangle}{\norm{u}\norm{v}}$。
+\end{itemize}
+
+\begin{definition}[正交、标准正交组与 Gram 矩阵]
+若 $\langle u, v\rangle = 0$，称 $u$ 与 $v$ \textbf{正交}，记作 $u \perp v$。若向量组 $q_1,\ldots,q_k\in V$ 满足 $\langle q_i, q_j\rangle = \delta_{ij}$（即两两正交且每个向量长度为 $1$），则称为\textbf{标准正交组}；若它还是 $V$ 的一组基，则称为 $V$ 的\textbf{标准正交基}。
+
+对任意向量组 $v_1,\ldots,v_k\in V$，称 $k\times k$ 实对称矩阵
+\[
+G(v_1,\ldots,v_k) = \bigl(\langle v_i, v_j\rangle\bigr)_{k\times k}
+\]
+为该向量组的\textbf{格拉姆（Gram）矩阵}。
+\end{definition}
+
+在标准正交基 $q_1,\ldots,q_n$ 下，欧氏空间的坐标计算异常简便：
+\begin{itemize}
+\item \textbf{勾股定理}：若 $v_1,\ldots,v_k$ 两两正交，则 $\norm{v_1+\cdots+v_k}^2 = \norm{v_1}^2 + \cdots + \norm{v_k}^2$；
+\item \textbf{自动线性无关}：非零两两正交向量组必线性无关（若 $\sum c_i v_i=0$，与 $v_j$ 作内积即得 $c_j\norm{v_j}^2=0\implies c_j=0$）；
+\item \textbf{坐标与 Parseval 恒等式}：对任意 $v\in V$，展开式 $v = \sum_{i=1}^n c_i q_i$ 的系数无需解方程，直接由内积给出 $c_i = \langle v, q_i\rangle$，且 $\norm{v}^2 = \sum_{i=1}^n \langle v, q_i\rangle^2$，$\langle u,v\rangle = \sum_{i=1}^n \langle u,q_i\rangle\langle v,q_i\rangle$。
+\end{itemize}
+
+\begin{theorem}[格拉姆--施密特（Gram--Schmidt）正交化]\label{thm:gram-schmidt}
+设 $v_1, v_2, \ldots, v_k$ 是欧氏空间 $V$ 中的线性无关向量组。递推定义
+\[
+u_1 = v_1, \qquad
+u_j = v_j - \sum_{i=1}^{j-1} \frac{\langle v_j, u_i\rangle}{\langle u_i, u_i\rangle} u_i \quad (j=2,\ldots,k),
+\]
+并单位化 $q_j = u_j / \norm{u_j}$（$j=1,\ldots,k$）。则 $q_1,\ldots,q_k$ 为标准正交组，且对每个 $1\le j\le k$ 满足
+\[
+\Span\{q_1,\ldots,q_j\} = \Span\{v_1,\ldots,v_j\}, \qquad \langle v_j, q_j\rangle > 0.
+\]
+特别地，每个有限维欧氏空间都存在标准正交基。
+\end{theorem}
+\begin{proof}
+对 $j$ 施行数学归纳法。$j=1$ 时，$u_1=v_1\ne 0$，故 $q_1=u_1/\norm{u_1}$ 为单位向量，$\Span\{q_1\}=\Span\{v_1\}$，且 $\langle v_1, q_1\rangle = \norm{v_1} > 0$。
+
+设对 $j-1$ 结论成立，即 $u_1,\ldots,u_{j-1}$ 为非零两两正交向量且张成 $\Span\{v_1,\ldots,v_{j-1}\}$。先证 $u_j\ne 0$：否则 $v_j \in \Span\{u_1,\ldots,u_{j-1}\} = \Span\{v_1,\ldots,v_{j-1}\}$，与 $v_1,\ldots,v_k$ 线性无关矛盾。次证正交性：对任意 $1\le l \le j-1$，利用 $u_1,\ldots,u_{j-1}$ 两两正交，
+\[
+\langle u_j, u_l\rangle = \langle v_j, u_l\rangle - \sum_{i=1}^{j-1}\frac{\langle v_j, u_i\rangle}{\langle u_i,u_i\rangle}\langle u_i, u_l\rangle = \langle v_j, u_l\rangle - \langle v_j, u_l\rangle = 0.
+\]
+故 $q_j = u_j/\norm{u_j}$ 与 $q_1,\ldots,q_{j-1}$ 正交，且由定义 $u_j$ 为 $v_j$ 与 $u_1,\ldots,u_{j-1}$ 的线性组合（$v_j$ 系数为 $1$），故 $\Span\{q_1,\ldots,q_j\}=\Span\{v_1,\ldots,v_j\}$。最后，因 $u_j - v_j \in \Span\{u_1,\ldots,u_{j-1}\} \perp u_j$，有 $\langle v_j, q_j\rangle = \langle u_j, u_j/\norm{u_j}\rangle = \norm{u_j} > 0$。
+\end{proof}
+
+\section{正交补与四个基本子空间的正交关系}
+
+\begin{definition}[正交补]
+设 $S$ 是欧氏空间 $V$ 的非空子集。称集合
+\[
+S^\perp = \set{v\in V \mid \langle v, s\rangle = 0,\ \forall s\in S}
+\]
+为 $S$ 的\textbf{正交补}（orthogonal complement）。
+\end{definition}
+
+由内积的线性性，对任意子集 $S$，$S^\perp$ 恒为 $V$ 的线性子空间，且 $S^\perp = (\Span S)^\perp$。
+
+\begin{theorem}[正交直和分解定理]\label{thm:orthogonal-direct-sum}
+设 $W$ 是欧氏空间 $V$ 的有限维子空间。则：
+\begin{enumerate}
+\item $V = W \oplus W^\perp$；若 $\{q_1,\ldots,q_k\}$ 为 $W$ 的一组标准正交基，则任一 $v\in V$ 唯一分解为 $v = w + w^\perp$，其中
+\[
+w = \sum_{i=1}^k \langle v, q_i\rangle q_i \in W, \qquad w^\perp = v - w \in W^\perp;
+\]
+\item 若 $\dim V < \infty$，则 $\dim W + \dim W^\perp = \dim V$，且 $(W^\perp)^\perp = W$。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+由定理~\ref{thm:gram-schmidt}，$W$ 存在标准正交基 $\{q_1,\ldots,q_k\}$（$W=\{0\}$ 时取空基，结论平凡）。
+\begin{enumerate}
+\item 若 $x \in W \cap W^\perp$，则 $\langle x, x\rangle = 0 \implies x=0$，故 $W \cap W^\perp = \{0\}$。对任一 $v\in V$，按题设令 $w = \sum_{i=1}^k \langle v, q_i\rangle q_i \in W$ 与 $w^\perp = v - w$。对每个 $1\le j\le k$ 有
+\[
+\langle w^\perp, q_j\rangle = \langle v, q_j\rangle - \sum_{i=1}^k \langle v, q_i\rangle \langle q_i, q_j\rangle = \langle v, q_j\rangle - \langle v, q_j\rangle = 0,
+\]
+故 $w^\perp$ 与 $W$ 的基正交，从而 $w^\perp \in W^\perp$。这证明了 $V = W \oplus W^\perp$。
+\item 维数公式由直和维数定理直接得到。又显然 $W \subseteq (W^\perp)^\perp$；当 $\dim V < \infty$ 时，两次应用维数公式得 $\dim (W^\perp)^\perp = \dim V - \dim W^\perp = \dim W$，故 $(W^\perp)^\perp = W$。
+\end{enumerate}
+\end{proof}
+
+现在将正交补应用于矩阵 $A\in\R^{m\times n}$ 的四个基本子空间（第五章），在标准欧氏内积下，四个子空间成对构成精确的正交补。
+
+\begin{theorem}[四个基本子空间的正交补关系]\label{thm:four-subspaces-ortho}
+对任意矩阵 $A\in\R^{m\times n}$（配备标准欧氏内积），有
+\[
+\Null(A) = \Col(A^{\mathsf T})^\perp \quad (\text{在 }\R^n\text{ 中}), \qquad
+\Null(A^{\mathsf T}) = \Col(A)^\perp \quad (\text{在 }\R^m\text{ 中}),
+\]
+相应地，$\R^n = \Col(A^{\mathsf T}) \oplus \Null(A)$ 且 $\R^m = \Col(A) \oplus \Null(A^{\mathsf T})$ 为正交直和。
+\end{theorem}
+\begin{proof}
+对任意 $x\in\R^n$，$Ax = 0$ 当且仅当 $A$ 的每一行 $r_i^{\mathsf T}$ 与 $x$ 的点积为零（$r_i^{\mathsf T}x = 0$），这等价于 $x$ 与 $A$ 的全部行向量张成的行空间 $\Col(A^{\mathsf T})$ 正交，即 $x\in\Col(A^{\mathsf T})^\perp$。故 $\Null(A) = \Col(A^{\mathsf T})^\perp$。将 $A$ 换为 $A^{\mathsf T}$ 即得 $\Null(A^{\mathsf T}) = \Col(A)^\perp$。再由定理~\ref{thm:orthogonal-direct-sum} 即得两个正交直和分解。
+\end{proof}
+
+由此立即得到线性方程组可解性的经典几何刻画——\textbf{弗雷德霍姆（Fredholm）择一定理}：方程 $Ax=b$ 有解 $\iff b\in\Col(A) = \Null(A^{\mathsf T})^\perp \iff$ 对一切满足 $A^{\mathsf T}y = 0$ 的向量 $y$ 都有 $y^{\mathsf T}b = 0$。
+
+下面关于格拉姆型矩阵 $A^{\mathsf T}A$ 的性质是最小二乘法的核心代数基础。
+
+\begin{proposition}[$A^{\mathsf T}A$ 的零空间与秩]\label{prop:ata-rank}
+对任意实矩阵 $A\in\R^{m\times n}$，恒有
+\[
+\Null(A^{\mathsf T}A) = \Null(A), \qquad \rank(A^{\mathsf T}A) = \rank(A).
+\]
+特别地，$A^{\mathsf T}A \in \R^{n\times n}$ 可逆，当且仅当 $A$ 列满秩（$\rank A = n$）。
+\end{proposition}
+\begin{proof}
+显然 $\Null(A) \subseteq \Null(A^{\mathsf T}A)$。反之，若 $A^{\mathsf T}Ax = 0$，两边左乘 $x^{\mathsf T}$ 得
+\[
+0 = x^{\mathsf T}A^{\mathsf T}Ax = (Ax)^{\mathsf T}(Ax) = \norm{Ax}_2^2,
+\]
+由欧氏范数的正定性即得 $Ax=0$，即 $x\in\Null(A)$。故 $\Null(A^{\mathsf T}A) = \Null(A)$。由秩--零度定理，
+\[
+\rank(A^{\mathsf T}A) = n - \dim\Null(A^{\mathsf T}A) = n - \dim\Null(A) = \rank(A).
+\]
+因此 $n\times n$ 矩阵 $A^{\mathsf T}A$ 可逆 $\iff \rank(A^{\mathsf T}A)=n \iff \rank A = n$。
+\end{proof}
+
+\section{正交投影与最小二乘法}
+
+在数据拟合、信号处理与统计回归中，方程数 $m$ 往往远大于未知数个数 $n$（超定方程组），观测噪声导致 $b \notin \Col(A)$，$Ax=b$ 无精确解。此时我们退而求其次：在列空间 $\Col(A)$ 中寻找距离 $b$ 最近的向量 $p = A\hat x$，使得误差（残差）$e = b - A\hat x$ 的欧氏长度 $\norm{e}_2$ 最小。
+
+\begin{definition}[正交投影算子]
+设 $W$ 是欧氏空间 $V$ 的有限维子空间。按定理~\ref{thm:orthogonal-direct-sum}，每个 $v\in V$ 唯一分解为 $v = w + w^\perp$（$w\in W,\ w^\perp\in W^\perp$）。定义线性映射 $P_W\colon V\to V$ 为 $P_W(v) = w$，称为 $V$ 到 $W$ 上的\textbf{正交投影}（orthogonal projection）。
+\end{definition}
+
+\begin{theorem}[正交投影矩阵的显式公式与特征刻画]\label{thm:ortho-proj-matrix}
+设 $A\in\R^{m\times n}$ 列满秩（$\rank A = n$），$W = \Col(A) \subseteq \R^m$。则 $\R^m$ 到 $W$ 上的正交投影矩阵为
+\[
+P = A(A^{\mathsf T}A)^{-1}A^{\mathsf T} \in \R^{m\times m}.
+\]
+特别地，若 $A=Q$ 的列向量构成 $W$ 的标准正交基（$Q^{\mathsf T}Q = I_n$），则公式简化为 $P = QQ^{\mathsf T}$。
+
+进一步，矩阵 $P\in\R^{m\times m}$ 是某个子空间上的正交投影矩阵，当且仅当 $P$ 既是\textbf{幂等矩阵}又是\textbf{对称矩阵}：
+\[
+P^2 = P \qquad \text{且} \qquad P^{\mathsf T} = P.
+\]
+\end{theorem}
+\begin{proof}
+对任意 $b\in\R^m$，向量 $p = A\hat x \in \Col(A)$ 为 $b$ 在 $\Col(A)$ 上的正交投影，当且仅当残差 $b - A\hat x \in \Col(A)^\perp = \Null(A^{\mathsf T})$（定理~\ref{thm:four-subspaces-ortho}），即
+\[
+A^{\mathsf T}(b - A\hat x) = 0 \iff A^{\mathsf T}A\hat x = A^{\mathsf T}b.
+\]
+因 $A$ 列满秩，由命题~\ref{prop:ata-rank} 知 $A^{\mathsf T}A$ 可逆，故唯一解为 $\hat x = (A^{\mathsf T}A)^{-1}A^{\mathsf T}b$，从而 $p = A\hat x = A(A^{\mathsf T}A)^{-1}A^{\mathsf T}b$。
+
+验证对称幂等性：直接计算知 $P^{\mathsf T} = A\bigl((A^{\mathsf T}A)^{-1}\bigr)^{\mathsf T}A^{\mathsf T} = P$，且
+\[
+P^2 = A(A^{\mathsf T}A)^{-1}(A^{\mathsf T}A)(A^{\mathsf T}A)^{-1}A^{\mathsf T} = A(A^{\mathsf T}A)^{-1}A^{\mathsf T} = P.
+\]
+反之，若 $P\in\R^{m\times m}$ 满足 $P^2=P=P^{\mathsf T}$，令 $W = \Col(P)$。对任意 $b\in\R^m$，分解 $b = Pb + (I-P)b$：显然 $Pb\in W$，而对任意 $w = Pu \in W$，有
+\[
+\bigl\langle (I-P)b,\, Pu \bigr\rangle = b^{\mathsf T}(I-P)^{\mathsf T}Pu = b^{\mathsf T}(P - P^2)u = 0,
+\]
+故 $(I-P)b \in W^\perp$。由直和分解的唯一性，$P$ 恰是 $\R^m$ 到 $W=\Col(P)$ 上的正交投影矩阵。
+\end{proof}
+
+\lcfigure[caption={向量 $b$ 到列空间 $\Col(A)$ 的正交投影 $p=A\hat x$ 与残差 $e=b-p\perp\Col(A)$}, label={fig:orthogonal-projection-lsq}]{orthogonal-projection-lsq}
+
+如图~\ref{fig:orthogonal-projection-lsq} 所示，正交投影直接给出了最小二乘问题的最佳逼近解：
+
+\begin{theorem}[最小二乘解与正规方程]\label{thm:least-squares}
+设 $A\in\R^{m\times n},\ b\in\R^m$。向量 $\hat x\in\R^n$ 使残差平方和 $\norm{Ax - b}_2^2$ 达到最小值，当且仅当 $\hat x$ 满足\textbf{正规方程}（normal equations）：
+\[
+A^{\mathsf T}A\hat x = A^{\mathsf T}b.
+\]
+该正规方程\textbf{恒有解}；当且仅当 $A$ 列满秩时，最小二乘解唯一，且由 $\hat x = (A^{\mathsf T}A)^{-1}A^{\mathsf T}b$ 给出。
+\end{theorem}
+\begin{proof}
+记 $p = P_{\Col(A)}b \in \Col(A)$ 为 $b$ 在 $\Col(A)$ 上的正交投影，则 $e = b - p \in \Col(A)^\perp$。对任意 $x\in\R^n$，因 $p - Ax \in \Col(A)$ 与 $e$ 正交，由勾股定理有
+\[
+\norm{b - Ax}_2^2 = \norm{(b - p) + (p - Ax)}_2^2 = \norm{e}_2^2 + \norm{p - Ax}_2^2 \ge \norm{e}_2^2.
+\]
+等号成立当且仅当 $Ax = p$，即 $b - Ax = e \in \Col(A)^\perp = \Null(A^{\mathsf T})$，亦即 $A^{\mathsf T}(b - Ax)=0 \iff A^{\mathsf T}Ax = A^{\mathsf T}b$。
+
+由于 $p\in\Col(A)$，必存在至少一个 $\hat x$ 使 $A\hat x=p$，故正规方程恒相容；其解唯一当且仅当 $\Null(A^{\mathsf T}A)=\Null(A)=\{0\}$，即 $A$ 列满秩。
+\end{proof}
+
+\begin{example}[title={直线拟合的最小二乘法}]
+给定平面上的四个观测点 $(-1, 0),\ (0, 1),\ (1, 1),\ (2, 3)$，求最佳拟合直线 $y = c + dt$ 使竖直偏差平方和 $\sum_{i=1}^4 (c + dt_i - y_i)^2$ 最小，并检验残差向量与列空间正交。
+\begin{solution}
+将四组数据代入 $c + dt_i = y_i$ 构成超定方程 $Ax = b$：
+\[
+A = \begin{pmatrix}
+1 & -1 \\
+1 & 0 \\
+1 & 1 \\
+1 & 2
+\end{pmatrix}, \qquad
+x = \begin{pmatrix} c \\ d \end{pmatrix}, \qquad
+b = \begin{pmatrix} 0 \\ 1 \\ 1 \\ 3 \end{pmatrix}.
+\]
+计算正规方程系数：
+\[
+A^{\mathsf T}A = \begin{pmatrix} 4 & 2 \\ 2 & 6 \end{pmatrix}, \qquad
+A^{\mathsf T}b = \begin{pmatrix} 5 \\ 7 \end{pmatrix}.
+\]
+因 $\det(A^{\mathsf T}A) = 24 - 4 = 20 \ne 0$，$A$ 列满秩，唯一解为
+\[
+\hat x = (A^{\mathsf T}A)^{-1}A^{\mathsf T}b = \frac{1}{20}\begin{pmatrix} 6 & -2 \\ -2 & 4 \end{pmatrix}\begin{pmatrix} 5 \\ 7 \end{pmatrix} = \frac{1}{20}\begin{pmatrix} 16 \\ 18 \end{pmatrix} = \begin{pmatrix} 4/5 \\ 9/10 \end{pmatrix}.
+\]
+故最佳拟合直线为 $y = 0.8 + 0.9t$。投影向量与残差向量分别为
+\[
+p = A\hat x = \begin{pmatrix} -0.1 \\ 0.8 \\ 1.7 \\ 2.6 \end{pmatrix}, \qquad
+e = b - p = \begin{pmatrix} 0.1 \\ 0.2 \\ -0.7 \\ 0.4 \end{pmatrix}.
+\]
+检验正交性：$A^{\mathsf T}e = \bigl(0.1+0.2-0.7+0.4,\ -0.1+0-0.7+0.8\bigr)^{\mathsf T} = (0, 0)^{\mathsf T}$，残差与列空间严格正交，且最小误差平方和为 $\norm{e}_2^2 = 0.01 + 0.04 + 0.49 + 0.16 = 0.70$。
+\end{solution}
+\end{example}
+
+\begin{pitfall}[直接求解正规方程的数值病态风险]
+尽管 $A^{\mathsf T}A\hat x = A^{\mathsf T}b$ 在理论上简洁优美，但在浮点数数值计算中显式构造 $A^{\mathsf T}A$ 可能会\textbf{使条件数平方恶化}（$\kappa_2(A^{\mathsf T}A) = \kappa_2(A)^2$，第十六章将给出严格定义）。例如当 $A = \begin{pmatrix} 1 & 1 \\ \varepsilon & 0 \\ 0 & \varepsilon \end{pmatrix}$ 且 $\varepsilon = 10^{-8}$ 时，$A$ 本身列满秩，但在双精度浮点下 $\varepsilon^2 = 10^{-16}$ 会被舍入吞没，使 $A^{\mathsf T}A \approx \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ 变成奇异矩阵！工程实践中通常改用下节的 \textbf{QR 分解} 求解最小二乘问题。
+\end{pitfall}
+
+\section{正交矩阵、正交变换与 QR 分解}
+
+\begin{definition}[正交矩阵与正交群]
+若实方阵 $Q\in\R^{n\times n}$ 满足 $Q^{\mathsf T}Q = I_n$（等价于 $Q^{-1} = Q^{\mathsf T}$，亦等价于 $Q$ 的列向量构成 $\R^n$ 的标准正交基），则称 $Q$ 为\textbf{正交矩阵}（orthogonal matrix）。全体 $n$ 阶正交矩阵在矩阵乘法下构成群，称为\textbf{正交群} $O(n)$；其中满足 $\det Q = 1$ 的子群称为\textbf{特殊正交群}（旋转群）$SO(n)$。
+\end{definition}
+
+正交矩阵的核心几何特征是\textbf{刚体保距性}：对任意 $x, y\in\R^n$，
+\[
+\langle Qx, Qy\rangle = (Qx)^{\mathsf T}(Qy) = x^{\mathsf T}(Q^{\mathsf T}Q)y = x^{\mathsf T}y = \langle x, y\rangle.
+\]
+因此 $Q$ 保持所有向量的长度（$\norm{Qx}_2 = \norm{x}_2$）与夹角，从而在数值计算中不会放大舍入误差！由 $(\det Q)^2 = \det(Q^{\mathsf T}Q) = 1$ 知 $\det Q = \pm 1$：$\det Q = 1$ 保持定向（旋转），$\det Q = -1$ 反转定向（如镜面反射）。
+
+将 Gram--Schmidt 正交化写成矩阵乘法形式，便得到数值线性代数最核心的矩阵分解之一。
+
+\begin{theorem}[QR 分解]\label{thm:qr-decomp}
+设 $A\in\R^{m\times n}$（$m\ge n$）列满秩。则存在\textbf{唯一}的矩阵分解
+\[
+A = QR,
+\]
+其中 $Q\in\R^{m\times n}$ 具有标准正交列（$Q^{\mathsf T}Q = I_n$），$R\in\R^{n\times n}$ 是主对角元全为正数（$r_{ii} > 0$）的上三角矩阵（称为\textbf{精简 QR 分解}）。
+
+进一步，将 $Q$ 的列扩充为 $\R^m$ 的标准正交基 $\tilde Q = (Q \;\; Q_\perp)\in O(m)$，并在 $R$ 下方补零，即得\textbf{完全 QR 分解} $A = \tilde Q \begin{pmatrix} R \\ O \end{pmatrix}$。
+\end{theorem}
+\begin{proof}
+\emph{存在性。} 记 $A = (a_1,\ldots,a_n)$。对列向量 $a_1,\ldots,a_n$ 施行 Gram--Schmidt 正交化（定理~\ref{thm:gram-schmidt}）得到标准正交向量 $q_1,\ldots,q_n$，令 $Q = (q_1,\ldots,q_n)\in\R^{m\times n}$。由 $\Span\{a_1,\ldots,a_j\} = \Span\{q_1,\ldots,q_j\}$，每个 $a_j$ 可按标准正交基展开为
+\[
+a_j = \sum_{i=1}^j \langle a_j, q_i\rangle q_i = \sum_{i=1}^j r_{ij} q_i,
+\]
+其中 $r_{ij} = q_i^{\mathsf T}a_j$（$i\le j$），而对 $i>j$ 令 $r_{ij}=0$，且 $r_{jj} = \langle a_j, q_j\rangle = \norm{u_j}_2 > 0$。写成矩阵乘积恰为 $A = QR$。
+
+\emph{唯一性。} 若 $A = Q_1 R_1 = Q_2 R_2$ 为两个满足条件的分解，因 $R_1, R_2$ 对角元为正故均可逆，且
+\[
+R_1^{\mathsf T}R_1 = R_1^{\mathsf T}Q_1^{\mathsf T}Q_1 R_1 = A^{\mathsf T}A = R_2^{\mathsf T}R_2.
+\]
+于是 $U = R_1 R_2^{-1}$ 是对角元为正的上三角矩阵，又由上式得
+\[
+U^{\mathsf T}U = (R_2^{-1})^{\mathsf T}R_1^{\mathsf T}R_1 R_2^{-1} = (R_2^{-1})^{\mathsf T}R_2^{\mathsf T}R_2 R_2^{-1} = I_n,
+\]
+即 $U$ 同时是正交矩阵！因而 $U^{-1} = U^{\mathsf T}$ 既是上三角矩阵又是下三角矩阵，故 $U$ 必为对角矩阵；其对角元平方为 $1$ 且均为正，所以 $U = I_n$，从而 $R_1 = R_2$ 且 $Q_1 = A R_1^{-1} = Q_2$。
+\end{proof}
+
+除 Gram--Schmidt 正交化外，工业界标准数值算法采用\textbf{豪斯霍尔德（Householder）反射}直接把 $A$ 逐步化为上三角矩阵，数值稳定性远优于经典 Gram--Schmidt。
+
+\begin{proposition}[豪斯霍尔德（Householder）反射矩阵]\label{prop:householder}
+设 $u\in\R^m$ 为非零向量，定义\textbf{Householder 矩阵}
+\[
+H_u = I_m - 2\frac{uu^{\mathsf T}}{u^{\mathsf T}u}.
+\]
+则 $H_u$ 是对称正交矩阵（$H_u^{\mathsf T} = H_u = H_u^{-1}$），几何上表示关于超平面 $u^\perp$ 的镜面反射，且 $\det H_u = -1$。
+
+对任意非零向量 $x\in\R^m$，令 $u = x + \operatorname{sgn}(x_1)\norm{x}_2 e_1$（约定 $\operatorname{sgn}(0)=1$），则
+\[
+H_u x = -\operatorname{sgn}(x_1)\norm{x}_2 e_1,
+\]
+即将 $x$ 的第 $2$ 至第 $m$ 个分量全部精准消零！
+\end{proposition}
+\begin{proof}
+对称性显然。直接验证正交性：
+\[
+H_u^2 = I_m - 4\frac{uu^{\mathsf T}}{u^{\mathsf T}u} + 4\frac{u(u^{\mathsf T}u)u^{\mathsf T}}{(u^{\mathsf T}u)^2} = I_m.
+\]
+在以 $u/\norm{u}$ 为第一基向量、$u^\perp$ 的标准正交基为其余基向量的正交基下，$H_u$ 的矩阵为 $\diag(-1, 1, \ldots, 1)$，故 $\det H_u = -1$。
+
+令 $\sigma = \operatorname{sgn}(x_1)\norm{x}_2$，$u = x + \sigma e_1$。注意符号选择保证了 $u_1 = x_1 + \operatorname{sgn}(x_1)\norm{x}_2$ 同号相加，避免了 $x$ 接近 $\norm{x}_2 e_1$ 时的相消误差且确保 $u\ne 0$。计算
+\[
+u^{\mathsf T}u = \norm{x}_2^2 + 2\sigma x_1 + \sigma^2 = 2\sigma^2 + 2\sigma x_1 = 2\sigma(x_1 + \sigma), \qquad
+u^{\mathsf T}x = \norm{x}_2^2 + \sigma x_1 = \sigma(x_1 + \sigma).
+\]
+因此 $2\frac{u^{\mathsf T}x}{u^{\mathsf T}u} = 1$，立得 $H_u x = x - u = -\sigma e_1$。
+\end{proof}
+
+依次对第 $1, 2, \ldots, n$ 列的对角线及以下子向量左乘 Householder 反射 $H_1, H_2, \ldots, H_n$，即有 $H_n\cdots H_2 H_1 A = \begin{pmatrix} R \\ O \end{pmatrix}$，令 $\tilde Q = H_1 H_2\cdots H_n \in O(m)$（若需 $r_{ii}>0$，只需在相应行与 $\tilde Q$ 的对应列同乘 $-1$），即得完全 QR 分解。
+
+\begin{method}[用 QR 分解稳健求解最小二乘问题]
+设 $A\in\R^{m\times n}$ 列满秩且已求出精简 QR 分解 $A = QR$（$Q^{\mathsf T}Q = I_n$）。代入正规方程 $A^{\mathsf T}A\hat x = A^{\mathsf T}b$ 得
+\[
+R^{\mathsf T}(Q^{\mathsf T}Q)R\hat x = R^{\mathsf T}Q^{\mathsf T}b \implies R^{\mathsf T}R\hat x = R^{\mathsf T}Q^{\mathsf T}b.
+\]
+由于 $R$ 可逆，两边左乘 $(R^{\mathsf T})^{-1}$ 立得上三角线性方程组
+\[
+R\hat x = Q^{\mathsf T}b,
+\]
+只需一次矩阵--向量乘积与回代即可求得 $\hat x$，完全避免了计算 $A^{\mathsf T}A$ 带来的条件数平方恶化！同时，正交投影为 $p = QQ^{\mathsf T}b$，最小残差范数由 $\norm{e}_2^2 = \norm{b}_2^2 - \norm{Q^{\mathsf T}b}_2^2$ 直接给出。
+\end{method}
+
+\begin{example}[title={Gram--Schmidt QR 分解与最小二乘求解}]
+求矩阵
+\[
+A = \begin{pmatrix}
+1 & 1 \\
+1 & 0 \\
+0 & 1
+\end{pmatrix}
+\]
+的精简 QR 分解，并用其求超定方程 $Ax = (2, 1, 2)^{\mathsf T}$ 的最小二乘解。
+\begin{solution}
+记 $a_1 = (1, 1, 0)^{\mathsf T},\ a_2 = (1, 0, 1)^{\mathsf T}$。施行 Gram--Schmidt 正交化：
+\begin{itemize}
+\item $u_1 = a_1 = (1, 1, 0)^{\mathsf T}$，$r_{11} = \norm{u_1}_2 = \sqrt{2}$，$q_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^{\mathsf T}$；
+\item $r_{12} = q_1^{\mathsf T}a_2 = \frac{1}{\sqrt{2}}$，$u_2 = a_2 - r_{12}q_1 = (1,0,1)^{\mathsf T} - \frac{1}{2}(1,1,0)^{\mathsf T} = \bigl(\frac{1}{2}, -\frac{1}{2}, 1\bigr)^{\mathsf T}$；
+\item $r_{22} = \norm{u_2}_2 = \sqrt{\frac{1}{4}+\frac{1}{4}+1} = \sqrt{\frac{3}{2}} = \frac{\sqrt{6}}{2}$，$q_2 = \frac{u_2}{r_{22}} = \frac{1}{\sqrt{6}}(1, -1, 2)^{\mathsf T}$。
+\end{itemize}
+因此精简 QR 分解为
+\[
+Q = \begin{pmatrix}
+\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\[4pt]
+\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{6}} \\[4pt]
+0 & \frac{2}{\sqrt{6}}
+\end{pmatrix}, \qquad
+R = \begin{pmatrix}
+\sqrt{2} & \frac{1}{\sqrt{2}} \\[4pt]
+0 & \frac{\sqrt{6}}{2}
+\end{pmatrix}.
+\]
+对 $b = (2, 1, 2)^{\mathsf T}$，计算
+\[
+Q^{\mathsf T}b = \begin{pmatrix} \frac{3}{\sqrt{2}} \\[4pt] \frac{5}{\sqrt{6}} \end{pmatrix}.
+\]
+回代解 $R\hat x = Q^{\mathsf T}b$：由第二行 $\frac{\sqrt{6}}{2}\hat x_2 = \frac{5}{\sqrt{6}}$ 得 $\hat x_2 = \frac{5}{3}$；代入第一行 $\sqrt{2}\hat x_1 + \frac{1}{\sqrt{2}}\cdot\frac{5}{3} = \frac{3}{\sqrt{2}}$ 得 $2\hat x_1 = 3 - \frac{5}{3} = \frac{4}{3}$，即 $\hat x_1 = \frac{2}{3}$。故唯一最小二乘解为 $\hat x = \bigl(\frac{2}{3}, \frac{5}{3}\bigr)^{\mathsf T}$。
+\end{solution}
+\end{example}
+
+\begin{summary}[本章要点]
+\begin{enumerate}
+\item \textbf{欧氏空间与不等式}：内积诱导范数与夹角，满足 Cauchy--Schwarz 不等式、三角不等式、勾股定理与平行四边形恒等式；Gram--Schmidt 正交化保证任意有限维欧氏空间存在标准正交基。
+\item \textbf{四子空间正交补}：$\Null(A) = \Col(A^{\mathsf T})^\perp$，$\Null(A^{\mathsf T}) = \Col(A)^\perp$；$\Null(A^{\mathsf T}A) = \Null(A)$，$A^{\mathsf T}A$ 可逆当且仅当 $A$ 列满秩。
+\item \textbf{正交投影与最小二乘}：$P = A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$（标准正交列时为 $QQ^{\mathsf T}$）是对称幂等矩阵；最小二乘解满足正规方程 $A^{\mathsf T}A\hat x = A^{\mathsf T}b$。
+\item \textbf{正交矩阵与 QR 分解}：正交矩阵保持内积与范数；列满秩矩阵存在唯一精简分解 $A=QR$（$r_{ii}>0$），Householder 反射给出数值稳健的完全 QR 算法，将最小二乘化为上三角回代 $R\hat x = Q^{\mathsf T}b$。
+\end{enumerate}
+\end{summary}
