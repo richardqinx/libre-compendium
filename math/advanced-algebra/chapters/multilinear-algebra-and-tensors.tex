@@ -1,0 +1,304 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\chapter{多重线性映射、张量积与外代数}
+
+在第六章我们研究了线性映射与商空间、对偶空间，在第七章把行列式刻画为“反对称多重线性函数”，在第十四章研究了双线性型。前十四章讨论的绝大多数映射要么是单个变元的线性映射，要么是双线性型。然而在几何、微分流形、量子力学与现代数值计算中，我们经常需要同时处理多个向量空间的“联合线性作用”，并把\textbf{多重线性映射}转化为某个新空间上的\textbf{普通线性映射}——这个新空间正是\textbf{张量积}（tensor product）。
+
+本章在任意域 $\F$ 上建立多重线性代数的基础框架：首先通过第六章的商空间构造出张量积 $V\otimes W$ 并证明其泛性质；随后将线性映射的张量积落地为矩阵的 Kronecker 积及其在向量化与矩阵方程中的应用；最后通过商去平方为零的张量构造外代数 $\bigwedge^k V$ 与楔积，在无需坐标的情况下重新统一并升华行列式与线性无关性的几何理论。
+
+\section{多重线性映射与交替型}
+
+\begin{definition}[多重线性映射]
+设 $V_1, V_2, \ldots, V_k$ 与 $U$ 均为域 $\F$ 上的线性空间。若映射
+\[
+\Phi\colon V_1 \times V_2 \times \cdots \times V_k \to U
+\]
+对每一个位置 $i\in\{1,\ldots,k\}$（固定其余 $k-1$ 个变元）都是线性的，即对任意 $a,b\in\F$ 与 $v_i, v_i'\in V_i$ 均有
+\[
+\Phi(v_1,\ldots, a v_i + b v_i',\ldots, v_k)
+= a\,\Phi(v_1,\ldots, v_i,\ldots, v_k) + b\,\Phi(v_1,\ldots, v_i',\ldots, v_k),
+\]
+则称 $\Phi$ 为\textbf{$k$ 重线性映射}（$k$-linear map 或 multilinear map）。全体此类映射构成线性空间，记为 $\mathcal{L}(V_1,\ldots,V_k; U)$。当 $U=\F$ 时，称为 \textbf{$k$ 重线性型}。
+\end{definition}
+
+当 $V_1=\cdots=V_k=V$ 时，对称群 $S_k$ 作用在变元上，由此引出两类最重要的对称性限制：
+
+\begin{definition}[对称与交替多重线性映射]
+设 $\Phi\in\mathcal{L}(\underbrace{V,\ldots,V}_{k\text{ 个}}; U)$。
+\begin{enumerate}
+\item 若对任意置换 $\sigma\in S_k$ 都有 $\Phi(v_{\sigma(1)},\ldots,v_{\sigma(k)}) = \Phi(v_1,\ldots,v_k)$，则称 $\Phi$ 是\textbf{对称的}；
+\item 若只要存在 $i\ne j$ 使 $v_i = v_j$ 就有 $\Phi(v_1,\ldots,v_k) = 0$，则称 $\Phi$ 是\textbf{交替的}（alternating）；
+\item 若对任意相邻对换（或任意对换 $\tau\in S_k$）都有 $\Phi(v_{\tau(1)},\ldots,v_{\tau(k)}) = -\Phi(v_1,\ldots,v_k)$，则称 $\Phi$ 是\textbf{反对称的}（skew-symmetric）。
+\end{enumerate}
+\end{definition}
+
+将 $v_i$ 与 $v_j$ 处同时代入 $v_i+v_j$ 并按双线性展开：若 $\Phi$ 交替，则
+\[
+0 = \Phi(\ldots,v_i+v_j,\ldots,v_i+v_j,\ldots) = \Phi(\ldots,v_i,\ldots,v_j,\ldots) + \Phi(\ldots,v_j,\ldots,v_i,\ldots),
+\]
+故交替必反对称，从而对任意 $\sigma\in S_k$ 有 $\Phi(v_{\sigma(1)},\ldots,v_{\sigma(k)}) = \operatorname{sgn}(\sigma)\Phi(v_1,\ldots,v_k)$。反之，当 $\operatorname{char}\F \ne 2$（如 $\R,\C,\Q$）时，令 $v_i=v_j$ 得 $2\Phi(\ldots,v_i,\ldots,v_i,\ldots)=0$，故反对称亦蕴含交替。特别地，第七章已证明：$\det\colon (\F^n)^n \to \F$ 恰是满足 $\det(e_1,\ldots,e_n)=1$ 的唯一交替 $n$ 重线性型。
+
+\section{张量积的泛性质、构造与维数}
+
+直接处理多个变元的多重线性映射往往不如处理单变元线性映射方便。张量积的核心思想，就是把“从 $V\times W$ 出发的双线性映射”统一替换为“从某个单一线性空间 $V\otimes W$ 出发的线性映射”。
+
+\begin{definition}[张量积的泛性质]
+设 $V, W$ 是域 $\F$ 上的线性空间。称一个 $\F$-线性空间 $T$ 连同一个双线性映射 $\otimes\colon V\times W \to T$（将 $(v,w)$ 记为 $v\otimes w$）为 $V$ 与 $W$ 的\textbf{张量积}（tensor product），若它满足如下\textbf{泛性质}（universal property）：
+
+对任意 $\F$-线性空间 $U$ 与任意双线性映射 $\Phi\colon V\times W \to U$，存在\textbf{唯一的}线性映射 $\widetilde\Phi\colon T \to U$ 使得 $\widetilde\Phi \circ \otimes = \Phi$，即对所有 $v\in V,\ w\in W$ 有
+\[
+\widetilde\Phi(v\otimes w) = \Phi(v,w).
+\]
+\end{definition}
+
+由泛性质立刻得出：张量积若存在，则在同构意义下\textbf{唯一}！事实上，若 $(T,\otimes)$ 与 $(T',\otimes')$ 都满足泛性质，则存在唯一线性映射 $\alpha\colon T\to T'$ 使 $\alpha(v\otimes w)=v\otimes' w$，以及 $\beta\colon T'\to T$ 使 $\beta(v\otimes' w)=v\otimes w$。于是 $\beta\circ\alpha\colon T\to T$ 将 $v\otimes w$ 映为自身，但 $\Id_T$ 也满足同一条件，由泛性质的唯一性必有 $\beta\circ\alpha=\Id_T$；同理 $\alpha\circ\beta=\Id_{T'}$，故 $T\cong T'$。因此我们将其记为 $V\otimes_{\F} W$（简记 $V\otimes W$），元素 $v\otimes w$ 称为\textbf{纯张量}（或\textbf{可分解张量}）。
+
+\begin{theorem}[张量积的存在性与基定理]\label{thm:tensor-existence-basis}
+对域 $\F$ 上任意两个线性空间 $V, W$，张量积 $(V\otimes W, \otimes)$ 总是存在。进一步，若 $\{e_i\}_{i\in I}$ 是 $V$ 的一组基， $\{f_j\}_{j\in J}$ 是 $W$ 的一组基，则
+\[
+\set{e_i \otimes f_j \mid i\in I,\ j\in J}
+\]
+构成 $V\otimes W$ 的一组基。特别地，当 $\dim V = m < \infty$、$\dim W = n < \infty$ 时，
+\[
+\dim(V\otimes W) = (\dim V)(\dim W) = mn.
+\]
+\end{theorem}
+\begin{proof}
+\textbf{第一步：利用自由空间与商空间构造。} 令 $\mathcal{F}(V\times W)$ 是以集合 $V\times W$ 为基的自由 $\F$-线性空间（即 $V\times W$ 中元素的有限形式线性组合 $\sum c_k (v_k, w_k)$）。设 $R \subseteq \mathcal{F}(V\times W)$ 是由以下全部双线性关系元张成的子空间（$v,v'\in V,\ w,w'\in W,\ a\in\F$）：
+\begin{align*}
+&(v+v', w) - (v,w) - (v',w), & &(av, w) - a(v,w), \\
+&(v, w+w') - (v,w) - (v,w'), & &(v, aw) - a(v,w).
+\end{align*}
+定义商空间（第六章）$T = \mathcal{F}(V\times W) / R$，并令 $v\otimes w = (v,w) + R$。根据 $R$ 的构造，映射 $(v,w)\mapsto v\otimes w$ 自动是双线性的，且 $T$ 由形如 $v\otimes w$ 的元素张成。
+
+对任意线性空间 $U$ 与双线性映射 $\Phi\colon V\times W \to U$，按基 $(v,w)$ 的线性延拓唯一确定自由空间上的线性映射 $\widehat\Phi\colon \mathcal{F}(V\times W)\to U$（$\widehat\Phi(v,w)=\Phi(v,w)$）。因 $\Phi$ 双线性，上述四类生成元在 $\widehat\Phi$ 下的像全为 $0$，故 $R\subseteq\ker\widehat\Phi$。由商空间泛性质（第六章第一同构定理的诱导演算），存在唯一线性映射 $\widetilde\Phi\colon T\to U$ 满足 $\widetilde\Phi(v\otimes w)=\Phi(v,w)$。这证明了张量积的存在性！
+
+\textbf{第二步：证明 $\{e_i\otimes f_j\}$ 是基。} 先证张成性：任取 $v=\sum_i x_i e_i\in V$ 与 $w=\sum_j y_j f_j\in W$（有限和），由 $\otimes$ 的双线性性得
+\[
+v\otimes w = \sum_{i,j} x_i y_j (e_i\otimes f_j).
+\]
+因 $V\otimes W$ 由全体 $v\otimes w$ 张成，故 $\{e_i\otimes f_j\}$ 张成 $V\otimes W$。
+
+再证线性无关性（巧妙利用泛性质！）：假定存在有限线性组合 $\sum_{i,j} c_{ij}(e_i\otimes f_j) = 0$。固定任意一对指标 $(i_0, j_0)$，取对偶基泛函 $e_{i_0}^*\in V^*$ 与 $f_{j_0}^*\in W^*$（满足 $e_{i_0}^*(e_i)=\delta_{i_0 i},\ f_{j_0}^*(f_j)=\delta_{j_0 j}$），构造双线性映射
+\[
+\Phi_{i_0 j_0}\colon V\times W \to \F, \qquad \Phi_{i_0 j_0}(v, w) = e_{i_0}^*(v) f_{j_0}^*(w).
+\]
+由泛性质，存在线性映射 $\widetilde\Phi_{i_0 j_0}\colon V\otimes W \to \F$ 使 $\widetilde\Phi_{i_0 j_0}(e_i\otimes f_j) = \delta_{i_0 i}\delta_{j_0 j}$。将其作用在等式 $\sum_{i,j} c_{ij}(e_i\otimes f_j) = 0$ 两端，立即得出 $c_{i_0 j_0} = 0$！由于 $(i_0,j_0)$ 任意，所有系数 $c_{ij}=0$，从而 $\{e_i\otimes f_j\}$ 线性无关。
+\end{proof}
+
+由泛性质知，双线性映射空间与张量积上的线性映射空间自然同构：
+\[
+\mathcal{L}(V,W; U) \cong \Hom(V\otimes W, U).
+\]
+类似地，可以归纳定义任意 $k$ 个空间的张量积 $V_1\otimes V_2\otimes\cdots\otimes V_k$，且存在结合同构 $(V_1\otimes V_2)\otimes V_3 \cong V_1\otimes(V_2\otimes V_3)$。
+
+\begin{pitfall}[并非所有张量都是纯张量 $v\otimes w$]
+当 $\dim V\ge 2$ 且 $\dim W\ge 2$ 时，取线性无关组 $\{e_1,e_2\}\subseteq V$ 与 $\{f_1,f_2\}\subseteq W$，则元素
+\[
+\tau = e_1\otimes f_1 + e_2\otimes f_2 \in V\otimes W
+\]
+\textbf{不能}写成单个纯张量 $v\otimes w$！事实上，任意纯张量 $v\otimes w = (\sum x_i e_i)\otimes(\sum y_j f_j) = \sum (x_i y_j) e_i\otimes f_j$ 在基 $\{e_i\otimes f_j\}$ 下的系数矩阵 $(x_i y_j) = xy^{\mathsf T}$ 的秩至多为 $1$；而 $\tau$ 的系数矩阵为 $I_2$（或 $\diag(I_2, O)$），秩为 $2$！一个张量至少需要多少个纯张量之和来表示，称为它的\textbf{张量秩}（tensor rank），它在量子纠缠（不可分态）与低秩分解中居于核心地位。
+\end{pitfall}
+
+张量积还与第六章的对偶空间与线性映射空间完美衔接：
+
+\begin{proposition}[有限维张量积与 $\Hom$、对偶空间的自然同构]\label{prop:tensor-hom-dual}
+设 $V, W$ 为域 $\F$ 上的有限维线性空间。则存在不依赖基选取的自然同构：
+\begin{enumerate}
+\item $\Psi\colon V^* \otimes W \xrightarrow{\;\sim\;} \Hom(V, W)$，由 $\Psi(\varphi\otimes w)(v) = \varphi(v)w$ 唯一确定；
+\item $\Theta\colon V^* \otimes W^* \xrightarrow{\;\sim\;} (V\otimes W)^*$，由 $\Theta(\varphi\otimes\psi)(v\otimes w) = \varphi(v)\psi(w)$ 唯一确定。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+只证第 (1) 条（第 (2) 条类似）。映射 $(\varphi, w)\mapsto \bigl(v\mapsto \varphi(v)w\bigr)$ 是 $V^*\times W \to \Hom(V,W)$ 的双线性映射，由泛性质唯一诱导线性映射 $\Psi\colon V^*\otimes W \to \Hom(V,W)$。取 $V$ 的基 $\{e_i\}_{i=1}^m$ 与对偶基 $\{e_i^*\}_{i=1}^m$，以及 $W$ 的基 $\{f_j\}_{j=1}^n$，则 $\Psi(e_i^*\otimes f_j)$ 正是将 $e_i$ 映为 $f_j$、将其余基向量映为 $0$ 的标准秩一映射 $E_{ji}$。由于 $\{E_{ji}\}$ 构成 $\Hom(V,W)$ 的一组基，$\Psi$ 把基映为基，从而是同构。
+\end{proof}
+
+\section{线性映射的张量积与 Kronecker 积}
+
+\begin{definition}[线性映射的张量积]
+设 $S\in\Hom(V_1, V_2)$，$T\in\Hom(W_1, W_2)$。映射 $(v, w)\mapsto S(v)\otimes T(w)$ 是从 $V_1\times W_1$ 到 $V_2\otimes W_2$ 的双线性映射，由泛性质唯一诱导线性映射
+\[
+S\otimes T\colon V_1\otimes W_1 \to V_2\otimes W_2, \qquad (S\otimes T)(v\otimes w) = S(v)\otimes T(w).
+\]
+\end{definition}
+
+选择有限维基 $\mathcal{E}=\{e_1,\ldots,e_m\}\subseteq V_1$ 与 $\mathcal{F}=\{f_1,\ldots,f_n\}\subseteq W_1$，将 $V_1\otimes W_1$ 的基按\textbf{字典序}排列：
+\[
+e_1\otimes f_1,\ e_1\otimes f_2,\ \ldots,\ e_1\otimes f_n,\quad e_2\otimes f_1,\ \ldots,\ e_m\otimes f_n.
+\]
+若 $S$ 在基下矩阵为 $A = (a_{ij})\in\F^{p\times m}$，$T$ 的矩阵为 $B = (b_{kl})\in\F^{q\times n}$，则 $(S\otimes T)(e_j\otimes f_l) = \sum_{i,k} a_{ij} b_{kl} (e_i'\otimes f_k')$，其矩阵恰为如下分块矩阵：
+
+\begin{definition}[Kronecker 积]
+设 $A = (a_{ij})\in\F^{p\times m}$，$B\in\F^{q\times n}$。定义 $A$ 与 $B$ 的\textbf{克罗内克（Kronecker）积}为分块矩阵
+\[
+A \otimes B = \begin{pmatrix}
+a_{11} B & a_{12} B & \cdots & a_{1m} B \\
+a_{21} B & a_{22} B & \cdots & a_{2m} B \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{p1} B & a_{p2} B & \cdots & a_{pm} B
+\end{pmatrix} \in \F^{(pq)\times(mn)}.
+\]
+\end{definition}
+
+\begin{proposition}[Kronecker 积的代数与谱性质]\label{prop:kronecker-props}
+对适当阶数的矩阵 $A, B, C, D$，Kronecker 积满足：
+\begin{enumerate}
+\item \textbf{混合乘积律}：$(A\otimes B)(C\otimes D) = (AC)\otimes(BD)$（只要 $AC$ 与 $BD$ 有意义）；
+\item \textbf{转置与可逆性}：$(A\otimes B)^{\mathsf T} = A^{\mathsf T}\otimes B^{\mathsf T}$；若 $A,B$ 可逆，则 $(A\otimes B)^{-1} = A^{-1}\otimes B^{-1}$；
+\item \textbf{迹与行列式}（当 $A\in\F^{m\times m},\ B\in\F^{n\times n}$ 为方阵时）：
+\[
+\tr(A\otimes B) = \tr(A)\,\tr(B), \qquad \det(A\otimes B) = (\det A)^n (\det B)^m;
+\]
+\item \textbf{特征值}：若 $A\in\C^{m\times m}$ 有特征值 $\lambda_1,\ldots,\lambda_m$，$B\in\C^{n\times n}$ 有特征值 $\mu_1,\ldots,\mu_n$（均计代数重数），则 $A\otimes B$ 的 $mn$ 个特征值恰为全部乘积 $\lambda_i\mu_j$（$1\le i\le m,\ 1\le j\le n$）。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第 (1) 条对应于映射合成 $(S_1\otimes T_1)\circ(S_2\otimes T_2) = (S_1 S_2)\otimes(T_1 T_2)$（在纯张量 $v\otimes w$ 上显然相等，由线性性全面相等），亦可直接分块乘法验证。第 (2) 条直接比较元素位置即得，且由 $(A\otimes B)(A^{-1}\otimes B^{-1}) = I_m\otimes I_n = I_{mn}$ 得逆公式。
+
+对第 (3) 条：$\tr(A\otimes B) = \sum_{i=1}^m \tr(a_{ii}B) = \bigl(\sum_{i=1}^m a_{ii}\bigr)\tr(B) = \tr(A)\tr(B)$。对行列式，利用混合乘积律分解：
+\[
+A\otimes B = (A\otimes I_n)(I_m\otimes B).
+\]
+其中 $I_m\otimes B = \diag(B,\ldots,B)$（共 $m$ 个 $B$），行列式为 $(\det B)^m$；而 $A\otimes I_n$ 通过行、列同步置换（保持行列式不变）可化为 $I_n\otimes A = \diag(A,\ldots,A)$（共 $n$ 个 $A$），行列式为 $(\det A)^n$。相乘即得 $\det(A\otimes B) = (\det A)^n(\det B)^m$。
+
+对第 (4) 条：由 Schur 酉三角化定理（第十三章），存在酉矩阵 $U, V$ 使 $U^{\mathsf H}AU = T_A$ 与 $V^{\mathsf H}BV = T_B$ 均为上三角矩阵，对角元分别为 $\lambda_i$ 与 $\mu_j$。取酉矩阵 $W = U\otimes V$（$W^{\mathsf H}W = (U^{\mathsf H}U)\otimes(V^{\mathsf H}V) = I_{mn}$），则
+\[
+W^{\mathsf H}(A\otimes B)W = (U^{\mathsf H}AU)\otimes(V^{\mathsf H}BV) = T_A\otimes T_B.
+\]
+注意上三角矩阵的 Kronecker 积 $T_A\otimes T_B$ 仍是分块上三角且每块上三角（从而整体上三角！），其主对角元恰为 $\lambda_i\mu_j$（$1\le i\le m,\ 1\le j\le n$），即得全部特征值。
+\end{proof}
+
+Kronecker 积在矩阵方程求解中有一把利器——\textbf{列向量化算子} $\operatorname{vec}\colon \F^{m\times n} \to \F^{mn}$：将矩阵 $X = (x_1, x_2, \ldots, x_n)$ 的各列依次堆叠成单个列向量 $\operatorname{vec}(X) = (x_1^{\mathsf T}, x_2^{\mathsf T}, \ldots, x_n^{\mathsf T})^{\mathsf T}$。
+
+\begin{proposition}[矩阵乘法的向量化恒等式]\label{prop:vec-kron}
+对任意矩阵 $A\in\F^{p\times m},\ X\in\F^{m\times n},\ B\in\F^{n\times q}$，恒有
+\[
+\operatorname{vec}(AXB) = (B^{\mathsf T} \otimes A)\,\operatorname{vec}(X).
+\]
+\end{proposition}
+\begin{proof}
+记 $X = (x_1,\ldots,x_n)$，$B = (b_{ij})$。$AXB$ 的第 $k$ 列为
+\[
+(AXB)_{:,k} = \sum_{j=1}^n (Ax_j) b_{jk} = \sum_{j=1}^n (b^{\mathsf T})_{kj} A x_j.
+\]
+这恰好是分块矩阵 $(B^{\mathsf T}\otimes A)$ 的第 $k$ 块行乘以列向量 $\operatorname{vec}(X) = (x_1^{\mathsf T},\ldots,x_n^{\mathsf T})^{\mathsf T}$ 的结果。
+\end{proof}
+
+\begin{example}[title={用 Kronecker 积求解西尔维斯特（Sylvester）矩阵方程}]
+考虑控制论与数值代数中经典的线性矩阵方程 $AX + XB = C$，其中 $A\in\C^{m\times m},\ B\in\C^{n\times n},\ C\in\C^{m\times n}$。证明：该方程对任意 $C$ 存在唯一解 $X$，当且仅当 $A$ 与 $-B$ 没有公共特征值。
+\begin{solution}
+利用命题~\ref{prop:vec-kron}，将 $AX + XB = A X I_n + I_m X B = C$ 向量化得等价的 $mn$ 阶普通线性方程组：
+\[
+\bigl(I_n \otimes A + B^{\mathsf T} \otimes I_m\bigr)\operatorname{vec}(X) = \operatorname{vec}(C).
+\]
+利用命题~\ref{prop:kronecker-props} 中基于 Schur 三角化的同步上三角化（$U^{\mathsf H}AU = T_A$，$V^{\mathsf H}B^{\mathsf T}V = T_{B^{\mathsf T}}$，且 $B^{\mathsf T}$ 与 $B$ 特征值相同），矩阵 $I_n \otimes A + B^{\mathsf T}\otimes I_m$ 酉相似于上三角矩阵 $I_n\otimes T_A + T_{B^{\mathsf T}}\otimes I_m$，其全部特征值恰为 $\lambda_i + \mu_j$（$\lambda_i$ 为 $A$ 的特征值，$\mu_j$ 为 $B$ 的特征值）。因此系数矩阵可逆（即方程组对任意 $C$ 存在唯一解）$\iff \lambda_i + \mu_j \ne 0\ (\forall i,j) \iff A$ 与 $-B$ 没有公共特征值。
+\end{solution}
+\end{example}
+
+\section{张量代数与外代数}
+
+利用张量积构造出所有阶数的张量空间并商去交替关系，便得到了现代几何与微分形式的核心代数工具——\textbf{外代数}（exterior algebra）。
+
+给定域 $\F$ 上的线性空间 $V$，令 $T^0(V)=\F$，$T^1(V)=V$，且对 $k\ge 2$ 令 $T^k(V) = \underbrace{V\otimes V\otimes\cdots\otimes V}_{k\text{ 个}}$。作直和 $T(V) = \bigoplus_{k=0}^\infty T^k(V)$，配备拼接乘法 $\otimes\colon T^p(V)\times T^q(V)\to T^{p+q}(V)$，称为 $V$ 的\textbf{张量代数}。
+
+\begin{definition}[外幂与外代数]
+对每个 $k\ge 2$，设 $I_k(V) \subseteq T^k(V)$ 是由所有至少有两个相同因子的纯张量张成的子空间：
+\[
+I_k(V) = \Span\set{v_1\otimes v_2\otimes\cdots\otimes v_k \mid \exists\, i\ne j\text{ 使 } v_i = v_j}.
+\]
+定义 $V$ 的 \textbf{$k$ 次外幂}（$k$-th exterior power）为商空间
+\[
+\bigwedge^k V = T^k(V) \big/ I_k(V),
+\]
+并约定 $\bigwedge^0 V = \F$，$\bigwedge^1 V = V$。纯张量 $v_1\otimes\cdots\otimes v_k$ 在商空间中的等价类记为\textbf{楔积}（wedge product）$v_1\wedge v_2\wedge\cdots\wedge v_k$。记总空间 $\bigwedge V = \bigoplus_{k=0}^\infty \bigwedge^k V$，称为 $V$ 的\textbf{外代数}（或 Grassmann 代数）。
+\end{definition}
+
+由商空间构造（完全无需假设 $\operatorname{char}\F \ne 2$！），$(v_1,\ldots,v_k)\mapsto v_1\wedge\cdots\wedge v_k$ 是\textbf{万有交替 $k$ 重线性映射}：对任何交替 $k$ 重线性映射 $\Phi\colon V^k \to U$，存在唯一线性映射 $\widetilde\Phi\colon \bigwedge^k V \to U$ 使 $\widetilde\Phi(v_1\wedge\cdots\wedge v_k) = \Phi(v_1,\ldots,v_k)$。
+
+楔积继承了 $T(V)$ 的结合律与双线性性，并且满足\textbf{分次反交换律}：
+\begin{itemize}
+\item 对任意向量 $v, w\in V$，由 $(v+w)\wedge(v+w)=0$ 展开得 $v\wedge w + w\wedge v = 0$，故 $v\wedge w = -w\wedge v$；
+\item 对一般 $\alpha\in\bigwedge^p V,\ \beta\in\bigwedge^q V$，逐个对换向量即得
+\[
+\alpha \wedge \beta = (-1)^{pq} \beta \wedge \alpha;
+\]
+\item 对任意置换 $\sigma\in S_k$，有 $v_{\sigma(1)}\wedge\cdots\wedge v_{\sigma(k)} = \operatorname{sgn}(\sigma)\, v_1\wedge\cdots\wedge v_k$。
+\end{itemize}
+
+\begin{theorem}[外幂的基与维数公式]\label{thm:exterior-basis}
+设 $\dim_{\F} V = n$，$\{e_1, e_2, \ldots, e_n\}$ 为 $V$ 的一组基。则对每个 $1\le k\le n$，集合
+\[
+\set{e_{i_1}\wedge e_{i_2}\wedge\cdots\wedge e_{i_k} \mid 1\le i_1 < i_2 < \cdots < i_k \le n}
+\]
+构成 $\bigwedge^k V$ 的一组基，从而
+\[
+\dim_{\F} \bigwedge^k V = \binom{n}{k} \quad (0\le k\le n), \qquad \bigwedge^k V = \{0\} \quad (k > n).
+\]
+\end{theorem}
+\begin{proof}
+对任意 $k$ 个基向量 $e_{j_1}\wedge\cdots\wedge e_{j_k}$，若指标有重复则值为 $0$；若两两互异，总可通过置换 $\sigma\in S_k$ 将下标排成严格递增序 $i_1<\cdots<i_k$，相差正负号 $\operatorname{sgn}(\sigma)$。由于 $v_1\wedge\cdots\wedge v_k$ 按基展开为这类项的线性组合，该集合张成 $\bigwedge^k V$（当 $k>n$ 时按抽屉原理必有重复下标，故 $\bigwedge^k V = \{0\}$）。
+
+下证线性无关性（同样利用外幂的泛性质！）：设 $\sum_{I} c_I e_I = 0$，其中 $I=(i_1<\cdots<i_k)$ 跑遍所有 $k$ 元递增子集，$e_I = e_{i_1}\wedge\cdots\wedge e_{i_k}$。对固定的 $I_0 = (j_1<\cdots<j_k)$，构造交替 $k$ 重线性型 $\Phi_{I_0}\colon V^k \to \F$：
+\[
+\Phi_{I_0}(v_1,\ldots,v_k) = \det\bigl(e_{j_r}^*(v_s)\bigr)_{1\le r,s\le k}
+\]
+（即把 $v_1,\ldots,v_k$ 在基 $\{e_i\}$ 下的坐标矩阵抽取第 $j_1,\ldots,j_k$ 行组成的 $k$ 阶子式！）。由于行列式对列是交替 $k$ 重线性的，$\Phi_{I_0}$ 是交替 $k$ 重线性型，从而由泛性质诱导线性泛函 $\widetilde\Phi_{I_0}\colon \bigwedge^k V\to\F$。直接代入得 $\widetilde\Phi_{I_0}(e_{I_0}) = \det I_k = 1$，而对任何 $I\ne I_0$，坐标列中必有一行全零（或两列缺失某行），故 $\widetilde\Phi_{I_0}(e_I) = 0$！将其作用在 $\sum_I c_I e_I = 0$ 上立得 $c_{I_0}=0$。
+\end{proof}
+
+外代数给出两个极其优美且实用的结论：线性无关性的楔积判据，以及行列式的无坐标定义。
+
+\begin{proposition}[线性无关性与子空间重合的楔积判据]\label{prop:wedge-indep}
+设 $v_1,\ldots,v_k\in V$。则 $v_1,\ldots,v_k$ 线性无关，当且仅当
+\[
+v_1\wedge v_2\wedge\cdots\wedge v_k \ne 0 \quad (\text{在 }\bigwedge^k V\text{ 中}).
+\]
+\end{proposition}
+\begin{proof}
+若 $v_1,\ldots,v_k$ 线性相关，不妨设 $v_1 = \sum_{j=2}^k c_j v_j$。代入楔积并展开，$v_1\wedge v_2\wedge\cdots\wedge v_k = \sum_{j=2}^k c_j (v_j\wedge v_2\wedge\cdots\wedge v_k) = 0$（每项均含两个 $v_j$）。
+
+反之，若 $v_1,\ldots,v_k$ 线性无关，将其扩充为 $V$ 的一组基 $\{v_1,\ldots,v_k, v_{k+1},\ldots,v_n\}$。由定理~\ref{thm:exterior-basis}，$v_1\wedge\cdots\wedge v_k$ 是 $\bigwedge^k V$ 的一个基向量，因而必不为 $0$。
+\end{proof}
+
+\begin{theorem}[行列式的无坐标定义与乘积公式]\label{thm:det-exterior}
+设 $\dim_{\F} V = n$，$T\in\End_{\F}(V)$ 为线性算子。$T$ 在 $k$ 次外幂上诱导唯一的线性算子 $\bigwedge^k T\colon \bigwedge^k V\to \bigwedge^k V$，满足
+\[
+\Bigl(\bigwedge^k T\Bigr)(v_1\wedge\cdots\wedge v_k) = T(v_1)\wedge\cdots\wedge T(v_k).
+\]
+当 $k=n$ 时，$\dim_{\F}\bigwedge^n V = \binom{n}{n} = 1$ 是一维空间，故存在唯一标量 $\det T \in \F$ 使得 $\bigwedge^n T$ 恰为数乘变换：
+\[
+\Bigl(\bigwedge^n T\Bigr)(\omega) = (\det T)\,\omega \qquad \bigl(\forall\,\omega\in\bigwedge^n V\bigr).
+\]
+该无坐标定义与基下的矩阵行列式完全一致，且由函子性 $\bigwedge^n(S\circ T) = (\bigwedge^n S)\circ(\bigwedge^n T)$ 立得
+\[
+\det(S\circ T) = (\det S)(\det T).
+\]
+\end{theorem}
+\begin{proof}
+映射 $(v_1,\ldots,v_k)\mapsto T(v_1)\wedge\cdots\wedge T(v_k)$ 明显交替且 $k$ 重线性，由泛性质唯一诱导 $\bigwedge^k T$；对 $S,T\in\End(V)$，两者复合在纯楔积上等于 $(S\circ T)(v_1)\wedge\cdots\wedge(S\circ T)(v_k)$，故 $\bigwedge^k(S\circ T) = (\bigwedge^k S)\circ(\bigwedge^k T)$。
+
+当 $k=n$ 时，$\bigwedge^n V$ 是一维空间，任何线性算子都是标量乘法，故 $\det T\in\F$ 唯一存在且与基的选择无关。取 $V$ 的任一组基 $\{e_1,\ldots,e_n\}$，设 $T(e_j) = \sum_{i=1}^n a_{ij}e_i$，则按交替性展开（第七章 Leibniz 公式）：
+\[
+T(e_1)\wedge\cdots\wedge T(e_n)
+= \sum_{\sigma\in S_n} a_{\sigma(1),1}\cdots a_{\sigma(n),n}\, e_{\sigma(1)}\wedge\cdots\wedge e_{\sigma(n)}
+= \left(\sum_{\sigma\in S_n} \operatorname{sgn}(\sigma)\prod_{j=1}^n a_{\sigma(j),j}\right) e_1\wedge\cdots\wedge e_n,
+\]
+括号内恰为矩阵 $A=(a_{ij})$ 的行列式 $\det A$！由此 $\det(S\circ T) = (\det S)(\det T)$ 便是一维空间上标量乘法复合的直接推论。
+\end{proof}
+
+\begin{summary}[本章要点]
+\begin{enumerate}
+\item \textbf{张量积与泛性质}：$V\otimes W$ 通过自由空间商去双线性关系构造，把双线性映射转化为线性映射（$\mathcal{L}(V,W;U)\cong\Hom(V\otimes W, U)$），维数满足 $\dim(V\otimes W)=(\dim V)(\dim W)$。并非所有张量都可表为单个纯张量 $v\otimes w$。
+\item \textbf{自然同构}：有限维下有不依赖基的自然同构 $V^*\otimes W \cong \Hom(V,W)$ 与 $V^*\otimes W^* \cong (V\otimes W)^*$。
+\item \textbf{Kronecker 积与向量化}：$S\otimes T$ 在字典序基下对应 Kronecker 积 $A\otimes B$，满足 $(A\otimes B)(C\otimes D)=(AC)\otimes(BD)$、$\det(A\otimes B)=(\det A)^n(\det B)^m$ 与 $\operatorname{vec}(AXB)=(B^{\mathsf T}\otimes A)\operatorname{vec}(X)$。
+\item \textbf{外代数与行列式统一}：$\bigwedge^k V = T^k(V)/I_k(V)$ 是万有交替 $k$ 重线性空间，维数为 $\binom{n}{k}$；$v_1,\ldots,v_k$ 线性无关当且仅当 $v_1\wedge\cdots\wedge v_k\ne 0$；最高次外幂 $\bigwedge^n T = (\det T)\Id$ 给出了行列式的无坐标定义与 $\det(ST)=\det(S)\det(T)$ 的最简证明。
+\end{enumerate}
+\end{summary}

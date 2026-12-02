@@ -1,0 +1,228 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+
+\begin{exercise}[level=basic]
+设 $\{e_1,e_2\}$ 与 $\{f_1,f_2\}$ 分别为 $\R^2$ 的标准基，判断下列张量 $\tau\in\R^2\otimes\R^2$ 能否写成纯张量 $v\otimes w$（即张量秩是否为 $1$）；若能，显式写出 $v$ 与 $w$：
+\begin{enumerate}
+\item $\tau_1 = e_1\otimes f_1 + 2 e_1\otimes f_2 - 3 e_2\otimes f_1 - 6 e_2\otimes f_2$；
+\item $\tau_2 = e_1\otimes f_1 + e_1\otimes f_2 + e_2\otimes f_2$。
+\end{enumerate}
+\begin{solution}
+在自然同构 $\R^2\otimes\R^2 \cong \R^{2\times 2}$ 下，纯张量 $(x_1e_1+x_2e_2)\otimes(y_1f_1+y_2f_2)$ 对应秩不超过 $1$ 的矩阵 $xy^{\mathsf T}$。
+\begin{enumerate}
+\item $\tau_1$ 的系数矩阵为 $\begin{pmatrix} 1 & 2 \\ -3 & -6 \end{pmatrix}$，其第二行是第一行的 $-3$ 倍，秩为 $1$，故是纯张量！具体分解为
+\[
+\tau_1 = (e_1 - 3e_2) \otimes (f_1 + 2f_2).
+\]
+\item $\tau_2$ 的系数矩阵为 $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$，行列式为 $1\ne 0$，秩为 $2$，故不能写成单个纯张量 $v\otimes w$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+设 $A = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}$，$B = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$。计算 Kronecker 积 $A\otimes B$，并直接验证 $\tr(A\otimes B) = \tr(A)\tr(B)$ 与 $\det(A\otimes B) = (\det A)^2 (\det B)^2$。
+\begin{solution}
+按定义分块展开：
+\[
+A\otimes B = \begin{pmatrix}
+1\cdot B & (-1)\cdot B \\
+2\cdot B & 0\cdot B
+\end{pmatrix}
+= \begin{pmatrix}
+3 & 1 & -3 & -1 \\
+0 & 2 & 0 & -2 \\
+6 & 2 & 0 & 0 \\
+0 & 4 & 0 & 0
+\end{pmatrix}.
+\]
+验证迹与行列式：
+\begin{itemize}
+\item $\tr(A\otimes B) = 3 + 2 + 0 + 0 = 5$，而 $\tr(A)\tr(B) = (1+0)(3+2) = 5$，相等。
+\item 交换第 $1$ 块行与第 $2$ 块行（即同时交换第 $1,3$ 行与第 $2,4$ 行，共两次行交换，符号为 $(-1)^2=1$），矩阵化为块上三角矩阵 $\begin{pmatrix} 2B & O \\ B & -B \end{pmatrix}$，故
+\[
+\det(A\otimes B) = \det(2B)\det(-B) = (4\det B)(\det B) = 4(\det B)^2 = 4\cdot 6^2 = 144.
+\]
+另一方面，$(\det A)^2 (\det B)^2 = 2^2 \cdot 6^2 = 144$，完全吻合。
+\end{itemize}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=basic]
+在 $\R^4$ 中取三个向量 $v_1 = e_1 + e_2,\ v_2 = e_2 - e_3,\ v_3 = e_1 + e_3 + e_4$。在 $\bigwedge^3\R^4$ 的标准基 $\{e_i\wedge e_j\wedge e_k \mid 1\le i<j<k\le 4\}$ 下展开楔积 $v_1\wedge v_2\wedge v_3$，并判断 $v_1,v_2,v_3$ 是否线性无关。
+\begin{solution}
+先计算二阶楔积：
+\[
+v_1\wedge v_2 = (e_1+e_2)\wedge(e_2-e_3) = e_1\wedge e_2 - e_1\wedge e_3 - e_2\wedge e_3
+\]
+（用到 $e_2\wedge e_2=0$）。再右楔 $v_3 = e_1 + e_3 + e_4$，逐项略去含重复向量的项并利用 $e_2\wedge e_3\wedge e_1 = e_1\wedge e_2\wedge e_3$ 等反对称整理：
+\begin{align*}
+v_1\wedge v_2\wedge v_3
+&= (e_1\wedge e_2\wedge e_3 + e_1\wedge e_2\wedge e_4)
+- (e_1\wedge e_3\wedge e_4)
+- (e_2\wedge e_3\wedge e_1 + e_2\wedge e_3\wedge e_4) \\
+&= (1 - 1)e_1\wedge e_2\wedge e_3 + e_1\wedge e_2\wedge e_4 - e_1\wedge e_3\wedge e_4 - e_2\wedge e_3\wedge e_4 \\
+&= e_1\wedge e_2\wedge e_4 - e_1\wedge e_3\wedge e_4 - e_2\wedge e_3\wedge e_4.
+\end{align*}
+展开系数 $(0, 1, -1, -1)$ 非全零，故 $v_1\wedge v_2\wedge v_3 \ne 0$，从而 $v_1,v_2,v_3$ 线性无关。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $A\in\R^{m\times m},\ B\in\R^{n\times n}$ 为对称正定矩阵（$A>0,\ B>0$）。证明它们的 Kronecker 积 $A\otimes B \in \R^{(mn)\times(mn)}$ 也是对称正定矩阵。
+\begin{solution}
+首先，由转置性质 $(A\otimes B)^{\mathsf T} = A^{\mathsf T}\otimes B^{\mathsf T} = A\otimes B$，故 $A\otimes B$ 对称。
+
+其次，由第十四章正定矩阵的谱定理，存在正交矩阵 $U\in O(m),\ V\in O(n)$ 使 $U^{\mathsf T}AU = \diag(\lambda_1,\ldots,\lambda_m)$（$\lambda_i>0$）与 $V^{\mathsf T}BV = \diag(\mu_1,\ldots,\mu_n)$（$\mu_j>0$）。令 $W = U\otimes V$，则 $W^{\mathsf T}W = (U^{\mathsf T}U)\otimes(V^{\mathsf T}V) = I_m\otimes I_n = I_{mn}$，故 $W$ 正交，且
+\[
+W^{\mathsf T}(A\otimes B)W = (U^{\mathsf T}AU)\otimes(V^{\mathsf T}BV) = \diag(\lambda_i\mu_j)_{1\le i\le m,\,1\le j\le n}.
+\]
+由于所有特征值 $\lambda_i\mu_j > 0$，对称矩阵 $A\otimes B$ 必正定。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+（张量积的泛性质练习）设 $V, W$ 为域 $\F$ 上的线性空间。证明：若 $V_1\subseteq V$ 与 $W_1\subseteq W$ 为线性子空间，且 $V = V_1\oplus V_2$，$W = W_1\oplus W_2$，则存在自然直和分解
+\[
+V \otimes W \cong (V_1\otimes W_1) \oplus (V_1\otimes W_2) \oplus (V_2\otimes W_1) \oplus (V_2\otimes W_2).
+\]
+\begin{solution}
+利用投射与嵌入构造显式同构（甚至不依赖有限维！）：设投影 $\pi_r\colon V\to V_r$（$r=1,2$）与嵌入 $\iota_r\colon V_r\hookrightarrow V$ 满足 $\iota_1\pi_1 + \iota_2\pi_2 = \Id_V$ 及 $\pi_r\iota_s = \delta_{rs}\Id_{V_r}$；对 $W = W_1\oplus W_2$ 同理设 $\rho_s,\ \jmath_s$。
+
+定义线性映射 $\Phi\colon V\otimes W \to \bigoplus_{r,s=1}^2 (V_r\otimes W_s)$ 为 $\Phi = (\pi_r\otimes\rho_s)_{1\le r,s\le 2}$，以及反向映射 $\Psi = \sum_{r,s=1}^2 (\iota_r\otimes\jmath_s)$。直接在纯张量上验证：
+\[
+\Psi(\Phi(v\otimes w)) = \sum_{r,s=1}^2 (\iota_r\pi_r(v))\otimes(\jmath_s\rho_s(w)) = \Bigl(\sum_{r=1}^2 \iota_r\pi_r(v)\Bigr)\otimes\Bigl(\sum_{s=1}^2 \jmath_s\rho_s(w)\Bigr) = v\otimes w,
+\]
+故 $\Psi\circ\Phi = \Id_{V\otimes W}$；类似地，$\Phi\circ\Psi$ 在每个直和项 $V_r\otimes W_s$ 上的作用为 $\delta_{rr'}\delta_{ss'}\Id$，故 $\Phi\circ\Psi = \Id$。因此 $\Phi$ 为线性同构。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+求解如下 Sylvester 矩阵方程 $AX + XB = C$：
+\[
+A = \begin{pmatrix} 1 & 0 \\ 1 & 2 \end{pmatrix}, \qquad
+B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad
+C = \begin{pmatrix} 2 & 1 \\ 3 & 4 \end{pmatrix}.
+\]
+\begin{solution}
+$A$ 的特征值为 $1, 2$；$B$ 的特征值为 $\pm\ii$。显然 $A$ 与 $-B$ 没有公共特征值，故存在唯一解。利用向量化 $\bigl(I_2\otimes A + B^{\mathsf T}\otimes I_2\bigr)\operatorname{vec}(X) = \operatorname{vec}(C)$，写出 $4\times 4$ 线性方程组：
+\[
+\begin{pmatrix}
+A & -I_2 \\
+I_2 & A
+\end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
+= \begin{pmatrix} c_1 \\ c_2 \end{pmatrix},
+\]
+其中 $X=(x_1\;\; x_2)$，$C=(c_1\;\; c_2)$，即 $Ax_1 - x_2 = c_1$ 与 $x_1 + Ax_2 = c_2$。消去 $x_2 = Ax_1 - c_1$ 得
+\[
+(A^2 + I_2) x_1 = A c_1 + c_2.
+\]
+计算 $A^2 + I_2 = \begin{pmatrix} 1 & 0 \\ 3 & 4 \end{pmatrix} + \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 3 & 5 \end{pmatrix}$，$Ac_1 + c_2 = \begin{pmatrix} 2 \\ 8 \end{pmatrix} + \begin{pmatrix} 1 \\ 4 \end{pmatrix} = \begin{pmatrix} 3 \\ 12 \end{pmatrix}$。
+
+解得 $x_1 = \begin{pmatrix} 3/2 \\ 3/2 \end{pmatrix}$，代回得 $x_2 = Ax_1 - c_1 = \begin{pmatrix} 3/2 \\ 9/2 \end{pmatrix} - \begin{pmatrix} 2 \\ 3 \end{pmatrix} = \begin{pmatrix} -1/2 \\ 3/2 \end{pmatrix}$。故唯一解为
+\[
+X = \begin{pmatrix} 3/2 & -1/2 \\ 3/2 & 3/2 \end{pmatrix}.
+\]
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+设 $V$ 为 $n$ 维线性空间，$T\in\End_{\F}(V)$ 的矩阵在某基下为 $A$。利用最高次外幂与行列式定理 中的 $k$ 次外幂算子 $\bigwedge^k T$ 证明：
+\[
+\tr\Bigl(\bigwedge^k T\Bigr) = \text{$A$ 的所有 $k$ 阶主子式之和} \qquad (1\le k\le n),
+\]
+从而特征多项式 $\det(\lambda I - A) = \lambda^n - \tr\bigl(\bigwedge^1 T\bigr)\lambda^{n-1} + \cdots + (-1)^k\tr\bigl(\bigwedge^k T\bigr)\lambda^{n-k} + \cdots + (-1)^n \det T$。
+\begin{solution}
+取基 $\{e_1,\ldots,e_n\}$，则 $\bigwedge^k V$ 的基为 $\{e_I = e_{i_1}\wedge\cdots\wedge e_{i_k} \mid I=(i_1<\cdots<i_k)\}$。对每个基向量 $e_I$，计算 $\bigl(\bigwedge^k T\bigr)(e_I) = T(e_{i_1})\wedge\cdots\wedge T(e_{i_k})$ 在基向量 $e_I$ 上的对角元系数：
+
+将 $T(e_{i_s}) = \sum_{r=1}^n a_{r,i_s} e_r$ 代入，只有当 $r_1,\ldots,r_k$ 恰为 $i_1,\ldots,i_k$ 的某个排列 $\sigma\in S_k$ 时才贡献到 $e_I$，其系数恰为
+\[
+\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)\prod_{s=1}^k a_{i_{\sigma(s)}, i_s} = \det A[I, I],
+\]
+即 $A$ 关于指标集 $I$ 的 $k$ 阶主子式！将 $\bigwedge^k T$ 的所有对角元相加，立得 $\tr\bigl(\bigwedge^k T\bigr) = \sum_{|I|=k}\det A[I,I]$。对比第九章特征多项式系数公式，结论得证。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=standard]
+（双向量与可分解性）设 $\dim_{\F} V = n$，$\omega \in \bigwedge^2 V$ 称为一个\textbf{双向量}（bivector）。证明：当 $n \le 3$ 时，$\bigwedge^2 V$ 中的每一个元素都是纯楔积 $u\wedge v$（可分解）；而当 $n = 4$ 时，$\omega = e_1\wedge e_2 + e_3\wedge e_4 \in \bigwedge^2 \F^4$ 不能写成任何 $u\wedge v$ 的形式（提示：计算 $\omega\wedge\omega \in \bigwedge^4 \F^4$）。
+\begin{solution}
+\textbf{当 $n\le 3$ 时：} $n=0,1$ 时 $\bigwedge^2 V=\{0\}$ 平凡；$n=2$ 时 $\dim\bigwedge^2 V=1$，所有元素皆为 $c(e_1\wedge e_2)=(ce_1)\wedge e_2$。当 $n=3$ 时，任取 $\omega = a(e_2\wedge e_3) + b(e_3\wedge e_1) + c(e_1\wedge e_2) \ne 0$，不妨设 $c\ne 0$，则直接配方得
+\[
+\omega = c\left(e_1 - \frac{a}{c}e_3\right)\wedge\left(e_2 - \frac{b}{c}e_3\right)
+\]
+（展开验证：$(e_1 - \frac{a}{c}e_3)\wedge(e_2 - \frac{b}{c}e_3) = e_1\wedge e_2 - \frac{b}{c}e_1\wedge e_3 - \frac{a}{c}e_3\wedge e_2 = e_1\wedge e_2 + \frac{b}{c}e_3\wedge e_1 + \frac{a}{c}e_2\wedge e_3$），故必可分解。
+
+\textbf{当 $n=4$ 时：} 若 $\omega = u\wedge v$ 为纯楔积，则
+\[
+\omega\wedge\omega = u\wedge v\wedge u\wedge v = -u\wedge u\wedge v\wedge v = 0.
+\]
+但对 $\omega = e_1\wedge e_2 + e_3\wedge e_4 \in \bigwedge^2 \F^4$，利用 $2$-形式的交换性（$(-1)^{2\times 2}=+1$）计算
+\[
+\omega\wedge\omega = (e_1\wedge e_2 + e_3\wedge e_4)\wedge(e_1\wedge e_2 + e_3\wedge e_4) = 2\, e_1\wedge e_2\wedge e_3\wedge e_4.
+\]
+当 $\operatorname{char}\F\ne 2$ 时，上式显然非零（即使 $\operatorname{char}\F = 2$，若 $\omega=u\wedge v$，由线性无关性的楔积判据，对任意 $x\in\F^4$，记与 $u,v$ 对应的对偶平面方程知 $\omega\wedge\omega$ 的交替双线性型矩阵在任意域上秩为 $4$，而 $(u\wedge v)$ 对应反对称矩阵秩至多为 $2$），故 $\omega$ 不可分解。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+（Plücker 嵌入与 Grassmann 流形的代数方程）设 $W_1, W_2$ 是 $n$ 维线性空间 $V$ 的两个 $k$ 维子空间，分别取基 $\{u_1,\ldots,u_k\}$ 与 $\{v_1,\ldots,v_k\}$。证明：$W_1 = W_2$ 当且仅当在 $\bigwedge^k V$ 中存在非零标量 $c\in\F^\times$ 使得
+\[
+u_1\wedge\cdots\wedge u_k = c\,(v_1\wedge\cdots\wedge v_k).
+\]
+（这表明 $V$ 的所有 $k$ 维子空间构成的空间 $\operatorname{Gr}(k, V)$ 可单射嵌入射影空间 $\mathbb{P}(\bigwedge^k V)$。）
+\begin{solution}
+\emph{必要性。} 若 $W_1 = W_2$，则 $(u_1,\ldots,u_k) = (v_1,\ldots,v_k)P$ 对某个可逆矩阵 $P\in\mathrm{GL}_k(\F)$ 成立。限制在 $k$ 维子空间 $W_1$ 上应用最高次外幂与行列式定理，立得
+\[
+u_1\wedge\cdots\wedge u_k = (\det P)\,(v_1\wedge\cdots\wedge v_k),
+\]
+其中 $c = \det P \ne 0$。
+
+\emph{充分性。} 设 $u_1\wedge\cdots\wedge u_k = c\,(v_1\wedge\cdots\wedge v_k)\ne 0$（$c\ne 0$）。对任意 $u_i \in W_1$（$1\le i\le k$），在等式两端左楔 $u_i$：左端因含两个 $u_i$ 而等于 $0$，故
+\[
+c\,(u_i \wedge v_1\wedge\cdots\wedge v_k) = 0 \implies u_i \wedge v_1\wedge\cdots\wedge v_k = 0.
+\]
+由线性无关性的楔积判据，向量组 $\{u_i, v_1, \ldots, v_k\}$ 线性相关；但 $\{v_1,\ldots,v_k\}$ 线性无关，故必有 $u_i \in \Span\{v_1,\ldots,v_k\} = W_2$！因为这对所有 $i=1,\ldots,k$ 成立，所以 $W_1 \subseteq W_2$；又 $\dim W_1 = \dim W_2 = k$，故 $W_1 = W_2$。
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[level=advanced]
+设 $V$ 为域 $\F$ 上的 $n$ 维线性空间（$\operatorname{char}\F = 0$），$\mathcal{A}\in\End_{\F}(V)$ 的极小多项式为 $m(\lambda)$，特征多项式为 $\chi(\lambda)$。将张量空间 $V\otimes V$ 分解为对称张量 $\operatorname{Sym}^2 V$（由 $u\otimes v + v\otimes u$ 张成）与反对称张量 $\bigwedge^2 V$（在 $\operatorname{char}\F=0$ 下与 $u\otimes v - v\otimes u$ 同构）的直和：$V\otimes V = \operatorname{Sym}^2 V \oplus \bigwedge^2 V$。证明算子 $\mathcal{A}\otimes\mathcal{A}$ 保持这两个子空间不变，并计算它的迹：
+\[
+\tr\bigl((\mathcal{A}\otimes\mathcal{A})\big|_{\operatorname{Sym}^2 V}\bigr) = \frac{(\tr A)^2 + \tr(A^2)}{2}, \qquad
+\tr\bigl((\mathcal{A}\otimes\mathcal{A})\big|_{\bigwedge^2 V}\bigr) = \frac{(\tr A)^2 - \tr(A^2)}{2}.
+\]
+\begin{solution}
+定义对合线性算子 $\tau\colon V\otimes V\to V\otimes V$，$\tau(u\otimes v) = v\otimes u$（存在性由泛性质保证）。显然 $\tau^2 = \Id$。在 $\operatorname{char}\F\ne 2$ 时，任意 $z\in V\otimes V$ 分解为
+\[
+z = \frac{z + \tau(z)}{2} + \frac{z - \tau(z)}{2},
+\]
+其中 $\operatorname{Sym}^2 V = \ker(\tau - \Id)$（$+1$ 特征空间，维数 $\frac{n(n+1)}{2}$）与 $\bigwedge^2 V \cong \ker(\tau + \Id)$（$-1$ 特征空间，维数 $\frac{n(n-1)}{2}$）。
+
+在纯张量上检验交换性：$\tau\bigl((\mathcal{A}\otimes\mathcal{A})(u\otimes v)\bigr) = \tau(\mathcal{A}u\otimes\mathcal{A}v) = \mathcal{A}v\otimes\mathcal{A}u = (\mathcal{A}\otimes\mathcal{A})\tau(u\otimes v)$，故 $(\mathcal{A}\otimes\mathcal{A})\tau = \tau(\mathcal{A}\otimes\mathcal{A})$，从而 $\mathcal{A}\otimes\mathcal{A}$ 保持 $\tau$ 的两个特征子空间不变！
+
+于是：
+\begin{itemize}
+\item 一方面，由Kronecker 积的迹公式，
+\[
+\tr(\mathcal{A}\otimes\mathcal{A}) = \tr(\mathcal{A}\otimes\mathcal{A})\big|_{\operatorname{Sym}^2 V} + \tr(\mathcal{A}\otimes\mathcal{A})\big|_{\bigwedge^2 V} = (\tr A)^2;
+\]
+\item 另一方面，计算复合算子 $(\mathcal{A}\otimes\mathcal{A})\circ\tau$ 的迹：在基 $\{e_i\otimes e_j\}$ 下，设 $\mathcal{A}e_j = \sum_k a_{kj}e_k$，则
+\[
+\bigl((\mathcal{A}\otimes\mathcal{A})\tau\bigr)(e_i\otimes e_j) = \mathcal{A}e_j\otimes\mathcal{A}e_i = \sum_{k,l} a_{kj} a_{li} (e_k\otimes e_l).
+\]
+取 $(k,l)=(i,j)$ 的对角元求和，立得 $\tr\bigl((\mathcal{A}\otimes\mathcal{A})\tau\bigr) = \sum_{i,j} a_{ij} a_{ji} = \tr(A^2)$！而在 $\operatorname{Sym}^2 V$ 上 $\tau = +\Id$、在 $\bigwedge^2 V$ 上 $\tau = -\Id$，故
+\[
+\tr(\mathcal{A}\otimes\mathcal{A})\big|_{\operatorname{Sym}^2 V} - \tr(\mathcal{A}\otimes\mathcal{A})\big|_{\bigwedge^2 V} = \tr(A^2).
+\]
+\end{itemize}
+联立两式相加、相减除以 $2$，即得所求两个迹公式。
+\end{solution}
+\end{exercise}
