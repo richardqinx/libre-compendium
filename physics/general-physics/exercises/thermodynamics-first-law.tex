@@ -174,9 +174,11 @@ $W=RT\ln\dfrac{V_2-b}{V_1-b}+a\left(\dfrac{1}{V_2}-\dfrac{1}{V_1}\right)$。
 \begin{solution}
 由范德瓦耳斯方程解出压强 $p=\frac{RT}{V_m-b}-\frac{a}{V_m^2}$，代入准静态体积功积分：
 \[
-  W=\int_{V_1}^{V_2}\left(\frac{RT}{V_m-b}-\frac{a}{V_m^2}\right)\dd V_m
-  =\left[RT\ln(V_m-b)+\frac{a}{V_m}\right]_{V_1}^{V_2}
-  =RT\ln\frac{V_2-b}{V_1-b}+a\left(\frac{1}{V_2}-\frac{1}{V_1}\right).
+\begin{aligned}
+  W &= \int_{V_1}^{V_2}\left(\frac{RT}{V_m-b}-\frac{a}{V_m^2}\right)\dd V_m
+     = \left[RT\ln(V_m-b)+\frac{a}{V_m}\right]_{V_1}^{V_2} \\
+    &= RT\ln\frac{V_2-b}{V_1-b}+a\left(\frac{1}{V_2}-\frac{1}{V_1}\right).
+\end{aligned}
 \]
 当 $a=0,\,b=0$ 时上式退化为 $W=RT\ln(V_2/V_1)$，与理想气体结果一致。
 \end{solution}
