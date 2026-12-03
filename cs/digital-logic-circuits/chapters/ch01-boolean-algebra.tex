@@ -62,9 +62,11 @@
 \begin{definition}[一般 $N$ 进制数的按权展开式]\label{def:radix-expansion}
 设 $N\ge 2$ 为整数。一个包含 $n$ 位整数和 $m$ 位小数的 $N$ 进制数记作 $\numbase{a_{n-1}\dots a_1 a_0 \cdot a_{-1}\dots a_{-m}}{N}$（其中每位系数 $a_k\in\{0,1,\dots,N-1\}$），其对应的十进制数值由\textbf{按权展开式}给出：
 \begin{equation}\label{eq:radix-expansion}
-\numbase{a_{n-1}\dots a_1 a_0 \cdot a_{-1}\dots a_{-m}}{N}
-= \sum_{k=-m}^{n-1} a_k N^k
-= a_{n-1}N^{n-1} + \cdots + a_1 N^1 + a_0 N^0 + a_{-1}N^{-1} + \cdots + a_{-m}N^{-m}.
+\begin{aligned}
+  \numbase{a_{n-1}\dots a_1 a_0 \cdot a_{-1}\dots a_{-m}}{N}
+  &= \sum_{k=-m}^{n-1} a_k N^k \\
+  &= a_{n-1}N^{n-1} + \cdots + a_1 N^1 + a_0 N^0 + a_{-1}N^{-1} + \cdots + a_{-m}N^{-m}.
+\end{aligned}
 \end{equation}
 \end{definition}
 
@@ -94,9 +96,9 @@
     \end{itemize}
   \item \textbf{二进制 $\leftrightarrow$ 八进制 / 十六进制（分组直接替换法）}：以小数点为界，整数部分向左、小数部分向右分别按每 $3$ 位（八进制）或每 $4$ 位（十六进制）分组，首尾不足位补 $0$ 后逐组替换即可。例如：
   \begin{align*}
-    \numbase{1101010.01}{2} &= \numbase{001\;101\;010.010}{2} = \numbase{152.2}{8}, &
+    \numbase{1101010.01}{2} &= \numbase{001\;101\;010.010}{2} = \numbase{152.2}{8}, \\
     \numbase{374.26}{8} &= \numbase{011\;111\;100.010\;110}{2}, \\
-    \numbase{111010100.011}{2} &= \numbase{0001\;1101\;0100.0110}{2} = \numbase{1\mathrm{D}4.6}{16}, &
+    \numbase{111010100.011}{2} &= \numbase{0001\;1101\;0100.0110}{2} = \numbase{1\mathrm{D}4.6}{16}, \\
     \numbase{\mathrm{AF}4.76}{16} &= \numbase{1010\;1111\;0100.0111\;0110}{2}.
   \end{align*}
 \end{enumerate}

@@ -193,7 +193,7 @@ sub_copy = X[:2, :].copy()  # 显式拷贝，避免修改原数组 X
 拿到数据表后，通常先用 \lcinline{head()}、\lcinline{tail()}、\lcinline{shape}、\lcinline{columns} 与 \lcinline{describe()} 快速巡检结构与分位数概况。结构调整类算子遵循以下要点：
 \begin{itemize}
   \item \textbf{新增与修改列}：直接用 \lcinline{df["new\_col"] = ...} 或链式写法 \lcinline{df.assign(...)} 计算派生特征；
-  \item \textbf{重命名与删除}：用 \lcinline{rename(columns=...)} 修改列名，用 \lcinline{drop(labels, axis="columns")} 删除指定列；
+  \item \textbf{重命名与删除}：用 \lcinline{rename(columns=...)} 修改列名，用 \lcinline{drop(..., axis="columns")} 删除指定列；
   \item \textbf{排序}：\lcinline{sort\_index()} 按索引排序，\lcinline{sort\_values(by=..., ascending=False)} 按列值排序，并可通过 \lcinline{key} 参数传入向量化变换函数（如按字符串长度排序而无需创建临时列）。
 \end{itemize}
 

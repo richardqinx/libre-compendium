@@ -104,7 +104,11 @@
 \end{theorem}
 
 \begin{proof}
-因对数函数 $\log(\cdot)$ 严格单调递增，最大化 $\mathcal{L}(\bm{\theta})$ 等价于最大化对数似然 $\ell(\bm{\theta}) = \sum_{i=1}^{n}\bigl[y_i\log\hat{y}_i + (1-y_i)\log(1-\hat{y}_i)\bigr]$，乘以 $-\frac{1}{n}$ 即转为最小化 $R_{\mathrm{CE}}(\bm{\theta})$。利用 Sigmoid 导数性质 $\sigma'(t) = \sigma(t)(1-\sigma(t))$，对单样本损失 $l_i(\bm{\theta}) = -y_i\log\hat{y}_i - (1-y_i)\log(1-\hat{y}_i)$ 由链式法则求梯度：
+因对数函数 $\log(\cdot)$ 严格单调递增，最大化 $\mathcal{L}(\bm{\theta})$ 等价于最大化对数似然
+\[
+  \ell(\bm{\theta}) = \sum_{i=1}^{n}\bigl[y_i\log\hat{y}_i + (1-y_i)\log(1-\hat{y}_i)\bigr],
+\]
+乘以 $-\frac{1}{n}$ 即转为最小化 $R_{\mathrm{CE}}(\bm{\theta})$。利用 Sigmoid 导数性质 $\sigma'(t) = \sigma(t)(1-\sigma(t))$，对单样本损失 $l_i(\bm{\theta}) = -y_i\log\hat{y}_i - (1-y_i)\log(1-\hat{y}_i)$ 由链式法则求梯度：
 \[
   \nabla_{\bm{\theta}} l_i(\bm{\theta})
   = \left(-\frac{y_i}{\hat{y}_i} + \frac{1-y_i}{1-\hat{y}_i}\right)\hat{y}_i(1-\hat{y}_i)\bm{x}_i

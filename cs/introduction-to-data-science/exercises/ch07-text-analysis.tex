@@ -124,7 +124,7 @@ $d_4$ & \lcinline{Tokyo Japan Chinese} & $\bar{c}$ \\
 给定关键词查询 $q=\text{``data math''}$。
 \begin{enumerate}
   \item 计算文档 $d_1$ 与 $d_2$ 之间的 Jaccard 相似度。
-  \item 采用原始词频 $\mathrm{tf}(t,d)=c(t,d)$ 与 $\mathrm{idf}(t)=\log_2\!\left(N/\mathrm{df}(t)\right)$，按词表顺序 $(\text{data},\text{science},\text{math},\text{mining},\text{algebra},\text{physics},\text{chemistry})$ 计算各词的 $\mathrm{idf}$ 值，并写出 $\mathbf{d}_1, \mathbf{d}_2, \mathbf{q}$ 的 TF-IDF 向量。
+  \item 采用原始词频 $\mathrm{tf}(t,d)=c(t,d)$ 与 $\mathrm{idf}(t)=\log_2\!\left(N/\mathrm{df}(t)\right)$，按词表顺序（\lcinline{data}, \lcinline{science}, \lcinline{math}, \lcinline{mining}, \lcinline{algebra}, \lcinline{physics}, \lcinline{chemistry}）计算各词的 $\mathrm{idf}$ 值，并写出 $\mathbf{d}_1, \mathbf{d}_2, \mathbf{q}$ 的 TF-IDF 向量。
   \item 分别计算余弦相似度 $\cos(\mathbf{q},\mathbf{d}_1)$ 与 $\cos(\mathbf{q},\mathbf{d}_2)$，比较两篇文档与查询的相关性排序。
 \end{enumerate}
 \begin{answer}

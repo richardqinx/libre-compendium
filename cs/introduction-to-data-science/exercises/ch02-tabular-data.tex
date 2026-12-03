@@ -201,7 +201,8 @@
   \begin{quote}\ttfamily\small
     overall = admit.groupby("Gender")[["Admitted", "Applicants"]].sum()\\
     overall["Rate"] = overall["Admitted"] / overall["Applicants"]\\
-    by\_dept = admit.assign(Rate=admit["Admitted"] / admit["Applicants"]).pivot\_table(index="Dept", columns="Gender", values="Rate", aggfunc="mean")
+    by\_dept = admit.assign(Rate=admit["Admitted"] / admit["Applicants"])\\
+    \hspace*{2em}.pivot\_table(index="Dept", columns="Gender", values="Rate", aggfunc="mean")
   \end{quote}
   对比 \lcinline{overall["Rate"]} 与 \lcinline{by\_dept} 各行即可直观判断是否发生了汇总方向与分组方向相反的辛普森悖论。
 \end{enumerate}
