@@ -17,7 +17,7 @@
 
 \subsection{从无行交换消元到 $A=LU$}
 
-假设 $n$ 阶方阵 $A$ 在高斯消元过程中\textbf{不需要行交换}便能依次找到 $n$ 个非零主元 $u_{11},\ldots,u_{nn}$。第 $1$ 步用主元 $u_{11}$ 消去第 $1$ 列主元下方的全部元素，相当于依次左乘消元矩阵 $E_{21}(-\ell_{21}),\ldots,E_{n1}(-\ell_{n1})$；记它们的乘积为 $M_1$。由于每步只把第 $1$ 行的倍数加到下方各行，第 $1$ 行本身保持不变，容易验证
+假设 $n$ 阶方阵 $A$ 在高斯消元过程中\textbf{不需要行交换}便能依次找到 $n$ 个非零主元 $u_{11},\ldots,u_{nn}$。第 $1$ 步用主元 $u_{11}$ 消去第 $1$ 列主元下方的全部元素，相当于依次左乘消元矩阵 $E_{21}(-\ell_{21}),\ldots,$ $E_{n1}(-\ell_{n1})$；记它们的乘积为 $M_1$。由于每步只把第 $1$ 行的倍数加到下方各行，第 $1$ 行本身保持不变，容易验证
 \[
 M_1 = E_{n1}(-\ell_{n1})\cdots E_{21}(-\ell_{21})
 = \begin{pmatrix}
@@ -293,8 +293,8 @@ PA = P_2(P_1 A)
   \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & \tilde{P}A_1\end{pmatrix} \\
 &= \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & I_{n-1}\end{pmatrix}
    \begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \bm 0 & L_1\end{pmatrix}
-   \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & U_1\end{pmatrix}
-= \underbrace{\begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & L_1\end{pmatrix}}_{L}
+   \begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & U_1\end{pmatrix} \\
+&= \underbrace{\begin{pmatrix}1 & \bm 0^{\mathsf T} \\ \tilde{P}\bm \ell & L_1\end{pmatrix}}_{L}
   \underbrace{\begin{pmatrix}u_{11} & \bm w^{\mathsf T} \\ \bm 0 & U_1\end{pmatrix}}_{U}.
 \end{align*}
 显然 $L$ 为单位下三角矩阵，$U$ 为可逆上三角矩阵，归纳完成。

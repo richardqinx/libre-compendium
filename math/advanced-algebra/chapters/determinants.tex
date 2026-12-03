@@ -33,11 +33,13 @@
 
 先验证公理 (2) 与 (3) 直接推出\textbf{交换两行反号}（适用于任意特征域）：设第 $i,j$ 行分别为 $\bm u,\bm v$，将两行都替换为 $\bm u+\bm v$，由交替性其行列式为 $0$；按多重线性性展开：
 \[
-0 = \det(\ldots,\bm u+\bm v,\ldots,\bm u+\bm v,\ldots)
-= \underbrace{\det(\ldots,\bm u,\ldots,\bm u,\ldots)}_{=0}
-+ \det(\ldots,\bm u,\ldots,\bm v,\ldots)
-+ \det(\ldots,\bm v,\ldots,\bm u,\ldots)
-+ \underbrace{\det(\ldots,\bm v,\ldots,\bm v,\ldots)}_{=0},
+\begin{aligned}
+0 &= \det(\ldots,\bm u+\bm v,\ldots,\bm u+\bm v,\ldots) \\
+  &= \underbrace{\det(\ldots,\bm u,\ldots,\bm u,\ldots)}_{=0}
+  + \det(\ldots,\bm u,\ldots,\bm v,\ldots)
+  + \det(\ldots,\bm v,\ldots,\bm u,\ldots)
+  + \underbrace{\det(\ldots,\bm v,\ldots,\bm v,\ldots)}_{=0},
+\end{aligned}
 \]
 故 $\det(\ldots,\bm v,\ldots,\bm u,\ldots) = -\det(\ldots,\bm u,\ldots,\bm v,\ldots)$。反之在 $\operatorname{char}\F\neq 2$ 时，令 $\bm u=\bm v$ 得 $\det A=-\det A \implies 2\det A=0 \implies \det A=0$。
 

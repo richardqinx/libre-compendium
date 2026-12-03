@@ -166,7 +166,7 @@ R\bm x = \bm 0 \iff I_r\bm x_{\mathrm p} + F\bm x_{\mathrm f} = \bm 0 \iff \bm x
 几何上，非齐次方程组的解集就是将过原点的零空间 $\Null(A)$ 沿特解向量 $\bm x_p$ 平移得到的仿射子空间。按秩 $r$ 与 $m,n$ 的大小关系，一切 $m\times n$ 线性方程组完整划分为四类情形：
 
 \begin{center}
-\begin{tabular}{cccc}
+\begin{tabularx}{\linewidth}{@{} c c c >{\centering\arraybackslash}X @{}}
 \toprule
 情形 & 秩的关系 & $R$ 的典型分块（重排列后） & $A\bm x=\bm b$ 的解情形 \\
 \midrule
@@ -175,7 +175,7 @@ R\bm x = \bm 0 \iff I_r\bm x_{\mathrm p} + F\bm x_{\mathrm f} = \bm 0 \iff \bm x
 行满秩（扁矩阵） & $r=m<n$ & $\begin{pmatrix}I_m & F\end{pmatrix}$ & 对任意 $\bm b$ 均有无穷多解 \\
 一般秩亏 & $r<m,\ r<n$ & $\begin{pmatrix}I_r & F \\ O & O\end{pmatrix}$ & 无解或有无穷多解 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \section{线性无关、基底与维数}

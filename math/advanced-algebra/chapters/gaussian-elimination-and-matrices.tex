@@ -345,7 +345,8 @@ K = \begin{pmatrix}
 
 \textbf{解}：构造增广矩阵 $[K\mid I_3]$。先做高斯向下消元：依次左乘 $E_{21}(\frac{1}{2})$ 与 $E_{32}(\frac{2}{3})$，
 \[
-\left[\begin{array}{ccc|ccc}
+\begin{aligned}
+&\left[\begin{array}{ccc|ccc}
 2 & -1 & 0 & 1 & 0 & 0 \\
 -1 & 2 & -1 & 0 & 1 & 0 \\
 0 & -1 & 2 & 0 & 0 & 1
@@ -355,13 +356,14 @@ K = \begin{pmatrix}
 2 & -1 & 0 & 1 & 0 & 0 \\
 0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
 0 & -1 & 2 & 0 & 0 & 1
-\end{array}\right]
-\xrightarrow{r_3\leftarrow r_3+\frac{2}{3}r_2}
+\end{array}\right] \\
+&\quad \xrightarrow{r_3\leftarrow r_3+\frac{2}{3}r_2}
 \left[\begin{array}{ccc|ccc}
 2 & -1 & 0 & 1 & 0 & 0 \\
 0 & \frac{3}{2} & -1 & \frac{1}{2} & 1 & 0 \\
 0 & 0 & \frac{4}{3} & \frac{1}{3} & \frac{2}{3} & 1
 \end{array}\right].
+\end{aligned}
 \]
 左块已上三角化，三个主元分别为 $2,\ \frac{3}{2},\ \frac{4}{3}$。接着做约当向上消元（左乘 $E_{23}(\frac{3}{4})$、$E_{12}(\frac{2}{3})$）化为对角阵：
 \[
