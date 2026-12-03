@@ -323,7 +323,11 @@
 \]
 故 $\set{Y_n}$ 一致可积。
 
-\emph{充分性}：由\cref{thm:convergence-implications}(5)取子列 $Y_{n_k}\xrightarrow{\text{a.s.}}Y$。因 $\set{Y_n}$ 一致可积，取定 $M_0$ 使 $\sup_n\mathbb{E}[\abs{Y_n}\mathbf{1}_{\set{\abs{Y_n}>M_0}}]\le 1$，从而 $\sup_n\mathbb{E}\abs{Y_n}\le M_0+1<+\infty$；由法图引理得 $\mathbb{E}\abs{Y}\le\liminf\mathbb{E}\abs{Y_{n_k}}\le M_0+1<+\infty$，即 $Y\in L^1(P)$。
+\emph{充分性}：由\cref{thm:convergence-implications}(5)取子列 $Y_{n_k}\xrightarrow{\text{a.s.}}Y$。因 $\set{Y_n}$ 一致可积，可取定 $M_0$ 使 $\sup_n\mathbb{E}[\abs{Y_n}\mathbf{1}_{\set{\abs{Y_n}>M_0}}]\le 1$，从而
+\[
+  \sup_n\mathbb{E}\abs{Y_n}\le M_0+1<+\infty;
+\]
+由法图引理得 $\mathbb{E}\abs{Y}\le\liminf\mathbb{E}\abs{Y_{n_k}}\le M_0+1<+\infty$，即 $Y\in L^1(P)$。
 
 对任意 $M>0$，定义截断函数 $T_M(x)=\max\set{-M,\min\set{x,M}}$（显然 $\abs{T_M(x)-T_M(y)}\le\abs{x-y}$ 且 $\abs{x-T_M(x)}\le\abs{x}\mathbf{1}_{\set{\abs{x}>M}}$）。任取 $\varepsilon>0$，由 $\set{Y_n}$ 与 $\set{Y}$ 的一致可积性，取足够大的 $M>0$ 使得
 \[

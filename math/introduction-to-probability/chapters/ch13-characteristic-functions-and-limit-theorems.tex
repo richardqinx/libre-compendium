@@ -310,11 +310,13 @@
 
 \emph{第二步（证明 $\set{X_k\ne Y_k}$ 仅发生有限次）}：由同分布性与托内利尾积分思想，
 \[
+\begin{aligned}
   \sum_{k=1}^{\infty}P(X_k\ne Y_k)
-  =\sum_{k=1}^{\infty}P(\abs{X_1}>k)
-  =\sum_{k=1}^{\infty}\sum_{m=k}^{\infty}P(m<\abs{X_1}\le m+1)
-  =\sum_{m=1}^{\infty}m\,P(m<\abs{X_1}\le m+1)
-  \le\mathbb{E}\abs{X_1}<+\infty.
+  &=\sum_{k=1}^{\infty}P(\abs{X_1}>k)
+   =\sum_{k=1}^{\infty}\sum_{m=k}^{\infty}P(m<\abs{X_1}\le m+1) \\
+  &=\sum_{m=1}^{\infty}m\,P(m<\abs{X_1}\le m+1)
+   \le\mathbb{E}\abs{X_1}<+\infty.
+\end{aligned}
 \]
 由第一博雷尔—坎泰利引理（\cref{thm:borel-cantelli}(1)）知 $P(X_k\ne Y_k\ \text{i.o.})=0$，即以概率 $1$，对每条轨道仅存在有限个 $k$ 使 $X_k\ne Y_k$，从而 $\frac{1}{n}\sum_{k=1}^{n}(X_k-Y_k)\xrightarrow{\text{a.s.}} 0$。
 

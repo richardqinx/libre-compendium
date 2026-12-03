@@ -126,7 +126,7 @@ $P(S_\tau=b)=\dfrac{1-(q/p)^{-a}}{(q/p)^b-(q/p)^{-a}}=\dfrac{(q/p)^a-1}{(q/p)^{a
 $\mathbb{E}(\tau_{\mathrm{HT}})=4$；$\mathbb{E}(\tau_{\mathrm{HH}})=6$。
 \end{answer}
 \begin{solution}
-构造公平赌场博弈：在第 $k$ 步（$k\ge 1$）开局前，第 $k$ 位赌客携带 $1$ 元入场，押第 $k$ 次出现目标花样的第 1 个字符；若押中（翻倍为 $2$ 元），第 $k+1$ 步将全部 $2$ 元押在目标花样的第 2 个字符上；若全中则赢取 $4$ 元离场，任一步押错即清零离场。记 $M_n$ 为前 $n$ 步全体赌客的累计净盈利（总兑付减去总投入 $n$ 元）。因每轮下注均公平，易知 $\set{M_n}$ 是初值为 $0$ 的鞅，且停时 $\tau$ 满足 $\mathbb{E}(\tau)<+\infty$、每步净增量有界（在任一时刻最多仅有 2 位赌客在场，单步增量绝对值不超过 $4$）。由可选停时定理得 $\mathbb{E}(M_\tau)=0$，即 $\mathbb{E}(\tau)=\mathbb{E}(\text{时刻 }\tau\text{ 的总兑付})$：
+构造公平赌场博弈：在第 $k$ 步（$k\ge 1$）开局前，第 $k$ 位赌客携带 $1$ 元入场，押第 $k$ 次出现目标花样的第 1 个字符；若押中（翻倍为 $2$ 元），第 $k+1$ 步将全部 $2$ 元押在目标花样的第 2 个字符上；若全中则赢取 $4$ 元离场，任一步押错即清零离场。记 $M_n$ 为前 $n$ 步全体赌客的累计净盈利（总兑付减去总投入 $n$ 元）。因每轮下注均公平，易知 $\set{M_n}$ 是初值为 $0$ 的鞅，且停时 $\tau$ 满足 $\mathbb{E}(\tau)<+\infty$、每步净增量有界（在任一时刻最多仅有 2 位赌客在场，单步增量绝对值不超过 $4$）。由可选停时定理得 $\mathbb{E}(M_\tau)=0$，即 $\mathbb{E}(\tau)$ 等于时刻 $\tau$ 的期望总兑付：
 \begin{itemize}
   \item \textbf{花样 $\mathrm{HT}$}：当 $\tau_{\mathrm{HT}}$ 发生时，最后两步为 $\mathrm{HT}$。第 $\tau-1$ 位赌客连中 $\mathrm{H},\mathrm{T}$ 获得 $4$ 元；第 $\tau$ 位赌客刚入场押 $\mathrm{H}$ 却开出 $\mathrm{T}$，获得 $0$ 元。故总兑付恒为 $4$ 元，从而 $\mathbb{E}(\tau_{\mathrm{HT}})=4$。
   \item \textbf{花样 $\mathrm{HH}$}：当 $\tau_{\mathrm{HH}}$ 发生时，最后两步为 $\mathrm{HH}$。第 $\tau-1$ 位赌客连中 $\mathrm{H},\mathrm{H}$ 获得 $4$ 元；第 $\tau$ 位赌客刚入场押 $\mathrm{H}$ 且开出 $\mathrm{H}$，获得 $2$ 元。故总兑付恒为 $4+2=6$ 元，从而 $\mathbb{E}(\tau_{\mathrm{HH}})=6$。

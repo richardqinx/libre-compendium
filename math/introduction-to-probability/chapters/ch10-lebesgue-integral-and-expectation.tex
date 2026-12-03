@@ -392,9 +392,12 @@
 \]
 因二次指数衰减 $\e^{-z^2/2}$ 远快于 $\abs{z}\e^{R\abs{z}}$，故 $g_R\in\mathcal{L}^1(\R,m)$。由\cref{thm:parametric-integral}(2)与分部积分，
 \[
-  M_Z'(t)=\int_{-\infty}^{+\infty}z\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z
-  =\int_{-\infty}^{+\infty}\e^{tz}\dd\!\left(-\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\right)
-  =t\int_{-\infty}^{+\infty}\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z=tM_Z(t).
+\begin{aligned}
+  M_Z'(t)
+  &=\int_{-\infty}^{+\infty}z\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z
+   =\int_{-\infty}^{+\infty}\e^{tz}\dd\!\left(-\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\right) \\
+  &=t\int_{-\infty}^{+\infty}\e^{tz}\frac{1}{\sqrt{2\pi}}\e^{-z^2/2}\dd z=tM_Z(t).
+\end{aligned}
 \]
 解微分方程 $M_Z'(t)=tM_Z(t)$ 并代入初值 $M_Z(0)=\mathbb{E}[1]=1$，立得 $M_Z(t)=\e^{t^2/2}$；因 $R>0$ 任意，结论对全体 $t\in\R$ 成立。
 \end{solution}

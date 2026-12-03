@@ -90,7 +90,11 @@
 \begin{proof}
 (1) 按标准机器三步证毕：当 $f=\mathbf{1}_E\,(E\in\mathcal{F}_1\otimes\mathcal{F}_2)$ 时，\eqref{eq:fubini-tonelli}即\eqref{eq:product-measure-formula}；由积分线性性，结论对非负简单函数成立；对一般非负可测函数 $f$，取非负简单函数列 $\varphi_n\uparrow f$，对每个固定 $x$ 有 $(\varphi_n)_x\uparrow f_x$，由单调收敛定理得 $g_n(x):=\int_{S_2}\varphi_n(x,y)\dd\mu_2(y)\uparrow\int_{S_2}f(x,y)\dd\mu_2(y)$，故右端函数 $\mathcal{F}_1$-可测，再对 $g_n$ 应用单调收敛定理即得\eqref{eq:fubini-tonelli}。
 
-(2) 将 $f$ 写为 $f=f^+-f^-$，则 $f^+,f^-\in\mathcal{L}^1(\mu_1\times\mu_2)$。对 $f^+$ 应用 (1) 得 $\int_{S_1}\bigl(\int_{S_2}f^+(x,y)\dd\mu_2(y)\bigr)\dd\mu_1(x)=\int f^+\dd\mu<+\infty$，从而 $\int_{S_2}f^+(x,y)\dd\mu_2(y)<+\infty$ 对 $\mu_1$-a.e. $x$ 成立；对 $f^-$ 同理。于是对 $\mu_1$-a.e. $x$ 有 $f_x\in\mathcal{L}^1(\mu_2)$，将 $f^+$ 与 $f^-$ 的\eqref{eq:fubini-tonelli}两式相减即得结论（另一积分顺序完全对称）。
+(2) 将 $f$ 写为 $f=f^+-f^-$，则 $f^+,f^-\in\mathcal{L}^1(\mu_1\times\mu_2)$。对 $f^+$ 应用 (1) 得
+\[
+  \int_{S_1}\!\left(\int_{S_2}f^+(x,y)\dd\mu_2(y)\right)\dd\mu_1(x)=\int f^+\dd\mu<+\infty,
+\]
+从而 $\int_{S_2}f^+(x,y)\dd\mu_2(y)<+\infty$ 对 $\mu_1$-a.e. $x$ 成立；对 $f^-$ 同理。于是对 $\mu_1$-a.e. $x$ 有 $f_x\in\mathcal{L}^1(\mu_2)$，将 $f^+$ 与 $f^-$ 的\eqref{eq:fubini-tonelli}两式相减即得结论（另一积分顺序完全对称）。
 \end{proof}
 
 富比尼—托内利定理立即为第一部分的两条重要公式补上了最简洁严格的证明：

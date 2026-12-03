@@ -192,10 +192,12 @@
   \]
   计算控制变量 $Y$ 的期望（借助单调收敛定理与 $\mathbf{1}_{\set{\tau\ge k}}\in\mathcal{F}_{k-1}$）：
   \[
+  \begin{aligned}
     \mathbb{E}(Y)
-    =\mathbb{E}\abs{M_0}+\sum_{k=1}^{\infty}\mathbb{E}\bigl[\mathbf{1}_{\set{\tau\ge k}}\mathbb{E}[\abs{M_k-M_{k-1}}\mid\mathcal{F}_{k-1}]\bigr]
-    \le\mathbb{E}\abs{M_0}+C\sum_{k=1}^{\infty}P(\tau\ge k)
-    =\mathbb{E}\abs{M_0}+C\,\mathbb{E}(\tau)<+\infty.
+    &=\mathbb{E}\abs{M_0}+\sum_{k=1}^{\infty}\mathbb{E}\bigl[\mathbf{1}_{\set{\tau\ge k}}\mathbb{E}[\abs{M_k-M_{k-1}}\mid\mathcal{F}_{k-1}]\bigr] \\
+    &\le\mathbb{E}\abs{M_0}+C\sum_{k=1}^{\infty}P(\tau\ge k)
+     =\mathbb{E}\abs{M_0}+C\,\mathbb{E}(\tau)<+\infty.
+  \end{aligned}
   \]
   因此 $Y\in L^1(P)$，再次应用控制收敛定理得 $\mathbb{E}(M_\tau)=\mathbb{E}(M_0)$。
   \item 条件 (4)：因 $M_{n\wedge\tau}\to M_\tau\text{ a.s.}$（从而依概率收敛）且 $\set{M_{n\wedge\tau}}$ 一致可积，由维塔利收敛定理（\cref{thm:vitali}）即得 $M_{n\wedge\tau}\xrightarrow{L^1}M_\tau$，故 $\mathbb{E}(M_\tau)=\lim_{n\to\infty}\mathbb{E}(M_{n\wedge\tau})=\mathbb{E}(M_0)$。
