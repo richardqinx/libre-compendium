@@ -22,16 +22,16 @@
   \coordinate (X) at (-0.15,0.68);
 
   % Right angle marker at P (between PO and PB)
-  \draw[lc-subtle, thick] ($(P)!0.32cm!(O)$) -- ($($(P)!0.32cm!(O)$)+(0,0.32cm)$) -- ($(P)+(0,0.32cm)$);
+  \draw[lc-note, thick] ($(P)!0.32cm!(O)$) -- ($($(P)!0.32cm!(O)$)+(0,0.32cm)$) -- ($(P)+(0,0.32cm)$);
 
   % Orthogonal complement line through P
-  \draw[dashed, lc-subtle] (1.55,-0.85) -- (1.55,3.05);
-  \node[lc-subtle, font=\footnotesize, anchor=west] at (1.65,2.9) {平移的 $\Null(A^{\mathsf T}) = \Col(A)^\perp$};
+  \draw[dashed, lc-note] (1.55,-0.85) -- (1.55,3.05);
+  \node[lc-note, font=\footnotesize, anchor=west] at (1.65,2.9) {平移的 $\Null(A^{\mathsf T}) = \Col(A)^\perp$};
 
   % Arbitrary point Ax and comparison distance
-  \draw[dotted, lc-subtle, thick] (X) -- (B);
-  \draw[->, lc-subtle, thick] (O) -- (X) node[midway, left, font=\small] {$Ax$};
-  \fill[lc-subtle] (X) circle (1.8pt);
+  \draw[dotted, lc-note, thick] (X) -- (B);
+  \draw[->, lc-note, thick] (O) -- (X) node[midway, left, font=\small] {$Ax$};
+  \fill[lc-note] (X) circle (1.8pt);
 
   % Main vectors: p = A\hat{x}, b, e = b - p
   \draw[->, lc-curve1, very thick] (O) -- (P) node[midway, below right=-1pt, font=\small] {$p = A\hat{x} = Pb$};

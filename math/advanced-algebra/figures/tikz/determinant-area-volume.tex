@@ -25,9 +25,9 @@
 
     \draw[->, very thick, lc-vector] (O) -- (U) node[midway, below] {$\bm u$};
     \draw[->, very thick, lc-curve3] (O) -- (V) node[midway, left] {$\bm v$};
-    \draw[->, very thick, lc-curve2] (O) -- (Vs) node[above left, font=\small] {$\bm v+\lambda\bm u$};
-    \draw[->, thick, lc-curve4] (V) -- (Vs) node[midway, above, font=\footnotesize] {$\lambda\bm u$};
-    \node[font=\small, text=lc-vector] at (1.55,0.75) {$S=\det[\bm u,\bm v]$};
+    \draw[->, very thick, lc-curve2] (O) -- (Vs) node[above=2pt, font=\small] {$\bm v+\lambda\bm u$};
+    \draw[->, thick, lc-curve4] (V) -- (Vs) node[pos=0.35, below=1pt, font=\footnotesize] {$\lambda\bm u$};
+    \node[font=\small, text=lc-vector] at (1.65,0.68) {$S=\det[\bm u,\bm v]$};
     \node[font=\small] at (2.1,-0.75) {(a) 平行四边形有向面积与剪切不变性};
   \end{scope}
 
@@ -51,7 +51,7 @@
     \draw[->, very thick, lc-vector] (O) -- (U) node[below right] {$\bm u$};
     \draw[->, very thick, lc-curve3] (O) -- (V) node[left] {$\bm v$};
     \draw[->, very thick, lc-curve2] (O) -- (W) node[above left] {$\bm w$};
-    \draw[->, thick, lc-curve4, dashed] (O) -- (0,1.75) node[left, font=\footnotesize] {$\bm u\times\bm v$};
+    \draw[->, thick, lc-curve4, dashed] (O) -- (0,1.75) node[pos=0.78, left=2pt, font=\footnotesize] {$\bm u\times\bm v$};
 
     \node[font=\small] at (1.9,-0.75) {(b) 平行六面体有向体积 $(\bm u\times\bm v)\cdot\bm w$};
   \end{scope}

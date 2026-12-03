@@ -23,13 +23,13 @@
     \draw[->, very thick, lc-vector] (O) -- (V) node[midway, below right] {$\bm v$};
     \draw[->, very thick, lc-curve3] (O) -- (W) node[midway, above left] {$\bm w$};
     \draw[->, very thick, lc-curve2] (O) -- (VW) node[above right] {$\bm v+\bm w$};
-    \draw[->, thick, lc-curve4] (V) -- (W) node[midway, above right] {$\bm w-\bm v$};
+    \draw[->, thick, lc-curve4] (V) -- (W) node[pos=0.32, above right=0pt] {$\bm w-\bm v$};
     \fill[lc-ink] (O) circle (0.045) node[below left] {$O$};
     \node[font=\small] at (1.9,-0.85) {(a) 加法（平行四边形）与减法（三角形）};
   \end{scope}
 
   % Right panel: scalar multiplication
-  \begin{scope}[shift={(6.4,0)}]
+  \begin{scope}[shift={(7.3,0)}]
     \draw[->, lc-note] (-2.2,0) -- (2.6,0) node[right] {$x_1$};
     \draw[->, lc-note] (0,-1.8) -- (0,2.2) node[above] {$x_2$};
     \coordinate (O2) at (0,0);
