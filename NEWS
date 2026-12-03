@@ -1,6 +1,29 @@
 libre-compendium NEWS -- 重要变更历史
 
-* 0.1.0 开发进展
+* 0.1.0 (2026-12-04)
+
+** 新增计算机科学学科目录 cs/，接入数字逻辑电路（cs/digital-logic-circuits）
+   与数据科学导论（cs/introduction-to-data-science）两门课程，配套完整讲义、
+   分层习题集与 TikZ 插图。
+
+** 大幅扩充并完成核心数学与物理课程体系：
+   - math/advanced-algebra 重组为分篇架构并补全 18 章（含代数基础、向量与
+     线性方程组、矩阵分解、多项式环、Jordan/有理标准形、酉空间与张量），
+     配套 18 章习题集与 10 张 TikZ 插图；
+   - physics/general-physics 拆分为力学、热学、电磁学、振动与波动、光学
+     分篇并补全 20 章讲义、20 章习题集与 24 张 TikZ 插图；
+   - math/introduction-to-probability 扩充至 15 章（补全测度论、勒贝格积分、
+     特征函数、极限定理、条件期望与离散鞅论）及 19 张 TikZ 插图。
+
+** 升级构建与质量保障体系：支持 make -j 跨课程并行编译、V=0/V=1 输出
+   详略切换、configure 工具路径自动透传、单项目讲义/习题集增量依赖隔离；
+   升级 make check 校验所有 PDF/HTML/SVG 产物与最终日志，并自动生成
+   零 JavaScript 离线总目录页 dist/index.html。
+
+** 优化排版与跨平台阅读体验：在 lc-fonts.sty 中移除对已从 TeX Live 移
+   除的 Fandol 字体的硬编码回退；在 lc.css 中加入纯 CSS 自适应深色模式
+   与响应式 SVG 插图居中缩放；全局设置 \emergencystretch 并审计修复力学与
+   高等代数 TikZ 插图及长公式溢出。
 
 ** 重构并修复 HTML 构建链路：切换至 make4ht -l 与纯静态原生 MathML，
    实现零 JavaScript 离线阅读；清理旧适配层并补齐 ctexart、ctexbook、
