@@ -42,9 +42,9 @@
   \end{scope}
 
   % Right panel: Hohmann transfer orbit between r1 = 0.85 and r2 = 2.05
-  \begin{scope}[xshift=8.4cm,yshift=-0.1cm]
+  \begin{scope}[xshift=9.0cm,yshift=-0.1cm]
     % Central body M at (0,0)
-    \fill[lc-curve2] (0,0) circle (3.2pt) node[below left,color=lc-curve2] {$M$};
+    \fill[lc-curve2] (0,0) circle (3.2pt) node[below=4pt,color=lc-curve2] {$M$};
 
     % Inner circular orbit r1 = 0.85
     \draw[thick,draw=lc-def] (0,0) circle (0.85);
@@ -69,9 +69,9 @@
 
     % Radii annotations
     \draw[dotted,draw=lc-def] (0,0) -- (-0.85,0);
-    \node[below,color=lc-def,font=\footnotesize] at (-0.42,-0.02) {$r_1$};
+    \node[above,color=lc-def,font=\footnotesize] at (-0.42,0.02) {$r_1$};
     \draw[dotted,draw=lc-curve1] (0,0) -- (2.05,0);
-    \node[below,color=lc-curve1,font=\footnotesize] at (1.15,-0.02) {$r_2$};
+    \node[above,color=lc-curve1,font=\footnotesize] at (1.25,0.02) {$r_2$};
     \node[above,color=lc-curve2,font=\footnotesize] at (0.60,1.35) {霍曼转移半椭圆};
 
     \node[below,color=lc-ink] at (0.2,-2.15) {(b) 霍曼变轨转移示意图};

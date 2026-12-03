@@ -24,18 +24,18 @@
   \draw[dashed,draw=lc-note] (0,0) -- (P) node[midway,above left,color=lc-note] {$\bm r$};
   \fill[lc-ink] (P) circle (2.2pt) node[above left] {$P$};
 
-  % Relative velocity v' radially outward (25 deg)
-  \draw[->,very thick,draw=lc-curve1] (P) -- ++(25:1.15)
+  % Relative velocity v' at angle 68 deg (distinct from radial direction)
+  \draw[->,very thick,draw=lc-curve1] (P) -- ++(68:1.25)
     node[above right,color=lc-curve1] {$\bm v'$};
 
-  % Centrifugal force F_cf radially outward (shifted slightly or collinear longer arrow)
-  \draw[->,very thick,draw=lc-curve2] (P) ++(25:0.06) -- ++(25:1.75)
-    node[right,color=lc-curve2,yshift=-6pt] {$\bm F_{\text{离}}=m\omega^2\bm r_\perp$};
+  % Centrifugal force F_cf radially outward (25 deg)
+  \draw[->,very thick,draw=lc-curve2] (P) -- ++(25:1.65)
+    node[right,color=lc-curve2] {$\bm F_{\text{离}}=m\omega^2\bm r_\perp$};
 
-  % Coriolis force F_cor = -2m(omega x v') -> perpendicular to right of v' (-65 deg)
-  \draw[->,very thick,draw=lc-def] (P) -- ++(-65:1.35)
+  % Coriolis force F_cor = -2m(omega x v') -> perpendicular to right of v' (68 - 90 = -22 deg)
+  \draw[->,very thick,draw=lc-def] (P) -- ++(-22:1.35)
     node[below right,color=lc-def] {$\bm F_{\text{科}}=-2m\bm\omega\times\bm v'$};
 
-  % Right-angle marker between v' and F_cor
-  \draw[draw=lc-def] (P) ++(25:0.22) -- ++(-65:0.22) -- ++(205:0.22);
+  % Right-angle marker between v' (68 deg) and F_cor (-22 deg)
+  \draw[draw=lc-def] (P) ++(68:0.22) -- ++(-22:0.22) -- ++(248:0.22);
 \end{tikzpicture}

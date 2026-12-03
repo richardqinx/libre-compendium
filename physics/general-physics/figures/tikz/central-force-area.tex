@@ -14,21 +14,15 @@
   \draw[thick,draw=lc-curve1] (1.8,0) ellipse (2.6 and 1.87);
 
   % Force center O at focus (0,0)
-  \fill[lc-curve2] (0,0) circle (2.4pt) node[below left,color=lc-curve2] {力心 $O$};
+  \fill[lc-curve2] (0,0) circle (2.4pt) node[below right=2pt,color=lc-curve2] {力心 $O$};
 
-  % Swept area sector 1 (near periapsis, larger dtheta, shorter r): angles 155 to 205 deg from focus?
-  % Parameterize ellipse: x = 1.8 + 2.6*cos(E), y = 1.87*sin(E)
-  % Near periapsis (left side, E around 180 deg): E from 158 to 202
-  \fill[lc-vector!25,draw=lc-def,thick]
-    (0,0) -- ({1.8+2.6*cos(156)},{1.87*sin(156)})
-    plot[domain=156:204,samples=30] ({1.8+2.6*cos(\x)},{1.87*sin(\x)})
-    -- cycle;
+  % Swept area sector 1 (near periapsis, larger dtheta, shorter r)
+  \fill[lc-vector!22,draw=lc-def,thick]
+    (0,0) -- plot[domain=154:206,samples=30] ({1.8+2.6*cos(\x)},{1.87*sin(\x)}) -- cycle;
 
-  % Near apoapsis (right side, E around 0 deg): narrower angle E from -10 to 10
-  \fill[lc-vector!25,draw=lc-def,thick]
-    (0,0) -- ({1.8+2.6*cos(-9.5)},{1.87*sin(-9.5)})
-    plot[domain=-9.5:9.5,samples=30] ({1.8+2.6*cos(\x)},{1.87*sin(\x)})
-    -- cycle;
+  % Near apoapsis (right side, E around 0 deg): narrower angle E from -11 to 11
+  \fill[lc-vector!22,draw=lc-def,thick]
+    (0,0) -- plot[domain=-11:11,samples=30] ({1.8+2.6*cos(\x)},{1.87*sin(\x)}) -- cycle;
 
   % Position vector r and displacement dr at upper-right point (E = 58 deg)
   \coordinate (P) at ({1.8+2.6*cos(58)},{1.87*sin(58)});
@@ -42,9 +36,9 @@
   \fill[lc-ink] (P) circle (2.0pt) node[above right] {$m$};
 
   % Area labels
-  \node[color=lc-def,font=\footnotesize,anchor=east] at (-0.95,0.25) {$\Delta A_1$};
-  \node[color=lc-def,font=\footnotesize,fill=white,inner sep=1pt] at (3.25,0) {$\Delta A_2=\Delta A_1$（等时间 $\Delta t$）};
+  \node[color=lc-def,font=\footnotesize,anchor=east] at (-0.95,0.22) {$\Delta A_1$};
+  \node[color=lc-def,font=\footnotesize,anchor=west] at (4.5,0.0) {$\Delta A_2=\Delta A_1$（等时间 $\Delta t$）};
 
-  % Angular momentum L out of page annotation
-  \node[color=lc-ink,font=\footnotesize,anchor=west] at (-0.85,-1.55) {$\bm L=\bm r\times m\bm v=\text{常矢量}$（垂直轨道面）};
+  % Angular momentum L out of page annotation (below ellipse)
+  \node[color=lc-ink,font=\footnotesize] at (1.8,-2.22) {$\bm L=\bm r\times m\bm v=\text{常矢量}$（垂直轨道面）};
 \end{tikzpicture}

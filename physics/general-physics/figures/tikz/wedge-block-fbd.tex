@@ -33,28 +33,28 @@
 
     % Acceleration arrows
     \draw[->,very thick,draw=lc-curve1] (0.35,1.0) -- (-0.45,1.0) node[left,color=lc-curve1] {$\bm A$};
-    \node[below,color=lc-ink] at (2.1,-0.38) {(a) 整体系统（光滑接触）};
+    \node[below,color=lc-ink] at (2.1,-0.55) {(a) 整体系统（光滑接触）};
   \end{scope}
 
   % Right panel: Free-body diagram of block m
-  \begin{scope}[xshift=6.4cm]
+  \begin{scope}[xshift=6.5cm]
     % Dashed incline reference
-    \draw[dashed,draw=lc-note] (-0.9,{0.9*tan(\ang)+1.2}) -- (2.1,{-2.1*tan(\ang)+1.2});
+    \draw[dashed,draw=lc-note] (-0.9,{0.9*tan(\ang)+1.45}) -- (2.1,{-2.1*tan(\ang)+1.45});
 
-    % Block m at origin (0.6, 1.2)
-    \coordinate (B) at (0.6,1.2);
+    % Block m at origin (0.6, 1.45)
+    \coordinate (B) at (0.6,1.45);
     \begin{scope}[shift={(B)},rotate={-\ang}]
       \fill[lc-vector!22,draw=lc-def,thick] (-0.42,-0.26) rectangle (0.42,0.26);
-      \node[color=lc-def] at (0,0) {$m$};
+      \node[color=lc-def,font=\footnotesize] at (0.24,0.12) {$m$};
     \end{scope}
 
     % Forces on m: mg straight down, N perpendicular up-right, f_s (if rough) up-left
-    \draw[->,very thick,draw=lc-curve2] (B) -- ++(0,-1.55) node[below,color=lc-curve2] {$m\bm g$};
+    \draw[->,very thick,draw=lc-curve2] (B) -- ++(0,-1.45) node[right=2pt,color=lc-curve2] {$m\bm g$};
     \draw[->,very thick,draw=lc-curve1] (B) -- ++({1.35*sin(\ang)},{1.35*cos(\ang)})
       node[above right,color=lc-curve1] {$\bm N$};
     \draw[->,thick,dashed,draw=lc-def] (B) -- ++({-1.15*cos(\ang)},{1.15*sin(\ang)})
       node[above left,color=lc-def] {$\bm f$（粗糙时）};
 
-    \node[below,color=lc-ink] at (0.6,-0.38) {(b) 滑块 $m$ 隔离体受力图};
+    \node[below,color=lc-ink] at (0.6,-0.55) {(b) 滑块 $m$ 隔离体受力图};
   \end{scope}
 \end{tikzpicture}
