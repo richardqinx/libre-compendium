@@ -104,7 +104,7 @@ $(PDF_DIST)/$(2).pdf: $(PROJECT_SRC)/$(1).tex $(call doc_target_deps,$(1)) $$(CO
 
 $(HTML_DIST)/$(2)/index.html: $(PROJECT_SRC)/$(1).tex $(call doc_target_deps,$(1)) $$(COMMON_HTML_DEPS) $$(SVG_FILES)
 	@set -eu; hdir="$$(HTML_BUILD)/$(2)"; mkdir -p "$$$$hdir" "$$(HTML_DIST)/$(2)" "$$$$hdir/texmf-var"; \
-	  sh "$$(LC_ROOT)/common/build-aux/lc-version.sh" > "$$$$hdir/lc-version.tex"; \
+	  LC_ROOT="$$(LC_ROOT)" sh "$$(LC_ROOT)/common/build-aux/lc-version.sh" > "$$$$hdir/lc-version.tex"; \
 	  if test "$$(V)" = 1; then \
 	    (cd "$$$$hdir" && \
 	      TEXMFVAR="$$$$hdir/texmf-var" \

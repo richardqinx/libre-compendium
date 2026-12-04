@@ -32,7 +32,7 @@ PROJECT ?=
 V ?= 0
 
 LC_MAKEFLAGS = $(if $(filter 1,$(V)),,--no-print-directory)
-LC_TOOL_ENV = $(if $(strip $(DOC_TOOL_PATH)),PATH="$(DOC_TOOL_PATH):$$PATH" ,)
+LC_TOOL_ENV = $(if $(strip $(DOC_TOOL_PATH)),PATH="$(DOC_TOOL_PATH):$$PATH" ,)$(if $(strip $(PACKAGE_VERSION)),LC_VERSION="$(PACKAGE_VERSION)" ,)
 LC_TOOL_VARS = $(if $(strip $(LATEXMK)),LATEXMK="$(LATEXMK)") $(if $(strip $(MAKE4HT)),MAKE4HT="$(MAKE4HT)") $(if $(strip $(DVISVGM)),DVISVGM="$(DVISVGM)") $(if $(strip $(PDFCAIRO)),PDFCAIRO="$(PDFCAIRO)")
 SELECTED_PROJECTS = $(if $(strip $(PROJECT)),$(PROJECT),$(DOC_PROJECTS))
 UNKNOWN_PROJECTS = $(filter-out $(DOC_PROJECTS),$(SELECTED_PROJECTS))
@@ -47,7 +47,7 @@ SVG_TARGETS = $(addprefix svg-,$(DOC_PROJECTS))
 
 all: pdf html svg
 	@if test "$(V)" != 1; then printf '  INDEX dist/index.html\n'; fi; \
-	sh "$(abs_top_srcdir)/build-aux/gen-index.sh" "$(abs_top_srcdir)" "$(abs_builddir)/dist" $(DOC_PROJECTS)
+	$(LC_TOOL_ENV)sh "$(abs_top_srcdir)/build-aux/gen-index.sh" "$(abs_top_srcdir)" "$(abs_builddir)/dist" $(DOC_PROJECTS)
 
 list-projects:
 	@for p in $(DOC_PROJECTS); do echo $$p; done
@@ -57,13 +57,13 @@ pdf: $(addprefix pdf-,$(SELECTED_PROJECTS))
 html: $(addprefix html-,$(SELECTED_PROJECTS))
 	@if test "$(DOC_ENABLE_HTML)" != yes; then exit 0; fi; \
 	if test "$(V)" != 1; then printf '  INDEX dist/index.html\n'; fi; \
-	sh "$(abs_top_srcdir)/build-aux/gen-index.sh" "$(abs_top_srcdir)" "$(abs_builddir)/dist" $(DOC_PROJECTS)
+	$(LC_TOOL_ENV)sh "$(abs_top_srcdir)/build-aux/gen-index.sh" "$(abs_top_srcdir)" "$(abs_builddir)/dist" $(DOC_PROJECTS)
 
 svg: $(addprefix svg-,$(SELECTED_PROJECTS))
 
 dist-index:
 	@if test "$(V)" != 1; then printf '  INDEX dist/index.html\n'; fi; \
-	sh "$(abs_top_srcdir)/build-aux/gen-index.sh" "$(abs_top_srcdir)" "$(abs_builddir)/dist" $(DOC_PROJECTS)
+	$(LC_TOOL_ENV)sh "$(abs_top_srcdir)/build-aux/gen-index.sh" "$(abs_top_srcdir)" "$(abs_builddir)/dist" $(DOC_PROJECTS)
 
 $(PDF_TARGETS): pdf-%:
 	+@$(LC_TOOL_ENV)$(MAKE) $(LC_MAKEFLAGS) -C "$(abs_top_srcdir)/$*" \

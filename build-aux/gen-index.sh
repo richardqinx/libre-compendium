@@ -70,6 +70,10 @@ category_label() {
 version_str=
 if command -v git >/dev/null 2>&1 && git -C "$srcdir" rev-parse --verify HEAD >/dev/null 2>&1; then
   version_str=$(git -C "$srcdir" describe --tags --always --dirty 2>/dev/null || true)
+elif test -n "${LC_VERSION:-}"; then
+  version_str=$LC_VERSION
+elif test -f "$srcdir/configure.ac"; then
+  version_str=$(sed -n 's/^AC_INIT(\[[^]]*\],[[:space:]]*\[\([^]]*\)\].*/\1/p' "$srcdir/configure.ac" | head -n 1)
 fi
 
 {

@@ -17,8 +17,29 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with libre-compendium.  If not, see <https://www.gnu.org/licenses/>.
-if git rev-parse --verify HEAD >/dev/null 2>&1; then
-  printf '\\lcsetversion{%s}{%s}{%s}\n' "$(git describe --tags --always --dirty)" "$(git rev-parse --short HEAD)" "$(git log -1 --format=%cs)"
+if command -v git >/dev/null 2>&1 && git rev-parse --verify HEAD >/dev/null 2>&1; then
+  printf '\\lcsetversion{%s}{%s}{%s}\n' \
+    "$(git describe --tags --always --dirty)" \
+    "$(git rev-parse --short HEAD)" \
+    "$(git log -1 --format=%cs)"
+  exit 0
+fi
+
+ver=${LC_VERSION:-}
+if test -z "$ver"; then
+  cfg="${LC_ROOT:-.}/configure.ac"
+  if test -f "$cfg"; then
+    ver=$(sed -n 's/^AC_INIT(\[[^]]*\],[[:space:]]*\[\([^]]*\)\].*/\1/p' "$cfg" | head -n 1)
+  fi
+fi
+
+date_str=${LC_DATE:-}
+if test -z "$date_str" && test -n "${SOURCE_DATE_EPOCH:-}"; then
+  date_str=$(date -u -d "@$SOURCE_DATE_EPOCH" +%Y-%m-%d 2>/dev/null || true)
+fi
+
+if test -n "$ver"; then
+  printf '\\lcsetversion{%s}{%s}{%s}\n' "$ver" "${LC_COMMIT:-release}" "$date_str"
 else
-  printf '\\lcsetversion{unversioned}{none}{}\n'
+  printf '\\lcsetversion{unversioned}{none}{%s}\n' "$date_str"
 fi
