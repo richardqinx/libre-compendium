@@ -1,0 +1,60 @@
+\begin{circuitikz}[font=\small]
+  % (a) D -> JK (D = J Q_bar + K_bar Q) using D FF
+  \begin{scope}
+    \node[and port] (aj) at (2.4, 2.6) {};
+    \node[and port] (ak) at (2.4, 1.0) {};
+    \node[not port] (nk) at (0.85, 0.8) {};
+    \node[or port]  (od) at (4.1, 1.8) {};
+
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (5.2, 0.5) rectangle (6.6, 2.6);
+    \node[right, font=\scriptsize] at (5.2, 1.8) {$1D$};
+    \node[right, font=\scriptsize] at (5.38, 1.0) {$C1$};
+    \draw (5.2, 1.12) -- (5.4, 1.0) -- (5.2, 0.88);
+    \node[left,  font=\scriptsize] at (6.6, 2.15) {$Q$};
+    \node[left,  font=\scriptsize] at (6.6, 1.0)  {$\lnotbar{Q}$};
+
+    \draw (-0.1, 0 |- aj.in 2) node[left] {$J$} -- (aj.in 2);
+    \draw (-0.1, 0 |- nk.in)   node[left] {$K$} -- (nk.in);
+    \draw (nk.out) |- (ak.in 2);
+    \draw (-0.1, 0.15) node[left] {$CP$} -- (4.9, 0.15) -- (4.9, 1.0) -- (5.2, 1.0);
+
+    \draw (aj.out) -- (3.1, 0 |- aj.out) |- (od.in 1);
+    \draw (ak.out) -- (3.1, 0 |- ak.out) |- (od.in 2);
+    \draw (od.out) -- (5.2, 1.8);
+
+    \draw (6.6, 2.15) -- (7.4, 2.15);
+    \draw (6.6, 1.0)  -- (7.4, 1.0);
+    % Feedback Q_bar -> aj.in 1 (top y = 3.35), Q -> ak.in 1 (bottom y = -0.25)
+    \draw[lc-def]  (6.9, 1.0)  to[short, *-] (6.9, 3.35)  -- (1.25, 3.35)  |- (aj.in 1);
+    \draw[lc-hint] (7.15, 2.15) to[short, *-] (7.15, -0.25) -- (1.25, -0.25) |- (ak.in 1);
+
+    \node[below=5mm, text=lc-ink] at (3.5, -0.35) {(a) D $\to$ JK};
+  \end{scope}
+
+  % (b) D -> RS (D = S + R_bar Q)
+  \begin{scope}[xshift=8.8cm]
+    \node[not port] (nr) at (0.85, 0.9) {};
+    \node[and port] (ar) at (2.4, 1.1) {};
+    \node[or port]  (os) at (4.1, 1.8) {};
+
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (5.2, 0.5) rectangle (6.6, 2.6);
+    \node[right, font=\scriptsize] at (5.2, 1.8) {$1D$};
+    \node[right, font=\scriptsize] at (5.38, 1.0) {$C1$};
+    \draw (5.2, 1.12) -- (5.4, 1.0) -- (5.2, 0.88);
+    \node[left,  font=\scriptsize] at (6.6, 2.15) {$Q$};
+    \node[left,  font=\scriptsize] at (6.6, 1.0)  {$\lnotbar{Q}$};
+
+    \draw (-0.1, 2.55) node[left] {$S$} -- (3.1, 2.55) |- (os.in 1);
+    \draw (-0.1, 0 |- nr.in) node[left] {$R$} -- (nr.in);
+    \draw (nr.out) |- (ar.in 2);
+    \draw (ar.out) -- (3.1, 0 |- ar.out) |- (os.in 2);
+    \draw (os.out) -- (5.2, 1.8);
+    \draw (-0.1, 0.15) node[left] {$CP$} -- (4.9, 0.15) -- (4.9, 1.0) -- (5.2, 1.0);
+
+    \draw (6.6, 2.15) -- (7.3, 2.15);
+    \draw (6.6, 1.0)  -- (7.3, 1.0);
+    \draw[lc-hint] (6.95, 2.15) to[short, *-] (6.95, 3.15) -- (1.25, 3.15) |- (ar.in 1);
+
+    \node[below=5mm, text=lc-ink] at (3.4, -0.35) {(b) D $\to$ RS（须满足 $RS=0$）};
+  \end{scope}
+\end{circuitikz}

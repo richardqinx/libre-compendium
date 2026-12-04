@@ -1,0 +1,45 @@
+\begin{tikzpicture}[font=\small]
+  % Waveform for NAND-based Basic RS Latch showing set, hold, reset, invalid (0,0),
+  % and staggered release (0,0) -> (1,0) -> (1,1)
+
+  % S_bar: 1 -> 0[0.8..1.8] -> 1 -> 0[3.8..5.0] -> 1 -> 0[6.4..7.2] -> 1
+  \node[left=1.5mm] at (0, 3.25) {$\lnotbar{S}$};
+  \draw[lc curve 1, line width=0.9pt]
+    (0, 3.5) -- (0.8, 3.5) -- (0.8, 3.0) -- (1.8, 3.0) -- (1.8, 3.5)
+    -- (3.8, 3.5) -- (3.8, 3.0) -- (5.0, 3.0) -- (5.0, 3.5)
+    -- (6.4, 3.5) -- (6.4, 3.0) -- (7.2, 3.0) -- (7.2, 3.5) -- (8.8, 3.5);
+
+  % R_bar: 1 -> 0[2.4..3.2] -> 1 -> 0[6.4..7.9] -> 1 (staggered release at 7.2..7.9!)
+  \node[left=1.5mm] at (0, 2.25) {$\lnotbar{R}$};
+  \draw[lc curve 1, line width=0.9pt]
+    (0, 2.5) -- (2.4, 2.5) -- (2.4, 2.0) -- (3.2, 2.0) -- (3.2, 2.5)
+    -- (6.4, 2.5) -- (6.4, 2.0) -- (7.9, 2.0) -- (7.9, 2.5) -- (8.8, 2.5);
+
+  % Q (init 0): 1 at [0.8..2.4], 0 at [2.4..3.8], 1 at [3.8..7.2],
+  % at [6.4..7.2] both Q and Q_bar = 1 (forbidden!); at 7.2 S_bar releases first while R_bar=0 -> Q goes 0!
+  \node[left=1.5mm, text=lc-hint] at (0, 1.25) {$Q$};
+  \draw[draw=lc-hint, line width=0.95pt]
+    (0, 1.0) -- (0.8, 1.0) -- (0.8, 1.5) -- (2.4, 1.5) -- (2.4, 1.0)
+    -- (3.8, 1.0) -- (3.8, 1.5) -- (7.2, 1.5) -- (7.2, 1.0) -- (8.8, 1.0);
+
+  % Q_bar (init 1): 0 at [0.8..2.4], 1 at [2.4..3.8], 0 at [3.8..6.4], 1 at [6.4..8.8]
+  \node[left=1.5mm, text=lc-force] at (0, 0.25) {$\lnotbar{Q}$};
+  \draw[lc curve 2, line width=0.95pt]
+    (0, 0.5) -- (0.8, 0.5) -- (0.8, 0.0) -- (2.4, 0.0) -- (2.4, 0.5)
+    -- (3.8, 0.5) -- (3.8, 0.0) -- (6.4, 0.0) -- (6.4, 0.5) -- (8.8, 0.5);
+
+  % Vertical dashed phase guides
+  \foreach \x in {0.8, 1.8, 2.4, 3.2, 3.8, 5.0, 6.4, 7.2, 7.9} {
+    \draw[lc aux] (\x, -0.15) -- (\x, 3.7);
+  }
+
+  % Phase annotations at bottom
+  \node[font=\scriptsize, text=lc-note]  at (1.3, -0.4) {置 1};
+  \node[font=\scriptsize, text=lc-note]  at (2.1, -0.4) {保持};
+  \node[font=\scriptsize, text=lc-note]  at (2.8, -0.4) {置 0};
+  \node[font=\scriptsize, text=lc-note]  at (4.4, -0.4) {置 1};
+  \node[font=\scriptsize, text=lc-note]  at (5.7, -0.4) {保持};
+  \node[font=\scriptsize, text=lc-force] at (6.8, -0.4) {禁用};
+  \node[font=\scriptsize, text=lc-def]   at (7.55, -0.4) {置 0};
+  \node[font=\scriptsize, text=lc-note]  at (8.35, -0.4) {保持};
+\end{tikzpicture}

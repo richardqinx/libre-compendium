@@ -78,13 +78,42 @@
     \lnotbar{R} + \lnotbar{S} = 1 \quad (\text{等价于 } RS = 0).
   \end{cases}
 \end{equation}
-\begin{remark}[禁用态 $(0,0)$ 的“同时撤除”与“分时撤除”]
-  对与非门基本 RS 触发器，若 $(\lnotbar{S},\lnotbar{R})$ 由 $(0,0)$ \emph{同时}跳回 $(1,1)$，因两门延迟竞争将导致终态不确定；但若\emph{分时撤除}（例如先 $\lnotbar{S}$ 回 $1$、再 $\lnotbar{R}$ 回 $1$，即 $(0,0)\to(1,0)\to(1,1)$），则在中间阶段 $(1,0)$ 已完成确定置 $0$，不会出现不定态——\textbf{分时撤除时，终态由最后撤除的有效端唯一决定}。
+\begin{remark}[禁用态 $(0,0)$ 的“同时撤除”与“分时撤除”及其波形演练]
+  如图~\ref{fig:ch04-nand-rs-wave} 所示：当 $(\lnotbar{S}, \lnotbar{R})=(0,0)$ 时，两个与非门同时被迫输出 $Q = \lnotbar{Q} = 1$（禁用状态）；随后若 $\lnotbar{S}$ 先恢复为 $1$ 而 $\lnotbar{R}$ 仍保持 $0$（即经历 $(0,0) \to (1,0) \to (1,1)$ 的\textbf{分时撤除}），则在 $(1,0)$ 阶段确立 $Q=0, \lnotbar{Q}=1$，撤至 $(1,1)$ 后稳定保持置 $0$ 态。\textbf{分时撤除时，终态由最后撤除的有效信号端唯一决定}；只有同时由 $(0,0)\to(1,1)$ 时才会因两门延迟不等而产生不定态竞争。
 \end{remark}
+
+\lcfigure[
+  caption={与非门基本 RS 触发器工作波形图（含禁用态 $(0,0)$ 的分时撤除过程）},
+  label={fig:ch04-nand-rs-wave},
+  placement=htbp
+]{ch04-nand-rs-wave}
 
 \subsection{用或非门组成的基本 RS 触发器}
 
-若将两个二输入或非门交叉耦合，则得到高电平有效的\textbf{或非门基本 RS 触发器}，如图~\ref{fig:ch04-basic-rs}(b) 所示。注意其输入端位置与与非门型对调：$R$ 接在输出 $Q$ 所在或非门上，$S$ 接在输出 $\lnotbar{Q}$ 所在或非门上。两种基本 RS 触发器的特性对照见表~\ref{tab:basic-rs}。
+若将两个二输入或非门交叉耦合，则得到高电平有效的\textbf{或非门基本 RS 触发器}，如图~\ref{fig:ch04-basic-rs}(b) 所示。初学者务必注意其输入端位置与与非门型刚好对调：$R$ 接在输出 $Q$ 所在或非门 $G_1$ 上，$S$ 接在输出 $\lnotbar{Q}$ 所在或非门 $G_2$ 上。按高电平有效分析四种输入组合：
+\begin{itemize}
+  \item $S=1, R=0$（置 $1$）：由 $S=1$ 使 $G_2$ 输出 $\lnotbar{Q}=0$；再由 $R=0, \lnotbar{Q}=0$ 使 $G_1$ 输出 $Q=1$；
+  \item $S=0, R=1$（置 $0$）：由 $R=1$ 使 $G_1$ 输出 $Q=0$；再由 $S=0, Q=0$ 使 $G_2$ 输出 $\lnotbar{Q}=1$；
+  \item $S=0, R=0$（保持）：正反馈自锁，$\qnext = \qcurr$；
+  \item $S=1, R=1$（禁用/不定）：此时 $Q = \lnotbar{Q} = 0$，撤除后状态不确定，故有约束条件 $RS=0$（等价于卡诺图上 $RS=11$ 填无关项 $\dc$）。
+\end{itemize}
+将 $S, R, \qcurr$ 填入次态 $\qnext$ 的卡诺图并圈选 $(10)$ 列与 $(00)$ 列底格 $\lnotbar{R}\qcurr$：
+\[
+  \begin{array}{c|cccc}
+    \toprule
+    \qcurr \backslash SR & 00 & 01 & 11 & 10 \\
+    \midrule
+    0 & 0 & 0 & \dc & 1 \\
+    1 & 1 & 0 & \dc & 1 \\
+    \bottomrule
+  \end{array}
+  \qquad\Longrightarrow\qquad
+  \begin{cases}
+    \qnext = S + \lnotbar{R}\,\qcurr, \\
+    RS = 0.
+  \end{cases}
+\]
+可见\textbf{与非门型与或非门型基本 RS 触发器在逻辑功能与特性方程上完全对偶等价}，仅有效触发电平相反（见表~\ref{tab:basic-rs}）。
 
 \begin{table}[htbp]
   \centering
@@ -103,8 +132,8 @@
   \end{tabular}
 \end{table}
 
-\begin{remark}[典型集成基本 RS 触发器与工程应用]
-  常用集成基本 RS 锁存器有 TTL 芯片 \textbf{74LS279}（内含 4 个低电平有效与非门基本 RS 触发器，其中第 1、3 路具有双与输入端 $1\lnotbar{S}_A, 1\lnotbar{S}_B$ 与 $3\lnotbar{S}_A, 3\lnotbar{S}_B$）以及 CMOS 芯片 \textbf{CC4044}（带三态输出使能端 $EN$，$EN=1$ 时工作、$EN=0$ 时禁止）。在硬件工程中，基本 RS 触发器常用于\textbf{机械开关消抖}（Debounce），利用其“保持”功能滤除按键触点弹跳引起的毛刺脉冲。
+\begin{remark}[典型集成基本 RS 触发器与机械开关消抖应用]
+  常用集成基本 RS 锁存器有 TTL 芯片 \textbf{74LS279}（内含 4 个低电平有效与非门基本 RS 触发器，其中第 1、3 路具有双与输入端 $1\lnotbar{S}_A, 1\lnotbar{S}_B$ 与 $3\lnotbar{S}_A, 3\lnotbar{S}_B$）以及 CMOS 芯片 \textbf{CC4044}（带三态输出使能端 $EN$，$EN=1$ 时工作、$EN=0$ 时禁止）。在数字实验硬件中，基本 RS 触发器最经典的用途是\textbf{机械开关消抖}（Debounce）：将单刀双掷按键开关的公共端接地、两个静触点分别经上拉电阻接至与非门型基本 RS 触发器的 $\lnotbar{S}, \lnotbar{R}$ 端。按键按下瞬间触点虽会在触点间产生数毫秒弹跳（在 $0$ 与 $1$ 间反复通断，但不会同时接通另一侧），触发器在首次触及 $0$ 时即立即翻转，而在弹跳悬空的 $(1,1)$ 阶段依靠“保持”功能锁定状态，从而输出毫无毛刺的干净阶跃信号。
 \end{remark}
 
 % ======================================================================
@@ -156,16 +185,45 @@
   \end{tabular}
 \end{table}
 
+\begin{example}[title={同步 RS 触发器的波形分析规则}]\label{ex:sync-rs-wave}
+  分析同步 RS 触发器（正电平 $CP=1$ 有效）输出 $Q$ 的波形时，应把握两条准则：
+  \begin{enumerate}
+    \item 当 $CP=0$ 时，无论 $S, R$ 如何变化，$Q$ 严格\textbf{保持不变}；
+    \item 在 $CP=1$ 持续期间，触发器始终“透明”响应输入 $(S, R)$：$10$ 置 $1$、$01$ 置 $0$、$00$ 保持；若在 $CP=1$ 期间允许范围内出现多次 $(S,R)$ 翻转，输出 $Q$ 也会随之多次跳变。若触发器初始状态未知（例如电路刚上电），则输出一直维持“未知（$\times$）”直至首次遇到 $CP=1$ 期间的有效置 $0$ 或置 $1$ 脉冲后才确定。
+  \end{enumerate}
+\end{example}
+
 \subsection{同步 D 触发器与“空翻”现象}
 
-为彻底消除同步 RS 触发器 $RS=0$ 的约束条件，可在 $S, R$ 之间接入一个反相器，令 $S=D$、$R=\lnotbar{D}$，使 $S$ 与 $R$ 恒互补，即得\textbf{同步 D 触发器}（又称\textbf{电平敏感 D 锁存器}，D Latch）。若直接利用门 $G_3$ 的输出 $\lnotbar{D \cdot CP}$ 馈入 $G_4$，还可省去反相器，得到如图~\ref{fig:ch04-sync-ff}(b) 所示的简化电路。
-
-将 $S=D, R=\lnotbar{D}$ 代入式~\eqref{eq:sync-rs}，得同步 D 触发器的特性方程：
+为彻底消除同步 RS 触发器 $RS=0$ 的约束条件，可在 $S, R$ 之间接入一个反相器，令 $S=D$、$R=\lnotbar{D}$，使 $S$ 与 $R$ 恒互补，即得\textbf{同步 D 触发器}（又称\textbf{电平敏感 D 锁存器}，D Latch）。若直接利用门 $G_3$ 的输出 $\lnotbar{D \cdot CP}$ 馈入 $G_4$，还可省去反相器，得到如图~\ref{fig:ch04-sync-ff}(b) 所示的简化电路——下面用逻辑代数验证其完全等价性：门 $G_3$ 输出 $\lnotbar{S'} = \lnotbar{D\cdot CP}$，送入门 $G_4$ 与 $CP$ 相与非，得
+\[
+  \lnotbar{R'} = \lnotbar{\lnotbar{D\cdot CP}\cdot CP}
+               = D\cdot CP + \lnotbar{CP}
+               = D + \lnotbar{CP}
+               = \lnotbar{\lnotbar{D}\cdot CP},
+\]
+与接有反相器时 $G_4$ 输出完全一致！将 $S=D, R=\lnotbar{D}$ 代入式~\eqref{eq:sync-rs}，得同步 D 触发器的特性方程：
 \begin{equation}
   \label{eq:sync-d}
   \qnext = D + D\qcurr = D \qquad (CP=1 \text{ 期间有效，无约束}).
 \end{equation}
-即在 $CP=1$ 期间，输出 $Q$ 透明地跟随输入 $D$ 变化；当 $CP$ 回到 $0$ 时，锁存 $CP$ 下降沿瞬间 $D$ 的取值。典型集成芯片有 \textbf{74LS375}（4 位双稳态 D 锁存器）和 \textbf{CC4042}（带极性控制端 $\mathrm{POL}$：$\mathrm{POL}=1$ 时 $CP=1$ 有效；$\mathrm{POL}=0$ 时 $CP=0$ 有效）。
+即在 $CP=1$ 期间，输出 $Q$ 透明地跟随输入 $D$ 变化；当 $CP$ 回到 $0$ 时，锁存 $CP$ 下降沿瞬间 $D$ 的取值。同步 D 触发器的 4 行特性表与驱动表见表~\ref{tab:sync-d}。典型集成芯片有 \textbf{74LS375}（4 位双稳态 D 锁存器）和 \textbf{CC4042}（带极性控制端 $\mathrm{POL}$：$\mathrm{POL}=1$ 时 $CP=1$ 有效，在下降沿锁存；$\mathrm{POL}=0$ 时 $CP=0$ 有效，在上升沿锁存）。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{D 触发器的特性表（左）与驱动表（右）}\label{tab:sync-d}
+  \begin{tabular}{cc|c||cc|c}
+    \toprule
+    $D$ & $\qcurr$ & $\qnext$ & $\qcurr$ & $\qnext$ & $D$ \\
+    \midrule
+    0 & 0 & 0 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0 & 1 & 1 \\
+    1 & 0 & 1 & 1 & 0 & 0 \\
+    1 & 1 & 1 & 1 & 1 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{pitfall}[同步触发器的致命缺陷——空翻]
   \label{pit:race-around}
@@ -204,17 +262,29 @@
 
 在 GB/T 4728 国标符号中，时钟端内侧的\textbf{动态触发三角形}（$\triangleright$）代表边沿触发：无外部小圆圈表示上升沿触发（如 TTL 芯片 \textbf{74LS74}、CMOS 芯片 \textbf{CC4013}），带外部小圆圈表示下降沿触发，如图~\ref{fig:ch04-edge-dff}(b) 所示。
 
-\begin{remark}[异步置位端与异步复位端]
-  集成边沿触发器通常还提供\textbf{异步置 $1$ 端}（$\lnotbar{S_D}$ 或 $S_D$）与\textbf{异步置 $0$ 端}（$\lnotbar{R_D}$ 或 $R_D$），用于系统上电清零或预置初态。它们\textbf{不受时钟 $CP$ 控制}且具有最高优先级：
-  \begin{itemize}
-    \item \textbf{74LS74}（上升沿 D）与 \textbf{74LS112}（下降沿 JK）的 $\lnotbar{S_D}, \lnotbar{R_D}$ 为\textbf{低电平有效}，正常工作时必须接高电平（$1$）；
-    \item \textbf{CC4013}（上升沿 D）与 \textbf{CC4027}（上升沿 JK）的 $S_D, R_D$ 为\textbf{高电平有效}，正常工作时必须接低电平（$0$）。
-  \end{itemize}
+\begin{remark}[常见集成边沿触发器参数对照表（考试做题必查）]
+  集成边沿触发器通常还提供\textbf{异步置 $1$ 端}（$\lnotbar{S_D}$ 或 $S_D$）与\textbf{异步置 $0$ 端}（$\lnotbar{R_D}$ 或 $R_D$），用于系统上电清零或预置初态。它们\textbf{不受时钟 $CP$ 控制}且具有最高优先级。常见 TTL 与 CMOS 型号的关键参数对照见表~\ref{tab:edge-ff-ics}，在分析电路或画波形前务必先核查触发沿与异步端有效电平：
 \end{remark}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{常用集成边沿触发器核心参数对照表}\label{tab:edge-ff-ics}
+  \begin{tabular}{l|cc|cc|l}
+    \toprule
+    芯片型号 & 逻辑类型 & 工艺 & 有效时钟沿 & 异步置位/复位有效电平 & 正常工作静态偏置 \\
+    \midrule
+    \textbf{74LS74}  & 双 D 触发器  & TTL  & 上升沿（$\clkedge$） & 低电平有效（$\lnotbar{S_D}, \lnotbar{R_D}$） & 必须接高电平 $1$ \\
+    \textbf{CC4013}  & 双 D 触发器  & CMOS & 上升沿（$\clkedge$） & 高电平有效（$S_D, R_D$） & 必须接低电平 $0$ \\
+    \textbf{74LS112} & 双 JK 触发器 & TTL  & 下降沿（$\clkfall$） & 低电平有效（$\lnotbar{S_D}, \lnotbar{R_D}$） & 必须接高电平 $1$ \\
+    \textbf{CC4027}  & 双 JK 触发器 & CMOS & 上升沿（$\clkedge$） & 高电平有效（$S_D, R_D$） & 必须接低电平 $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{边沿 JK 触发器}
 
-在边沿 D 触发器输入端增加组合反馈逻辑，使
+在边沿 D 触发器输入端增加由两个与门、一个反相器和一个或门组成的反馈组合网络，将 $\lnotbar{Q}$ 与 $Q$ 引回输入端（如图~\ref{fig:ch04-edge-jk-struct} 所示，若改用全与非/或非门实现仅需 3 个门电路），使
 \begin{equation}
   D = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr,
 \end{equation}
@@ -223,6 +293,12 @@
   \label{eq:edge-jk}
   \qnext = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr \qquad (\text{无约束，仅在 } CP \text{ 触发沿有效}).
 \end{equation}
+
+\lcfigure[
+  caption={由边沿 D 触发器加组合反馈网络构成边沿 JK 触发器的逻辑结构图},
+  label={fig:ch04-edge-jk-struct},
+  placement=htbp
+]{ch04-edge-jk-struct}
 
 对照特性方程可知，JK 触发器在保留 RS 触发器全部三种功能的基础上，将原本禁用的 $11$ 状态转化为极有用的\textbf{翻转（计数）功能}，完整 8 行特性表见表~\ref{tab:edge-jk}。
 
@@ -266,11 +342,27 @@
 
 \subsection{五类时钟触发器的功能与激励表汇总}
 
-除 RS、JK、D 三类外，工程中还定义两类专用计数触发器：
+除 RS、JK、D 三类外，工程中还定义两类专用计数触发器，其特性表与逻辑定义见表~\ref{tab:t-ff-truth}：
 \begin{itemize}
   \item \textbf{T 触发器}：$T=0$ 时保持、$T=1$ 时翻转，特性方程为 $\qnext = T\lnotbar{\qcurr} + \lnotbar{T}\qcurr = T \lxor \qcurr$；
-  \item \textbf{$T'$ 触发器}：令 T 触发器恒有 $T=1$，每来一个时钟有效沿即翻转一次，特性方程为 $\qnext = \lnotbar{\qcurr}$。
+  \item \textbf{$T'$ 触发器}：令 T 触发器恒有 $T=1$，每来一个时钟有效沿即翻转一次（二分频），特性方程为 $\qnext = \lnotbar{\qcurr}$。
 \end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{T 触发器（左）与 $T'$ 触发器（右）特性表}\label{tab:t-ff-truth}
+  \begin{tabular}{cc|cl||c|cl}
+    \toprule
+    $T$ & $\qcurr$ & $\qnext$ & 功能 & $\qcurr$ & $\qnext$ & 功能 \\
+    \midrule
+    0 & 0 & 0 & 保持 & 0 & 1 & 翻转 \\
+    0 & 1 & 1 & 保持 & 1 & 0 & 翻转 \\
+    1 & 0 & 1 & 翻转 & & & \\
+    1 & 1 & 0 & 翻转 & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 在第五章设计时序逻辑电路时，需要根据状态转换要求（已知 $\qcurr \to \qnext$）反推触发器输入端应加的信号，这一反查表称为\textbf{驱动表}（或\textbf{激励表}）。表~\ref{tab:ff-summary} 与表~\ref{tab:ff-excitation} 给出了全部五类触发器的特性方程与激励表，务必熟记。
 
@@ -354,12 +446,18 @@
   \label{ex:d-convert}
   已有 D 触发器特性方程 $\qnext = D$，因此只需将目标特性方程右端直接作为 $D$ 的驱动表达式：
   \begin{itemize}
-    \item \textbf{D $\to$ JK}：$D = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$（需两个与门、一个或门和一个反相器）；
-    \item \textbf{D $\to$ RS}：$D = S + \lnotbar{R}\qcurr$（约束 $RS=0$）；
+    \item \textbf{D $\to$ JK}：$D = J\lnotbar{\qcurr} + \lnotbar{K}\qcurr$（需两个与门、一个或门和一个反相器，见图~\ref{fig:ch04-d-convert}(a)）；
+    \item \textbf{D $\to$ RS}：$D = S + \lnotbar{R}\qcurr$（约束 $RS=0$，需一个与门、一个或门和一个反相器，见图~\ref{fig:ch04-d-convert}(b)）；
     \item \textbf{D $\to$ T}：$D = T \lxor \qcurr$（外加一个异或门，见图~\ref{fig:ch04-ff-convert}(c)）；
     \item \textbf{D $\to$ $T'$}：$D = \lnotbar{\qcurr}$（直接将 $\lnotbar{Q}$ 接回 $D$ 端，无须任何外部门电路）。
   \end{itemize}
 \end{example}
+
+\lcfigure[
+  caption={由 D 触发器转换得到的 JK 与 RS 触发器逻辑电路图},
+  label={fig:ch04-d-convert},
+  placement=htbp
+]{ch04-d-convert}
 
 % ======================================================================
 \section{触发器的电气特性与时序参数}
@@ -374,8 +472,8 @@
 ]{ch04-waveforms}
 
 \begin{enumerate}
-  \item \textbf{建立时间（Setup Time，$t_{\mathrm{su}}$ 或 $t_{\mathrm{set}}$）}：在时钟有效沿到达\emph{之前}，输入数据信号（如 $D, J, K$）必须提前保持稳定的最短时间。若违反建立时间要求，触发器可能进入亚稳态（Metastability）或采错数据。
-  \item \textbf{保持时间（Hold Time，$t_{\mathrm{h}}$）}：在时钟有效沿到达\emph{之后}，输入数据信号必须继续保持不变的最短时间。
+  \item \textbf{建立时间（Setup Time，$t_{\mathrm{su}}$ 或 $t_{\mathrm{set}}$）}：在时钟有效沿到达\emph{之前}，输入数据信号（如 $D, J, K$）必须提前保持稳定的最短时间，保证主锁存器内部节点已完成稳定充电与建立。
+  \item \textbf{保持时间（Hold Time，$t_{\mathrm{h}}$）}：在时钟有效沿到达\emph{之后}，输入数据信号必须继续保持不变的最短时间，保证从锁存器/采样门在关断输入通道期间不会漏入新态。若违反 $t_{\mathrm{su}}$ 或 $t_{\mathrm{h}}$，交叉耦合正反馈环会卡在高低逻辑阈值之间的不稳定平衡点，发生\textbf{亚稳态（Metastability）}——输出长期振荡或经过不可预测的恢复时间才随机跌向 $0$ 或 $1$。
   \item \textbf{传输延迟时间（Propagation Delay，$t_{PHL}, t_{PLH}$）}：从时钟有效触发沿到达（$50\%$ 幅度处）开始，至输出端 $Q$ 完成翻转（$50\%$ 幅度处）所经历的时间。其中 $t_{PHL}$ 为输出由高变低的延迟，$t_{PLH}$ 为输出由低变高的延迟。例如，典型 TTL 边沿 D 触发器 7474 的手册指标为 $t_{PHL} \le \qty{40}{ns}$、$t_{PLH} \le \qty{25}{ns}$。
   \item \textbf{最高时钟频率（Maximum Clock Frequency，$f_{\max}$）}：触发器能可靠翻转的时钟频率上限。由于内部门级联存在固有延迟，实际工作时钟频率 $f_{CP}$ 必须满足 $f_{CP} \le f_{\max}$（例如 7474 的典型指标为 $f_{\max} \ge \qty{15}{MHz}$，即工作时应控制 $f_{CP} \le \qty{15}{MHz}$）。在同步时序系统中，相邻两级触发器之间还需满足时钟周期约束：
     \begin{equation}

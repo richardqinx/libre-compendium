@@ -1,0 +1,38 @@
+\begin{circuitikz}[font=\small]
+  % Edge-triggered JK Flip-Flop constructed from Edge-triggered D FF + feedback gates
+  % D = J Q_bar + K_bar Q
+  \node[and port] (aJ)  at (2.6, 3.0) {};
+  \node[and port] (aK)  at (2.6, 1.3) {};
+  \node[not port] (invK) at (1.0, 1.0) {};
+  \node[or port]  (orD) at (4.5, 2.15) {};
+
+  % Rising/Falling-edge D FF block on right
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (5.8, 0.8) rectangle (7.4, 3.2);
+  \node[font=\small\bfseries, above=2pt] at (6.6, 3.2) {边沿 D FF};
+  \node[right, font=\scriptsize] at (5.8, 2.15) {$1D$};
+  \node[right, font=\scriptsize] at (5.98, 1.2) {$C1$};
+  \draw (5.8, 1.32) -- (6.0, 1.2) -- (5.8, 1.08);
+  \draw (5.73, 1.2) circle (0.07);
+  \node[left,  font=\scriptsize] at (7.4, 2.65) {$Q$};
+  \node[left,  font=\scriptsize] at (7.4, 1.35) {$\lnotbar{Q}$};
+
+  % Inputs J, K, CP
+  \draw (-0.2, 0 |- aJ.in 2) node[left] {$J$} -- (aJ.in 2);
+  \draw (-0.2, 0 |- invK.in) node[left] {$K$} -- (invK.in);
+  \draw (invK.out) |- (aK.in 2);
+  \draw (-0.2, 0.25) node[left] {$CP$} -- (5.5, 0.25) -- (5.5, 1.2) -- (5.66, 1.2);
+
+  % Gate interconnects to D
+  \draw (aJ.out) -- (3.4, 0 |- aJ.out) |- (orD.in 1);
+  \draw (aK.out) -- (3.4, 0 |- aK.out) |- (orD.in 2);
+  \draw (orD.out) -- (5.8, 2.15) node[midway, above, font=\scriptsize, text=lc-note] {$D$};
+
+  % Outputs and feedback Q, Q_bar
+  \draw (7.4, 2.65) -- ++(1.0, 0) node[right] {$Q$};
+  \draw (7.4, 1.35) -- ++(1.0, 0) node[right] {$\lnotbar{Q}$};
+
+  % Feedback Q_bar along top (y = 3.85) -> aJ.in 1
+  \draw[lc-def, line width=0.8pt] (7.85, 1.35) to[short, *-] (7.85, 3.85) -- (1.45, 3.85) -- (1.45, 0 |- aJ.in 1) -- (aJ.in 1);
+  % Feedback Q along bottom (y = -0.25) -> aK.in 1
+  \draw[lc-hint, line width=0.8pt] (8.1, 2.65) to[short, *-] (8.1, -0.25) -- (1.45, -0.25) -- (1.45, 0 |- aK.in 1) -- (aK.in 1);
+\end{circuitikz}
