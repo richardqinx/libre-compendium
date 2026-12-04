@@ -125,7 +125,7 @@ $(HTML_DIST)/$(2)/index.html: $(PROJECT_SRC)/$(1).tex $(call doc_target_deps,$(1
 	  fi; \
 	  cp "$$(HTML_TEX4HT_DIR)/lc.css" "$$(HTML_DIST)/$(2)/lc.css"; \
 	  if test -d "$$(PROJECT_SRC)/figures/images"; then mkdir -p "$$(DIST_ROOT)/images" && cp -a "$$(PROJECT_SRC)/figures/images/." "$$(DIST_ROOT)/images/"; fi; \
-	  cp "$$(HTML_DIST)/$(2)/$(1).html" "$$@"
+	  if test "$(1).html" != "index.html"; then mv -f "$$(HTML_DIST)/$(2)/$(1).html" "$$@"; fi
 endef
 
 $(foreach t,$(DOC_TARGETS),$(eval $(call DOC_TARGET_RULES,$(t),$(call doc_out_name,$(t)))))
