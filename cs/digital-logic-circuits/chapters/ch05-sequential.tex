@@ -322,10 +322,134 @@
   placement=htbp
 ]{ch05-async-mod6}
 
+% ======================================================================
+\section{二进制与十进制计数器}
+\label{sec:counters}
+
+\textbf{计数器（Counter）}是能够记忆输入时钟脉冲 $CP$ 个数的时序逻辑电路，也是数字系统中应用最广泛的功能部件。由于其输入主要为时钟脉冲 $CP$，输出通常是现态的函数，因此计数器本质上属于 \textbf{Moore 型时序电路}。计数器能够记忆的脉冲总数称为其\textbf{计数容量}、\textbf{计数长度}或\textbf{模（Modulo，$M$）}。按触发器翻转是否同步，计数器分为\textbf{同步计数器}与\textbf{异步计数器}；按计数增减规律分为加法、减法与可逆计数器；按编码体制分为二进制、十进制（8421 BCD 码）与任意 $N$ 进制计数器。
+
+\subsection{二进制同步与异步计数器}
+
+\begin{enumerate}
+  \item \textbf{3 位二进制同步加法计数器}：由 3 个下降沿触发的 JK 触发器共用同一时钟 $CP$ 构成。规律为：$\text{FF}_0$ 每拍翻转；当且仅当低位全为 $1$ 时，高位才翻转。故驱动方程与进位输出方程为：
+    \[
+      J_0 = K_0 = 1,\qquad
+      J_1 = K_1 = Q_0^n,\qquad
+      J_2 = K_2 = Q_1^n Q_0^n,\qquad
+      C = Q_2^n Q_1^n Q_0^n,
+    \]
+    逻辑电路如图~\ref{fig:ch05-sync-bin-counter} 所示（计数长度 $M = 2^3 = 8$）。
+  \item \textbf{3 位二进制同步减法与可逆计数器}：若改为当低位全为 $0$ 时高位翻转（$J_1 = K_1 = \lnotbar{Q_0^n},\; J_2 = K_2 = \lnotbar{Q_1^n}\,\lnotbar{Q_0^n}$，$B = \lnotbar{Q_2^n}\,\lnotbar{Q_1^n}\,\lnotbar{Q_0^n}$），即构成 3 位同步减法计数器。引入加/减控制端 $U/\lnotbar{D}$（$U/\lnotbar{D}=1$ 加法、$0$ 减法），将两者通过与--或门合并：
+    \[
+      J_0 = K_0 = 1,\qquad
+      J_1 = K_1 = (U/\lnotbar{D})Q_0^n + \lnotbar{U/\lnotbar{D}}\,\lnotbar{Q_0^n},\qquad
+      J_2 = K_2 = (U/\lnotbar{D})Q_1^n Q_0^n + \lnotbar{U/\lnotbar{D}}\,\lnotbar{Q_1^n}\,\lnotbar{Q_0^n},
+    \]
+    便得到 3 位二进制同步可逆计数器。
+  \item \textbf{二进制异步计数器的级间连接规律}：异步计数器由多个接成 $T'$ 型（$J=K=1$ 或 $D=\lnotbar{Q}$）的触发器逐级纹波级联而成，其时钟接法遵循表~\ref{tab:async-ripple-rule} 所示的严格规律。
+\end{enumerate}
+
+\lcfigure[
+  caption={3 位二进制同步加法计数器逻辑电路图},
+  label={fig:ch05-sync-bin-counter},
+  placement=htbp
+]{ch05-sync-bin-counter}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{二进制异步计数器各触发器级间时钟连接规律}\label{tab:async-ripple-rule}
+  \begin{tabular}{c|cc}
+    \toprule
+    $T'$ 触发器有效时钟沿 & 加法计数（逢 $1\to 0$ 进位） & 减法计数（逢 $0\to 1$ 借位） \\
+    \midrule
+    上升沿（$\clkedge$） & 后级时钟接前级 $\lnotbar{Q_i}$ & 后级时钟接前级 $Q_i$ \\
+    下降沿（$\clkfall$） & 后级时钟接前级 $Q_i$ & 后级时钟接前级 $\lnotbar{Q_i}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{常用集成二进制与十进制计数器}
+
+工程中无需用门电路和分立触发器从头搭建常用计数器，而是直接选用成熟的中规模集成（MSI）计数器芯片，其核心型号与控制特性对比见表~\ref{tab:msi-counters}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{常用集成二进制与十进制计数器特性对照表}\label{tab:msi-counters}
+  \begin{tabular}{l|cc|cc|l}
+    \toprule
+    芯片型号 & 模值 & 计数方式 & 清零方式 & 置数方式 & 典型特征 \\
+    \midrule
+    \textbf{74LS161} & $16$（4 位） & 同步加法 & 异步 $\lnotbar{CR}$ & 同步 $\lnotbar{LD}$ & 最常用，双使能 $CTT, CTP$ \\
+    \textbf{74LS163} & $16$（4 位） & 同步加法 & 同步 $\lnotbar{CR}$ & 同步 $\lnotbar{LD}$ & 引脚同 74LS161，清零须等 $CP\clkedge$ \\
+    \textbf{74LS160 / 162} & $10$（BCD） & 同步加法 & 异步 / 同步 & 同步 $\lnotbar{LD}$ & 分别对应 161 / 163 的十进制版 \\
+    \textbf{74LS197} & $16$（4 位） & 异步加法 & 异步 $\lnotbar{CR}$ & 异步 $\lnotbar{LD}$ & 内部为 $1$ 位 + $3$ 位异步级联 \\
+    \textbf{74LS90}  & $10$（BCD） & 异步加法 & 异步清零 & 异步置 $9$ & 二--五--十进制异步计数器 \\
+    \textbf{CC4520}  & 双 $16$ 位 & 同步加法 & 异步 $CR$ & 无 & CMOS 双 4 位同步加法计数器 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ======================================================================
+\section{任意 $N$ 进制计数器设计及容量扩展}
+\label{sec:mod-n-counter}
+
+利用集成计数器的\textbf{清零端}或\textbf{置数端}，让计数器在计满 $N$ 个状态后强制归零（或置入指定初态），跳过多余状态，即可构成任意 $N$ 进制计数器（$N < M$）。\textbf{同步归零}与\textbf{异步归零}的译码状态相差 $1$，是本章最核心的必考点：
+
+\begin{method}[构成任意 $N$ 进制计数器的两种归零法则]\label{met:mod-n-rules}
+  设集成计数器从 $0$ 开始按自然顺序计数，目标模值为 $N$（有效状态为 $S_0, S_1, \dots, S_{N-1}$）：
+  \begin{enumerate}
+    \item \textbf{同步清零法 / 同步置数法（译 $S_{N-1}$）}：由于同步清零/置数端必须等待下一个 $CP$ 有效沿到来才执行归零，因此应当用门电路译出\textbf{最后一个有效状态 $S_{N-1}$} 的代码去驱动 $\lnotbar{CR}$（同步）或 $\lnotbar{LD}$（同步，置入 $D_3\text{--}D_0 = 0000$）。计数到达 $S_{N-1}$ 时输出稳定，下一个 $CP\clkedge$ 到来瞬间立即跳回 $S_0$，\textbf{无任何瞬态过渡状态}。
+    \item \textbf{异步清零法 / 异步置数法（译 $S_N$）}：由于异步清零端一旦有效立即强制归零（无需等待时钟），因此必须用门电路译出\textbf{第 $N$ 个状态（首个越界状态）$S_N$} 去驱动异步 $\lnotbar{CR}$。计数经过 $S_{N-1}$ 后，在下一个 $CP\clkedge$ 瞬间短暂进入 $S_N$，随即在纳秒级门延迟内被异步清零回 $S_0$（$S_N$ 为\textbf{瞬态过渡状态}，不计入有效循环）。
+  \end{enumerate}
+\end{method}
+
+\begin{example}[title={用 74LS161 构成十二进制计数器（双方案对比）}]\label{ex:ch05-161-mod12}
+  分别用\textbf{异步清零法}与\textbf{同步置数法}，将 4 位二进制同步加法计数器 74LS161（异步 $\lnotbar{CR}$、同步 $\lnotbar{LD}$）接成自然二进制十二进制计数器（$0000\text{--}1011$）。
+  \begin{solution}
+    \begin{itemize}
+      \item \textbf{方案（a）异步清零法}：需译出越界状态 $S_{12} = 1100$（$Q_3 Q_2 Q_1 Q_0 = 1100$）。由于在 $0000\text{--}1011$ 中从未出现 $Q_3=Q_2=1$，最简归零逻辑为 $\lnotbar{CR} = \lnotbar{Q_3 Q_2}$，其余控制端 $\lnotbar{LD}=CTT=CTP=1$，接线如图~\ref{fig:ch05-74ls161-mod12}(a) 所示。
+      \item \textbf{方案（b）同步置数法}：需译出末态 $S_{11} = 1011$（$Q_3 Q_2 Q_1 Q_0 = 1011$）。在 $0000\text{--}1011$ 中仅 $1011$ 满足 $Q_3=Q_1=Q_0=1$，故最简归零逻辑为 $\lnotbar{LD} = \lnotbar{Q_3 Q_1 Q_0}$，同时将并行数据端预置为 $D_3 D_2 D_1 D_0 = 0000$、$\lnotbar{CR}=CTT=CTP=1$，接线如图~\ref{fig:ch05-74ls161-mod12}(b) 所示。
+    \end{itemize}
+  \end{solution}
+\end{example}
+
+\lcfigure[
+  caption={用 74LS161 构成十二进制计数器的两种经典方案：（a）异步清零法；（b）同步置数法},
+  label={fig:ch05-74ls161-mod12},
+  placement=htbp
+]{ch05-74ls161-mod12}
+
+\begin{remark}[提高异步归零可靠性的方法]
+  在异步清零法（图~\ref{fig:ch05-74ls161-mod12}(a)）中，一旦部分触发器率先清零，译码门输出 $\lnotbar{CR}$ 便会立刻撤回高电平，产生极窄的复位毛刺，可能导致个别较慢的触发器来不及清零。工程上可在译码与非门和 $\lnotbar{CR}$ 之间插入一个\textbf{与非门基本 RS 触发器}（如图~\ref{fig:ch05-async-reset-glitch} 所示）：$S_N$ 译码低脉冲将 RS 锁存器置 $0$（锁住 $\lnotbar{CR}=0$），直到下一个时钟 $CP$ 变成高电平或低电平结束时才由 $CP$ 将其复位，从而将清零脉冲展宽至半个时钟周期，彻底保证全部触发器可靠归零。
+\end{remark}
+
+\lcfigure[
+  caption={利用基本 RS 触发器展宽异步归零脉冲以提高复位可靠性},
+  label={fig:ch05-async-reset-glitch},
+  placement=htbp
+]{ch05-async-reset-glitch}
+
+\subsection{计数器的容量扩展（多片级联）}
+
+当单片计数器模值不足时，需将多片计数器级联扩展（如用两片十进制计数器构成 $100$ 进制，或用两片 4 位二进制计数器构成 $256$ 进制）：
+\begin{itemize}
+  \item \textbf{异步级联}：将低位片的高位输出（如 74LS90 的 $Q_3$）或进位输出 $CO$ 直接接至高位片的时钟输入端 $CP$；电路简单但存在进位纹波延迟；
+  \item \textbf{同步级联（以两片 74LS161 构 256 进制为例）}：如图~\ref{fig:ch05-counter-cascade} 所示，两片共用同一时钟 $CP$，低位片使能 $CTT=CTP=1$，其进位输出 $CO = CTT \cdot Q_3 Q_2 Q_1 Q_0$ 直接接至高位片的计数使能端 $CTT, CTP$。当低位片计满 $1111$ 时 $CO=1$，允许高位片在下一个 $CP\clkedge$ 加 $1$，所有位严格同步翻转。
+\end{itemize}
+
+\lcfigure[
+  caption={两片 74LS161 同步级联构成的 8 位（256 进制）同步加法计数器},
+  label={fig:ch05-counter-cascade},
+  placement=htbp
+]{ch05-counter-cascade}
+
 \begin{summary}[本章核心要点回顾]\label{sum:ch05}
 \begin{enumerate}
   \item 时序逻辑电路由组合逻辑电路与存储电路（触发器）反馈闭环构成，其行为由输出方程、驱动方程、状态方程（及异步电路的时钟方程）完整描述。
   \item 分析同步与异步时序电路遵循“写方程 $\to$ 求状态方程 $\to$ 列状态表 $\to$ 画状态图/时序图 $\to$ 判功能与自启动”五步法；分析异步电路时，必须先判断各触发器是否具备有效时钟沿。
   \item 设计时序电路遵循“建原始状态图 $\to$ 状态化简 $\to$ 状态分配 $\to$ 求驱动与输出方程 $\to$ 画电路图 $\to$ 检验自启动”六步法；设计异步电路时，遵循“触发沿越少越好”选时钟，并将无时钟条件的现态最小项作为无关项 $\dc$ 参与化简。
+  \item 用集成计数器（如 74LS161/163/197）构成任意 $N$ 进制计数器时，务必牢记：\textbf{同步清零/置数法译末态 $S_{N-1}$}，\textbf{异步清零法译越界态 $S_N$}（可用基本 RS 锁存器展宽复位脉冲消除毛刺）；多片同步级联时共用 $CP$ 并以低位 $CO$ 驱动高位使能端 $CTT, CTP$。
 \end{enumerate}
 \end{summary}

@@ -1,0 +1,20 @@
+\begin{circuitikz}[font=\small]
+  % Improved async reset reliability: NAND decoder + basic RS latch -> CR_bar
+  \node[nand port] (dec) at (1.5, 2.55) {};
+  \draw (0.1, 0 |- dec.in 1) node[left] {$Q_3$} -- (dec.in 1);
+  \draw (0.1, 0 |- dec.in 2) node[left] {$Q_2$} -- (dec.in 2);
+
+  % Basic NAND RS latch (G1 top, G2 bottom)
+  \node[nand port] (g1) at (4.4, 2.2) {};
+  \node[nand port] (g2) at (4.4, 0.3) {};
+  \draw (dec.out) -- (g1.in 1);
+  \draw (0.1, 0 |- g2.in 2) node[left] {$CP$} -- (g2.in 2);
+
+  % Cross-coupling
+  \draw (g1.out) -- ++(0.9, 0) node[right, text=lc-force] {$Q \to \lnotbar{CR}$};
+  \draw (g2.out) -- ++(0.9, 0) node[right] {$\lnotbar{Q}$};
+  \coordinate (qt)  at ($(g1.out)+(0.45,0)$);
+  \coordinate (qbt) at ($(g2.out)+(0.45,0)$);
+  \draw (qt)  to[short, *-] ($(qt)+(0,-0.65)$) -- (3.0, 1.55) -- (3.0, 0 |- g2.in 1) -- (g2.in 1);
+  \draw (qbt) to[short, *-] ($(qbt)+(0,0.65)$) -- (2.7, 0.95) -- (2.7, 0 |- g1.in 2) -- (g1.in 2);
+\end{circuitikz}

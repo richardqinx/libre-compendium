@@ -248,3 +248,57 @@
     \end{itemize}
   \end{solution}
 \end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 7：74LS161 任意 N 进制计数器设计（标准，期末必考）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={用 74LS161 构成十进制计数器（异步清零法与同步置数法）},level=standard,points=20,tags={74LS161,N进制计数器,同步置数,异步清零}]\label{ex:ch05-161-mod10}
+  试用一片 4 位二进制同步加法计数器 74LS161（异步清零端 $\lnotbar{CR}$、同步置数端 $\lnotbar{LD}$，均低电平有效）分别采用以下两种方法设计 $0000\text{--}1001$ 自然顺序的\textbf{十进制计数器}：
+  \begin{enumerate}
+    \item 异步清零法；
+    \item 同步置数法（分别给出从 $0000$ 起计与从 $0110$ 起计至 $1111$ 利用进位端 $CO$ 的接法）。
+  \end{enumerate}
+  \begin{answer}
+    (1) 译 $S_{10}=1010$：$\lnotbar{CR} = \lnotbar{Q_3 Q_1}$，$\lnotbar{LD}=CTT=CTP=1$；
+    (2) 从 $0000$ 起计译 $S_9=1001$：$\lnotbar{LD} = \lnotbar{Q_3 Q_0}$，$D_3\text{--}D_0=0000$；从 $0110$ 起计利用 $CO$：$\lnotbar{LD}=\lnotbar{CO}$，$D_3\text{--}D_0=0110$。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item \textbf{异步清零法}：需译出越界瞬态 $S_{10} = 1010$（$Q_3 Q_2 Q_1 Q_0 = 1010$）。在 $0000\text{--}1001$ 有效态中从未出现 $Q_3 = Q_1 = 1$，故最简归零逻辑为：
+        \[
+          \lnotbar{CR} = \lnotbar{Q_3 Q_1},\qquad \lnotbar{LD} = CTT = CTP = 1.
+        \]
+      \item \textbf{同步置数法}：
+        \begin{itemize}
+          \item \textbf{从 $0000$ 起计}：译出末态 $S_9 = 1001$（$Q_3 Q_2 Q_1 Q_0 = 1001$），在 $0000\text{--}1001$ 中仅 $1001$ 满足 $Q_3=Q_0=1$，故令 $\lnotbar{LD} = \lnotbar{Q_3 Q_0}$，预置 $D_3 D_2 D_1 D_0 = 0000$，$\lnotbar{CR}=CTT=CTP=1$。
+          \item \textbf{从 $0110$（6）起计至 $1111$（15）}：共 $10$ 个状态，末态恰为 $1111$，此时进位输出 $CO = 1$！因此无需任何外部门电路（仅需一个反相器），直接令 $\lnotbar{LD} = \lnotbar{CO}$，预置 $D_3 D_2 D_1 D_0 = 0110$，即可在计满 $1111$ 后的下一个 $CP\clkedge$ 自动置回 $0110$，实现模 10 计数。
+        \end{itemize}
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 8：多片级联构成 60 进制计数器（挑战）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={两片 74LS161 同步级联构成 60 进制计数器},level=advanced,points=20,tags={74LS161,同步级联,60进制计数器}]\label{ex:ch05-mod60}
+  数字钟秒/分计数需要 60 进制计数器（按 $8421$ BCD 码从 $00$ 计至 $59$）。试用两片 74LS161（分别作为个位十进制与十位六进制）通过\textbf{同步置数法}与\textbf{同步级联}构成 60 进制计数器，写出两片的 $\lnotbar{LD}$、使能端 $CTT, CTP$ 与数据端 $D_3\text{--}D_0$ 的逻辑表达式。
+  \begin{answer}
+    两片共用 $CP$ 且 $\lnotbar{CR}=1$、$D_3\text{--}D_0=0000$；个位片：$CTT_0=CTP_0=1$，$\lnotbar{LD_0} = \lnotbar{Q_{03} Q_{00}}$（逢 $9$ 同步置 $0$）；十位片：$CTT_1 = CTP_1 = Q_{03} Q_{00}$（仅当个位为 $9$ 时使能十位），$\lnotbar{LD_1} = \lnotbar{Q_{12} Q_{10} \cdot Q_{03} Q_{00}}$（当且仅当总状态为 $59$ 时，下一拍同步置 $0$）。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item \textbf{个位片（模 10）}：令 $CTT_0 = CTP_0 = 1$，数据端 $D_{03}\text{--}D_{00} = 0000$，当个位计至 $9$（$1001$）时同步置零：
+        \[
+          \lnotbar{LD_0} = \lnotbar{Q_{03} Q_{00}}.
+        \]
+      \item \textbf{十位片（模 6，受个位进位使能）}：十位仅在个位计至 $9$（即 $Q_{03} Q_{00} = 1$）时才允许在下一拍加 $1$，故令
+        \[
+          CTT_1 = CTP_1 = Q_{03} Q_{00}.
+        \]
+        十位有效状态为 $0\text{--}5$（$0000\text{--}0101$），注意十位在状态 $5$（$0101$）期间要维持 $10$ 拍（$50\text{--}59$），\textbf{不能在 $50$ 时提前置零}，而必须等到总状态到达 $59$（十位 $Q_{12} Q_{10}=1$ 且个位 $Q_{03} Q_{00}=1$）时才在下一拍与个位一起同步置零，故
+        \[
+          \lnotbar{LD_1} = \lnotbar{Q_{12} Q_{10} Q_{03} Q_{00}}, \qquad D_{13}\text{--}D_{10} = 0000.
+        \]
+    \end{enumerate}
+  \end{solution}
+\end{exercise}

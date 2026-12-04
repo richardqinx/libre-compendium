@@ -1,0 +1,74 @@
+\begin{circuitikz}[font=\small]
+  % (a) Asynchronous reset method (74LS161: decode S_12 = 1100 -> CR_bar)
+  \begin{scope}
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (1.2, 0.4) rectangle (3.6, 4.2);
+    \node[font=\small\bfseries] at (2.4, 3.75) {74LS161};
+    \node[font=\scriptsize, text=lc-note] at (2.4, 3.35) {异步清零法};
+
+    \node[right, font=\scriptsize] at (1.2, 2.8) {$CP$};
+    \node[right, font=\scriptsize] at (1.2, 2.2) {$\lnotbar{CR}$};
+    \node[right, font=\scriptsize] at (1.2, 1.6) {$\lnotbar{LD}$};
+    \node[right, font=\scriptsize] at (1.2, 1.0) {$CTT,CTP$};
+    \node[left,  font=\scriptsize] at (3.6, 2.8) {$Q_3$};
+    \node[left,  font=\scriptsize] at (3.6, 2.2) {$Q_2$};
+    \node[left,  font=\scriptsize] at (3.6, 1.6) {$Q_1$};
+    \node[left,  font=\scriptsize] at (3.6, 1.0) {$Q_0$};
+
+    \draw (0.3, 2.8) node[left] {$CP$} -- (1.2, 2.8);
+    \draw (1.13, 2.2) circle (0.07);
+    \draw (1.13, 1.6) circle (0.07);
+    \draw (0.3, 1.6) node[left, text=lc-def] {$1$} -- (1.06, 1.6);
+    \draw (0.3, 1.0) node[left, text=lc-def] {$1$} -- (1.2, 1.0);
+
+    % Outputs
+    \draw (3.6, 2.8) -- (4.5, 2.8);
+    \draw (3.6, 2.2) -- (4.5, 2.2);
+    \draw (3.6, 1.6) -- (4.2, 1.6);
+    \draw (3.6, 1.0) -- (4.2, 1.0);
+
+    % NAND gate decoding Q3 Q2 = 11 -> CR_bar
+    \node[nand port] (na) at (5.5, 2.5) {};
+    \draw (4.2, 2.8) |- (na.in 1);
+    \draw (4.2, 2.2) |- (na.in 2);
+    \draw[lc-force, line width=0.85pt] (na.out) -- (6.3, 2.5) -- (6.3, -0.1) -- (0.6, -0.1) -- (0.6, 2.2) -- (1.06, 2.2);
+
+    \node[below=5mm, text=lc-ink] at (2.8, -0.3) {(a) 异步清零法（译 $S_{12}=1100$）};
+  \end{scope}
+
+  % (b) Synchronous load method (74LS161: decode S_11 = 1011 -> LD_bar, D3..D0 = 0000)
+  \begin{scope}[xshift=7.8cm]
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (1.2, 0.4) rectangle (3.6, 4.2);
+    \node[font=\small\bfseries] at (2.4, 3.75) {74LS161};
+    \node[font=\scriptsize, text=lc-note] at (2.4, 3.35) {同步置数法};
+
+    \node[right, font=\scriptsize] at (1.2, 2.8) {$CP$};
+    \node[right, font=\scriptsize] at (1.2, 2.2) {$\lnotbar{CR}$};
+    \node[right, font=\scriptsize] at (1.2, 1.6) {$\lnotbar{LD}$};
+    \node[right, font=\scriptsize] at (1.2, 1.0) {$D_3\text{--}D_0$};
+    \node[left,  font=\scriptsize] at (3.6, 2.8) {$Q_3$};
+    \node[left,  font=\scriptsize] at (3.6, 2.2) {$Q_2$};
+    \node[left,  font=\scriptsize] at (3.6, 1.6) {$Q_1$};
+    \node[left,  font=\scriptsize] at (3.6, 1.0) {$Q_0$};
+
+    \draw (0.3, 2.8) node[left] {$CP$} -- (1.2, 2.8);
+    \draw (1.13, 2.2) circle (0.07);
+    \draw (0.3, 2.2) node[left, text=lc-def] {$1$} -- (1.06, 2.2);
+    \draw (1.13, 1.6) circle (0.07);
+    \draw (0.3, 1.0) node[left, text=lc-note] {$0000$} -- (1.2, 1.0);
+
+    % Outputs
+    \draw (3.6, 2.8) -- (4.2, 2.8);
+    \draw (3.6, 2.2) -- (4.2, 2.2);
+    \draw (3.6, 1.6) -- (4.2, 1.6);
+    \draw (3.6, 1.0) -- (4.2, 1.0);
+
+    % 3-input NAND gate decoding Q3 Q1 Q0 = 111 -> LD_bar
+    \node[nand port, number inputs=3] (nb) at (5.5, 2.0) {};
+    \draw (4.2, 2.8) |- (nb.in 1);
+    \draw (4.2, 1.6) |- (nb.in 2);
+    \draw (4.2, 1.0) |- (nb.in 3);
+    \draw[lc-hint, line width=0.85pt] (nb.out) -- (6.3, 2.0) -- (6.3, -0.1) -- (0.6, -0.1) -- (0.6, 1.6) -- (1.06, 1.6);
+
+    \node[below=5mm, text=lc-ink] at (2.8, -0.3) {(b) 同步置数法（译 $S_{11}=1011$）};
+  \end{scope}
+\end{circuitikz}

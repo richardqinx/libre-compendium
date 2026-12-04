@@ -1,0 +1,39 @@
+\begin{circuitikz}[font=\small]
+  % Two 74LS161 chips in synchronous cascade -> 8-bit (Mod-256) counter
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (1.2, 0.4) rectangle (3.8, 3.8);
+  \node[font=\small\bfseries] at (2.5, 3.35) {74LS161（低 4 位）};
+  \node[right, font=\scriptsize] at (1.2, 2.6) {$CP$};
+  \node[right, font=\scriptsize] at (1.2, 2.0) {$CTT$};
+  \node[right, font=\scriptsize] at (1.2, 1.4) {$CTP$};
+  \node[right, font=\scriptsize] at (1.2, 0.8) {$\lnotbar{CR},\lnotbar{LD}$};
+  \node[left,  font=\scriptsize] at (3.8, 2.6) {$Q_3\text{--}Q_0$};
+  \node[left,  font=\scriptsize] at (3.8, 1.4) {$CO$};
+
+  \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (6.2, 0.4) rectangle (8.8, 3.8);
+  \node[font=\small\bfseries] at (7.5, 3.35) {74LS161（高 4 位）};
+  \node[right, font=\scriptsize] at (6.2, 2.6) {$CP$};
+  \node[right, font=\scriptsize] at (6.2, 2.0) {$CTT$};
+  \node[right, font=\scriptsize] at (6.2, 1.4) {$CTP$};
+  \node[right, font=\scriptsize] at (6.2, 0.8) {$\lnotbar{CR},\lnotbar{LD}$};
+  \node[left,  font=\scriptsize] at (8.8, 2.6) {$Q_7\text{--}Q_4$};
+  \node[left,  font=\scriptsize] at (8.8, 1.4) {$CO$};
+
+  % Common CP bus at y = 0.0
+  \draw (0.1, 2.6) node[left] {$CP$} -- (1.2, 2.6);
+  \draw (0.5, 2.6) to[short, *-] (0.5, 0.0) -- (5.5, 0.0) -- (5.5, 2.6) -- (6.2, 2.6);
+
+  % Low chip enables
+  \draw (0.1, 2.0) node[left, text=lc-def] {$1$} -- (1.2, 2.0);
+  \draw (0.75, 2.0) to[short, *-] (0.75, 1.4) -- (1.2, 1.4);
+  \draw (0.1, 0.8) node[left, text=lc-def] {$1$} -- (1.2, 0.8);
+
+  % CO -> High chip CTT, CTP
+  \draw[lc-force, line width=0.9pt] (3.8, 1.4) -- (6.2, 1.4);
+  \draw[lc-force, line width=0.9pt] (5.1, 1.4) to[short, *-] (5.1, 2.0) -- (6.2, 2.0);
+  \draw (5.7, 0.8) node[left, text=lc-def] {$1$} -- (6.2, 0.8);
+
+  % Outputs
+  \draw (3.8, 2.6) -- (4.3, 2.6) node[above, font=\scriptsize] {$Q_3\text{--}Q_0$};
+  \draw (8.8, 2.6) -- (9.7, 2.6) node[right, font=\scriptsize] {$Q_7\text{--}Q_4$};
+  \draw (8.8, 1.4) -- (9.7, 1.4) node[right, font=\scriptsize] {$CO_{\text{总}}$};
+\end{circuitikz}
