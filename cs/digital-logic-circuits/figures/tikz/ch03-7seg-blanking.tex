@@ -1,0 +1,60 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  % (a) 7-segment LED naming (a..g + dp)
+  \begin{scope}
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.7pt, rounded corners=3pt] (-0.3, -0.3) rectangle (2.3, 3.5);
+    % Segments a, b, c, d, e, f, g
+    \draw[line width=3.2pt, lc-force, line cap=round] (0.45, 3.0) -- (1.55, 3.0) node[midway, above=2pt, font=\scriptsize, text=lc-ink] {$a$};
+    \draw[line width=3.2pt, lc-force, line cap=round] (1.7, 2.85) -- (1.7, 1.75) node[midway, right=2pt, font=\scriptsize, text=lc-ink] {$b$};
+    \draw[line width=3.2pt, lc-force, line cap=round] (1.7, 1.45) -- (1.7, 0.35) node[midway, right=2pt, font=\scriptsize, text=lc-ink] {$c$};
+    \draw[line width=3.2pt, lc-force, line cap=round] (0.45, 0.2) -- (1.55, 0.2) node[midway, below=2pt, font=\scriptsize, text=lc-ink] {$d$};
+    \draw[line width=3.2pt, lc-force, line cap=round] (0.3, 1.45) -- (0.3, 0.35) node[midway, left=2pt, font=\scriptsize, text=lc-ink] {$e$};
+    \draw[line width=3.2pt, lc-force, line cap=round] (0.3, 2.85) -- (0.3, 1.75) node[midway, left=2pt, font=\scriptsize, text=lc-ink] {$f$};
+    \draw[line width=3.2pt, lc-force, line cap=round] (0.45, 1.6) -- (1.55, 1.6) node[midway, above=1pt, font=\scriptsize, text=lc-ink] {$g$};
+    \fill[lc-def] (2.0, 0.2) circle (2.2pt) node[right=2pt, font=\scriptsize, text=lc-def] {$dp$};
+
+    \node[below=5mm, text=lc-ink] at (1.0, -0.35) {(a) 七段数码管段位定义};
+  \end{scope}
+
+  % (b) Multi-digit 74LS48 dynamic blanking cascade for "0093.70" -> "  93.7 "
+  \begin{scope}[xshift=3.7cm]
+    % 6 digits: 千(0), 百(0), 十(9), 个(3.), 十分(7), 百分(0)
+    \foreach \i/\x/\raw/\disp/\rbicol in {
+      5/0.0/0/灭/lc-force,
+      4/1.6/0/灭/lc-force,
+      3/3.2/9/9/lc-ink,
+      2/4.8/3/3/lc-ink,
+      1/6.4/7/7/lc-ink,
+      0/8.0/0/灭/lc-force} {
+      % Digit box on top
+      \draw[draw=lc-ink, fill=lc-subtle, line width=0.7pt] (\x, 2.3) rectangle (\x+1.15, 3.2);
+      \node[font=\small\bfseries, text=\rbicol] at (\x+0.575, 2.75) {\disp};
+      \node[above=1pt, font=\scriptsize, text=lc-note] at (\x+0.575, 3.2) {输入 \raw};
+
+      % 74LS48 decoder block below
+      \draw[draw=lc-ink, fill=lc-subtle, line width=0.75pt] (\x, 0.4) rectangle (\x+1.15, 1.8);
+      \node[font=\scriptsize\bfseries] at (\x+0.575, 1.45) {74LS48};
+      \node[font=\scriptsize, text=lc-note] at (\x+0.575, 1.05) {第\i 位};
+      \draw[->, line width=0.7pt] (\x+0.575, 1.8) -- (\x+0.575, 2.3);
+    }
+
+    % Integer blanking cascade: left to right (5 -> 4 -> 3; digit 2 has RBI=1)
+    \draw[->, line width=0.85pt, lc-def] (-0.55, 0.7) node[left, font=\scriptsize, text=lc-def] {$0$} -- (0.0, 0.7);
+    \draw[->, line width=0.85pt, lc-def] (1.15, 0.7) -- (1.6, 0.7);
+    \draw[->, line width=0.85pt, lc-def] (2.75, 0.7) -- (3.2, 0.7);
+    \node[font=\scriptsize, text=lc-note] at (1.375, 0.92) {$\to$};
+    \node[font=\scriptsize, text=lc-note] at (2.975, 0.92) {$\to$};
+    \node[below=1pt, font=\scriptsize, text=lc-def] at (0.575, 0.4) {$\lnotbar{RBI}$};
+
+    % Units digit (box at x=4.8) forced RBI=1 (no blanking)
+    \draw[->, line width=0.85pt, lc-force] (5.375, -0.05) node[below, font=\scriptsize, text=lc-force] {个位 $\lnotbar{RBI}=1$（不灭零）} -- (5.375, 0.4);
+
+    % Decimal point marker between 4.8 and 6.4
+    \node[font=\small\bfseries, text=lc-force] at (6.175, 2.6) {$\cdot$};
+
+    % Fractional blanking cascade: right to left (0 -> 1)
+    \draw[->, line width=0.85pt, lc-def] (9.7, 0.7) node[right, font=\scriptsize, text=lc-def] {$0$} -- (9.15, 0.7);
+    \draw[->, line width=0.85pt, lc-def] (8.0, 0.7) -- (7.55, 0.7);
+
+    \node[below=5mm, text=lc-ink] at (4.5, -0.35) {(b) 多位数字动态灭零级联（输入 `0093.70` $\to$ 显示 `93.7`）};
+  \end{scope}
+\end{tikzpicture}

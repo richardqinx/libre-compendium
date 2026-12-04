@@ -36,14 +36,26 @@
 某组合逻辑电路由四个与非门组成：第一级三个二输入与非门分别输出 $Y_1 = \lnotbar{AB}$、$Y_2 = \lnotbar{BC}$、$Y_3 = \lnotbar{CA}$；第二级一个三输入与非门以 $Y_1, Y_2, Y_3$ 为输入，总输出为 $Y$。试分析该电路的逻辑功能。
 \begin{solution}
 \begin{enumerate}
-  \item \textbf{逐级写式并化简}：由第二级与非门逻辑并应用德摩根律，得
+  \item \textbf{逐级写式并化简}：由第一级与第二级与非门逻辑并应用德摩根律，得
     \[
       Y = \lnotbar{Y_1 \cdot Y_2 \cdot Y_3}
         = \lnotbar{\lnotbar{AB}\cdot\lnotbar{BC}\cdot\lnotbar{CA}}
         = AB + BC + CA.
     \]
-  \item \textbf{列真值表}：观察可知，当且仅当 $(A,B,C)$ 中至少有两个变量为 $1$（即 $011, 101, 110, 111$）时，$Y=1$；其余情况 $Y=0$。
-  \item \textbf{概括功能}：该电路是一个\textbf{三人多数表决电路}（少数服从多数）；同时，它也恰好是 1 位全加器的\textbf{进位输出逻辑}（$C_i = A_i B_i + B_i C_{i-1} + C_{i-1} A_i$）。
+  \item \textbf{列真值表}：将 $(A,B,C)$ 的 $8$ 种输入组合代入 $Y = AB + BC + CA$：
+    {\small\[
+      \begin{array}{ccc|c||ccc|c}
+        \toprule
+        A & B & C & Y & A & B & C & Y \\
+        \midrule
+        0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 1 & 0 & 1 & 1 \\
+        0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 \\
+        0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+        \bottomrule
+      \end{array}
+    \]}
+  \item \textbf{概括功能}：当且仅当三个输入变量中有两个或两个以上为 $1$ 时，输出 $Y=1$。因此该电路是一个\textbf{三人多数表决电路}（少数服从多数）；同时，它也恰好是 1 位全加器的\textbf{进位输出逻辑}（$C_i = A_i B_i + B_i C_{i-1} + C_{i-1} A_i$）。
 \end{enumerate}
 \end{solution}
 \end{example}
@@ -73,14 +85,36 @@
   \item \textbf{画国标逻辑电路图}：按 GB/T 4728 符号规范画出完整接线图并复核扇入限制。
 \end{enumerate}
 
+\begin{example}[title={楼梯双联开关控制电灯的逻辑设计}]\label{eg:staircase-light}
+设计楼上、楼下双联开关控制楼梯电灯的组合逻辑电路：无论上楼还是下楼，拨动任一开关都能改变电灯的亮灭状态（初始两开关均向下时灯灭）。
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{逻辑抽象}：设楼下开关 $A$、楼上开关 $B$（向上为 $1$、向下为 $0$）；电灯状态 $Y$（亮为 $1$、灭为 $0$）。
+  \item \textbf{列真值表}：初始 $AB=00$ 时 $Y=0$；仅拨动一个开关（$01$ 或 $10$）时 $Y=1$；两个开关都向上（$11$）时灯灭（$Y=0$）。
+  \item \textbf{写表达式并选择实现方案}：
+    \[
+      Y = \lnotbar{A}B + A\lnotbar{B} = A \lxor B.
+    \]
+    既可用 $1$ 个二输入异或门直接实现，也可用 $4$ 个二输入与非门实现：$Y = \lnotbar{\lnotbar{A\cdot\lnotbar{AB}}\cdot\lnotbar{B\cdot\lnotbar{AB}}}$。
+\end{enumerate}
+\end{solution}
+\end{example}
+
 \begin{example}[title={举重裁判表决电路的全与非门设计}]\label{eg:weightlifting}
 举重比赛设 $1$ 名主裁判（$A$）与 $2$ 名副裁判（$B,C$），按下按钮为 $1$（成功）、不按为 $0$。规定：只有当至少有两名裁判判明成功、且其中必须包含主裁判时，通过指示灯 $Y$ 才亮（$Y=1$）。试用二输入与非门设计该电路。
 \begin{solution}
-由题意，仅当 $(A,B,C)$ 为 $101, 110, 111$ 时 $Y=1$，故标准与或式为
-\[
-Y = \minterm{5} + \minterm{6} + \minterm{7} = A\lnotbar{B}C + AB\lnotbar{C} + ABC.
-\]
-利用卡诺图合并 $(\minterm{5},\minterm{7})$ 与 $(\minterm{6},\minterm{7})$ 得最简与或式：$Y = AB + AC$。
+由题意，仅当 $(A,B,C)$ 为 $101, 110, 111$ 时 $Y=1$，列出三变量卡诺图（见下）并合并相邻 $1$ 格：
+{\small\[
+  \begin{array}{c|cccc}
+    \toprule
+    A \backslash BC & 00 & 01 & 11 & 10 \\
+    \midrule
+    0 & 0 & 0 & 0 & 0 \\
+    1 & 0 & 1 & 1 & 1 \\
+    \bottomrule
+  \end{array}
+\]}
+圈选 $(101,111)$ 得 $AC$、圈选 $(110,111)$ 得 $AB$，故最简与或式为 $Y = AB + AC$。
 为满足全与非门要求，连续两次取反并用德摩根律展开内层非号：
 \[
 Y = \lnotbar{\lnotbar{AB + AC}} = \lnotbar{\lnotbar{AB}\cdot\lnotbar{AC}}.
@@ -93,20 +127,26 @@ Y = \lnotbar{\lnotbar{AB + AC}} = \lnotbar{\lnotbar{AB}\cdot\lnotbar{AC}}.
 设计一个将 4 位 8421 BCD 码（$A B C D$）转换为 4 位余 3 码（$W X Y Z$）的组合逻辑电路。
 \begin{solution}
 \begin{enumerate}
-  \item \textbf{逻辑抽象与约束项识别}：输入 $A B C D$ 仅取 $0000\text{--}1001$（对应十进制 $0\text{--}9$），其余 6 个伪码 $1010\text{--}1111$（$\minterm{10}\text{--}\minterm{15}$）在合法 BCD 码中绝不出现，全部作为\textbf{无关项 $\dc$}。输出 $W X Y Z$ 等于对应十进制数加 $3$ 的二进制表示（$0011\text{--}1100$）。
-  \item \textbf{写出四路输出的最小项与无关项表达式}：
-    \begin{align*}
-      W &= \sum m(5,6,7,8,9) + \sum d(10\text{--}15), &
-      X &= \sum m(1,2,3,4,9) + \sum d(10\text{--}15), \\
-      Y &= \sum m(0,3,4,7,8) + \sum d(10\text{--}15), &
-      Z &= \sum m(0,2,4,6,8) + \sum d(10\text{--}15).
-    \end{align*}
+  \item \textbf{逻辑抽象与真值表}：输入 $A B C D$ 仅取 $0000\text{--}1001$（十进制 $0\text{--}9$），其余 $6$ 个伪码 $1010\text{--}1111$（$\minterm{10}\text{--}\minterm{15}$）全部作为\textbf{无关项 $\dc$}。输出 $W X Y Z$ 等于十进制数值加 $3$ 的二进制码（$0011\text{--}1100$），真值表如下：
+    {\small\[
+      \begin{array}{c|cccc|cccc||c|cccc|cccc}
+        \toprule
+        \text{十进制} & A & B & C & D & W & X & Y & Z & \text{十进制} & A & B & C & D & W & X & Y & Z \\
+        \midrule
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 5 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 \\
+        1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & 6 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 \\
+        2 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 & 7 & 0 & 1 & 1 & 1 & 1 & 0 & 1 & 0 \\
+        3 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 0 & 8 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 1 \\
+        4 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 9 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 \\
+        \bottomrule
+      \end{array}
+    \]}
   \item \textbf{利用无关项卡诺图化简并提取公共项}（令 $T = C + D$）：
     \begin{align*}
-      W &= A + BC + BD = A + B(C+D), \\
-      X &= \lnotbar{B}C + \lnotbar{B}D + B\lnotbar{C}\lnotbar{D} = \lnotbar{B}(C+D) + B\lnotbar{C+D} = B \lxor (C+D), \\
-      Y &= CD + \lnotbar{C}\lnotbar{D} = C \lxnor D, \\
-      Z &= \lnotbar{D}.
+      W &= \sum m(5,6,7,8,9) + \sum d(10\text{--}15) = A + BC + BD = A + B(C+D), \\
+      X &= \sum m(1,2,3,4,9) + \sum d(10\text{--}15) = \lnotbar{B}(C+D) + B\lnotbar{C+D} = B \lxor (C+D), \\
+      Y &= \sum m(0,3,4,7,8) + \sum d(10\text{--}15) = CD + \lnotbar{C}\lnotbar{D} = C \lxnor D, \\
+      Z &= \sum m(0,2,4,6,8) + \sum d(10\text{--}15) = \lnotbar{D}.
     \end{align*}
   \item \textbf{共享优化}：公用子表达式 $C+D$ 同时服务于 $W$ 与 $X$，大幅节省了门电路开销。
 \end{enumerate}
@@ -174,18 +214,24 @@ Y = \lnotbar{\lnotbar{AB + AC}} = \lnotbar{\lnotbar{AB}\cdot\lnotbar{AC}}.
 \end{align*}
 观察可知，一旦 $A_3\dots A_0$、$B_3\dots B_0$ 与 $C_{-1}$ 确定，所有进位 $C_0\text{--}C_3$ 均只经过两级与--或逻辑\textbf{并行同时产生}，不再逐级等待！典型 4 位集成超前进位加法器芯片为 TTL \textbf{74LS283} 与 CMOS \textbf{CD4008}。
 
-\begin{example}[title={用 74LS283 实现补码并行加/减法器与码制变换}]\label{eg:74ls283-apps}
+\begin{example}[title={用 74LS283 实现可控补码加/减法器与码制变换}]\label{eg:74ls283-apps}
 集成 4 位超前进位加法器 74LS283 在数字系统中有三类经典应用：
 \begin{enumerate}
   \item \textbf{8421 BCD 码 $\to$ 余 3 码变换}：令 $A_3 A_2 A_1 A_0$ 接 BCD 码输入，固定令 $B_3 B_2 B_1 B_0 = 0011$、最低位进位 $C_{-1} = 0$，则输出 $S_3 S_2 S_1 S_0$ 即为余 3 码（比用分立门电路设计简洁得多）。
-  \item \textbf{4 位可控补码加/减法器}：引入运算控制端 $M$，将 $B$ 的每一位经二输入异或门 $B_i' = B_i \lxor M$ 后送入 74LS283，并令 $C_{-1} = M$：
+  \item \textbf{4 位可控补码并行加/减法器（如图~\ref{fig:ch03-74ls283-sub}）}：引入运算控制端 $M$，将 $B$ 的每一位经二输入异或门 $B_i' = B_i \lxor M$ 后送入 74LS283，并令 $C_{-1} = M$：
     \begin{itemize}
       \item 当 $M = 0$ 时，$B_i' = B_i$ 且 $C_{-1} = 0$，输出 $S = A + B$（执行加法）；
       \item 当 $M = 1$ 时，$B_i' = \lnotbar{B_i}$ 且 $C_{-1} = 1$，输出 $S = A + \lnotbar{B} + 1 = [A]_{\text{补}} + [-B]_{\text{补}} = [A - B]_{\text{补}}$（执行补码减法，模 $2^4$ 自动丢弃最高位自然进位）。
     \end{itemize}
-  \item \textbf{算术逻辑单元（ALU，如 SN74181）}：SN74181 的内部核心正是 4 位超前进位加法器。通过 4 位功能选择端 $S_3 S_2 S_1 S_0$ 动态改写每位的 $P_i, G_i$ 生成逻辑，并由模式端 $M$ 控制是否封锁内部进位链（$M=1$ 封锁进位，执行 16 种按位逻辑运算；$M=0$ 开放进位，执行 16 种算术运算），从而单片集成 32 种运算能力。
+  \item \textbf{算术逻辑单元（ALU，如 SN74181）}：SN74181 的内部核心正是 4 位超前进位加法器。通过 4 位功能选择端 $S_3 S_2 S_1 S_0$ 动态改写每位的 $P_i, G_i$ 生成逻辑，并由模式端 $M$ 控制是否封锁内部进位链：$M=1$ 时封锁全部进位（置 $C_i=0$），执行 $16$ 种按位逻辑运算（如与、或、非、异或）；$M=0$ 时开放进位，执行 $16$ 种算术运算（如 $A+B,\, A-B,\, A+1,\, A\text{ 加倍}$ 等），单片即可实现 $32$ 种运算能力。
 \end{enumerate}
 \end{example}
+
+\lcfigure[
+  caption={用 74LS283 和四个异或门构成的 4 位可控补码并行加/减法器},
+  label={fig:ch03-74ls283-sub},
+  placement=htbp
+]{ch03-74ls283-sub}
 
 \subsection{数值比较器与多片级联扩展}
 
@@ -208,11 +254,17 @@ Y = \lnotbar{\lnotbar{AB + AC}} = \lnotbar{\lnotbar{AB}\cdot\lnotbar{AC}}.
 \end{itemize}
 \end{pitfall}
 
-\textbf{16 位数值比较器的两种扩展架构}：
+\textbf{16 位数值比较器的两种扩展架构}（见\cref{fig:ch03-comp-expand}）：
 \begin{enumerate}
   \item \textbf{串联扩展}：用 $4$ 片 74LS85，将低位片的三个输出依次接入相邻高位片的级联输入端，最低片预置 $(0,0,1)$。电路仅需 $4$ 片，但最坏情况（高位全等）比较信号须串行穿过 $4$ 片，总传输延迟为 $4 t_{pd}$。
-  \item \textbf{并联扩展}：用 $4$ 片 74LS85（均预置 $(0,0,1)$）\textbf{并行同时}比较 4 组 4 位数，再用第 $5$ 片 74LS85 对这 4 组的 $(A>B)$ 与 $(A<B)$ 结果做二次汇总裁决（将每组的 $A>B$ 接第 5 片的 $A_i$、$A<B$ 接第 5 片的 $B_i$）。虽然多用 $1$ 片芯片，但总延迟降至 $2 t_{pd}$，运算速度提升一倍！
+  \item \textbf{并联扩展}：用 $4$ 片 74LS85（均预置 $(0,0,1)$）\textbf{并行同时}比较 4 组 4 位数，再用第 $5$ 片 74LS85 对这 4 组的 $(A>B)$ 与 $(A<B)$ 结果做二次汇总裁决（将第 $k$ 组的 $A>B$ 接第 5 片的 $A_k$、$A<B$ 接第 5 片的 $B_k$：由于 $A_k, B_k$ 互斥，$10$ 表示该组 $A>B$、$01$ 表示 $A<B$、$00$ 表示相等，第 5 片直接由高位到低位裁定最终大小！）。虽然多用 $1$ 片芯片，但总延迟降至 $2 t_{pd}$，运算速度提升一倍！
 \end{enumerate}
+
+\lcfigure[
+  caption={4 片/5 片 74LS85 构成 16 位数值比较器的串联扩展与并联扩展对比},
+  label={fig:ch03-comp-expand},
+  placement=htbp
+]{ch03-comp-expand}
 
 % ====================================================================
 \section{编码器与译码器}\label{sec:encoders-decoders}
@@ -282,7 +334,13 @@ Y = \lnotbar{\lnotbar{AB + AC}} = \lnotbar{\lnotbar{AB}\cdot\lnotbar{AC}}.
   placement=htbp
 ]{ch03-74ls148-cascade}
 
-同理，将十进制数字 $0\text{--}9$ 编为 4 位 8421 BCD 码可构成 10 线--4 线普通或优先编码器（如低有效集成芯片 \textbf{74LS147}，其高有效逻辑式为 $Y_3=I_9+I_8$、$Y_2=\lnotbar{I_9}\lnotbar{I_8}(I_7+I_6+I_5+I_4)$ 等）。
+同理，将十进制数字 $0\text{--}9$ 编为 4 位 8421 BCD 码可构成 10 线--4 线普通或优先编码器。集成芯片 \textbf{74LS147} 即为输入 $\lnotbar{I_9}\text{--}\lnotbar{I_1}$、输出 $\lnotbar{Y_3}\lnotbar{Y_2}\lnotbar{Y_1}\lnotbar{Y_0}$ 均低电平有效的 10--4 优先编码器（当全部输入无效时输出 $1111$，默认表示十进制 $0$ 无需专门引出 $I_0$）。按正逻辑（$I_9$ 优先级最高）写出其全套化简逻辑表达式为：
+\begin{align*}
+  Y_3 &= I_9 + I_8, \\
+  Y_2 &= \lnotbar{I_9}\lnotbar{I_8}(I_7 + I_6 + I_5 + I_4), \\
+  Y_1 &= \lnotbar{I_9}\lnotbar{I_8}(I_7 + I_6 + \lnotbar{I_5}\lnotbar{I_4}I_3 + \lnotbar{I_5}\lnotbar{I_4}I_2), \\
+  Y_0 &= I_9 + \lnotbar{I_8}I_7 + \lnotbar{I_8}\lnotbar{I_6}I_5 + \lnotbar{I_8}\lnotbar{I_6}\lnotbar{I_4}I_3 + \lnotbar{I_8}\lnotbar{I_6}\lnotbar{I_4}\lnotbar{I_2}I_1.
+\end{align*}
 
 \subsection{二进制译码器（变量译码器）、级联与逻辑综合}
 
@@ -342,13 +400,48 @@ F = \lnotbar{\lnotbar{\minterm{i_1} + \minterm{i_2} + \cdots + \minterm{i_k}}}
   placement=htbp
 ]{ch03-decoder-adder}
 
+\begin{example}[title={用 74LS138 实现多输出真值表组合逻辑电路}]\label{eg:138-multi-out}
+某三输入（$A,B,C$）双输出（$L, F$）组合逻辑电路，已知 $L = \sum m(1,2,4,7)$、$F = \sum m(3,5,6)$。试用一片 74LS138 和最少门电路同时实现 $L$ 与 $F$。
+\begin{solution}
+将输入 $A,B,C$ 分别接至 74LS138 的地址端 $A_2, A_1, A_0$，并接通使能条件（$G_1=1,\; \lnotbar{G_{2A}}=\lnotbar{G_{2B}}=0$）：
+\[
+  L = \minterm{1}+\minterm{2}+\minterm{4}+\minterm{7} = \lnotbar{\lnotbar{Y_1}\cdot\lnotbar{Y_2}\cdot\lnotbar{Y_4}\cdot\lnotbar{Y_7}}, \qquad
+  F = \minterm{3}+\minterm{5}+\minterm{6} = \lnotbar{\lnotbar{Y_3}\cdot\lnotbar{Y_5}\cdot\lnotbar{Y_6}}.
+\]
+因此只需在\textbf{同一片} 74LS138 的输出端外加一个四输入与非门收集 $(\lnotbar{Y_1},\lnotbar{Y_2},\lnotbar{Y_4},\lnotbar{Y_7})$ 即可得 $L$，再加一个三输入与非门收集 $(\lnotbar{Y_3},\lnotbar{Y_5},\lnotbar{Y_6})$ 即可得 $F$。
+\end{solution}
+\end{example}
+
 \subsection{二--十进制译码器与七段显示译码器}
 
 \begin{itemize}
-  \item \textbf{8421 BCD 译码器（4 线--10 线）}：将 $4$ 位 BCD 码 $A_3 A_2 A_1 A_0$ 译为 $10$ 个互斥输出 $Y_0\text{--}Y_9$。工程上通常采用\textbf{完全译码方案}（即不把 $1010\text{--}1111$ 伪码作为无关项化简），原因在于：若采用简化译码，一旦总线受干扰误输入伪码，某一路输出就会误动作；而完全译码保证所有伪码输入时 $10$ 个输出均保持无效，抗干扰安全性显著更高。
-  \item \textbf{七段显示译码器（74LS48）}：驱动共阴极 LED 数码管的 $a\text{--}g$ 七个发光段，将 BCD 码译为直观的十进制字形，并带有三个级联辅助控制端，其功能规则汇总见\cref{tab:74ls48}。
+  \item \textbf{8421 BCD 译码器（4 线--10 线）}：将 $4$ 位 BCD 码 $A_3 A_2 A_1 A_0$ 译为 $10$ 个互斥输出 $Y_0\text{--}Y_9$。工程上通常采用\textbf{完全译码方案}（即不把 $1010\text{--}1111$ 伪码作为无关项化简），原因在于：若采用简化译码，一旦总线受干扰误输入伪码，某一路输出就会误动作；而完全译码保证所有伪码输入时 $10$ 个输出均保持无效，抗干扰安全性显著更高（例如 $Y_2 = \lnotbar{A_3}\lnotbar{A_2}A_1\lnotbar{A_0}$ 等全部保留 $4$ 个变量的完整与项）。
+  \item \textbf{七段显示译码器（74LS48）}：用于驱动由 $a, b, c, d, e, f, g$ 七条发光段（及小数点 $dp$，见\cref{fig:ch03-7seg-blanking}(a)）构成的 LED 数码管，常见器件分\textbf{共阴极}（阴极接地，输入高电平 $1$ 点亮对应段，如 74LS48）与\textbf{共阳极}（阳极接 $V_{CC}$，输入低电平 $0$ 点亮，如 74LS47）。对共阴极显示译码器，$0\text{--}9$ 各数字对应的七段真值表见\cref{tab:7seg-truth}（将 $1010\text{--}1111$ 视为无关项 $\dc$ 化简即可得 $a\text{--}g$ 的最简门电路）。
 \end{itemize}
 
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{共阴极七段显示译码器（74LS48）数字 $0\text{--}9$ 真值表与辅助控制规则}\label{tab:7seg-truth}
+  \begin{tabular}{c|cccc|ccccccc}
+    \toprule
+    十进制 & $A_3$ & $A_2$ & $A_1$ & $A_0$ & $a$ & $b$ & $c$ & $d$ & $e$ & $f$ & $g$ \\
+    \midrule
+    0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 \\
+    1 & 0 & 0 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+    2 & 0 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 & 0 & 1 \\
+    3 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 1 \\
+    4 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+    5 & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\
+    6 & 0 & 1 & 1 & 0 & 1 & 0 & 1 & 1 & 1 & 1 & 1 \\
+    7 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+    8 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+    9 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+74LS48 还配备了三个级联辅助控制端，其功能规则见\cref{tab:74ls48}：
 \begin{table}[htbp]
   \centering
   \small
@@ -366,11 +459,17 @@ F = \lnotbar{\lnotbar{\minterm{i_1} + \minterm{i_2} + \cdots + \minterm{i_k}}}
   \end{tabular}
 \end{table}
 
-\textbf{多位数字动态灭零级联规则}：仪表显示多位数时，需要隐去整数最高位前的无效前导零以及小数最低位后的无效尾随零（如将 `0093.70` 自动规整为 `93.7`），同时保留中间有效零（如 `105.02`）。接线法则非常简单：
+\textbf{多位数字动态灭零级联规则}（见\cref{fig:ch03-7seg-blanking}(b)）：仪表显示多位数时，需要隐去整数最高位前的无效前导零以及小数最低位后的无效尾随零（如将 `0093.70` 自动规整为 `93.7`），同时保留中间有效零（如 `105.02`）。接线法则为：
 \begin{itemize}
   \item \textbf{整数部分}：从最高位向低位级联（最高位 $\lnotbar{RBI}=0$，高位的 $\lnotbar{RBO}$ 接相邻低位的 $\lnotbar{RBI}$），\textbf{个位不灭零}（令个位 $\lnotbar{RBI}=1$，避免数值 `0` 全灭）；
   \item \textbf{小数部分}：从最低位向高位级联（最低位 $\lnotbar{RBI}=0$，低位的 $\lnotbar{RBO}$ 接相邻高位的 $\lnotbar{RBI}$）。
 \end{itemize}
+
+\lcfigure[
+  caption={七段数码管段位定义与多位数字 `0093.70` $\to$ `93.7` 动态灭零级联示意图},
+  label={fig:ch03-7seg-blanking},
+  placement=htbp
+]{ch03-7seg-blanking}
 
 % ====================================================================
 \section{数据选择器（MUX）与数据分配器（DEMUX）}\label{sec:mux-demux}
@@ -401,7 +500,13 @@ Y = \sum_{i=0}^{2^n - 1} D_i \minterm{i},
   \end{tabular}
 \end{table}
 
-\textbf{数据选择器的扩展（两片 74LS151 构 16 选 1 MUX）}：将低 3 位地址 $A_2 A_1 A_0$ 并联接入两片芯片；最高位地址 $A_3$ 直接接片（1）的 $\lnotbar{S_1}$，经反相器后接片（2）的 $\lnotbar{S_2}$；两片输出 $Y_1, Y_2$ 经一个二输入\textbf{或门}汇总输出 $Y = Y_1 + Y_2$（因被禁止片的输出恒为 $0$，或门恰好透传被选中片的输出）。
+\textbf{数据选择器的扩展（两片 74LS151 构 16 选 1 MUX，如图~\ref{fig:ch03-16mux-expand}）}：将低 3 位地址 $A_2 A_1 A_0$ 并联接入两片芯片；最高位地址 $A_3$ 直接接片（1）的 $\lnotbar{S}$（$A_3=0$ 时片 1 工作、片 2 禁止输出 $0$），经反相器后接片（2）的 $\lnotbar{S}$（$A_3=1$ 时片 2 工作、片 1 禁止输出 $0$）；两片输出 $Y_1, Y_2$ 经一个二输入\textbf{或门}汇总输出 $Y = Y_1 + Y_2$。
+
+\lcfigure[
+  caption={用两片 74LS151 扩展构成的 16 选 1 数据选择器},
+  label={fig:ch03-16mux-expand},
+  placement=htbp
+]{ch03-16mux-expand}
 
 \begin{method}[用 $2^n$ 选 1 MUX 实现 $(n+1)$ 变量任意逻辑函数（降维法）]\label{met:mux-logic}
 观察 \cref{eq:mux-general} 可知，MUX 已经内置了 $n$ 个地址变量的全部 $2^n$ 个最小项，且允许每个数据端 $D_i$ 接入剩余的第 $(n+1)$ 个变量（记作 $X$）或其反变量 $\lnotbar{X}$ 以及常量 $0, 1$。因此，\textbf{一片具有 $n$ 个地址端的 $2^n$ 选 1 MUX 无需外加门电路（至多 1 个反相器），即可实现任意 $(n+1)$ 变量组合逻辑函数}！求取各 $D_i$ 有三种等价方法：
@@ -514,6 +619,28 @@ D_0 = \minterm{0}+\minterm{1}+\minterm{3}.
 \end{solution}
 \end{example}
 
+\begin{example}[title={用 ROM 实现多个混合变量逻辑函数}]\label{eg:rom-multi-func}
+用一片 ROM 同时实现以下 $4$ 个组合逻辑函数：
+\[
+  Y_1 = A \lxor B \lxor C,\quad
+  Y_2 = AB + AC + BC,\quad
+  Y_3 = ABD + BCD + \lnotbar{B}\lnotbar{C}\lnotbar{D},\quad
+  Y_4 = \lnotbar{A}\lnotbar{C} + \lnotbar{B}C + B\lnotbar{D} + AB\lnotbar{C}.
+\]
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{扩展为公共最小项之和}：虽然 $Y_1, Y_2$ 只含 $3$ 个变量，但全系统共含 $4$ 个自变量 $A,B,C,D$，因此必须统一按 $(A,B,C,D)$ 展开为 $4$ 变量最小项表达式：
+    \begin{align*}
+      Y_1 &= \sum m(2,3,4,5,8,9,14,15), &
+      Y_2 &= \sum m(6,7,10,11,12,13,14,15), \\
+      Y_3 &= \sum m(0,1,7,8,9,12,14,15), &
+      Y_4 &= \sum m(0,1,3,4,5,9,10,11,12,13).
+    \end{align*}
+  \item \textbf{确定 ROM 规模与编程}：选用 $2^4 \times 4 = 16\times 4$ 位 ROM（$4$ 根地址线接 $A,B,C,D$），固定与阵列产生 $\minterm{0}\text{--}\minterm{15}$；在可编程或阵列中按上述 $4$ 组最小项索引点亮交叉点连接即可同时输出 $Y_1\text{--}Y_4$。
+\end{enumerate}
+\end{solution}
+\end{example}
+
 \subsection{ROM 的容量扩展（位扩展与字扩展）}
 
 以典型紫外线擦除 EPROM 芯片 \textbf{27256}（容量 $32\mathrm{K}\times 8$ 位，$15$ 根地址线 $A_{14}\text{--}A_0$，$8$ 根三态数据输出线 $O_7\text{--}O_0$；正常工作时 $V_{CC}=V_{PP}=\qty{5}{V}$，编程时 $V_{PP}=\qty{25}{V}$）为例，其两个低电平有效控制端为：\textbf{片选端 $\lnotbar{CS}$}（$\lnotbar{CS}=1$ 时芯片休眠且输出高阻态）与\textbf{输出使能端 $\lnotbar{OE}$}（$\lnotbar{CS}=\lnotbar{OE}=0$ 时允许输出数据）。当单片容量不足时，采用两种基本扩展方法（如图~\ref{fig:ch03-rom-expand} 所示）：
@@ -537,7 +664,23 @@ D_0 = \minterm{0}+\minterm{1}+\minterm{3}.
 
 在数字通信与存储中，信道噪声可能导致码元翻转。能够减少出错概率或及时发现并校正传输错误的代码称为\textbf{可靠性代码}，工程中最常见的是格雷码与奇偶校验码：
 \begin{enumerate}
-  \item \textbf{格雷码（Gray Code）}：任意两个相邻整数对应的码字之间\textbf{仅有一位不同}，且最大数与 $0$ 之间亦仅有一位不同（首尾循环相邻），可彻底避免机械编码盘或异步计数器多比特同时跳变引发的瞬态错码。自然二进制码 $B_{n-1}\dots B_0$ 转格雷码的逐位公式为 $G_{n-1}=B_{n-1}$，其余各位 $G_i = B_i \lxor B_{i+1}$。
+  \item \textbf{格雷码（Gray Code）}：任意两个相邻整数对应的码字之间\textbf{仅有一位不同}，且最大数与 $0$ 之间亦仅有一位不同（首尾循环相邻），可彻底避免机械编码盘或异步计数器多比特同时跳变引发的瞬态错码。自然二进制码 $B_{n-1}\dots B_0$ 转格雷码的逐位公式为 $G_{n-1}=B_{n-1}$，其余各位 $G_i = B_i \lxor B_{i+1}$；4 位自然二进制码与典型格雷码对照见\cref{tab:gray-4bit}（可见其低 3 位呈现上下镜像对称的“反射码”构造规律）。
+
+  \begin{table}[htbp]
+    \centering
+    \small\setlength{\tabcolsep}{3pt}
+    \caption{4 位自然二进制码与典型格雷码对照表}\label{tab:gray-4bit}
+    \begin{tabular}{ccc||ccc||ccc||ccc}
+      \toprule
+      十进制 & 二进制 & 格雷码 & 十进制 & 二进制 & 格雷码 & 十进制 & 二进制 & 格雷码 & 十进制 & 二进制 & 格雷码 \\
+      \midrule
+      0 & 0000 & 0000 & 4 & 0100 & 0110 & 8  & 1000 & 1100 & 12 & 1100 & 1010 \\
+      1 & 0001 & 0001 & 5 & 0101 & 0111 & 9  & 1001 & 1101 & 13 & 1101 & 1011 \\
+      2 & 0010 & 0011 & 6 & 0110 & 0101 & 10 & 1010 & 1111 & 14 & 1110 & 1001 \\
+      3 & 0011 & 0010 & 7 & 0111 & 0100 & 11 & 1011 & 1110 & 15 & 1111 & 1000 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
   \item \textbf{奇偶校验码（Parity Check）}：在 $n$ 位原始信息位后附加 $1$ 位校验位 $P$，使总码字中“$1$”的个数恒为奇数（\textbf{奇校验}）或偶数（\textbf{偶校验}）。
     硬件上利用异或运算的奇偶性与结合律，由多输入异或树
     \[
@@ -606,6 +749,10 @@ D_0 = \minterm{0}+\minterm{1}+\minterm{3}.
 \textbf{消险}：应用和之积形式的冗余项定律 $(A+B)(\lnotbar{B}+C) = (A+B)(\lnotbar{B}+C)(A+C)$，增设和项门 $(A+C)$ 桥接卡诺图上相切的两个 $0$ 格包围圈。当 $A=C=0$ 时，$(A+C)\equiv 0$ 始终封锁末级与门输出恒为 $0$，彻底消除 $B$ 翻转引起的正毛刺。
 \end{solution}
 \end{example}
+
+\begin{pitfall}[逻辑冒险 vs 功能冒险（单变量跳变 vs 多变量同时跳变）]\label{pit:logic-vs-func-hazard}
+  通过增加冗余项（如 $AB + \lnotbar{B}C + AC$）能够彻底消除的是\textbf{单变量变化}引起的\textbf{逻辑冒险}（静态 1 型或静态 0 型）。若多个输入变量同时跳变（例如 $B, C$ 同时由 $10 \to 01$ 跃迁），由于外部输入信号到达电路的时刻原本就可能不等，表达式经过的两个过渡状态之间必然存在延迟竞争，这种\textbf{功能冒险}无法仅靠添加冗余项消除，工程上必须依靠\textbf{引入选通脉冲或触发器同步采样}来屏蔽过渡区毛刺。
+\end{pitfall}
 
 \subsection{消除竞争--冒险的四种工程方法对比}
 
