@@ -1,0 +1,46 @@
+\begin{tikzpicture}[
+  node/.style={
+    circle, draw=lc-ink, fill=lc-subtle, line width=0.8pt,
+    minimum size=7mm, inner sep=0pt, font=\small\bfseries, text=lc-ink
+  },
+  degnode/.style={
+    circle, draw=lc-def, fill=lc-def!16, line width=1.1pt,
+    minimum size=7.5mm, inner sep=0pt, font=\small\bfseries, text=lc-def
+  },
+  btwnode/.style={
+    circle, draw=lc-force, fill=lc-force!16, line width=1.1pt,
+    minimum size=7.5mm, inner sep=0pt, font=\small\bfseries, text=lc-force
+  },
+  edge/.style={draw=lc-ink!70, line width=0.8pt},
+  lbl/.style={font=\scriptsize, text=lc-note, align=center}
+]
+  % Left K4 clique {1, 2, 3, 4}
+  \node[node] (v1) at (0, 0.9) {$1$};
+  \node[node] (v4) at (0, -0.9) {$4$};
+  \node[degnode] (v2) at (1.9, 1.0) {$2$};
+  \node[degnode] (v3) at (1.9, -1.0) {$3$};
+
+  % Bridge node 5 and tail 6, 7
+  \node[btwnode] (v5) at (4.1, 0) {$5$};
+  \node[node] (v6) at (6.0, 0) {$6$};
+  \node[node] (v7) at (7.8, 0) {$7$};
+
+  % Clique edges
+  \draw[edge] (v1) -- (v2);
+  \draw[edge] (v1) -- (v3);
+  \draw[edge] (v1) -- (v4);
+  \draw[edge] (v2) -- (v3);
+  \draw[edge] (v2) -- (v4);
+  \draw[edge] (v3) -- (v4);
+
+  % Bridge & tail edges
+  \draw[edge] (v2) -- (v5);
+  \draw[edge] (v3) -- (v5);
+  \draw[edge] (v5) -- (v6);
+  \draw[edge] (v6) -- (v7);
+
+  % Annotations
+  \node[lbl, text=lc-def, above=3mm of v2] {度中心性最高\\$C_D = \frac{4}{6},\; C_B = \frac{3}{15}$};
+  \node[lbl, text=lc-force, above=4mm of v5] {介数中心性最高（咽喉枢纽）\\$C_D = \frac{3}{6},\; C_B = \frac{8}{15}$};
+  \node[lbl, below=3mm of v7] {边缘叶节点\\$C_D = \frac{1}{6},\; C_B = 0$};
+\end{tikzpicture}

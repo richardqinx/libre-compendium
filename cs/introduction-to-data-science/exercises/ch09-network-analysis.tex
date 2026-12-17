@@ -1,0 +1,201 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch09-network-analysis.tex}[2026/12/18 v0.2.8 第九章习题]
+
+\section{网络数据表示、中心性与社区发现}
+
+\begin{exercise}[title={图表示、连通分支与复杂网络宏观规律},level=basic,points=10,tags={图表示,连通分支,幂律分布,小世界}]\label{ex:ch09-graph-concepts}
+结合图模型与复杂网络的基本概念，回答下列问题：
+\begin{enumerate}
+  \item 微博“关注”网络与微信“好友”网络应分别建模为有向图还是无向图？若网络包含 $n=10^6$ 个用户且平均每人有 $100$ 条连边，对比邻接矩阵与邻接表的存储空间复杂度。
+  \item 区分有向图中的强连通分支（SCC）与弱连通分支（WCC），并解释真实社交网络中“大型连通分支（Giant Component）”的含义。
+  \item 简述“节点度数的幂律分布”与“小世界（六度分隔）现象”在真实社交网络中的直观表现。
+\end{enumerate}
+\begin{answer}
+(1) 微博为有向图，微信为无向图；邻接矩阵需 $O(n^2)\approx 10^{12}$ 级别存储（不可行），邻接表仅需 $O(n+m)\approx 10^8$ 级别存储。
+(2) SCC 要求任意两点双向可达，WCC 仅要求忽略方向后连通；大型连通分支指包含网络绝大多数节点（常超 $80\%$）的最大连通分量。
+(3) 幂律分布指绝大多数用户度数很低、极少数头部节点拥有海量连接（长尾/二八定律）；小世界指海量网络中任意两节点平均最短路径极短（约 $4\text{--}6$ 跳）。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 微博关注关系是非对称的（A 关注 B 不代表 B 关注 A），故为\textbf{有向图}；微信好友关系是对称双向的，故为\textbf{无向图}。当 $n=10^6$、边数 $m\approx 5\times 10^7$ 时，邻接矩阵需存储 $n^2 = 10^{12}$ 个元素（即便每项 $1$ 字节也达 $1\,\text{TB}$），而邻接表仅需 $O(n+m)$ 空间（约数亿字节），适合稀疏大图。
+  \item 在有向图中，\textbf{强连通分支（SCC）}内部任意两节点 $u,v$ 均存在有向路径 $u\to\cdots\to v$ 与 $v\to\cdots\to u$；\textbf{弱连通分支（WCC）}只需将所有有向边替换为无向边后连通即可。\textbf{大型连通分支（Giant Component）}是指真实复杂网络中通常存在一个占据绝大多数节点（如 Facebook 约 $99.7\%$）的巨型连通分量，其余孤立点或小碎片占比极低。
+  \item \textbf{幂律分布}（$P(k)\propto k^{-\gamma}$）在双对数坐标系下近似为负斜率直线，反映显著的长尾效应：绝大多数普通用户仅与少数人相连，而极少数意见领袖/大 V 拥有巨量粉丝。\textbf{小世界现象}表明即便在数十亿人的全球社交网络中，任意两人之间的平均最短路径长度依然维持在极小的常数（约 $4\text{--}6$ 步）。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={节点中心性语义与关键中介节点（Pivot Node）构造},level=basic,points=10,tags={中心性,关键节点,图构造}]\label{ex:ch09-pivot-construct}
+若节点 $z\notin\{x,y\}$ 位于节点 $x$ 与 $y$ 之间的\textbf{所有}最短路径上，则称 $z$ 是节点对 $(x,y)$ 的关键中介节点（Pivot Node）。回答下列问题：
+\begin{enumerate}
+  \item 分别用一个现实世界例子说明度中心性、接近中心性与介数中心性所刻画的“节点重要性”有何不同。
+  \item 构造一个至少包含 $4$ 个节点的无向连通图，使得存在一个节点 $X$ 是其余所有节点对的关键中介节点，并求 $C_B(X)$。
+  \item 构造一个无向连通图，使得图中\textbf{每一个}节点都至少是两对其他节点的关键中介节点。
+\end{enumerate}
+\begin{answer}
+(1) 度中心性对应微博大 V（直接粉丝数）；接近中心性对应城市中心地标（到全城平均距离最短）；介数中心性对应国际航运咽喉枢纽如新加坡（必经航道）。
+(2) 任意 $n\ge 4$ 的星形图 $S_n$ 的中心节点 $X$，满足 $C_B(X)=1$。
+(3) 五边形环图 $C_5$（每个节点恰为 $1$ 对节点的关键中介）不够，取七边形环图 $C_7$ 时，每个节点恰好是 $3$ 对其他节点的关键中介节点（满足至少两对）。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item \textbf{度中心性}仅衡量 1-跳直接邻居规模（如微博大 V 的粉丝量）；\textbf{接近中心性}衡量到达全网所有节点的平均步数（如处于城市几何中心、便于快速通达全城的枢纽地标）；\textbf{介数中心性}衡量控制跨群体最短路径流量的中介能力（如扼守马六甲海峡的新加坡在全球石油贸易网中的地位）。
+  \item 取包含 $n\ge 4$ 个节点的\textbf{星形图（Star Graph）}：中心节点 $X$ 与其余 $n-1$ 个叶节点相连，叶节点彼此不连边。任意两个叶节点之间的唯一最短路径长度为 $2$ 且必经 $X$，故 $X$ 是全部 $\binom{n-1}{2}$ 对其他节点的关键中介节点，其归一化介数中心性达到最大值 $C_B(X) = \frac{\binom{n-1}{2}}{\binom{n-1}{2}} = 1$。
+  \item 考察无向环图 $C_n$：在三角形 $C_3$ 中无中介节点；在五边形 $C_5$（节点依次为 $0,1,2,3,4$）中，节点 $0$ 仅是 $(1,4)$ 这 $1$ 对节点的唯一最短路径中介（$(1,3)$ 最短路径经 $2$）；而在\textbf{七边形环图 $C_7$}（节点 $0,1,\dots,6$）中，节点 $0$ 位于 $(1,6)$（长 $2$）、$(1,5)$（长 $3$）与 $(2,6)$（长 $3$）共 $3$ 对节点的唯一最短路径上。由旋转对称性，每个节点均是 $3$ 对其他节点的关键中介节点，满足题目要求。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={无向图三种节点中心性手算},level=standard,points=15,tags={度中心性,接近中心性,介数中心性,手算}]\label{ex:ch09-centrality-calc}
+设有 $n=5$ 个节点 $V=\{1,2,3,4,5\}$ 的无向图，边集为 $E=\{(1,2),(1,3),(2,3),(3,4),(4,5)\}$。分别手算节点 $1$、节点 $3$ 与节点 $4$ 的：
+\begin{enumerate}
+  \item 度中心性 $C_D(v)$；
+  \item 接近中心性 $C_C(v)$；
+  \item 归一化介数中心性 $C_B(v)$。
+\end{enumerate}
+\begin{answer}
+节点 $1$：$C_D=\frac{1}{2},\ C_C=\frac{4}{7}\approx 0.571,\ C_B=0$；
+节点 $3$：$C_D=\frac{3}{4}=0.75,\ C_C=\frac{4}{5}=0.80,\ C_B=\frac{2}{3}\approx 0.667$；
+节点 $4$：$C_D=\frac{1}{2}=0.50,\ C_C=\frac{2}{3}\approx 0.667,\ C_B=\frac{1}{2}=0.50$。
+\end{answer}
+\begin{solution}
+图中 $n=5$，故 $n-1=4$，介数中心性归一化分母为 $\binom{4}{2}=6$。
+\begin{enumerate}
+  \item \textbf{度中心性}：$\deg(1)=2,\ \deg(3)=3,\ \deg(4)=2$，因此
+  \[
+    C_D(1) = \frac{2}{4} = 0.50,\qquad
+    C_D(3) = \frac{3}{4} = 0.75,\qquad
+    C_D(4) = \frac{2}{4} = 0.50.
+  \]
+  \item \textbf{接近中心性}：分别统计到其余 $4$ 个节点的最短距离之和：
+  \begin{itemize}
+    \item 节点 $1$：$d(1,\{2,3,4,5\}) = (1,1,2,3)$，和为 $7$，故 $C_C(1)=\frac{4}{7}\approx 0.571$；
+    \item 节点 $3$：$d(3,\{1,2,4,5\}) = (1,1,1,2)$，和为 $5$，故 $C_C(3)=\frac{4}{5}=0.800$；
+    \item 节点 $4$：$d(4,\{1,2,3,5\}) = (2,2,1,1)$，和为 $6$，故 $C_C(4)=\frac{4}{6}=\frac{2}{3}\approx 0.667$。
+  \end{itemize}
+  \item \textbf{介数中心性}：
+  \begin{itemize}
+    \item 节点 $1$：由于 $(2,3)$ 直接相连，没有任何节点对的最短路径经过节点 $1$，故 $C_B(1)=0$；
+    \item 节点 $3$：左侧 $\{1,2\}$ 与右侧 $\{4,5\}$ 之间的全部 $2\times 2=4$ 对节点 $(1,4),(1,5),(2,4),(2,5)$ 的唯一最短路径均经过 $3$，故 $C_B(3)=\frac{4}{6}=\frac{2}{3}\approx 0.667$；
+    \item 节点 $4$：节点 $\{1,2,3\}$ 与叶节点 $\{5\}$ 之间的全部 $3\times 1=3$ 对节点 $(1,5),(2,5),(3,5)$ 的唯一最短路径均经过 $4$，故 $C_B(4)=\frac{3}{6}=0.500$。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={模块度 $Q$ 与 Louvain 局部增益 $\Delta Q$ 手算},level=standard,points=15,tags={模块度,Louvain,社区发现,手算}]\label{ex:ch09-modularity-calc}
+考虑一个 $n=6$ 节点、$m=7$ 条边的双三角形桥接图（哑铃图）：节点 $\{1,2,3\}$ 构成一个三角形，节点 $\{4,5,6\}$ 构成另一个三角形，两三角形仅通过桥边 $(3,4)$ 相连。
+\begin{enumerate}
+  \item 计算社区划分 $S_1 = \bigl\{\{1,2,3\},\ \{4,5,6\}\bigr\}$ 的模块度 $Q(G, S_1)$，判断其是否呈现显著社区结构。
+  \item 若将全部 $6$ 个节点合并为单一社区 $S_0 = \{\{1,2,3,4,5,6\}\}$，求 $Q(G, S_0)$。
+  \item 假设当前节点 $1$ 为孤立社区 $\{1\}$，而 $\{2,3\}$ 已形成社区 $C$。利用 Louvain 增量公式计算将节点 $1$ 并入社区 $C$ 的模块度增益 $\Delta Q(1 \to C)$。
+\end{enumerate}
+\begin{answer}
+(1) $Q(G, S_1) = \frac{5}{14} \approx 0.357$（落在 $[0.3,0.7]$，存在显著社区结构）。
+(2) $Q(G, S_0) = 0$。
+(3) $\Delta Q(1\to C) = \frac{9}{49} \approx 0.184 > 0$，应并入社区 $C$。
+\end{answer}
+\begin{solution}
+图中各节点度数为 $k_1=k_2=k_5=k_6=2$，$k_3=k_4=3$，总边数 $m=7$，$2m=14$。
+\begin{enumerate}
+  \item 对社区 $s_1=\{1,2,3\}$，内部边数 $\Sigma_{\mathrm{in}}(s_1)=3$，总度数 $\Sigma_{\mathrm{tot}}(s_1)=2+2+3=7$，其模块度贡献为
+  \[
+    \frac{3}{7} - \left(\frac{7}{14}\right)^2 = \frac{3}{7} - \frac{1}{4} = \frac{5}{28}.
+  \]
+  由对称性，社区 $s_2=\{4,5,6\}$ 的贡献同样为 $\frac{5}{28}$。因此
+  \[
+    Q(G, S_1) = \frac{5}{28} + \frac{5}{28} = \frac{5}{14} \approx 0.357 > 0.3,
+  \]
+  表明该双三角形划分具有显著社区结构。
+  \item 对单一社区 $S_0$，$\Sigma_{\mathrm{in}}=7,\ \Sigma_{\mathrm{tot}}=14$，故 $Q(G, S_0) = \frac{7}{7} - \left(\frac{14}{14}\right)^2 = 1 - 1 = 0$。
+  \item 孤立节点 $1$ 的度数 $k_1=2$，与社区 $C=\{2,3\}$ 的连边数 $k_{1,\mathrm{in}}=2$，社区 $C$ 的总度数 $\Sigma_{\mathrm{tot}}(C)=k_2+k_3=2+3=5$。代入 Louvain 增益公式：
+  \[
+    \Delta Q(1\to C) = \frac{1}{m}\left(k_{1,\mathrm{in}} - \frac{k_1\Sigma_{\mathrm{tot}}(C)}{2m}\right)
+    = \frac{1}{7}\left(2 - \frac{2\times 5}{14}\right)
+    = \frac{1}{7}\cdot\frac{9}{7} = \frac{9}{49} \approx 0.184 > 0.
+  \]
+  增益为正，故 Louvain 算法会将节点 $1$ 并入社区 $\{2,3\}$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={模块度边界性质与带自环超节点的 Louvain 增益证明},level=advanced,points=20,tags={模块度,Louvain,自环,证明}]\label{ex:ch09-louvain-proof}
+完成以下两项理论证明：
+\begin{enumerate}
+  \item 证明：对任意至少含一条边且不含自环的无向图 $G=(V,E)$，若将每个节点均划分为独立社区（$S_{\mathrm{single}} = \{\{v\} : v\in V\}$），则其模块度严格为负，即 $Q(G, S_{\mathrm{single}}) < 0$。
+  \item 在 Louvain 算法 Phase 2 压缩后的带权超节点图中，设超级节点 $i$ 含有一条权重为 $w_{ii} > 0$ 的自环边，其总度数为 $k_i = 2w_{ii} + \sum_{j\ne i} w_{ij}$（自环计入度数两次，而在内部边权 $\Sigma_{\mathrm{in}}$ 中计 $w_{ii}$）。证明：将带自环超节点 $i$ 并入邻居社区 $C$（内部边权和 $\Sigma_{\mathrm{in}}$，总度数 $\Sigma_{\mathrm{tot}}$，与 $i$ 的跨社区边权和 $k_{i,\mathrm{in}}$）引起的模块度变化 $\Delta Q(i\to C)$ 与无自环情形形式完全相同，即 $\Delta Q(i\to C) = \frac{1}{m}\!\left(k_{i,\mathrm{in}} - \frac{k_i\Sigma_{\mathrm{tot}}}{2m}\right)$。
+\end{enumerate}
+\begin{answer}
+(1) $Q(G,S_{\mathrm{single}}) = -\sum_{i=1}^{n}\left(\frac{k_i}{2m}\right)^2 < 0$。
+(2) 合并前后自环贡献 $\frac{w_{ii}}{m}$ 恰好相消，仅余 $\frac{k_{i,\mathrm{in}}}{m} - \frac{2k_i\Sigma_{\mathrm{tot}}}{4m^2}$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 当每个节点各自独立成社区且图无自环时，对任意社区 $\{i\}$ 均有内部边数 $\Sigma_{\mathrm{in}}(\{i\}) = 0$、总度数 $\Sigma_{\mathrm{tot}}(\{i\}) = k_i$。代入模块度简化式得
+  \[
+    Q(G, S_{\mathrm{single}}) = \sum_{i=1}^{n}\left[0 - \left(\frac{k_i}{2m}\right)^2\right] = -\frac{1}{4m^2}\sum_{i=1}^{n} k_i^2.
+  \]
+  因图至少含一条边（$m\ge 1$），必存在度数 $k_i > 0$ 的节点，故 $\sum_{i=1}^{n} k_i^2 > 0$，从而 $Q(G, S_{\mathrm{single}}) < 0$。
+  \item 仅考察社区 $C$ 与孤立超节点 $\{i\}$ 的模块度贡献之和：
+  \begin{itemize}
+    \item \textbf{合并前}：社区 $C$ 贡献 $\frac{\Sigma_{\mathrm{in}}}{m} - \left(\frac{\Sigma_{\mathrm{tot}}}{2m}\right)^2$；超节点 $\{i\}$ 因其自环边权为 $w_{ii}$，贡献为 $\frac{w_{ii}}{m} - \left(\frac{k_i}{2m}\right)^2$。
+    \item \textbf{合并后}：新社区 $C\cup\{i\}$ 的内部边权和为 $\Sigma_{\mathrm{in}} + w_{ii} + k_{i,\mathrm{in}}$，总度数为 $\Sigma_{\mathrm{tot}} + k_i$，贡献为 $\frac{\Sigma_{\mathrm{in}} + w_{ii} + k_{i,\mathrm{in}}}{m} - \left(\frac{\Sigma_{\mathrm{tot}}+k_i}{2m}\right)^2$。
+  \end{itemize}
+  两式相减，自环项 $\frac{w_{ii}}{m}$ 与 $\frac{\Sigma_{\mathrm{in}}}{m}$ 均精确抵消：
+  \[
+    \Delta Q(i\to C)
+    = \frac{k_{i,\mathrm{in}}}{m} - \frac{(\Sigma_{\mathrm{tot}}+k_i)^2 - \Sigma_{\mathrm{tot}}^2 - k_i^2}{4m^2}
+    = \frac{1}{m}\left(k_{i,\mathrm{in}} - \frac{k_i\Sigma_{\mathrm{tot}}}{2m}\right).
+  \]
+  这说明只要按无向图惯例将自环权重以 $2w_{ii}$ 计入节点度数 $k_i$，Louvain 的 $O(1)$ 增量公式在各层压缩图上保持完全一致。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={基于 NetworkX 的空手道俱乐部网络中心性与社区分析实践},level=advanced,points=20,tags={NetworkX,中心性,Louvain,实践}]\label{ex:ch09-nx-code}
+使用 Python 与 \lcinline{NetworkX} 对经典的 Zachary 空手道俱乐部网络（\lcinline{nx.karate\_club\_graph()}）编写完整分析脚本，要求：
+\begin{enumerate}
+  \item 分别计算全图节点的度中心性、接近中心性与介数中心性，并按降序输出各项指标的 Top-3 节点编号及分值；
+  \item 统计节点度数分布并绘制双对数坐标（log--log）散点图；
+  \item 调用 \lcinline{louvain\_communities} 执行社区发现，计算划分的模块度 $Q$，并打印每个社区的成员列表。
+\end{enumerate}
+\begin{answer}
+见完整解答中的 \lcinline{NetworkX} 中心性排序、双对数度分布绘图与 Louvain 社区评估参考实现。
+\end{answer}
+\begin{solution}
+参考实现如下：
+\begin{quote}\ttfamily\small
+from collections import Counter\\
+import matplotlib.pyplot as plt\\
+import networkx as nx\\
+from networkx.algorithms.community import louvain\_communities, modularity\\[4pt]
+G = nx.karate\_club\_graph()\\
+metrics = \{\\
+\quad "Degree": nx.degree\_centrality(G),\\
+\quad "Closeness": nx.closeness\_centrality(G),\\
+\quad "Betweenness": nx.betweenness\_centrality(G),\\
+\}\\
+for name, scores in metrics.items():\\
+\quad top3 = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:3]\\
+\quad print(name, "Top-3:", [(v, round(s, 3)) for v, s in top3])\\[4pt]
+deg\_hist = Counter(dict(G.degree()).values())\\
+plt.figure(figsize=(5, 3.5))\\
+plt.loglog(list(deg\_hist.keys()), list(deg\_hist.values()), "bo")\\
+plt.xlabel("Degree k"); plt.ylabel("Frequency")\\
+plt.title("Karate Club Degree Distribution (log-log)")\\
+plt.tight\_layout(); plt.savefig("karate\_deg\_dist.png", dpi=150)\\[4pt]
+comms = louvain\_communities(G, seed=42)\\
+print(f"Communities: \{len(comms)\}, Modularity Q = \{modularity(G, comms):.4f\}")\\
+for i, c in enumerate(comms):\\
+\quad print(f"  C\{i\}: \{sorted(c)\}")
+\end{quote}
+\end{solution}
+\end{exercise}
