@@ -1,0 +1,34 @@
+\begin{tikzpicture}[font=\small, >=stealth]
+  % Basic PLD architecture block diagram
+  \tikzset{
+    pldbox/.style={draw=lc-ink, fill=lc-subtle, line width=0.8pt, rounded corners=2pt, minimum height=2.2cm, align=center, inner sep=6pt},
+    arr/.style={->, thick, lc-ink}
+  }
+
+  \node[pldbox, minimum width=2.2cm] (inbuf) at (0, 0) {\textbf{输入缓冲电路}\\{\scriptsize 原变量与反变量}};
+  \node[pldbox, minimum width=2.4cm, fill=lc-def!10] (andarr) at (3.4, 0) {\textbf{与阵列}\\{\scriptsize 乘积项生成}\\{\scriptsize （AND Array）}};
+  \node[pldbox, minimum width=2.4cm, fill=lc-hint!10] (orarr) at (6.9, 0) {\textbf{或阵列}\\{\scriptsize 与或式求和}\\{\scriptsize （OR Array）}};
+  \node[pldbox, minimum width=2.3cm] (outblk) at (10.4, 0) {\textbf{输出电路}\\{\scriptsize 缓冲 / 三态 /}\\{\scriptsize 触发器（OLMC）}};
+
+  % Inputs
+  \draw[arr] (-2.1, 0.55) -- (inbuf.west |- 0, 0.55);
+  \draw[arr] (-2.1, 0.0) -- (inbuf.west);
+  \draw[arr] (-2.1, -0.55) -- (inbuf.west |- 0, -0.55);
+  \node[left, font=\scriptsize] at (-2.1, 0.55) {$I_0$};
+  \node[left, font=\scriptsize] at (-2.1, 0.0) {$\vdots$};
+  \node[left, font=\scriptsize] at (-2.1, -0.55) {$I_{n-1}$};
+
+  % Inter-block arrows
+  \draw[arr] (inbuf.east) -- (andarr.west);
+  \draw[arr] (andarr.east) -- (orarr.west);
+  \draw[arr] (orarr.east) -- (outblk.west);
+
+  % Outputs
+  \draw[arr] (outblk.east |- 0, 0.55) -- (12.4, 0.55) node[right, font=\scriptsize] {$O_0$};
+  \draw[arr] (outblk.east) -- (12.4, 0.0) node[right, font=\scriptsize] {$\vdots$};
+  \draw[arr] (outblk.east |- 0, -0.55) -- (12.4, -0.55) node[right, font=\scriptsize] {$O_{m-1}$};
+
+  % Feedback path from output circuit back to AND array
+  \draw[->, thick, dashed, lc-force] (10.4, -1.1) -- (10.4, -1.8) -- (3.4, -1.8) -- (3.4, -1.1);
+  \node[below, font=\scriptsize, text=lc-force] at (6.9, -1.82) {反馈通路（用于实现时序逻辑与多级组合逻辑）};
+\end{tikzpicture}

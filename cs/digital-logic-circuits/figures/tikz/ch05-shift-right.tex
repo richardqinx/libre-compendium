@@ -1,0 +1,32 @@
+\begin{circuitikz}[font=\small]
+  % 4-bit right-shift register (rising-edge D FFs, GB/T 4728 IEC style)
+  \foreach \i/\x in {0/1.2, 1/4.0, 2/6.8, 3/9.6} {
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (\x, 1.0) rectangle (\x+1.6, 3.0);
+    \node[font=\scriptsize\bfseries, above=2pt] at (\x+0.8, 3.0) {$\text{FF}_\i$};
+    \node[right, font=\scriptsize] at (\x, 2.45) {$1D$};
+    \node[right, font=\scriptsize] at (\x+0.18, 1.65) {$C1$};
+    \draw (\x, 1.77) -- (\x+0.2, 1.65) -- (\x, 1.53);
+    \node[left, font=\scriptsize] at (\x+1.6, 2.45) {$Q_\i$};
+    % Parallel output tap
+    \draw (\x+1.6, 2.45) -- (\x+2.2, 2.45);
+    \draw (\x+2.05, 2.45) to[short, *-] (\x+2.05, 3.55) node[above, font=\scriptsize, text=lc-def] {$Q_\i$};
+  }
+
+  % Serial input Di -> FF0.D
+  \draw (0.1, 2.45) node[left, text=lc-force] {$D_I$} -- (1.2, 2.45);
+  \node[below=1pt, font=\scriptsize, text=lc-note] at (0.45, 2.45) {右移输入};
+
+  % Inter-stage shift links: Qi -> D_{i+1}
+  \draw (3.4, 2.45) -- (4.0, 2.45);
+  \draw (6.2, 2.45) -- (6.8, 2.45);
+  \draw (9.0, 2.45) -- (9.6, 2.45);
+
+  % Serial output Q3
+  \draw (11.8, 2.45) -- (12.3, 2.45) node[right, text=lc-force] {$Q_3$（右移输出）};
+
+  % Common CP bus at y = 0.35
+  \draw (0.1, 0.35) node[left] {$CP$} -- (9.25, 0.35) -- (9.25, 1.65) -- (9.6, 1.65);
+  \foreach \x in {0.85, 3.65, 6.45} {
+    \draw (\x, 0.35) to[short, *-] (\x, 1.65) -- (\x+0.35, 1.65);
+  }
+\end{circuitikz}

@@ -1,0 +1,70 @@
+\begin{circuitikz}[font=\small]
+  % (a) Bit expansion: two 1K x 4 RAMs -> 1K x 8 RAM
+  \begin{scope}
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (1.3, 0.8) rectangle (3.7, 3.3);
+    \node[font=\scriptsize\bfseries] at (2.85, 2.25) {RAM(0)};
+    \node[font=\scriptsize, text=lc-note] at (2.85, 1.75) {$1\text{K}\times 4$};
+    \node[right, font=\scriptsize] at (1.3, 2.8) {$A_9\text{--}A_0$};
+    \node[right, font=\scriptsize] at (1.3, 2.0) {$R/\lnotbar{W}$};
+    \node[right, font=\scriptsize] at (1.3, 1.25) {$\lnotbar{CS}$};
+    \node[below, font=\scriptsize] at (2.5, 3.25) {$D_3\text{--}D_0$};
+    \draw[line width=1.1pt, lc-def] (2.5, 3.3) -- (2.5, 4.0) node[above, font=\scriptsize] {低 4 位 $I/O_3\text{--}I/O_0$};
+
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (4.5, 0.8) rectangle (6.9, 3.3);
+    \node[font=\scriptsize\bfseries] at (6.05, 2.25) {RAM(1)};
+    \node[font=\scriptsize, text=lc-note] at (6.05, 1.75) {$1\text{K}\times 4$};
+    \node[right, font=\scriptsize] at (4.5, 2.8) {$A_9\text{--}A_0$};
+    \node[right, font=\scriptsize] at (4.5, 2.0) {$R/\lnotbar{W}$};
+    \node[right, font=\scriptsize] at (4.5, 1.25) {$\lnotbar{CS}$};
+    \node[below, font=\scriptsize] at (5.7, 3.25) {$D_3\text{--}D_0$};
+    \draw[line width=1.1pt, lc-def] (5.7, 3.3) -- (5.7, 4.0) node[above, font=\scriptsize] {高 4 位 $I/O_7\text{--}I/O_4$};
+
+    % Shared buses along bottom
+    \draw (0.1, 0.35) node[left, font=\scriptsize] {$A_9\text{--}A_0$} -- (4.05, 0.35) -- (4.05, 2.8) -- (4.5, 2.8);
+    \draw (0.85, 0.35) to[short, *-] (0.85, 2.8) -- (1.3, 2.8);
+
+    \draw (0.1, -0.05) node[left, font=\scriptsize] {$R/\lnotbar{W}$} -- (4.2, -0.05) -- (4.2, 2.0) -- (4.5, 2.0);
+    \draw (1.0, -0.05) to[short, *-] (1.0, 2.0) -- (1.3, 2.0);
+
+    \draw[lc-force] (0.1, -0.45) node[left, font=\scriptsize, text=lc-force] {$\lnotbar{CS}$} -- (4.35, -0.45) -- (4.35, 1.25) -- (4.5, 1.25);
+    \draw[lc-force] (1.15, -0.45) to[short, *-] (1.15, 1.25) -- (1.3, 1.25);
+
+    \node[below=2mm, text=lc-ink] at (3.8, -0.75) {(a) 位扩展（$1\text{K}\times 4 \to 1\text{K}\times 8$）};
+  \end{scope}
+
+  % (b) Word expansion: two 1K x 4 RAMs -> 2K x 4 RAM using A10 + inverter
+  \begin{scope}[xshift=8.5cm]
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (1.3, 0.8) rectangle (3.9, 3.3);
+    \node[font=\scriptsize\bfseries] at (3.0, 2.25) {RAM(0)};
+    \node[font=\scriptsize, text=lc-note] at (3.0, 1.7) {\texttt{000--3FFH}};
+    \node[right, font=\scriptsize] at (1.3, 2.8) {$A_9\text{--}A_0$};
+    \node[right, font=\scriptsize] at (1.3, 2.0) {$R/\lnotbar{W}$};
+    \node[right, font=\scriptsize] at (1.3, 1.25) {$\lnotbar{CS}$};
+
+    \draw[draw=lc-ink, fill=lc-subtle, line width=0.8pt] (4.7, 0.8) rectangle (7.3, 3.3);
+    \node[font=\scriptsize\bfseries] at (6.4, 2.25) {RAM(1)};
+    \node[font=\scriptsize, text=lc-note] at (6.4, 1.7) {\texttt{400--7FFH}};
+    \node[right, font=\scriptsize] at (4.7, 2.8) {$A_9\text{--}A_0$};
+    \node[right, font=\scriptsize] at (4.7, 2.0) {$R/\lnotbar{W}$};
+    \node[right, font=\scriptsize] at (4.7, 1.25) {$\lnotbar{CS}$};
+
+    % Shared 4-bit data bus at top
+    \draw[line width=1.1pt, lc-def] (2.6, 3.3) -- (2.6, 3.8) -- (6.0, 3.8) -- (6.0, 3.3);
+    \draw[line width=1.1pt, lc-def] (4.3, 3.8) to[short, *-] (4.3, 4.15) node[above, font=\scriptsize] {共用数据线 $I/O_3\text{--}I/O_0$};
+
+    % Shared A9..A0 and R/W
+    \draw (0.1, 0.35) node[left, font=\scriptsize] {$A_9\text{--}A_0$} -- (4.25, 0.35) -- (4.25, 2.8) -- (4.7, 2.8);
+    \draw (0.85, 0.35) to[short, *-] (0.85, 2.8) -- (1.3, 2.8);
+
+    \draw (0.1, -0.05) node[left, font=\scriptsize] {$R/\lnotbar{W}$} -- (4.4, -0.05) -- (4.4, 2.0) -- (4.7, 2.0);
+    \draw (1.0, -0.05) to[short, *-] (1.0, 2.0) -- (1.3, 2.0);
+
+    % A10 -> CS_bar of RAM(0) directly; via NOT gate -> CS_bar of RAM(1)
+    \node[not port] (inv) at (2.9, -0.5) {};
+    \draw[lc-hint, line width=0.85pt] (0.1, -0.5) node[left, font=\scriptsize, text=lc-hint] {$A_{10}$} -- (inv.in);
+    \draw[lc-hint, line width=0.85pt] (1.15, -0.5) to[short, *-] (1.15, 1.25) -- (1.3, 1.25);
+    \draw[lc-hint, line width=0.85pt] (inv.out) -- (4.55, -0.5) -- (4.55, 1.25) -- (4.7, 1.25);
+
+    \node[below=2mm, text=lc-ink] at (4.1, -0.75) {(b) 字扩展（$1\text{K}\times 4 \to 2\text{K}\times 4$）};
+  \end{scope}
+\end{circuitikz}

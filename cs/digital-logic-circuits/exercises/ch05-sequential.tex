@@ -302,3 +302,99 @@
     \end{enumerate}
   \end{solution}
 \end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 9：寄存器、RAM 与 PLD 概念辨析（基础）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={移位寄存器、顺序脉冲发生器与可编程逻辑器件核心概念辨析},level=basic,points=15,tags={74LS194,移位寄存器,PLD,FPGA}]\label{ex:ch05-reg-pld-concepts}
+  简答下列问题：
+  \begin{enumerate}
+    \item 集成双向移位寄存器 74LS194 在 $\lnotbar{CR}=1$ 时，控制端 $M_1 M_0$ 分别取 $00, 01, 10, 11$ 对应哪四种工作模式？
+    \item $n$ 位环形计数器、扭环形计数器与最大长度移位寄存器型计数器各自的有效状态数（模值）是多少？为什么扭环形计数器构成的顺序脉冲发生器译码时不存在竞争冒险？
+    \item 简述 PROM、PLA、PAL、GAL 四类传统 PLD 在与阵列/或阵列可编程性上的区别，以及 FPGA 中查找表（LUT）实现组合逻辑的基本原理。
+  \end{enumerate}
+  \begin{answer}
+    (1) $00$ 保持、$01$ 右移、$10$ 左移、$11$ 并行输入；
+    (2) 有效状态数分别为 $n$、$2n$、$2^n-1$；扭环形计数器每次状态转换仅有一个触发器翻转，无多位反向跳变，故译码无竞争冒险；
+    (3) PROM 与固定/或可编程，PLA 与/或均可编程，PAL 与可编程/或固定（多为一次性熔丝），GAL 与可编程/或固定（EEPROM 电可擦除 + OLMC 可编程输出）；FPGA 的 LUT 本质是预存真值表的小容量 SRAM，输入作为地址直接读出逻辑输出。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 当异步清零端无效（$\lnotbar{CR}=1$）时，74LS194 的四种模式为：$M_1 M_0 = 00$ 保持；$01$ 在 $CP\clkedge$ 右移；$10$ 在 $CP\clkedge$ 左移；$11$ 在 $CP\clkedge$ 并行置数。
+      \item $n$ 位环形计数器有效态为 $n$ 个，$n$ 位扭环形计数器为 $2n$ 个，最大长度（LFSR）计数器为 $2^n - 1$ 个（全 $0$ 为无效自锁态）。在扭环形计数器的有效循环中，任意相邻两个状态之间仅有一位触发器发生翻转（汉明距离为 $1$），绝不会出现同一译码门的两个输入同时反向跳变的情况，因此译码输出天然无竞争冒险。
+      \item 阵列可编程性对比：PROM 为“与阵列固定、或阵列可编程”；PLA 为“与阵列和或阵列均可编程”；PAL 为“与阵列可编程、或阵列固定”（多为熔丝工艺不可重复擦写）；GAL 为“与阵列可编程、或阵列固定”，采用 EEPROM 电可擦除工艺并引入可编程输出逻辑宏单元（OLMC）。FPGA 摆脱了固定与或阵列，其 CLB 内的 LUT（查找表）本质上是预存逻辑函数真值表的小容量 SRAM，输入信号作为地址直接查表读出对应输出值，从而高效实现任意组合逻辑。
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 10：移位寄存器型计数器自启动改造与顺序脉冲译码（标准）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={3 位扭环形计数器的自启动改造与 6 路无冒险顺序脉冲译码},level=standard,points=20,tags={扭环形计数器,自启动,顺序脉冲发生器}]\label{ex:ch05-johnson-selfstart}
+  现有一个由 3 个上升沿 D 触发器构成的右移扭环形计数器（状态排序 $Q_0 Q_1 Q_2$，基本反馈 $D_0 = \lnotbar{Q}_2$）：
+  \begin{enumerate}
+    \item 画出其完整状态转换图（含有效循环与无效循环），说明其能否自启动；
+    \item 若要求通过修改无效态 $101$ 的反馈输入 $D_0$（将其由 $0$ 改为 $1$）实现自启动，写出修改后的最简反馈逻辑表达式 $D_0$，并检验所有无效态汇入有效循环的路径；
+    \item 写出由该 3 位扭环形计数器输出 6 路无竞争冒险顺序脉冲 $Y_0\text{--}Y_5$（依次对应 $000, 100, 110, 111, 011, 001$）的最简二输入与门译码表达式。
+  \end{enumerate}
+  \begin{answer}
+    (1) 有效循环 6 态：$000 \to 100 \to 110 \to 111 \to 011 \to 001 \to 000$；无效循环 2 态：$010 \rightleftarrows 101$，不能自启动；
+    (2) $D_0 = \lnotbar{Q}_2 + Q_0 \lnotbar{Q}_1$；无效态路径：$010 \to 101 \to 110$（汇入有效循环）；
+    (3) $Y_0 = \lnotbar{Q}_0 \lnotbar{Q}_2,\; Y_1 = Q_0 \lnotbar{Q}_1,\; Y_2 = Q_1 \lnotbar{Q}_2,\; Y_3 = Q_0 Q_2,\; Y_4 = \lnotbar{Q}_0 Q_1,\; Y_5 = \lnotbar{Q}_1 Q_2$。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item 由 $Q_0^{n+1} = \lnotbar{Q}_2^n,\; Q_1^{n+1}=Q_0^n,\; Q_2^{n+1}=Q_1^n$ 可得：
+        \begin{itemize}
+          \item 有效循环（6 态）：$000 \to 100 \to 110 \to 111 \to 011 \to 001 \to 000$；
+          \item 无效循环（2 态）：$010 \to 101 \to 010$。因存在封闭无效循环，故不能自启动。
+        \end{itemize}
+      \item 保持 6 个有效态及 $010$ 的 $D_0$ 不变，仅将 $Q_0 Q_1 Q_2 = 101$（最小项 $m_5 = Q_0 \lnotbar{Q}_1 Q_2$）对应的 $D_0$ 由 $0$ 改为 $1$，则新反馈函数在原函数 $\lnotbar{Q}_2$ 基础上并入 $m_5$：
+        \[
+          D_0 = \lnotbar{Q}_2 + Q_0 \lnotbar{Q}_1 Q_2 = \lnotbar{Q}_2 + Q_0 \lnotbar{Q}_1.
+        \]
+        检验无效态：$101$ 时 $D_0 = 0 + 1 = 1 \Rightarrow$ 次态 $110$（直接进入有效循环）；$010$ 时 $D_0 = 1 + 0 = 1 \Rightarrow 101 \Rightarrow 110$（经 2 拍进入有效循环），故电路能够可靠自启动。
+      \item 在 6 个有效态中，任意相邻两态仅 1 位不同，每个状态均可由一对状态变量唯一区分：
+        \[
+          \begin{aligned}
+            Y_0 &= \lnotbar{Q}_0 \lnotbar{Q}_2 \;(000), & Y_1 &= Q_0 \lnotbar{Q}_1 \;(100), & Y_2 &= Q_1 \lnotbar{Q}_2 \;(110),\\
+            Y_3 &= Q_0 Q_2 \;(111), & Y_4 &= \lnotbar{Q}_0 Q_1 \;(011), & Y_5 &= \lnotbar{Q}_1 Q_2 \;(001).
+          \end{aligned}
+        \]
+    \end{enumerate}
+  \end{solution}
+\end{exercise}
+
+% ----------------------------------------------------------------------
+% 题目 11：RAM 字位同时扩展与地址空间分配（挑战）
+% ----------------------------------------------------------------------
+\begin{exercise}[title={RAM 存储系统的字位同时扩展与地址译码设计},level=advanced,points=20,tags={RAM扩展,字扩展,位扩展,地址译码}]\label{ex:ch05-ram-expand}
+  现有若干片容量为 $2\text{K}\times 4$ 位的静态 RAM 芯片（片内地址线 $A_{10}\text{--}A_0$、数据线 $I/O_3\text{--}I/O_0$、低电平有效片选端 $\lnotbar{CS}$ 与读/写控制端 $R/\lnotbar{W}$），要求设计一个容量为 $8\text{K}\times 8$ 位的 RAM 存储系统。请完成：
+  \begin{enumerate}
+    \item 计算共需多少片 $2\text{K}\times 4$ RAM 芯片，说明应如何分组（位扩展与字扩展）；
+    \item 指出系统总地址线位数及低位/高位地址线的具体连接方式（需外加何种译码器）；
+    \item 列出每个芯片组对应的十六进制地址范围（地址从 \texttt{0000H} 起连续分配）。
+  \end{enumerate}
+  \begin{answer}
+    (1) 共需 $\frac{8\text{K}}{2\text{K}} \times \frac{8}{4} = 4 \times 2 = 8$ 片，分为 4 组，每组 2 片并联作位扩展（构成 $2\text{K}\times 8$），4 组之间作字扩展；
+    (2) 总地址线 13 根（$A_{12}\text{--}A_0$）：低 11 位 $A_{10}\text{--}A_0$ 与 $R/\lnotbar{W}$ 全部并联至 8 片芯片；高 2 位 $A_{12}, A_{11}$ 接 2 线--4 线译码器（如 74LS139），译码输出 $\lnotbar{Y}_0\text{--}\lnotbar{Y}_3$ 分别驱动 4 个芯片组的公共 $\lnotbar{CS}$；
+    (3) 组 0：\texttt{0000H--07FFH}；组 1：\texttt{0800H--0FFFH}；组 2：\texttt{1000H--17FFH}；组 3：\texttt{1800H--1FFFH}。
+  \end{answer}
+  \begin{solution}
+    \begin{enumerate}
+      \item \textbf{芯片数量与分组}：字数需扩展 $8\text{K}/2\text{K} = 4$ 倍，字长需扩展 $8/4 = 2$ 倍，故共需 $4 \times 2 = 8$ 片 $2\text{K}\times 4$ 芯片。将每 2 片编为一组进行\textbf{位扩展}（组内两片共用片选 $\lnotbar{CS}$，一片提供数据总线低 4 位 $D_3\text{--}D_0$，另一片提供高 4 位 $D_7\text{--}D_4$），构成 4 个 $2\text{K}\times 8$ 芯片组；再将 4 个芯片组进行\textbf{字扩展}（对应数据位并联到同一 8 位总线上）。
+      \item \textbf{地址线与片选译码}：目标字数 $8\text{K} = 2^{13}$，共需 13 根地址线 $A_{12}\text{--}A_0$。
+        \begin{itemize}
+          \item 低 11 位地址线 $A_{10}\text{--}A_0$ 与读/写控制线 $R/\lnotbar{W}$ 全部并联至所有 8 片芯片的同名端；
+          \item 高 2 位地址线 $A_{12}, A_{11}$ 送入一片\textbf{2 线--4 线译码器}（低电平有效输出 $\lnotbar{Y}_0\text{--}\lnotbar{Y}_3$），由 $\lnotbar{Y}_i$ 同时控制第 $i$ 组两片 RAM 的 $\lnotbar{CS}$ 端。
+        \end{itemize}
+      \item \textbf{十六进制地址分配}（每组占 $2\text{K} = 2048 = \texttt{800H}$ 个地址）：
+        \begin{itemize}
+          \item 组 0（$A_{12}A_{11}=00$）：\texttt{0000H -- 07FFH}；
+          \item 组 1（$A_{12}A_{11}=01$）：\texttt{0800H -- 0FFFH}；
+          \item 组 2（$A_{12}A_{11}=10$）：\texttt{1000H -- 17FFH}；
+          \item 组 3（$A_{12}A_{11}=11$）：\texttt{1800H -- 1FFFH}。
+        \end{itemize}
+    \end{enumerate}
+  \end{solution}
+\end{exercise}

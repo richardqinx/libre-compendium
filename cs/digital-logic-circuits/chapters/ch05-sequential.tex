@@ -445,11 +445,387 @@
   placement=htbp
 ]{ch05-counter-cascade}
 
+% ======================================================================
+\section{寄存器与移位寄存器}
+\label{sec:registers}
+
+\subsection{寄存器的特点与分类}
+
+\begin{definition}[寄存器]\label{def:register}
+  在数字系统中，用于暂存二进制数据或代码的时序逻辑电路称为\textbf{寄存器（Register）}。由于一个触发器能够存储 $1$ 位二进制代码，因此存放 $n$ 位二进制数码的寄存器通常由 $n$ 个触发器组合构成。
+\end{definition}
+
+按功能的不同，寄存器可分为两大类：
+\begin{itemize}
+  \item \textbf{基本寄存器（数码寄存器）}：仅具备\textbf{并行输入、并行输出}功能，用于数据的暂存与锁存；
+  \item \textbf{移位寄存器（Shift Register）}：除寄存数码外，在移位时钟脉冲作用下，内部数码可依次逐位\textbf{右移或左移}，从而灵活支持串行输入/输出与并行输入/输出之间的相互转换。
+\end{itemize}
+按内部开关器件工艺的不同，又可分为 TTL 寄存器与 CMOS 寄存器。
+
+\subsection{基本寄存器与集成寄存器阵列}
+
+\begin{enumerate}
+  \item \textbf{4 位边沿 D 触发器基本寄存器}：由 4 个共用时钟 $CP$ 和异步清零端 $\lnotbar{CR}$ 的边沿 D 触发器并行组成，具有三种基本工作状态：
+    \begin{itemize}
+      \item \textbf{清零}：$\lnotbar{CR}=0$ 时异步清零，立即有 $Q_3^n Q_2^n Q_1^n Q_0^n = 0000$；
+      \item \textbf{送数}：$\lnotbar{CR}=1$ 且 $CP\clkedge$ 到来瞬间，并行存入数据 $Q_3^{n+1} Q_2^{n+1} Q_1^{n+1} Q_0^{n+1} = D_3 D_2 D_1 D_0$；
+      \item \textbf{保持}：$\lnotbar{CR}=1$ 且非 $CP\clkedge$ 期间，输出状态保持不变。
+    \end{itemize}
+  \item \textbf{双 4 位 D 锁存器 74116}：片内集成两组独立的 4 位电平敏感 D 锁存器，带异步清零 $\lnotbar{CR}$ 与双低电平有效使能端 $\lnotbar{LE_A}, \lnotbar{LE_B}$。当 $\lnotbar{CR}=1$ 且 $\lnotbar{LE_A} + \lnotbar{LE_B} = 0$（即两使能端同时为低）时，锁存器透明，输出跟随输入变化；当 $\lnotbar{LE_A} + \lnotbar{LE_B} = 1$ 时进入保持状态。
+  \item \textbf{$4\times 4$ 寄存器阵列 74170 / 74LS170}：片内含 4 个 4 位字寄存器（$W_0\text{--}W_3$），配备独立的\textbf{写地址} $A_{W1}A_{W0}$ 与写使能 $\lnotbar{EN_W}$、以及独立的\textbf{读地址} $A_{R1}A_{R0}$ 与读使能 $\lnotbar{EN_R}$：
+    \begin{itemize}
+      \item \textbf{写入}：$\lnotbar{EN_W}=0$ 时，根据 $A_{W1}A_{W0} \in \{00,01,10,11\}$ 将 $D_3\text{--}D_0$ 写入对应字 $W_0\text{--}W_3$；$\lnotbar{EN_W}=1$ 时禁止写入并保持；
+      \item \textbf{读出}：$\lnotbar{EN_R}=0$ 时，根据 $A_{R1}A_{R0}$ 读出对应字至 $Q_3\text{--}Q_0$；$\lnotbar{EN_R}=1$ 时禁止输出，集电极开路输出呈高电平。由于读写地址与使能彼此独立，74LS170 支持\textbf{同时读写}。
+    \end{itemize}
+\end{enumerate}
+
+\subsection{单向与双向移位寄存器}
+
+\paragraph{1. 4 位单向移位寄存器}
+将 4 个上升沿触发的 D 触发器首位相连（前一级输出 $Q_i$ 接后一级输入 $D_{i+1}$）并共用同一移位时钟 $CP$，即构成图~\ref{fig:ch05-shift-right} 所示的\textbf{4 位右移移位寄存器}。
+
+\lcfigure[
+  caption={由上升沿 D 触发器构成的 4 位单向右移移位寄存器},
+  label={fig:ch05-shift-right},
+  placement=htbp
+]{ch05-shift-right}
+
+其时钟方程、驱动方程与状态方程分别为：
+\[
+  CP_0 = CP_1 = CP_2 = CP_3 = CP,\qquad
+  D_0 = D_I,\; D_1 = Q_0^n,\; D_2 = Q_1^n,\; D_3 = Q_2^n,
+\]
+\[
+  Q_0^{n+1} = D_I,\qquad Q_1^{n+1} = Q_0^n,\qquad Q_2^{n+1} = Q_1^n,\qquad Q_3^{n+1} = Q_2^n.
+\]
+同理，若改为由高位向低位串行传递（$D_3 = D_I,\; D_2 = Q_3^n,\; D_1 = Q_2^n,\; D_0 = Q_1^n$），则构成\textbf{4 位左移移位寄存器}。单向移位寄存器具有三大核心特性：
+\begin{enumerate}
+  \item 在 $CP$ 脉冲作用下，数码按拍依次逐位右移（或左移）；
+  \item $n$ 位移位寄存器只需 $n$ 个 $CP$ 脉冲即可完成 $n$ 位二进制数码的\textbf{串行输入}（此时可从 $Q_0\text{--}Q_{n-1}$ 一次性\textbf{并行输出}），再施加 $n$ 个 $CP$ 脉冲即可从末级完成\textbf{串行输出}，从而实现串--并/并--串转换；
+  \item 若令串行输入端 $D_I = 0$，连续施加 $n$ 个 $CP$ 脉冲即可将寄存器清零。
+\end{enumerate}
+
+\begin{example}[title={4 位右移移位寄存器的串行移位过程分析}]\label{ex:ch05-shift-1101}
+  设图~\ref{fig:ch05-shift-right} 所示 4 位右移移位寄存器初态为 $Q_0 Q_1 Q_2 Q_3 = 0000$，串行输入数码 $D_I = 1101$（按时间先后依次输入 $1, 1, 0, 1$，随后保持 $D_I = 0$），写出前 $8$ 个 $CP\clkedge$ 后的状态变化过程。
+  \begin{solution}
+    每个 $CP\clkedge$ 到来时，新输入位进入 $Q_0$，原 $Q_0, Q_1, Q_2$ 依次右移至 $Q_1, Q_2, Q_3$：
+    \begin{center}
+      \small
+      \begin{tabular}{c|c|cccc|l}
+        \toprule
+        时钟拍次 & 拍前 $D_I$ & $Q_0$ & $Q_1$ & $Q_2$ & $Q_3$ & 工作阶段说明 \\
+        \midrule
+        初态 & --- & $0$ & $0$ & $0$ & $0$ & 初始清零 \\
+        第 1 拍 & $1$ & $1$ & $0$ & $0$ & $0$ & 串行移入第 1 位 \\
+        第 2 拍 & $1$ & $1$ & $1$ & $0$ & $0$ & 串行移入第 2 位 \\
+        第 3 拍 & $0$ & $0$ & $1$ & $1$ & $0$ & 串行移入第 3 位 \\
+        第 4 拍 & $1$ & $1$ & $0$ & $1$ & $1$ & 4 位全部入库（可并行读出） \\
+        第 5 拍 & $0$ & $0$ & $1$ & $0$ & $1$ & 串行输出第 2 位（$Q_3=1$） \\
+        第 6 拍 & $0$ & $0$ & $0$ & $1$ & $0$ & 串行输出第 3 位（$Q_3=0$） \\
+        第 7 拍 & $0$ & $0$ & $0$ & $0$ & $1$ & 串行输出第 4 位（$Q_3=1$） \\
+        第 8 拍 & $0$ & $0$ & $0$ & $0$ & $0$ & 全部移出并自动清零 \\
+        \bottomrule
+      \end{tabular}
+    \end{center}
+  \end{solution}
+\end{example}
+
+\paragraph{2. 双向移位寄存器与集成芯片 74LS194}
+在每个 D 触发器的输入端加入由方向控制信号 $M$ 控制的二选一与或门，即可将左移与右移功能合二为一，构成\textbf{双向移位寄存器}：
+\[
+  \begin{cases}
+    Q_0^{n+1} = \lnotbar{M}\, D_{SR} + M\, Q_1^n, & Q_1^{n+1} = \lnotbar{M}\, Q_0^n + M\, Q_2^n,\\
+    Q_2^{n+1} = \lnotbar{M}\, Q_1^n + M\, Q_3^n, & Q_3^{n+1} = \lnotbar{M}\, Q_2^n + M\, D_{SL}.
+  \end{cases}
+\]
+当 $M=0$ 时电路执行右移（数码从右移串行输入端 $D_{SR}$ 进入）；当 $M=1$ 时执行左移（数码从左移串行输入端 $D_{SL}$ 进入）。
+
+工程中最常用的中规模集成 4 位双向移位寄存器是 \textbf{74LS194}，它集成了异步清零 $\lnotbar{CR}$、工作模式选择 $M_1, M_0$、并行数据输入 $D_0\text{--}D_3$、右移/左移串行输入 $D_{SR}, D_{SL}$ 及并行输出 $Q_0\text{--}Q_3$，其完整功能见表~\ref{tab:74ls194-func}。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{集成 4 位双向移位寄存器 74LS194 功能表}\label{tab:74ls194-func}
+  \begin{tabular}{cccc|cl}
+    \toprule
+    $\lnotbar{CR}$ & $M_1$ & $M_0$ & $CP$ & 工作状态 & 逻辑功能说明 \\
+    \midrule
+    $0$ & $\dc$ & $\dc$ & $\dc$ & 异步清零 & $Q_0 Q_1 Q_2 Q_3 = 0000$（不受 $CP$ 控制） \\
+    $1$ & $0$ & $0$ & $\dc$ & 保\quad 持 & $Q_0^{n+1}Q_1^{n+1}Q_2^{n+1}Q_3^{n+1} = Q_0^n Q_1^n Q_2^n Q_3^n$ \\
+    $1$ & $0$ & $1$ & $\clkedge$ & 右\quad 移 & $D_{SR} \to Q_0 \to Q_1 \to Q_2 \to Q_3$ \\
+    $1$ & $1$ & $0$ & $\clkedge$ & 左\quad 移 & $D_{SL} \to Q_3 \to Q_2 \to Q_1 \to Q_0$ \\
+    $1$ & $1$ & $1$ & $\clkedge$ & 并行输入 & $Q_0^{n+1}Q_1^{n+1}Q_2^{n+1}Q_3^{n+1} = D_0 D_1 D_2 D_3$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ======================================================================
+\section{移位寄存器型计数器}
+\label{sec:shift-counters}
+
+将移位寄存器的输出通过一定组合逻辑反馈回串行输入端，可构成结构简洁、编码富有特色的\textbf{移位寄存器型计数器}，常见形式包括环形计数器、扭环形计数器与最大长度移位寄存器型计数器。
+
+\subsection{环形计数器与自启动改造}
+
+\begin{enumerate}
+  \item \textbf{基本环形计数器}：直接将末级输出接回首级输入（$D_0 = Q_{n-1}^n$），使 $n$ 个触发器首尾相连形成闭环。在 $CP$ 驱动下，寄存器内可循环移位单个 $1$（4 位有效状态为 $1000 \to 0100 \to 0010 \to 0001 \to 1000$），或循环移位单个 $0$（$0111 \to 1011 \to 1101 \to 1110 \to 0111$）。
+    \begin{itemize}
+      \item \textbf{优点}：电路极其简单，无需译码器即可直接输出 $n$ 路顺序脉冲；
+      \item \textbf{缺点}：状态利用率低（$n$ 位仅用 $n$ 个状态，浪费 $2^n - n$ 个状态），且\textbf{不能自启动}——上电前必须预置有效初态，一旦因干扰落入无效状态（如 $0000$、$1010$、$1111$），将永远滞留在无效循环中。
+    \end{itemize}
+  \item \textbf{能自启动的 4 位环形计数器}：将反馈逻辑修改为
+    \[
+      D_0 = \lnotbar{Q}_0^n \lnotbar{Q}_1^n \lnotbar{Q}_2^n,
+    \]
+    如图~\ref{fig:ch05-ring-counter} 所示。其物理含义十分直观：仅当前三位 $Q_0 Q_1 Q_2$ 全为 $0$ 时才向首级送入 $1$，其余情况一律补 $0$。检验可知：
+    \begin{itemize}
+      \item 有效循环保持不变：$1000 \to 0100 \to 0010 \to 0001 \to 1000$；
+      \item 任意无效状态（包括 $0000$ 与含多个 $1$ 的所有 11 个无效态）在不断补 $0$ 右移后，至多经过 3 拍必进入 $0000$ 或 $0001$，进而无缝汇入有效循环，具备完全自启动能力。
+    \end{itemize}
+\end{enumerate}
+
+\lcfigure[
+  caption={能自启动的 4 位环形计数器（反馈逻辑 $D_0 = \lnotbar{Q}_0 \lnotbar{Q}_1 \lnotbar{Q}_2$）},
+  label={fig:ch05-ring-counter},
+  placement=htbp
+]{ch05-ring-counter}
+
+\begin{remark}[用 74LS194 构成能自启动的 4 位环形计数器]
+  利用 74LS194 的“并行输入”（$M_1 M_0 = 11$）与“右移”（$M_1 M_0 = 01$）模式可方便地构成自启动环形计数器：令 $M_0 = 1$、$D_{SR} = Q_3$、并行数据端预置 $D_0 D_1 D_2 D_3 = 0111$（循环移位一个 $0$），并令 $M_1 = Q_0 Q_1 Q_2$（由两级与非门配合启动脉冲实现）。正常循环移位时 $Q_0, Q_1, Q_2$ 中必含 $0$（除末态 $1110$ 外？实际上在 $0111, 1011, 1101, 1110$ 中，取 $Q_0 Q_1 Q_2 Q_3$ 四态之与 $G_1 = \lnotbar{Q_0 Q_1 Q_2 Q_3}$）：只要四位中至少有一位为 $0$，就有 $G_1=1 \Rightarrow M_1=0$，维持 $M_1 M_0 = 01$ 持续循环右移；一旦收到低电平启动脉冲或落入全 $1$ 态，立即使 $M_1 M_0 = 11$，在下一个 $CP\clkedge$ 并行置入有效初态 $0111$。
+\end{remark}
+
+\subsection{扭环形计数器与最大长度移位寄存器型计数器}
+
+\begin{enumerate}
+  \item \textbf{扭环形计数器（约翰逊计数器 / Johnson Counter）}：将末级触发器的\textbf{反相输出}反馈至首级输入端，即 $D_0 = \lnotbar{Q}_{n-1}^n$。
+    \begin{itemize}
+      \item 以 4 位扭环形计数器为例（排列顺序 $Q_0 Q_1 Q_2 Q_3$），其有效循环包含 $2n = 8$ 个状态：
+        \[
+          0000 \to 1000 \to 1100 \to 1110 \to 1111 \to 0111 \to 0011 \to 0001 \to 0000.
+        \]
+      \item 其余 $2^4 - 8 = 8$ 个状态构成一个独立的无效循环：$0100 \to 1010 \to 1101 \to 0110 \to 1011 \to 0101 \to 0010 \to 1001 \to 0100$，因此基本电路\textbf{不能自启动}。
+      \item \textbf{核心优势}：有效循环中每次状态转换\textbf{仅有一个触发器翻转}（相邻状态汉明距离为 $1$），因此组合译码时\textbf{彻底不存在竞争冒险}；同时其有效状态数（$2n$）是同位数环形计数器的两倍。
+    \end{itemize}
+  \item \textbf{最大长度移位寄存器型计数器（LFSR）}：利用\textbf{异或门}构成线性反馈逻辑，可使 $n$ 位移位寄存器达到最大非零计数长度 $N = 2^n - 1$（仅全 $0$ 态为无效自锁状态）。例如 3 位最大长度计数器的反馈方程为 $D_0 = Q_1^n \lxor Q_2^n$，其 7 态有效循环为：
+    \[
+      001 \to 100 \to 010 \to 101 \to 110 \to 111 \to 011 \to 001.
+    \]
+\end{enumerate}
+
+\subsection{实现移位寄存器型计数器自启动的一般方法}
+
+\begin{method}[移位寄存器型计数器自启动设计四步法]\label{met:shift-selfstart}
+  若要在保持原有有效循环不变的前提下，将不能自启动的移位寄存器型计数器改造为能自启动电路，按以下四步进行：
+  \begin{enumerate}
+    \item \textbf{画完整状态图}：写出基本电路的反馈方程，画出包含全部有效循环与无效循环的完整状态图；
+    \item \textbf{切断无效循环}：在每个无效循环中任选至少一个状态，将其次态的最高移入位 $D_0$ 取反，使其跳转至有效循环（若存在多个无效循环，也可先引导至另一条已可汇入有效循环的路径，经多级引导最终进入有效循环）；
+    \item \textbf{化简新反馈逻辑}：根据修改后的全部状态对应的新 $D_0$ 值，列出卡诺图求出最简反馈函数 $D_0$；
+    \item \textbf{画出逻辑电路图}：将新反馈组合逻辑接至首级触发器输入端 $D_0$。
+  \end{enumerate}
+\end{method}
+
+\begin{example}[title={设计能自启动的 3 位扭环形计数器}]\label{ex:ch05-3bit-johnson}
+  试用三个上升沿 D 触发器设计一个能自启动的 3 位扭环形计数器（按 $Q_0 Q_1 Q_2$ 右移）。
+  \begin{solution}
+    \begin{enumerate}
+      \item \textbf{基本电路状态图}：基本反馈为 $D_0 = \lnotbar{Q}_2^n$。有效循环（6 态）为
+        \[
+          000 \to 100 \to 110 \to 111 \to 011 \to 001 \to 000,
+        \]
+        无效循环（2 态）为 $010 \rightleftarrows 101$。
+      \item \textbf{切断无效循环}：保持 6 个有效态的 $D_0$ 不变，将无效态 $Q_0 Q_1 Q_2 = 010$ 的反馈输入 $D_0$ 由原来的 $1$ 改为 $0$，于是 $010$ 的次态变为 $001$（直接进入有效循环！），同时另一无效态 $101$ 仍保持 $D_0=0$，其转移路径变为 $101 \to 010 \to 001$，经两拍自动汇入有效循环。
+      \item \textbf{卡诺图求新反馈逻辑}：对比原函数 $D_0 = \lnotbar{Q}_2$，仅在最小项 $m_2 = \lnotbar{Q}_0 Q_1 \lnotbar{Q}_2$ 处由 $1$ 改为 $0$，故新函数为：
+        \[
+          D_0 = \sum m(0, 4, 6) = \lnotbar{Q}_0 \lnotbar{Q}_1 \lnotbar{Q}_2 + Q_0 \lnotbar{Q}_1 \lnotbar{Q}_2 + Q_0 Q_1 \lnotbar{Q}_2 = \lnotbar{Q}_2 (Q_0 + \lnotbar{Q}_1).
+        \]
+        （也可改 $101$ 的 $D_0$ 由 $0 \to 1$ 使 $101 \to 110$，对应得到等价的对偶解 $D_0 = \lnotbar{Q}_2 + Q_0 \lnotbar{Q}_1$。）
+      \item \textbf{验证}：当处于 $010$ 时 $D_0 = 1\cdot(0+0)=0 \Rightarrow 001$；当处于 $101$ 时 $D_0 = 0 \Rightarrow 010 \Rightarrow 001$；6 个有效态转移关系完全不变，自启动设计成功。
+    \end{enumerate}
+  \end{solution}
+\end{example}
+
+% ======================================================================
+\section{读/写存储器（RAM）及容量扩展}
+\label{sec:ram}
+
+\subsection{RAM 的基本结构与双译码矩阵}
+
+\textbf{随机存取读/写存储器（RAM）}本质上是由大量基本寄存器按矩阵形式排列而成的大规模集成电路。其中每个寄存器称为一个\textbf{字（Word）}，寄存器中的每一位称为一个\textbf{存储单元（Bit Cell）}，存储器容量定义为：
+\[
+  \text{RAM 容量} = \text{字数（寄存器个数）} \times \text{字长（每字位数）}.
+\]
+按每字位数的不同，RAM 分为\textbf{多字 1 位}（如 $1024 \times 1$ 位）和\textbf{多字多位}（如 $256 \times 4$ 位、$2\text{K} \times 8$ 位）两种结构。一片典型静态 RAM（SRAM）由四部分构成：
+\begin{enumerate}
+  \item \textbf{存储矩阵}：存放二进制数据的核心阵列；
+  \item \textbf{地址译码器}：将 $k$ 位地址码 $A_{k-1}\text{--}A_0$ 译码选中唯一一个字（$2^k$ 个字）。为大幅减少译码器输出线数量，实际芯片普遍采用\textbf{双译码（二维行列译码）结构}：例如 $256 \times 4$ 位 RAM 共有 $256$ 个字（$1024$ 个存储单元），需要 $8$ 位地址码 $A_7\text{--}A_0$，其中低 $5$ 位 $A_4\text{--}A_0$ 送行译码器产生 $32$ 根行选线 $X_0\text{--}X_{31}$，高 $3$ 位 $A_7\text{--}A_5$ 送列译码器产生 $8$ 根字列选线 $Y_0\text{--}Y_7$；当 $A_7\text{--}A_0 = 00100010$ 时，$Y_1=1$ 且 $X_2=1$，唯一选中 $X_2$ 与 $Y_1$ 交叉处的 4 位字；
+  \item \textbf{读/写控制电路}：包含\textbf{片选端} $\lnotbar{CS}$（决定芯片是否工作）和\textbf{读/写控制端} $R/\lnotbar{W}$（或分离的写使能 $\lnotbar{WE}$ 与输出使能 $\lnotbar{OE}$）；
+  \item \textbf{输入/输出（I/O）缓冲通道}：通常带有三态门，以便多片 RAM 挂接在同一数据总线上。
+\end{enumerate}
+
+\begin{remark}[典型集成 SRAM 6116]
+  6116 是经典的 $2\text{K}\times 8$ 位（即 $2048\times 8$ 位）CMOS 静态 RAM，共 24 个引脚：由于 $2048 = 2^{11}$，它具有 $11$ 根地址输入线 $A_0\text{--}A_{10}$、$8$ 根双向数据线 $D_0\text{--}D_7$，以及片选 $\lnotbar{CS}$、写允许 $\lnotbar{WE}$、输出允许 $\lnotbar{OE}$ 三个低电平有效控制端。
+\end{remark}
+
+\subsection{RAM 容量的扩展}
+
+当单片 RAM 的字长或字数不能满足系统需求时，需将多片 RAM 组合扩展，分为\textbf{位扩展}、\textbf{字扩展}与\textbf{字位同时扩展}三种方式（图~\ref{fig:ch05-ram-expand}）。
+
+\lcfigure[
+  caption={RAM 容量扩展示意图：（a）位扩展（$1\text{K}\times 4 \to 1\text{K}\times 8$）；（b）字扩展（$1\text{K}\times 4 \to 2\text{K}\times 4$）},
+  label={fig:ch05-ram-expand},
+  placement=htbp
+]{ch05-ram-expand}
+
+\begin{method}[RAM 容量扩展连接规则]\label{met:ram-expand}
+  设目标存储容量为 $W_{\text{总}} \times B_{\text{总}}$，单片容量为 $W_0 \times B_0$，所需总芯片数为 $M = \dfrac{W_{\text{总}}}{W_0} \times \dfrac{B_{\text{总}}}{B_0}$：
+  \begin{enumerate}
+    \item \textbf{位扩展（增字长，字数不变）}：将各片的\textbf{地址线}、\textbf{读/写控制线 $R/\lnotbar{W}$} 和\textbf{片选线 $\lnotbar{CS}$} 全部对应并联；各片的 I/O 数据线\textbf{分别引出}，依次拼接成目标字长的不同位段（例如 8 片 $1024\times 1$ 扩展为 $1024\times 8$，或 2 片 $1\text{K}\times 4$ 扩展为 $1\text{K}\times 8$）。
+    \item \textbf{字扩展（增字数，字长不变）}：将各片的\textbf{低位地址线}、\textbf{读/写控制线 $R/\lnotbar{W}$} 和\textbf{数据线 I/O} 全部对应并联；将\textbf{新增的高位地址线}送入地址译码器（2 片时仅需一个反相器），由译码器输出分别控制各片的片选端 $\lnotbar{CS}$，确保任意时刻仅有唯一一片被选中工作。
+    \item \textbf{字位同时扩展}：先按位扩展法将若干芯片并联成一个“位扩展芯片组”，再按字扩展法用高位地址译码器片选各个芯片组。
+  \end{enumerate}
+\end{method}
+
+\begin{example}[title={RAM 字扩展的地址分配与译码器片选设计}]\label{ex:ch05-ram-word-expand}
+  \begin{enumerate}
+    \item 试用两片 $1\text{K}\times 4$ 位 RAM 扩展为 $2\text{K}\times 4$ 位存储系统，写出两片的十六进制地址范围；
+    \item 若改为用 8 片 $1\text{K}\times 4$ 位 RAM 扩展为 $8\text{K}\times 4$ 位存储系统，说明地址线与片选译码器的接法。
+  \end{enumerate}
+  \begin{solution}
+    \begin{enumerate}
+      \item 单片 $1\text{K} = 2^{10}$ 需 $10$ 根地址线 $A_9\text{--}A_0$；目标 $2\text{K} = 2^{11}$ 需 $11$ 根地址线 $A_{10}\text{--}A_0$。两片并联 $A_9\text{--}A_0$、$R/\lnotbar{W}$ 及 $I/O_3\text{--}I/O_0$，新增高位地址 $A_{10}$ 直接接 RAM(0) 的 $\lnotbar{CS}$，经反相器接 RAM(1) 的 $\lnotbar{CS}$（如图~\ref{fig:ch05-ram-expand}(b)）：
+        \begin{itemize}
+          \item \textbf{RAM(0)}（$A_{10}=0$ 选中）：地址码从 $0\,00\,0000\,0000_2$ 到 $0\,11\,1111\,1111_2$，即 \texttt{000H--3FFH}；
+          \item \textbf{RAM(1)}（$A_{10}=1$ 选中）：地址码从 $1\,00\,0000\,0000_2$ 到 $1\,11\,1111\,1111_2$，即 \texttt{400H--7FFH}。
+        \end{itemize}
+      \item 扩展为 $8\text{K}\times 4$（$8\text{K} = 2^{13}$）共需 $13$ 根地址线 $A_{12}\text{--}A_0$。8 片 RAM 共用低 10 位地址线 $A_9\text{--}A_0$、$R/\lnotbar{W}$ 和 4 根数据线 $I/O_3\text{--}I/O_0$；新增的高 3 位地址线 $A_{12}, A_{11}, A_{10}$ 接至一片\textbf{3 线--8 线译码器}（如 74LS138）的地址输入端，译码器的 8 个低电平有效输出 $\lnotbar{Y}_0\text{--}\lnotbar{Y}_7$ 分别接至 8 片 RAM 的片选端 $\lnotbar{CS}$，每片各占 $1\text{K}$ 连续地址空间（\texttt{0000H--03FFH} 至 \texttt{1C00H--1FFFH}）。
+    \end{enumerate}
+  \end{solution}
+\end{example}
+
+% ======================================================================
+\section{顺序脉冲发生器}
+\label{sec:seq-pulse-gen}
+
+在数控装置与计算机控制器中，经常需要在时间上按固定次序轮流输出互不重叠的一组脉冲信号（节拍脉冲），以协调各功能部件有序执行操作，产生这类脉冲的电路称为\textbf{顺序脉冲发生器}。按电路结构分为\textbf{计数型}与\textbf{移位型}两大类。
+
+\subsection{计数型顺序脉冲发生器与竞争冒险消除}
+
+\textbf{计数型顺序脉冲发生器}由“自然态序二进制计数器 + 组合译码器”构成，$n$ 位计数器经译码器可输出 $2^n$ 路顺序脉冲。例如，用两级 JK 触发器构成异步四进制减法计数器，再外接 4 个二输入与门译码（$W_0 = \lnotbar{Q}_1^n \lnotbar{Q}_0^n,\; W_1 = \lnotbar{Q}_1^n Q_0^n,\; W_2 = Q_1^n \lnotbar{Q}_0^n,\; W_3 = Q_1^n Q_0^n$），即可依次输出 4 路顺序脉冲 $W_0\text{--}W_3$。
+
+\begin{remark}[计数型顺序脉冲发生器的竞争冒险及工程消噪法]
+  由于二进制自然计数在状态跳变时经常出现\textbf{多位同时向相反方向翻转}（如 $01 \to 10$ 或 $11 \to 00$），加上异步计数器各触发器逐级传递带来的延迟差异，译码与门的两个输入信号到达时间不同步，极易在非选通输出端产生\textbf{竞争冒险毛刺}。
+  工程中采用中规模集成芯片（MSI）构成计数型顺序脉冲发生器时，常在“计数器 + 译码器”之后串联一级\textbf{同步缓冲寄存器}（共用时钟 $CP$）：译码器输出先稳定建立，再由下一个 $CP$ 有效沿统一锁存输出。虽然输出比译码器滞后一个时钟周期，但彻底滤除了组合译码过程中的全部尖峰毛刺。
+\end{remark}
+
+\subsection{移位型顺序脉冲发生器}
+
+\textbf{移位型顺序脉冲发生器}以移位寄存器型计数器为核心，兼具结构简洁与抗干扰强的优点：
+\begin{enumerate}
+  \item \textbf{环形计数器型}：直接采用能自启动的 $n$ 位环形计数器（图~\ref{fig:ch05-ring-counter}），\textbf{完全无需译码器}，各触发器输出 $Q_0\text{--}Q_{n-1}$ 即为 $n$ 路互不重叠的顺序脉冲，且不存在译码冒险；缺点是触发器用量较大。
+  \item \textbf{扭环形计数器型}：采用 $n$ 位扭环形计数器配合极简译码电路即可输出 $2n$ 路顺序脉冲，状态利用率比环形计数器提高一倍。由于扭环形计数器每次状态翻转仅有一个触发器改变状态，\textbf{译码输出天然无竞争冒险}，而且每一路译码仅需一个\textbf{二输入与门}！以 4 位扭环形计数器（$Q_0 Q_1 Q_2 Q_3$）为例，8 路顺序脉冲的译码逻辑如表~\ref{tab:johnson-decode} 所示。
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{4 位扭环形计数器构成 8 路顺序脉冲发生器的二输入与门译码表}\label{tab:johnson-decode}
+  \begin{tabular}{c|cccc|l||c|cccc|l}
+    \toprule
+    序号 & $Q_0$ & $Q_1$ & $Q_2$ & $Q_3$ & 顺序脉冲译码式 & 序号 & $Q_0$ & $Q_1$ & $Q_2$ & $Q_3$ & 顺序脉冲译码式 \\
+    \midrule
+    $0$ & $0$ & $0$ & $0$ & $0$ & $Y_0 = \lnotbar{Q}_0 \lnotbar{Q}_3$ & $4$ & $1$ & $1$ & $1$ & $1$ & $Y_4 = Q_0 Q_3$ \\
+    $1$ & $1$ & $0$ & $0$ & $0$ & $Y_1 = Q_0 \lnotbar{Q}_1$           & $5$ & $0$ & $1$ & $1$ & $1$ & $Y_5 = \lnotbar{Q}_0 Q_1$ \\
+    $2$ & $1$ & $1$ & $0$ & $0$ & $Y_2 = Q_1 \lnotbar{Q}_2$           & $6$ & $0$ & $0$ & $1$ & $1$ & $Y_6 = \lnotbar{Q}_1 Q_2$ \\
+    $3$ & $1$ & $1$ & $1$ & $0$ & $Y_3 = Q_2 \lnotbar{Q}_3$           & $7$ & $0$ & $0$ & $0$ & $1$ & $Y_7 = \lnotbar{Q}_2 Q_3$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ======================================================================
+\section{可编程逻辑器件（PLD）简介}
+\label{sec:pld}
+
+为了缩短专用集成电路（ASIC）的设计与流片周期，让数字系统设计者能够在现场通过软件配置直接构造自定义数字硬件，诞生了\textbf{可编程逻辑器件（Programmable Logic Device，简称 PLD）}。
+
+\subsection{PLD 的基本结构与演进分类}
+
+传统 PLD 基于“任何组合逻辑函数均可表示为\textbf{积之和（与或式）}”的原理，其基本硬件架构由\textbf{输入缓冲电路}（产生各输入变量的原变量与反变量并提供驱动能力）、\textbf{与阵列}、\textbf{或阵列}及\textbf{输出电路}四部分组成（图~\ref{fig:ch05-pld-arch}）；若输出电路包含触发器并将输出反馈回与阵列，即可实现时序逻辑电路。
+
+\lcfigure[
+  caption={可编程逻辑器件（PLD）的基本内部架构示意图},
+  label={fig:ch05-pld-arch},
+  placement=htbp
+]{ch05-pld-arch}
+
+按发展历程与内部阵列可编程性的不同，PLD 经历了三个演进阶段，各类典型器件的核心特性对比如表~\ref{tab:pld-compare} 所示。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{各类可编程逻辑器件（PLD）演进与核心特性对比}\label{tab:pld-compare}
+  \begin{tabular}{l|cc|p{3.5cm}|p{5.4cm}}
+    \toprule
+    器件 & 与阵列 & 或阵列 & 典型工艺与架构 & 核心特点与局限 \\
+    \midrule
+    \textbf{PROM} & 固定 & 可编程 & 熔丝/反熔丝存储阵列 & 仅适简单组合逻辑，输入增多时容量指数级膨胀 \\
+    \textbf{PLA}  & 可编程 & 可编程 & 双可编程与或阵列 & 逻辑资源利用率最高，但编程复杂、速度慢、成本高 \\
+    \textbf{PAL}  & 可编程 & 固定 & 熔丝工艺，输出固定 & 编程简单、速度快；多数不可重复编程 \\
+    \textbf{GAL}  & 可编程 & 固定 & EEPROM + \textbf{OLMC} & 电可擦除重复编程；输出逻辑宏单元组态灵活 \\
+    \textbf{CPLD} & \multicolumn{2}{c|}{乘积项 + 全局互连} & EEPROM / Flash（非易失） & 数百至数千宏单元，延时确定、上电即用 \\
+    \textbf{FPGA} & \multicolumn{2}{c|}{\textbf{LUT} + 触发器（CLB）} & SRAM（掉电丢失，需外挂 Flash） & 规模极大（百万级 LUT）、高度并行、内嵌 BRAM/DSP \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{GAL16V8 与输出逻辑宏单元（OLMC）}
+
+\textbf{GAL16V8} 是低密度可编程逻辑器件的经典代表，由五大部分组成：（1）8 个专用输入端（经缓冲器引出互补信号）；（2）32 列 $\times$ 64 行的可编程与阵列（8 路输入与 8 路反馈各引出 2 根互补线共 32 列，对应 16 个输入变量；每 8 行乘积项送入一个宏单元，共 64 行）；（3）8 个\textbf{输出逻辑宏单元（OLMC）}（对应引脚 12--19）；（4）共用系统时钟 $CLK$（直接接至全部 OLMC 内的 D 触发器时钟端，因此 GAL 只能实现\textbf{同步时序电路}）；（5）公共输出三态使能端 $\lnotbar{OE}$。
+
+每个 OLMC 内部集成了一个或门、一个异或门（极性控制）、一个 D 触发器、一个三态输出缓冲器以及\textbf{四个数据选择器}，通过编程配置全局位 $Syn, AC_0$ 与各单元独立位 $AC_1(n)$ 灵活重构输出电路结构：
+\begin{itemize}
+  \item \textbf{乘积项选择器（PMUX，2 选 1）}：由 $AC_0, AC_1(n)$ 控制，决定与阵列的第一乘积项是作为或门的第 8 个输入，还是让出给三态控制使用（仅当 $\lnotbar{AC_0 \cdot AC_1(n)}=1$ 时送入或门）；
+  \item \textbf{输出选择器（OMUX，2 选 1）}：决定 OLMC 工作在\textbf{组合逻辑输出模式}还是\textbf{寄存器（时序）输出模式}（全局位 $Syn=1$ 时全片无寄存器输出，$Syn=0$ 时至少含一个寄存器输出）；
+  \item \textbf{反馈选择器（FMUX，4 选 1）}：根据组态编码选择将触发器输出、引脚输入或相邻单元信号反馈回与阵列；
+  \item \textbf{三态选择器（TSMUX，4 选 1）}：为输出三态缓冲器选择选通控制源，其编码控制关系见表~\ref{tab:gal-tsmux}。
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{GAL16V8 输出逻辑宏单元中三态选择器（TSMUX）控制真值表}\label{tab:gal-tsmux}
+  \begin{tabular}{cc|cl}
+    \toprule
+    $AC_0$ & $AC_1(n)$ & 选通信号源（$TX$） & 输出三态缓冲器工作状态 \\
+    \midrule
+    $0$ & $0$ & $V_{CC}$ & 恒定工作（始终有效输出） \\
+    $0$ & $1$ & 地电平（GND） & 恒定高阻（引脚作纯输入端使用） \\
+    $1$ & $0$ & 公共端 $OE$ & $OE=1$ 时工作，$OE=0$ 时高阻 \\
+    $1$ & $1$ & 第一乘积项 & 乘积项为 $1$ 时工作，为 $0$ 时高阻 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{CPLD 与 FPGA 架构概述}
+
+当系统规模超过百余个宏单元时，工程上转向高密度可编程逻辑器件：
+\begin{enumerate}
+  \item \textbf{CPLD（复杂可编程逻辑器件）}：继承了 PAL/GAL 的乘积项结构，由多个\textbf{可编程逻辑块}、\textbf{全局可编程互连通道}和\textbf{I/O 块}三部分组成，采用 EEPROM/Flash 工艺，具有掉电不丢失、引脚间互连延迟固定可预测的特点。
+  \item \textbf{FPGA（现场可编程门阵列）}：现代超大规模数字系统设计的核心器件（主流厂商为 AMD/Xilinx 与 Intel/Altera），主要由以下核心模块构成：
+    \begin{itemize}
+      \item \textbf{可编程逻辑单元（CLB）}：FPGA 最基本的逻辑块，内部包含多个\textbf{查找表（LUT，Look-Up Table）}、触发器及进位/多路选择逻辑。LUT 本质上是预先存入真值表的小容量 SRAM：输入逻辑变量作为地址，直接查表读出对应结果，取代了传统门电路的逐级运算；
+      \item \textbf{可编程互联资源（Interconnects）}：构成芯片的“神经系统”，按跨度分为\textbf{长线}（跨区域全局信号传输）、\textbf{短线}（相邻 CLB 间通信）与\textbf{局部连线}（单个 CLB 内部组件互连）；
+      \item \textbf{可编程输入/输出单元（IOB）}：位于芯片外围，支持多种接口电平标准与高速通信协议；
+      \item \textbf{内嵌专用功能单元与硬核}：包括\textbf{嵌入式块存储器（Block RAM / BRAM）}（用于缓存、FIFO、双端口 RAM）、\textbf{数字信号处理单元（DSP）}（专用于高速乘累加 MAC 运算）以及时钟管理单元（PLL/MMCM）等。
+    \end{itemize}
+\end{enumerate}
+
 \begin{summary}[本章核心要点回顾]\label{sum:ch05}
 \begin{enumerate}
-  \item 时序逻辑电路由组合逻辑电路与存储电路（触发器）反馈闭环构成，其行为由输出方程、驱动方程、状态方程（及异步电路的时钟方程）完整描述。
-  \item 分析同步与异步时序电路遵循“写方程 $\to$ 求状态方程 $\to$ 列状态表 $\to$ 画状态图/时序图 $\to$ 判功能与自启动”五步法；分析异步电路时，必须先判断各触发器是否具备有效时钟沿。
-  \item 设计时序电路遵循“建原始状态图 $\to$ 状态化简 $\to$ 状态分配 $\to$ 求驱动与输出方程 $\to$ 画电路图 $\to$ 检验自启动”六步法；设计异步电路时，遵循“触发沿越少越好”选时钟，并将无时钟条件的现态最小项作为无关项 $\dc$ 参与化简。
-  \item 用集成计数器（如 74LS161/163/197）构成任意 $N$ 进制计数器时，务必牢记：\textbf{同步清零/置数法译末态 $S_{N-1}$}，\textbf{异步清零法译越界态 $S_N$}（可用基本 RS 锁存器展宽复位脉冲消除毛刺）；多片同步级联时共用 $CP$ 并以低位 $CO$ 驱动高位使能端 $CTT, CTP$。
+  \item 时序逻辑电路由组合逻辑与存储电路反馈闭环构成，其行为由输出方程、驱动方程、状态方程（及异步时钟方程）完整描述；同步与异步电路的分析与设计分别遵循“五步法”与“六步法”。
+  \item 用集成计数器（74LS161/163/197）构成任意 $N$ 进制计数器时，务必牢记：\textbf{同步清零/置数法译末态 $S_{N-1}$}，\textbf{异步清零法译越界态 $S_N$}（可用基本 RS 锁存器展宽复位脉冲消除毛刺）；多片同步级联共用 $CP$ 并以低位 $CO$ 驱动高位使能端 $CTT, CTP$。
+  \item 寄存器分为基本寄存器与移位寄存器（如 74LS194，支持清零、保持、右移、左移、并行输入五种模式）；移位寄存器加反馈可构成环形（$N=n$）、扭环形（$N=2n$，每次仅一触发器翻转，无译码冒险）与最大长度（$N=2^n-1$）计数器，可通过“切断无效循环 $\to$ 卡诺图改写 $D_0$”实现自启动。
+  \item RAM 容量为字数 $\times$ 位数，采用行列双译码结构；\textbf{位扩展}并联地址/控制/片选而分离 I/O，\textbf{字扩展}并联低位地址/控制/I/O 而用高位地址译码控制各片 $\lnotbar{CS}$。
+  \item 顺序脉冲发生器分为计数型（需注意竞争冒险，工程上可加同步缓冲寄存器消噪）与移位型（环形免译码、扭环形二输入与门无冒险译码）；PLD 从 PROM/PLA/PAL/GAL（OLMC）演进至 CPLD（乘积项）与 FPGA（基于 SRAM 查找表 LUT 的 CLB 架构）。
 \end{enumerate}
 \end{summary}
