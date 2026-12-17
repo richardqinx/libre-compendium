@@ -1,0 +1,226 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch08-word-embedding-llm.tex}[2026/12/18 v0.2.7 第八章习题]
+
+\section{词嵌入与语言模型}
+
+\begin{exercise}[title={词嵌入语义泛化、一词多义与 Word2Vec 架构辨析},level=basic,points=10,tags={词嵌入,Word2Vec,CBOW,Skip-gram}]\label{ex:ch08-w2v-concepts}
+结合词嵌入与分布式表示的基本概念，回答下列问题：
+\begin{enumerate}
+  \item 结合具体短语实例，说明为什么低维稠密词嵌入比独热（One-hot）表示更具“语义可泛化性”。
+  \item 举例说明静态词嵌入（Word2Vec）在处理一词多义时的根本局限，以及现代语言模型如何克服这一问题。
+  \item 比较 Word2Vec 的 CBOW 与 Skip-gram 两种架构在输入与预测目标上的对称关系。
+\end{enumerate}
+\begin{answer}
+(1) 独热空间中不同词正交，未见词组（如 \lcinline{three groups}）易得零概率；词嵌入使相似词（\lcinline{three}/\lcinline{four}、\lcinline{teams}/\lcinline{groups}）向量相近，可平滑泛化至未见组合。
+(2) 静态词向量给多义词（如 \lcinline{bank}）分配唯一固定向量，无法区分“银行”与“河岸”；语言模型根据整句上下文动态计算上下文化表示。
+(3) CBOW 用窗口内 $2m$ 个上下文词预测中心词；Skip-gram 用中心词预测窗口内 $2m$ 个上下文词。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 在独热表示下，每个词独占一个相互垂直的坐标轴，任意两词内积为 $0$。即便语料中出现过 \lcinline{four groups} 与 \lcinline{three teams}，只要未出现 \lcinline{three groups}，离散统计便会导出 $P(\text{groups}\mid\text{three})=0$。而在词嵌入隐空间中，由于上下文分布相似，\lcinline{three} 与 \lcinline{four}、\lcinline{teams} 与 \lcinline{groups} 的向量彼此接近，基于连续向量的预测函数自然能为未见组合赋予合理的正概率。
+  \item Word2Vec 在训练结束后每个词仅保存一个静态向量。对于多义词 \lcinline{bank}，无论出现在 \emph{``bank loan''}（银行贷款）还是 \emph{``river bank''}（河岸）中，都只能映射到同一个向量，导致多种语义混杂。语言模型（如 RNN、BERT、GPT）将整个句子输入神经网络，通过循环隐状态或自注意力机制融合全句语境，为同一词在不同句子中动态生成不同的上下文化向量。
+  \item 在半径为 $m$ 的滑动窗口中，CBOW 将周围 $2m$ 个上下文词的向量取平均作为输入，预测中间的单个中心词 $w_t$；Skip-gram 则反过来以单个中心词 $w_t$ 为输入，分别独立预测其周围 $2m$ 个上下文词 $w_{t+j}$（$-m\le j\le m,\, j\ne 0$）。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={语言模型架构演进与大语言模型核心机制},level=basic,points=10,tags={语言模型,Transformer,RLHF,CoT}]\label{ex:ch08-lm-concepts}
+关于语言模型与现代大语言模型，回答下列问题：
+\begin{enumerate}
+  \item 简述从 $N$-gram 到 RNN 再到 Transformer 各自克服了上一代模型的哪项核心瓶颈。
+  \item 对比 Transformer 的 Encoder-only（如 BERT）与 Decoder-only（如 GPT、Qwen）在注意力方向、预训练目标及擅长任务上的差异。
+  \item 简述上下文学习（ICL）、思维链（CoT）与基于人类反馈的强化学习（RLHF）分别在大语言模型中起什么作用。
+\end{enumerate}
+\begin{answer}
+(1) RNN 克服了 $N$-gram 的离散稀疏与固定窗口截断；Transformer 借助自注意力克服了 RNN 的时间步串行瓶颈与长程梯度衰减。
+(2) Encoder-only 用双向注意力与掩码语言建模（MLM），擅长语义理解与抽取；Decoder-only 用单向因果注意力与自回归下一词预测（NTP），擅长通用文本生成与对话。
+(3) ICL 实现免调参少样本泛化；CoT 通过分步推理提升复杂问题准确率；RLHF 通过奖励模型与强化学习使输出对齐人类偏好与安全规范。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item $N$-gram 依赖离散词串计数与 $(n-1)$ 阶马尔可夫截断，存在严重的数据稀疏与长距离依赖丢失问题；RNN 引入连续词嵌入与循环隐状态，克服了离散稀疏和固定窗口截断，但时间步串行计算难以并行且长序列存在梯度消失；Transformer 彻底取消循环连接，用自注意力实现全序列并行计算以及任意两位置间 $O(1)$ 步直接交互。
+  \item \textbf{Encoder-only}（如 BERT）在每一层使用双向自注意力（每个词元可同时看见左侧与右侧全部上下文），典型预训练任务为掩码语言建模（MLM，“完形填空”），适合分类、匹配与命名实体识别等理解型任务；\textbf{Decoder-only}（如 GPT、LLaMA、Qwen）使用因果掩码单向注意力（当前位置只能关注自身及左侧历史），预训练目标为自回归下一词预测（NTP），天然适配开放式生成、推理与多轮对话。
+  \item \textbf{ICL（上下文学习）}允许在不更新模型权重的情况下，仅在提示词中提供少量示范即可适配新任务；\textbf{CoT（思维链）}通过引导模型显式输出逐步推理过程，将复杂难题拆解为可核验的简单子步骤，显著提升数学与逻辑推理表现；\textbf{RLHF}通过“监督微调 SFT $\to$ 人类偏好排序训练奖励模型 RM $\to$ 强化学习策略优化”三步，让预训练基座模型的行为与人类指令意图、真实性及安全性对齐。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={CBOW 前向传播、损失计算与一步 SGD 手算},level=standard,points=15,tags={CBOW,Softmax,反向传播,手算}]\label{ex:ch08-cbow-calc}
+设词表 $V = [\text{I},\, \text{like},\, \text{cats},\, \text{dogs}]$（$V=4$），词向量维度 $N=2$，窗口半径 $m=1$。给定初始输入词向量矩阵 $\mathbf{W}\in\mathbb{R}^{4\times 2}$ 与输出词向量矩阵 $\mathbf{W}'\in\mathbb{R}^{2\times 4}$：
+\[
+  \mathbf{W} =
+  \begin{bmatrix}
+    1 & 0 \\
+    0 & 1 \\
+    1 & 0 \\
+    1 & 2
+  \end{bmatrix},\qquad
+  \mathbf{W}' =
+  \begin{bmatrix}
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0
+  \end{bmatrix}.
+\]
+考察训练样本：上下文为 $[\text{cats}, \text{dogs}]$，真实中心词为 \lcinline{like}（索引 $c=2$）。手算时取近似 $\e^1 \approx 3$。
+\begin{enumerate}
+  \item 计算隐层平均向量 $\bar{\mathbf{h}}$、输出打分向量 $\mathbf{z} = \mathbf{W}'^\top\bar{\mathbf{h}}$ 及 Softmax 预测概率分布 $\hat{\mathbf{y}}$。
+  \item 计算该样本的负对数似然损失 $L = -\ln \hat{y}_{\text{like}}$。
+  \item 设学习率 $\eta = 0.8$，利用 CBOW 梯度公式计算一步随机梯度下降后更新的 $\mathbf{u}_{\text{like}}$、$\mathbf{v}_{\text{cats}}$ 与 $\mathbf{v}_{\text{dogs}}$。
+\end{enumerate}
+\begin{answer}
+(1) $\bar{\mathbf{h}}=(1,1)^\top$，$\mathbf{z}=(0,1,1,0)^\top$，$\hat{\mathbf{y}}\approx(\frac{1}{8},\frac{3}{8},\frac{3}{8},\frac{1}{8})^\top$。
+(2) $L = -\ln\frac{3}{8} = \ln\frac{8}{3} \approx 0.981$。
+(3) $\mathbf{u}_{\text{like}}^{\text{new}}=(1.5,0.5)^\top$，$\mathbf{v}_{\text{cats}}^{\text{new}}=(1.25,-0.15)^\top$，$\mathbf{v}_{\text{dogs}}^{\text{new}}=(1.25,1.85)^\top$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 从 $\mathbf{W}$ 中取出第 $3$ 行 $\mathbf{v}_{\text{cats}}=(1,0)^\top$ 与第 $4$ 行 $\mathbf{v}_{\text{dogs}}=(1,2)^\top$，得
+  \[
+    \bar{\mathbf{h}} = \frac{1}{2}\bigl(\mathbf{v}_{\text{cats}} + \mathbf{v}_{\text{dogs}}\bigr) = (1, 1)^\top.
+  \]
+  输出打分为 $\mathbf{z} = \mathbf{W}'^\top\bar{\mathbf{h}} = (0, 1, 1, 0)^\top$。利用 $\e^0=1$ 与 $\e^1\approx 3$，指数和为 $1+3+3+1=8$，故
+  \[
+    \hat{\mathbf{y}} \approx \left(\frac{1}{8},\, \frac{3}{8},\, \frac{3}{8},\, \frac{1}{8}\right)^\top.
+  \]
+  \item 真实中心词为 \lcinline{like}（$c=2$），其预测概率 $\hat{y}_2 = 3/8$，因此单样本交叉熵损失为
+  \[
+    L = -\ln\frac{3}{8} = \ln\frac{8}{3} \approx 0.981.
+  \]
+  \item 误差向量 $\mathbf{e} = \hat{\mathbf{y}} - \mathbf{y} = (\frac{1}{8},\, -\frac{5}{8},\, \frac{3}{8},\, \frac{1}{8})^\top$。
+  \begin{itemize}
+    \item 输出词向量 $\mathbf{u}_{\text{like}}$ 的梯度为 $\frac{\partial L}{\partial \mathbf{u}_{\text{like}}} = e_2\bar{\mathbf{h}} = (-\frac{5}{8}, -\frac{5}{8})^\top$，更新后：
+    \[
+      \mathbf{u}_{\text{like}}^{\text{new}} = (1, 0)^\top - 0.8\left(-\frac{5}{8},\, -\frac{5}{8}\right)^\top = (1.5,\, 0.5)^\top.
+    \]
+    \item 隐层梯度为 $\frac{\partial L}{\partial \bar{\mathbf{h}}} = \mathbf{W}'\mathbf{e} = (-\frac{5}{8},\, \frac{3}{8})^\top$，每个上下文词向量的梯度均分得 $\frac{1}{2}\mathbf{W}'\mathbf{e} = (-\frac{5}{16},\, \frac{3}{16})^\top$。以 $\eta = 0.8$ 更新：
+    \[
+      \mathbf{v}_{\text{cats}}^{\text{new}} = (1, 0)^\top - 0.8\left(-\frac{5}{16},\, \frac{3}{16}\right)^\top = (1.25,\, -0.15)^\top,
+    \]
+    \[
+      \mathbf{v}_{\text{dogs}}^{\text{new}} = (1, 2)^\top - 0.8\left(-\frac{5}{16},\, \frac{3}{16}\right)^\top = (1.25,\, 1.85)^\top.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={Bigram 统计语言模型计算与数据稀疏性分析},level=standard,points=15,tags={N-gram,链式法则,数据稀疏}]\label{ex:ch08-bigram-calc}
+设有如下包含 $3$ 个句子的微型训练语料（\lcinline{<s>} 与 \lcinline{</s>} 分别表示句首与句尾标记）：
+\begin{itemize}
+  \item \lcinline{<s> I like cats </s>}
+  \item \lcinline{<s> I like dogs </s>}
+  \item \lcinline{<s> cats like fish </s>}
+\end{itemize}
+\begin{enumerate}
+  \item 基于未平滑的最大似然估计（MLE），计算 Bigram（$n=2$）条件概率 $P(\text{I}\mid\text{<s>})$、$P(\text{like}\mid\text{I})$、$P(\text{cats}\mid\text{like})$ 与 $P(\text{</s>}\mid\text{cats})$，并由此求句子 \lcinline{<s> I like cats </s>} 的联合概率。
+  \item 计算新测试句子 \lcinline{<s> dogs like cats </s>} 在该 Bigram 模型下的概率，指出由此暴露的统计语言模型局限，并给出两种改进思路。
+\end{enumerate}
+\begin{answer}
+(1) 条件概率依次为 $2/3,\ 1,\ 1/3,\ 1/2$；句子联合概率为 $\frac{2}{3}\cdot 1\cdot \frac{1}{3}\cdot \frac{1}{2} = \frac{1}{9}$。
+(2) 概率为 $0$（因二元组 \lcinline{(<s>, dogs)} 与 \lcinline{(dogs, like)} 计数为 $0$）；改进思路：概率平滑/回退，或改用连续词嵌入与神经语言模型。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 统计一元与二元频次：$c(\text{<s>})=3,\ c(\text{<s>},\text{I})=2$；$c(\text{I})=2,\ c(\text{I},\text{like})=2$；$c(\text{like})=3,\ c(\text{like},\text{cats})=1$；$c(\text{cats})=2,\ c(\text{cats},\text{</s>})=1$。代入 Bigram MLE 公式：
+  \[
+    P(\text{I}\mid\text{<s>}) = \frac{2}{3},\quad
+    P(\text{like}\mid\text{I}) = \frac{2}{2} = 1,\quad
+    P(\text{cats}\mid\text{like}) = \frac{1}{3},\quad
+    P(\text{</s>}\mid\text{cats}) = \frac{1}{2}.
+  \]
+  由概率链式法则与一阶马尔可夫近似，
+  \[
+    P(\text{<s> I like cats </s>}) = \frac{2}{3}\times 1\times \frac{1}{3}\times \frac{1}{2} = \frac{1}{9}.
+  \]
+  \item 对 \lcinline{<s> dogs like cats </s>}，因训练集中从未出现二元组 \lcinline{(<s>, dogs)} 与 \lcinline{(dogs, like)}，对应 MLE 条件概率均为 $0$，连乘后整句概率坍缩为 $0$。尽管 \lcinline{cats} 与 \lcinline{dogs} 在语料中上下文完全对称（都出现在 \lcinline{I like \_\_\_} 之后），离散 $N$-gram 模型却无法借此泛化。改进思路：（a）统计平滑（如加 $\alpha$ 平滑、Kneser--Ney 回退）；（b）采用词嵌入与神经语言模型，将相似词映射至连续邻近向量空间以自动获得跨组合泛化能力。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={Skip-gram 梯度推导与缩放点积注意力方差证明},level=advanced,points=20,tags={Skip-gram,梯度推导,Self-Attention}]\label{ex:ch08-sg-attn-proof}
+完成以下两项核心公式推导：
+\begin{enumerate}
+  \item 在 Skip-gram 模型中，给定中心词 $w_c$（输入向量 $\mathbf{v}_c\in\mathbb{R}^N$）与某一上下文词 $w_o$（输出向量 $\mathbf{u}_o\in\mathbb{R}^N$），单对负对数似然损失为
+  \[
+    L(w_o, w_c) = -\log \frac{\exp(\mathbf{u}_o^\top \mathbf{v}_c)}{\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top \mathbf{v}_c)}.
+  \]
+  推导梯度 $\frac{\partial L}{\partial \mathbf{v}_c}$，并用期望形式解释其直观含义。
+  \item 在 Transformer 缩放点积自注意力 $\mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}$ 中，设查询向量 $\mathbf{q}=(q_1,\dots,q_{d_k})^\top$ 与键向量 $\mathbf{k}=(k_1,\dots,k_{d_k})^\top$ 的所有分量相互独立，且均满足 $\E[q_i]=\E[k_i]=0$、$\Var(q_i)=\Var(k_i)=1$。求点积 $\mathbf{q}^\top\mathbf{k}$ 的均值与方差，并说明除以 $\sqrt{d_k}$ 为何能缓解 Softmax 梯度饱和。
+\end{enumerate}
+\begin{answer}
+(1) $\frac{\partial L}{\partial \mathbf{v}_c} = -\mathbf{u}_o + \sum_{k=1}^{V} P(w_k\mid w_c)\mathbf{u}_k = \E_{k\sim P(\cdot\mid w_c)}[\mathbf{u}_k] - \mathbf{u}_o$（模型预测期望上下文向量与真实上下文向量之差）。
+(2) $\E[\mathbf{q}^\top\mathbf{k}]=0$，$\Var(\mathbf{q}^\top\mathbf{k})=d_k$；除以 $\sqrt{d_k}$ 使方差归一为 $1$，避免大维度下点积绝对值过大导致 Softmax 趋近独热分布、梯度趋近于 $0$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 将损失展开为 $L = -\mathbf{u}_o^\top\mathbf{v}_c + \log\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top\mathbf{v}_c)$，对 $\mathbf{v}_c$ 求梯度：
+  \[
+    \frac{\partial L}{\partial \mathbf{v}_c}
+    = -\mathbf{u}_o + \frac{1}{\sum_{m=1}^{V}\exp(\mathbf{u}_m^\top\mathbf{v}_c)}\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top\mathbf{v}_c)\,\mathbf{u}_k
+    = -\mathbf{u}_o + \sum_{k=1}^{V} P(w_k\mid w_c)\,\mathbf{u}_k.
+  \]
+  右端第二项恰为当前模型预测分布下的期望上下文向量 $\E_{k\sim P(\cdot\mid w_c)}[\mathbf{u}_k]$，因此梯度等于“预测期望向量减去真实观测向量”。沿负梯度更新即把中心词向量 $\mathbf{v}_c$ 拉向真实上下文词 $\mathbf{u}_o$、推离错误高概率词的期望方向。
+  \item 由独立性与零均值假设，对每个分量 $i=1,\dots,d_k$ 有 $\E[q_i k_i] = \E[q_i]\E[k_i] = 0$，以及
+  \[
+    \Var(q_i k_i) = \E[q_i^2 k_i^2] - (\E[q_i k_i])^2 = \E[q_i^2]\E[k_i^2] = \Var(q_i)\Var(k_i) = 1.
+  \]
+  因各项 $q_i k_i$ 相互独立，由均值与方差的可加性得
+  \[
+    \E[\mathbf{q}^\top\mathbf{k}] = \sum_{i=1}^{d_k}\E[q_i k_i] = 0,\qquad
+    \Var(\mathbf{q}^\top\mathbf{k}) = \sum_{i=1}^{d_k}\Var(q_i k_i) = d_k.
+  \]
+  当特征维度 $d_k$ 较大（如 $64$ 或 $128$）时，未缩放点积的标准差达 $\sqrt{d_k}$，极易产生绝对值很大的打分，使 Softmax 输出极端接近 $0$ 或 $1$，从而落入梯度极小的饱和区导致训练停滞。除以 $\sqrt{d_k}$ 后，$\Var\!\left(\frac{\mathbf{q}^\top\mathbf{k}}{\sqrt{d_k}}\right) = \frac{d_k}{d_k} = 1$，保持了不同维度下注意力分布与梯度的数值稳定性。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={中文 Word2Vec 词向量训练与平均池化语义检索实践},level=advanced,points=20,tags={gensim,jieba,Word2Vec,语义检索}]\label{ex:ch08-w2v-code}
+给定一组中文文档列表 \lcinline{docs}，请设计并写出完整的 Python 代码，实现以下流程：
+\begin{enumerate}
+  \item 使用 \lcinline{jieba.lcut} 对文档分词并过滤停用词；
+  \item 使用 \lcinline{gensim.models.Word2Vec} 训练 Skip-gram（\lcinline{sg=1}）+ 负采样（\lcinline{negative=5}）词向量模型（维度 $64$、窗口 $3$）；
+  \item 将每篇文档表示为其所含词表词向量的均值（Mean Pooling），编写函数 \lcinline{semantic\_search(query, topk=3)}，返回与中文查询余弦相似度最高的 Top-$k$ 篇文档（需妥善处理查询全为未登录词的边界情况）。
+\end{enumerate}
+\begin{answer}
+见完整解答中的 \lcinline{jieba} 分词、\lcinline{Word2Vec} 训练及均值池化余弦检索参考实现。
+\end{answer}
+\begin{solution}
+参考实现如下：
+\begin{quote}\ttfamily\small
+import jieba, numpy as np\\
+from gensim.models import Word2Vec\\[4pt]
+stopwords = \{"的", "了", "在", "是", "和", "，", "。"\}\\
+def tokenize(text):\\
+\quad return [w for w in jieba.lcut(text) if w.strip() and w not in stopwords]\\[4pt]
+tokenized\_docs = [tokenize(d) for d in docs]\\
+model = Word2Vec(\\
+\quad sentences=tokenized\_docs, vector\_size=64, window=3,\\
+\quad min\_count=1, sg=1, negative=5, epochs=30, seed=42\\
+)\\[4pt]
+def doc\_vector(tokens):\\
+\quad vecs = [model.wv[w] for w in tokens if w in model.wv]\\
+\quad if not vecs:\\
+\quad\quad return np.zeros(model.vector\_size)\\
+\quad return np.mean(vecs, axis=0)\\[4pt]
+doc\_mat = np.vstack([doc\_vector(t) for t in tokenized\_docs])\\
+doc\_norms = np.linalg.norm(doc\_mat, axis=1) + 1e-12\\[4pt]
+def semantic\_search(query, topk=3):\\
+\quad q\_vec = doc\_vector(tokenize(query))\\
+\quad q\_norm = np.linalg.norm(q\_vec)\\
+\quad if q\_norm == 0:\\
+\quad\quad return []\\
+\quad sims = (doc\_mat @ q\_vec) / (doc\_norms * q\_norm)\\
+\quad idx = np.argsort(sims)[::-1][:topk]\\
+\quad return [(float(sims[i]), docs[i]) for i in idx]
+\end{quote}
+\end{solution}
+\end{exercise}

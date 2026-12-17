@@ -1,0 +1,48 @@
+\begin{tikzpicture}[
+  node distance=9mm and 13mm,
+  vec/.style={
+    rectangle, rounded corners=2pt,
+    draw=lc-def, fill=lc-def!10, line width=0.8pt,
+    minimum width=18mm, minimum height=10mm, align=center,
+    font=\small, text=lc-ink
+  },
+  hid/.style={
+    rectangle, rounded corners=2pt,
+    draw=lc-thm, fill=lc-thm!10, line width=0.9pt,
+    minimum width=23mm, minimum height=14mm, align=center,
+    font=\small, text=lc-ink
+  },
+  outbox/.style={
+    rectangle, rounded corners=2pt,
+    draw=lc-method, fill=lc-method!10, line width=0.8pt,
+    minimum width=22mm, minimum height=12mm, align=center,
+    font=\small, text=lc-ink
+  },
+  arr/.style={-{Stealth[length=2.2mm]}, draw=lc-ink, line width=0.8pt},
+  lbl/.style={font=\scriptsize, text=lc-note, align=center}
+]
+  % Input context one-hot vectors
+  \node[vec] (x1) {$\mathbf{x}_{w_{t-1}}$\\{\scriptsize 独热（$V$ 维）}};
+  \node[vec, below=10mm of x1] (x2) {$\mathbf{x}_{w_{t+1}}$\\{\scriptsize 独热（$V$ 维）}};
+
+  % Hidden averaged embedding
+  \node[hid, right=23mm of $(x1)!0.5!(x2)$] (h) {隐层平均向量\\$\bar{\mathbf{h}} = \frac{1}{2}(\mathbf{v}_{w_{t-1}}+\mathbf{v}_{w_{t+1}})$\\{\scriptsize 稠密（$N$ 维）}};
+
+  % Logits z
+  \node[outbox, right=16mm of h] (z) {输出打分\\$\mathbf{z} = \mathbf{W}'^\top \bar{\mathbf{h}}$\\{\scriptsize $V$ 维}};
+
+  % Softmax output
+  \node[outbox, right=13mm of z] (y) {预测分布\\$\hat{\mathbf{y}} = \mathrm{softmax}(\mathbf{z})$\\{\scriptsize 目标：中心词 $w_t$}};
+
+  % Arrows with weight annotations
+  \draw[arr] (x1.east) -- node[pos=0.45, above=1.5pt, sloped, lbl] {$\mathbf{W}\,(V\times N)$} (h.west);
+  \draw[arr] (x2.east) -- node[pos=0.45, below=1.5pt, sloped, lbl] {共享 $\mathbf{W}$} (h.west);
+  \draw[arr] (h.east) -- node[above, lbl] {$\mathbf{W}'\,(N\times V)$} (z.west);
+  \draw[arr] (z.east) -- node[above, lbl] {$\mathrm{softmax}$} (y.west);
+
+  % Layer captions
+  \node[lbl, above=3mm of x1] {\textbf{输入层（上下文词）}};
+  \node[lbl, above=3mm of h] {\textbf{投影/隐层}};
+  \node[lbl, above=3mm of z] {\textbf{线性映射}};
+  \node[lbl, above=3mm of y] {\textbf{输出层（中心词）}};
+\end{tikzpicture}

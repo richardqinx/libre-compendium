@@ -1,0 +1,278 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch08-word-embedding-llm.tex}[2026/12/18 v0.2.7 词嵌入与语言模型]
+
+\chapter{词嵌入与语言模型}\label{ch:word-embedding-llm}
+
+上一章介绍了文本的独热向量空间表示（TF-IDF）以及基于文档内共现矩阵分解的主题模型（LSI）。然而，仅依赖文档粒度的词项共现难以细致刻画局部语境中的语法与语义替代关系，也无法直接对自然语言的词序列生成概率建模。本章沿着现代自然语言处理的技术主线，首先剖析静态词嵌入模型 \textbf{Word2Vec}（CBOW 与 Skip-gram）的网络结构、损失函数与反向传播梯度推导，继而指出静态词向量在一词多义上的根本局限，系统阐述从 $N$-gram 统计语言模型、循环神经网络（RNN）到基于自注意力机制的 \textbf{Transformer} 与现代大语言模型（LLM）的演进脉络。
+
+% ====================================================================
+\section{从人工词典、独热表示到上下文词嵌入}\label{sec:from-onehot-to-embedding}
+% ====================================================================
+
+如何让计算机“理解”单词的含义？早期自然语言处理尝试依赖人工编纂的语义词典（如 WordNet），显式记录同义词集与上下位关系。然而这类静态知识库面临难以逾越的工程与语言学瓶颈：首先，词义高度依赖具体语境（例如 \emph{proficient} 仅在特定上下文中才是 \emph{good} 的同义词）；其次，自然语言不断涌现新词与新义（如口语词 \emph{badass} 的褒义用法），人工维护既耗时耗力又带有主观偏差，永远无法保持最新。
+
+第 7 章讨论的独热表示（One-hot Representation）虽然摆脱了人工词典，但除了高维稀疏与坐标轴正交导致“语义无关”外，还存在另一项致命缺陷——\textbf{缺乏语义可泛化性（semantic generalization）}。例如，即便训练语料中频繁出现过 \lcinline{four groups} 与 \lcinline{three teams}，却恰好从未出现过 \lcinline{three groups}，基于独热计数的统计模型也会导出 $P(\text{groups}\mid\text{three})=0$；而人类能够凭借 \lcinline{three}$\approx$\lcinline{four} 与 \lcinline{teams}$\approx$\lcinline{groups} 的语义相似性，立刻推断 \lcinline{three groups} 是一个高度合理的表达。
+
+\textbf{词嵌入（Word Embedding / Word Vector）}正是依据 Firth 的分布式语义假设（\emph{``You shall know a word by the company it keeps''}），将每个词 $w\in V$ 映射为一个低维、稠密的实数向量 $\mathbf{v}_w\in\mathbb{R}^{N}$（通常 $N\in[50,300]\ll |V|$）。与第 7 章通过“文档内共现”挖掘主题相关性不同，词嵌入模型聚焦于\textbf{局部固定窗口内的上下文共现}：只要两个词经常出现在相似的邻近词环境中，它们在隐空间中的向量就彼此接近。由此，一旦模型在连续向量空间中学到 $\mathbf{v}_{\text{three}}\approx\mathbf{v}_{\text{four}}$ 且 $\mathbf{v}_{\text{teams}}\approx\mathbf{v}_{\text{groups}}$，便能自然泛化到训练集中未曾出现过的新词组组合。
+
+% ====================================================================
+\section{Word2Vec 词嵌入模型：CBOW 与 Skip-gram}\label{sec:word2vec}
+% ====================================================================
+
+\textbf{Word2Vec}（Mikolov 等人，2013）是最具代表性的静态词嵌入模型。它的巧妙之处在于\textbf{自监督学习（self-supervised learning）}：无需任何人工标注，直接用滑动窗口扫描海量原始文本，把“由上下文预测中心词”或“由中心词预测上下文”构造为监督分类任务，在优化预测准确率的过程中副产出高质量的稠密词向量。Word2Vec 包含两种对称的基本架构：
+\begin{itemize}
+  \item \textbf{连续词袋模型（Continuous Bag of Words, CBOW）}：给定中心词 $w_t$ 前后各 $m$ 个上下文词 $\{w_{t-m},\dots,w_{t-1},w_{t+1},\dots,w_{t+m}\}$，预测中心词 $w_t$ 的条件概率 $P(w_t\mid w_{t-m},\dots,w_{t+m})$；
+  \item \textbf{跳字模型（Skip-gram, SG）}：给定中心词 $w_t$，反过来独立预测其窗口内 $2m$ 个上下文词的条件概率 $\prod_{-m\le j\le m,\,j\ne 0} P(w_{t+j}\mid w_t)$。
+\end{itemize}
+
+\subsection{CBOW 网络结构与前向传播}
+
+设词表大小 $V=|V|$，词向量维度为 $N$，窗口半径为 $m$（共 $C=2m$ 个上下文词）。CBOW 是一个仅含单隐层的浅层神经网络（如 \cref{fig:cbow-arch} 所示），其全部可学习参数由两个权重矩阵组成：
+\begin{itemize}
+  \item \textbf{输入词向量矩阵} $\mathbf{W}\in\mathbb{R}^{V\times N}$：第 $i$ 行 $\mathbf{v}_i^\top$ 表示词表第 $i$ 个词作为上下文词时的 $N$ 维向量；
+  \item \textbf{输出词向量矩阵} $\mathbf{W}'\in\mathbb{R}^{N\times V}$：第 $j$ 列 $\mathbf{u}_j$ 表示词表第 $j$ 个词作为中心词时的 $N$ 维向量。
+\end{itemize}
+
+\lcfigure[
+  caption={CBOW（窗口半径 $m=1$）神经网络结构与矩阵维度流向示意图：独热输入经共享矩阵 $\mathbf{W}$ 查表平均得到隐层向量 $\bar{\mathbf{h}}$，再经 $\mathbf{W}'$ 与 Softmax 输出中心词概率分布},
+  label={fig:cbow-arch},
+  placement=htbp
+]{ch08-cbow-arch}
+
+对任一训练样本（上下文词索引集合 $\mathcal{O}=\{o_1,\dots,o_C\}$，真实中心词索引为 $c$），CBOW 的前向传播分为三步：
+\begin{enumerate}
+  \item \textbf{查表与平均（Projection）}：每个上下文词以独热向量 $\mathbf{x}_{o_k}\in\{0,1\}^V$ 输入，矩阵乘法 $\mathbf{W}^\top\mathbf{x}_{o_k}$ 恰好等价于取出 $\mathbf{W}$ 的第 $o_k$ 行（即 $\mathbf{v}_{o_k}$）。将 $C$ 个上下文向量取算术平均，得到隐层表示：
+  \begin{equation}\label{eq:cbow-hidden}
+    \bar{\mathbf{h}} = \frac{1}{C}\sum_{k=1}^{C} \mathbf{W}^\top\mathbf{x}_{o_k} = \frac{1}{C}\sum_{k=1}^{C}\mathbf{v}_{o_k} \in \mathbb{R}^{N}.
+  \end{equation}
+  \item \textbf{线性打分（Scoring）}：计算 $\bar{\mathbf{h}}$ 与输出矩阵 $\mathbf{W}'$ 每一列 $\mathbf{u}_j$ 的内积，得到词表上所有 $V$ 个候选词的未归一化对数几率（logits）：
+  \begin{equation}\label{eq:cbow-logits}
+    \mathbf{z} = \mathbf{W}'^\top \bar{\mathbf{h}} \in \mathbb{R}^{V},\qquad z_j = \mathbf{u}_j^\top \bar{\mathbf{h}}\quad (j=1,\dots,V).
+  \end{equation}
+  \item \textbf{Softmax 概率归一化}：通过 Softmax 函数将实数打分转化为合法的概率分布 $\hat{\mathbf{y}}\in(0,1)^V$：
+  \begin{equation}\label{eq:cbow-softmax}
+    \hat{y}_j = P(w_j \mid \mathcal{O}) = \frac{\exp(\mathbf{u}_j^\top \bar{\mathbf{h}})}{\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top \bar{\mathbf{h}})},\qquad j = 1,\dots,V.
+  \end{equation}
+\end{enumerate}
+
+\subsection{极大似然目标函数与反向传播梯度推导}
+
+在极大似然估计（MLE）框架下，CBOW 最大化语料库中所有中心词的对数预测概率之和。对单个训练样本，等价于最小化真实中心词 $c$ 的\textbf{负对数似然（交叉熵）损失}：
+\begin{equation}\label{eq:cbow-loss}
+  L(\mathbf{W}, \mathbf{W}') = -\log \hat{y}_c = -\mathbf{u}_c^\top \bar{\mathbf{h}} + \log\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top \bar{\mathbf{h}}).
+\end{equation}
+类似地，\textbf{Skip-gram} 对窗口内每个上下文词独立求和，整条语料（长度 $T$）的极大似然目标为
+\begin{equation}\label{eq:skipgram-obj}
+  \max_{\mathbf{W},\mathbf{W}'}\ \frac{1}{T}\sum_{t=1}^{T}\sum_{\substack{-m\le j\le m\\ j\ne 0}}
+  \log \frac{\exp(\mathbf{u}_{w_{t+j}}^\top \mathbf{v}_{w_t})}{\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top \mathbf{v}_{w_t})}.
+\end{equation}
+
+\begin{proposition}[CBOW 损失函数关于词向量的反向传播梯度]\label{prop:cbow-grad}
+记真实中心词的独热向量为 $\mathbf{y}\in\{0,1\}^V$（仅第 $c$ 维为 $1$），预测误差向量为 $\mathbf{e} = \hat{\mathbf{y}} - \mathbf{y}\in\mathbb{R}^V$（即 $e_j = \hat{y}_j - \mathbf{1}(j=c)$）。则单样本损失 \cref{eq:cbow-loss} 对输出词向量 $\mathbf{u}_j$、隐层向量 $\bar{\mathbf{h}}$ 以及各上下文输入词向量 $\mathbf{v}_{o_k}$ 的梯度分别为
+\begin{equation}\label{eq:cbow-grads}
+  \frac{\partial L}{\partial \mathbf{u}_j} = e_j \bar{\mathbf{h}}\quad (j=1,\dots,V), \qquad
+  \frac{\partial L}{\partial \bar{\mathbf{h}}} = \sum_{j=1}^{V} e_j \mathbf{u}_j = \mathbf{W}'\mathbf{e}, \qquad
+  \frac{\partial L}{\partial \mathbf{v}_{o_k}} = \frac{1}{C}\mathbf{W}'\mathbf{e}\quad (k=1,\dots,C).
+\end{equation}
+\end{proposition}
+\begin{proof}
+首先对第 $j$ 个输出词向量 $\mathbf{u}_j$ 求梯度。由 \cref{eq:cbow-loss} 及链式法则：
+\[
+  \frac{\partial L}{\partial \mathbf{u}_j}
+  = -\mathbf{1}(j=c)\,\bar{\mathbf{h}}
+    + \frac{\exp(\mathbf{u}_j^\top\bar{\mathbf{h}})}{\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top\bar{\mathbf{h}})}\,\bar{\mathbf{h}}
+  = \bigl(\hat{y}_j - \mathbf{1}(j=c)\bigr)\bar{\mathbf{h}}
+  = e_j \bar{\mathbf{h}}.
+\]
+再对隐层平均向量 $\bar{\mathbf{h}}$ 求梯度：
+\[
+  \frac{\partial L}{\partial \bar{\mathbf{h}}}
+  = -\mathbf{u}_c + \sum_{j=1}^{V}\frac{\exp(\mathbf{u}_j^\top\bar{\mathbf{h}})}{\sum_{k=1}^{V}\exp(\mathbf{u}_k^\top\bar{\mathbf{h}})}\,\mathbf{u}_j
+  = \sum_{j=1}^{V}\bigl(\hat{y}_j - \mathbf{1}(j=c)\bigr)\mathbf{u}_j
+  = \sum_{j=1}^{V} e_j \mathbf{u}_j = \mathbf{W}'\mathbf{e}.
+\]
+最后，因 $\bar{\mathbf{h}} = \frac{1}{C}\sum_{k=1}^{C}\mathbf{v}_{o_k}$，故对任一上下文词向量 $\mathbf{v}_{o_k}$ 有 $\frac{\partial \bar{\mathbf{h}}}{\partial \mathbf{v}_{o_k}} = \frac{1}{C}\mathbf{I}_N$，由链式法则立得 $\frac{\partial L}{\partial \mathbf{v}_{o_k}} = \frac{1}{C}\frac{\partial L}{\partial \bar{\mathbf{h}}} = \frac{1}{C}\mathbf{W}'\mathbf{e}$。
+\end{proof}
+
+由此可见，每一步随机梯度下降（学习率 $\eta>0$）具有清晰的几何含义：对真实中心词 $c$，因 $e_c = \hat{y}_c - 1 < 0$，更新 $\mathbf{u}_c \gets \mathbf{u}_c - \eta e_c \bar{\mathbf{h}}$ 将 $\mathbf{u}_c$ 拉向当前上下文均值 $\bar{\mathbf{h}}$；而对其他非目标词 $j\ne c$，因 $e_j = \hat{y}_j > 0$，更新将 $\mathbf{u}_j$ 推离 $\bar{\mathbf{h}}$。训练完成后，通常取 $\mathbf{W}$ 的行向量（或 $\mathbf{W}$ 与 $\mathbf{W}'^\top$ 的平均）作为最终学得的词向量。
+
+\begin{pitfall}[全词表 Softmax 的计算瓶颈与负采样加速]\label{pit:softmax-bottleneck}
+在 \cref{eq:cbow-softmax} 与 \cref{eq:cbow-grads} 中，每更新一个训练样本都需要对整个词表 $V$（常达数十万词）计算分母归一化并更新全部 $V$ 列输出向量，单步复杂度高达 $O(VN)$。工程实现（如 \lcinline{gensim}）普遍采用\textbf{负采样（Negative Sampling）}或\textbf{层次 Softmax} 近似替代：负采样每次只保留真实目标词（正样本）和随机抽取的 $K$ 个噪声词（如 $K=5\text{--}20$），将单步计算量由 $O(VN)$ 骤降至 $O(KN)$。
+\end{pitfall}
+
+\begin{example}[title={CBOW 前向传播、损失计算与一步梯度更新手算}]\label{eg:cbow-hand}
+设词表 $V = [\text{I}, \text{like}, \text{cats}, \text{dogs}]$（$V=4$），词向量维度 $N=2$，窗口半径 $m=1$。给定初始参数矩阵：
+\[
+  \mathbf{W} =
+  \begin{bmatrix}
+    1 & 0 \\
+    0 & 1 \\
+    1 & 1 \\
+    0 & 2
+  \end{bmatrix},\qquad
+  \mathbf{W}' =
+  \begin{bmatrix}
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 0
+  \end{bmatrix}.
+\]
+考察语料句子 \lcinline{I like cats} 构造的训练样本：上下文为 $[\text{I}, \text{cats}]$，真实中心词为 \lcinline{like}（索引 $c=2$）。为便于手算，取近似 $\e^1 \approx 3$。
+\begin{enumerate}
+  \item \textbf{隐层平均向量}：取出 $\mathbf{W}$ 的第 $1$ 行与第 $3$ 行，得 $\mathbf{v}_{\text{I}}=(1,0)^\top$、$\mathbf{v}_{\text{cats}}=(1,1)^\top$，故
+  \[
+    \bar{\mathbf{h}} = \frac{1}{2}\bigl(\mathbf{v}_{\text{I}} + \mathbf{v}_{\text{cats}}\bigr) = (1,\, 0.5)^\top.
+  \]
+  \item \textbf{输出打分与 Softmax 预测分布}：分别计算 $\mathbf{W}'$ 各列与 $\bar{\mathbf{h}}$ 的内积，得 $z_{\text{I}}=0,\ z_{\text{like}}=1,\ z_{\text{cats}}=0,\ z_{\text{dogs}}=0$。取指数并用 $\e^1\approx 3$ 归一化（分母 $1+3+1+1=6$）：
+  \[
+    \hat{\mathbf{y}} = \mathrm{softmax}(0, 1, 0, 0)^\top \approx \left(\frac{1}{6},\, \frac{3}{6},\, \frac{1}{6},\, \frac{1}{6}\right)^\top,
+  \]
+  其中预测到真实中心词 \lcinline{like} 的概率为 $\hat{y}_{\text{like}} = 0.5$。
+  \item \textbf{单样本损失}：$L = -\log \hat{y}_{\text{like}} = -\log\frac{1}{2} = \log 2$。
+  \item \textbf{一步梯度更新}（设学习率 $\eta = 0.1$）：误差向量 $\mathbf{e} = \hat{\mathbf{y}} - \mathbf{y} = (\frac{1}{6}, -\frac{1}{2}, \frac{1}{6}, \frac{1}{6})^\top$。由 \cref{prop:cbow-grad}，隐层梯度为 $\mathbf{W}'\mathbf{e} = (-\frac{1}{2}, 0)^\top$，因此：
+  \begin{itemize}
+    \item 输出向量更新：$\mathbf{u}_{\text{like}} \gets (1,0)^\top - 0.1\cdot(-\frac{1}{2})(1,0.5)^\top = (1.05,\, 0.025)^\top$（其余列类似微调）；
+    \item 上下文输入向量更新：$\mathbf{v}_{\text{I}} \gets (1,0)^\top - 0.1\cdot\frac{1}{2}(-\frac{1}{2},0)^\top = (1.025,\, 0)^\top$，$\mathbf{v}_{\text{cats}} \gets (1.025,\, 1)^\top$。
+  \end{itemize}
+\end{enumerate}
+\end{example}
+
+\subsection{词向量的线性语义结构与工程实践}
+
+在大规模语料上训练完成后，Word2Vec 隐空间会自发涌现出令人惊叹的\textbf{线性关系与词类比（word analogy）}性质：语义关系（如国家--首都、性别对应）与语法关系（如形容词原级--比较级）在空间中表现为近似平行的位移向量，例如
+\[
+  \mathbf{v}(\text{king}) - \mathbf{v}(\text{man}) + \mathbf{v}(\text{woman}) \approx \mathbf{v}(\text{queen}),\qquad
+  \mathbf{v}(\text{Beijing}) - \mathbf{v}(\text{China}) + \mathbf{v}(\text{France}) \approx \mathbf{v}(\text{Paris}).
+\]
+\cref{lst:gensim-w2v} 展示了使用 \lcinline{gensim} 训练 Word2Vec 并执行近义词检索与词类比运算的标准接口。
+
+\begin{codeblock}[language=Python, caption={使用 gensim 训练 Word2Vec 词向量并执行相似词与类比查询}, label={lst:gensim-w2v}]
+from gensim.models import Word2Vec
+
+sentences = [
+    ["the", "cat", "sat", "on", "the", "mat"],
+    ["the", "dog", "sat", "on", "the", "rug"],
+    ["king", "and", "queen", "rule", "the", "kingdom"],
+]
+
+# sg=0 表示 CBOW，sg=1 表示 Skip-gram；negative=5 启用负采样加速
+model = Word2Vec(
+    sentences=sentences,
+    vector_size=64,
+    window=2,
+    min_count=1,
+    sg=0,
+    negative=5,
+    epochs=50,
+    seed=42,
+)
+
+# 获取词向量与最相似词
+vec_cat = model.wv["cat"]
+print("与 cat 最相近的词:", model.wv.most_similar("cat", topn=3))
+# 词类比计算: v(king) - v(man) + v(woman)
+# model.wv.most_similar(positive=["king", "woman"], negative=["man"], topn=1)
+\end{codeblock}
+
+% ====================================================================
+\section{从静态词向量到语言模型与 Transformer}\label{sec:lm-transformer}
+% ====================================================================
+
+\subsection{静态词向量的局限与语言模型的形式化定义}
+
+Word2Vec 为词表中的每个词分配一个\textbf{静态（static）}固定向量，这一设计无法应对自然语言中普遍存在的\textbf{一词多义（polysemy）}现象。例如在 \emph{``She deposited money at the bank.''}（银行）与 \emph{``They sat on the river bank.''}（河岸）中，单词 \lcinline{bank} 对应的向量完全相同，模型被迫将两种截然不同的语义揉合到同一个点上。要解决这一局限，必须根据整个句子中的上下文线索动态计算当前位置的\textbf{上下文化表示（contextualized representation）}——这正是现代\textbf{语言模型（Language Model, LM）}的核心能力。
+
+\begin{definition}[语言模型与概率链式法则]\label{def:language-model}
+\textbf{语言模型}旨在对长度为 $T$ 的词元（token）序列 $w_1, w_2, \dots, w_T$ 的联合概率分布进行建模。由概率论的\textbf{链式法则}，任意序列的联合概率可精确分解为一系列条件概率（即“预测下一个词”，Next Token Prediction）之积：
+\begin{equation}\label{eq:lm-chain-rule}
+  P(w_1, w_2, \dots, w_T) = \prod_{t=1}^{T} P(w_t \mid w_1, w_2, \dots, w_{t-1}).
+\end{equation}
+\end{definition}
+
+语言建模的核心挑战在于：随着历史上下文长度 $t-1$ 增长，如何高效、准确地近似条件概率 $P(w_t \mid w_1,\dots,w_{t-1})$？过去数十年间，这一近似方法经历了 $N$-gram $\to$ RNN $\to$ Transformer 三代范式跃迁，如 \cref{fig:lm-evolution} 所示。
+
+\lcfigure[
+  caption={语言建模范式的演进脉络（$N$-gram $\to$ 静态词嵌入 $\to$ RNN $\to$ Transformer）及 Transformer 衍生出的三大主流架构},
+  label={fig:lm-evolution},
+  placement=htbp
+]{ch08-lm-evolution}
+
+\subsection{三代语言模型架构演进：$N$-gram、RNN 与 Transformer}
+
+\paragraph{1. $N$-gram 统计语言模型}
+为避免历史组合爆炸，$N$-gram 引入 $(n-1)$ 阶\textbf{马尔可夫假设}：当前词仅依赖于紧邻其前的 $n-1$ 个词，即
+\begin{equation}\label{eq:ngram}
+  P(w_t \mid w_1, \dots, w_{t-1}) \approx P(w_t \mid w_{t-n+1}, \dots, w_{t-1})
+  = \frac{c(w_{t-n+1}, \dots, w_{t-1}, w_t)}{c(w_{t-n+1}, \dots, w_{t-1})}.
+\end{equation}
+$N$-gram 简单高效，但面临两项固有缺陷：当 $n$ 增大时，参数空间按 $|V|^n$ 指数膨胀，遭遇极度严重的数据稀疏（大量合理短语计数为零）；而 $n$ 较小时又完全无法捕捉跨越数词之外的长距离依赖，且缺乏连续向量空间的语义泛化能力。
+
+\paragraph{2. 循环神经网络（RNN）}
+\textbf{循环神经网络（Recurrent Neural Network, RNN）}用连续词嵌入替代离散计数，并在网络中引入时间维度的循环连接：在每个时间步 $t$，RNN 将当前输入词向量 $\mathbf{x}_t$ 与上一时刻的隐状态 $\mathbf{h}_{t-1}$ 融合，更新出汇总全部历史信息的隐状态 $\mathbf{h}_t$，再经 Softmax 输出下一词概率分布：
+\begin{equation}\label{eq:rnn-step}
+  \mathbf{h}_t = \phi(\mathbf{U}\mathbf{x}_t + \mathbf{W}\mathbf{h}_{t-1} + \mathbf{b}),\qquad
+  \hat{\mathbf{y}}_t = \mathrm{softmax}(\mathbf{V}\mathbf{h}_t + \mathbf{c}),
+\end{equation}
+其中 $\phi$ 为非线性激活函数（如 $\tanh$）。RNN 打破了固定窗口限制并实现了上下文化表示，但存在两大硬伤：（1）时间步 $t$ 必须等待 $\mathbf{h}_{t-1}$ 计算完毕，\textbf{串行依赖严重制约了 GPU 并行训练效率}；（2）在长序列反向传播中易发生\textbf{梯度消失或梯度爆炸}，早期上下文信息随步长衰减难以保留。
+
+\paragraph{3. Transformer 与自注意力机制}
+2017 年 Google 提出的 \textbf{Transformer} 架构彻底摒弃了循环结构，完全基于\textbf{自注意力机制（Self-Attention）}建模序列内部任意两位置之间的依赖关系。给定输入序列矩阵 $\mathbf{X}\in\mathbb{R}^{T\times d}$，通过三组线性投影得到查询（Query）$\mathbf{Q}=\mathbf{X}\mathbf{W}_Q$、键（Key）$\mathbf{K}=\mathbf{X}\mathbf{W}_K$ 与值（Value）$\mathbf{V}=\mathbf{X}\mathbf{W}_V$（维度 $d_k$），缩放点积自注意力定义为
+\begin{equation}\label{eq:self-attention}
+  \mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V})
+  = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}.
+\end{equation}
+公式中 $\mathbf{Q}\mathbf{K}^\top$ 一次性计算序列中任意词元对 $(i,j)$ 的语义关联强度，除以 $\sqrt{d_k}$ 防止维度较大时点积方差过大导致 Softmax 梯度饱和。Transformer 由此兼具\textbf{全序列并行训练}与\textbf{任意长距离直接交互}（路径长度为 $O(1)$）两大优势，成为现代预训练大语言模型的统一基座架构。
+
+\subsection{Transformer 的三大主流架构}
+
+依据编码器（Encoder，双向全可见注意力）与解码器（Decoder，因果掩码单向注意力，仅允许关注当前及之前词元）的组合方式，预训练语言模型演化出三大主流架构，如 \cref{tab:transformer-archs} 所示。
+
+\begin{table}[htbp]
+  \centering\small
+  \caption{Transformer 三大主流衍生架构对比}\label{tab:transformer-archs}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}}
+    \toprule
+    模型架构 & 预训练目标与注意力形态 & 核心优势与典型任务 & 代表模型 \\
+    \midrule
+    Encoder-only & 掩码语言建模（MLM，“完形填空”）；双向自注意力 & 充分融合左右双侧语境，擅长语义理解、分类、实体抽取 & BERT、RoBERTa、ERNIE \\
+    Decoder-only & 自回归下一词预测（NTP）；因果掩码单向注意力 & 架构简洁、极易规模扩展，擅长开放式文本生成、推理与对话 & GPT 系列、LLaMA、Qwen \\
+    Encoder-Decoder & 编码器双向理解输入 + 解码器自回归生成输出 & 适合输入与输出结构迥异的序列到序列（Seq2Seq）转换，如翻译、摘要 & 原始 Transformer、T5、BART \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ====================================================================
+\section{大语言模型的涌现能力与对齐训练}\label{sec:llm-alignment}
+% ====================================================================
+
+自 2018 年预训练语言模型兴起以来，以 GPT $\to$ GPT-2 $\to$ GPT-3（1750 亿参数）$\to$ InstructGPT $\to$ ChatGPT 为代表的现代\textbf{大语言模型（Large Language Models, LLM）}，将原本局限于“预测下一个词”的统计模型推向了通用人工智能交互界面。大语言模型的完整生命周期涵盖\textbf{预训练}（在海量无标注文本上做下一词预测，习得世界知识与语言规律）、\textbf{后训练对齐}（用指令示范与人类偏好反馈校准行为）与\textbf{推理提示}三个阶段。
+
+支撑现代大语言模型卓越表现的四项核心机制可归纳如下：
+\begin{enumerate}
+  \item \textbf{规模缩放与涌现能力（Scaling \& Emergent Abilities）}：当模型参数规模、训练语料与计算量共同跨越临界阈值后，模型不仅语言流畅度持续提升，还会“涌现”出小模型几乎完全不具备的复杂推理、代码编写与指令遵循能力；
+  \item \textbf{上下文学习（In-Context Learning, ICL）}：无需修改模型任何内部参数，只需在输入提示（Prompt）中给出任务说明或若干输入--输出示范（Few-shot），大语言模型便能直接归纳规律并完成未见下游任务，大幅降低传统“标注+微调”的开发成本；
+  \item \textbf{思维链（Chain-of-Thought, CoT）}：面对多步数学或逻辑难题，直接要求给出最终答案往往容易出错；通过在提示中示范中间推理过程或加入引导语（如 \emph{``Let's think step by step''}），引导模型将复杂问题拆解为逐步可核验的子步骤，可显著提升推理准确率；
+  \item \textbf{基于人类反馈的强化学习（RLHF）}：仅经预训练的模型只学会了“续写互联网文本”，未必遵循人类指令或满足安全、诚实、有帮助的要求。RLHF（Reinforcement Learning from Human Feedback）通过三步完成人类意图对齐：
+    \begin{itemize}
+      \item \textbf{步骤一（监督微调，SFT）}：收集真实人类指令并由标注专家撰写高质量示范回答，对基座模型进行有监督微调；
+      \item \textbf{步骤二（训练奖励模型，RM）}：让模型对同一指令生成多个候选回答，由人类标注员按质量排序，据此训练一个自动评估回答优劣的打分（奖励）模型；
+      \item \textbf{步骤三（强化学习优化）}：将语言模型视作策略智能体（Agent），以奖励模型的打分作为奖励信号（Reward），通过强化学习算法（如 PPO）迭代优化生成策略，使回答既符合人类偏好又避免偏离预训练语言能力。
+    \end{itemize}
+\end{enumerate}
+
+\begin{summary}[本章核心要点回顾]\label{sum:ch08}
+\begin{enumerate}
+  \item \textbf{词嵌入与分布式泛化}：词嵌入借助局部窗口共现将词映射至低维稠密隐空间，既克服人工词典维护难题，又赋予独热表示所欠缺的语义可泛化性。
+  \item \textbf{Word2Vec（CBOW / Skip-gram）}：通过自监督预测中心词或上下文词学习词向量矩阵 $\mathbf{W},\mathbf{W}'$；其交叉熵损失对输出词向量与隐层的梯度具有简洁的误差加权形式（$\partial L/\partial\mathbf{u}_j = e_j\bar{\mathbf{h}}$），工程上常借负采样克服全词表 Softmax 的 $O(V)$ 瓶颈。
+  \item \textbf{语言模型演进}：为克服静态词向量无法处理一词多义的局限，语言模型依据概率链式法则建模序列概率，历经 $N$-gram（稀疏截断）$\to$ RNN（串行瓶颈）$\to$ Transformer（并行自注意力）的跃迁，衍生出 Encoder-only、Decoder-only 与 Encoder-Decoder 三大主流架构。
+  \item \textbf{大语言模型范式}：现代 LLM 依托大规模预训练的涌现能力、上下文学习（ICL）、思维链（CoT）推理以及基于人类反馈的强化学习（RLHF）对齐，实现了通用自然语言理解与生成。
+\end{enumerate}
+\end{summary}

@@ -1,0 +1,41 @@
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  stage/.style={
+    rectangle, rounded corners=3pt,
+    draw=lc-def, fill=lc-def!8, line width=0.8pt,
+    minimum width=24mm, minimum height=11mm, align=center,
+    font=\small, text=lc-ink
+  },
+  arch/.style={
+    rectangle, rounded corners=3pt,
+    draw=lc-thm, fill=lc-thm!8, line width=0.8pt,
+    minimum width=32mm, minimum height=11mm, align=center,
+    font=\small, text=lc-ink
+  },
+  arr/.style={-{Stealth[length=2.2mm]}, draw=lc-ink, line width=0.8pt},
+  lbl/.style={font=\scriptsize, text=lc-note, align=center}
+]
+  % Top evolution row
+  \node[stage] (ngram) {\textbf{$N$-gram 统计}\\{\scriptsize 局部计数 / 稀疏}};
+  \node[stage, right=of ngram] (w2v) {\textbf{静态词嵌入}\\{\scriptsize Word2Vec / 固定向量}};
+  \node[stage, right=of w2v] (rnn) {\textbf{循环网络 RNN}\\{\scriptsize 串行隐状态 / 长程受限}};
+  \node[stage, draw=lc-method, fill=lc-method!10, right=of rnn] (trans) {\textbf{Transformer}\\{\scriptsize 并行自注意力}};
+
+  \draw[arr] (ngram) -- (w2v);
+  \draw[arr] (w2v) -- (rnn);
+  \draw[arr] (rnn) -- (trans);
+
+  % Bottom three Transformer architectures
+  \node[arch, below=14mm of $(w2v)!0.5!(rnn)$] (dec) {\textbf{Decoder-only}\\{\scriptsize 自回归生成：GPT / Qwen}};
+  \node[arch, left=9mm of dec] (enc) {\textbf{Encoder-only}\\{\scriptsize 双向理解：BERT / RoBERTa}};
+  \node[arch, right=9mm of dec] (encdec) {\textbf{Encoder-Decoder}\\{\scriptsize 序列转换：T5 / BART}};
+
+  % Clean routed connector from Transformer down to the three branches
+  \draw[arr] (trans.south) -- ++(0,-5.5mm) -| (enc.north);
+  \draw[arr] (trans.south) -- ++(0,-5.5mm) -| (dec.north);
+  \draw[arr] (trans.south) -- ++(0,-5.5mm) -| (encdec.north);
+
+  \node[lbl, below=2mm of enc] {掩码预测（MLM）};
+  \node[lbl, below=2mm of dec] {下一词预测（NTP）+ RLHF};
+  \node[lbl, below=2mm of encdec] {翻译 / 摘要等 Seq2Seq};
+\end{tikzpicture}
