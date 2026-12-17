@@ -1,0 +1,220 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch10-pagerank-influence.tex}[2026/12/18 v0.2.9 第十章习题]
+
+\section{PageRank 与社交影响力分析}
+
+\begin{exercise}[title={PageRank 病态结构、PPR 参数辨析与 IC 模型概念},level=basic,points=10,tags={PageRank,阻尼因子,PPR,IC模型}]\label{ex:ch10-concepts}
+结合 PageRank 与社交影响力传播的基本理论，回答下列问题：
+\begin{enumerate}
+  \item 列举无阻尼因子的朴素 PageRank 在真实有向图中失效的三类典型病态结构，并说明引入阻尼因子 $\alpha\in(0,1)$ 如何同时解决这些问题。
+  \item 在个性化 PageRank（PPR）的迭代式 $\mathbf{p}^{(t+1)} = \alpha\mathbf{p}^{(t)}\mathbf{L} + (1-\alpha)\mathbf{q}$ 中，初始分布 $\mathbf{p}^{(0)}$ 与重启偏好分布 $\mathbf{q}$ 分别起什么作用？
+  \item 在微博社交网络上建立独立级联（IC）信息传播模型时，若用户 $A$ 关注了用户 $B$，传播图中的有向边应指向哪个方向？为什么影响力最大化问题兼具 NP-hard 与 \#P-hard 双重困难？
+\end{enumerate}
+\begin{answer}
+(1) 三类病态：不连通分量（稳态不唯一）、悬空节点（概率泄漏归零）、纯周期循环（永久震荡）；引入阻尼因子使 Google 矩阵全元素严格为正，保证马尔可夫链不可约且非周期，必然收敛到唯一稳态。
+(2) $\mathbf{p}^{(0)}$ 仅是迭代起点，不影响最终稳态；$\mathbf{q}$ 决定每一步随机重启的目标分布，直接决定稳态平衡方程与最终排序。
+(3) 信息从被关注者流向关注者，故边方向为 $B\to A$；组合挑选最优 $k$ 节点子集是 NP-hard，而精确计算给定种子集期望激活数 $\sigma(S)$ 是 \#P-hard。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 朴素 PageRank 依赖马尔可夫链遍历性（强连通且非周期），真实网络中存在三类违背情形：（a）\textbf{不连通分量}导致特征值 $1$ 对应多个线性无关左特征向量，稳态不唯一；（b）\textbf{悬空节点（出度为 $0$）}造成概率质量持续流失；（c）\textbf{纯周期循环}（如 $A\to B\to A$）导致概率交替震荡不收敛。引入阻尼因子 $\alpha$ 后，随机游走者以概率 $1-\alpha$ 均匀随机传送至全图任意节点（悬空节点则以概率 $1$ 均匀传送），等价于在任意两点间加入正转移概率，使修正后的 Google 矩阵严格为正，自动满足强连通与非周期性。
+  \item $\mathbf{p}^{(0)}$（对应 \lcinline{NetworkX} 的 \lcinline{nstart}）仅指定幂迭代的起始点，只要 $\mathbf{q}$ 固定，任何合法初值均收敛至同一唯一稳态；$\mathbf{q}$（对应 \lcinline{personalization}）是写入稳态方程 $\mathbf{p}=\alpha\mathbf{p}\mathbf{L}+(1-\alpha)\mathbf{q}$ 的固定重启偏好向量，改变 $\mathbf{q}$ 会直接改变最终的个性化排序。
+  \item 若 $A$ 关注 $B$，则 $B$ 发布的消息会被 $A$ 看到并可能影响 $A$，因此信息传播有向边为 $B\to A$（与关注箭头相反）。影响力最大化问题一方面需要在 $\binom{n}{k}$ 个子集中寻找全局最优（NP-hard），另一方面由于多路径概率依赖复杂，即便对单个固定种子集 $S$ 精确求期望影响范围 $\sigma(S)$ 也是 \#P-hard。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={含悬空节点的稀疏图 PageRank 单轮更新手算},level=basic,points=10,tags={PageRank,悬空节点,幂迭代}]\label{ex:ch10-dangling-step}
+设有三节点有向图 $V=\{A, B, C\}$，有向边为 $A\to B$ 与 $B\to C$（节点 $C$ 为悬空节点，出度为 $0$）。取阻尼因子 $\alpha = 0.80$，当前轮各节点分值为 $\mathbf{p} = (0.20,\; 0.30,\; 0.50)$。
+\begin{enumerate}
+  \item 计算悬空节点总分 $D$ 与公共随机跳转底分 $b = \frac{(1-\alpha) + \alpha D}{n}$。
+  \item 按稀疏图幂迭代规则累加全部有向边的贡献，求下一轮分布 $\mathbf{p}^{\mathrm{new}}$。
+  \item 验证 $\sum_v p_v^{\mathrm{new}} = 1$，并计算相邻两轮的 $L_1$ 误差 $\|\mathbf{p}^{\mathrm{new}} - \mathbf{p}\|_1$。
+\end{enumerate}
+\begin{answer}
+(1) $D = 0.50$，$b = 0.20$。
+(2) $\mathbf{p}^{\mathrm{new}} = (0.20,\; 0.36,\; 0.44)$。
+(3) 分值之和为 $0.20+0.36+0.44 = 1.00$，$L_1$ 误差为 $0.12$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 仅节点 $C$ 出度为 $0$，故悬空节点总分 $D = p_C = 0.50$。公共底分为
+  \[
+    b = \frac{(1 - 0.80) + 0.80\times 0.50}{3} = \frac{0.20 + 0.40}{3} = 0.20.
+  \]
+  \item 先初始化 $\mathbf{p}^{\mathrm{new}} = (0.20,\; 0.20,\; 0.20)$，再扫描两条实际有向边：
+  \begin{itemize}
+    \item 边 $A\to B$（$m_A=1$）：向 $B$ 累加 $0.80\times 0.20 / 1 = 0.16$，得 $p_B^{\mathrm{new}} = 0.36$；
+    \item 边 $B\to C$（$m_B=1$）：向 $C$ 累加 $0.80\times 0.30 / 1 = 0.24$，得 $p_C^{\mathrm{new}} = 0.44$。
+  \end{itemize}
+  故 $\mathbf{p}^{\mathrm{new}} = (0.20,\; 0.36,\; 0.44)$。
+  \item 检验概率守恒：$0.20 + 0.36 + 0.44 = 1.00$。相邻两轮的 $L_1$ 距离为
+  \[
+    \|\mathbf{p}^{\mathrm{new}} - \mathbf{p}\|_1 = |0.20 - 0.20| + |0.36 - 0.30| + |0.44 - 0.50| = 0.12.
+  \]
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={三节点有向图 PageRank 精确稳态与 PPR 线性叠加},level=standard,points=15,tags={PageRank,稳态方程,PPR线性性}]\label{ex:ch10-pr-steady}
+考虑三节点有向图 $V=\{A, B, C\}$，有向边集为 $E=\{(A,B),\ (B,A),\ (B,C),\ (C,A)\}$，取阻尼因子 $\alpha = 0.80$。
+\begin{enumerate}
+  \item 写出该图的行随机转移矩阵 $\mathbf{L}$。
+  \item 列出标准 PageRank（均匀随机跳转）的稳态线性方程组，求精确稳态分布 $\mathbf{p}^*=(a,b,c)$ 并按重要性排序。
+  \item 已知同一图与阻尼因子下，重启分布 $\mathbf{q}_A=(1,0,0)$ 与 $\mathbf{q}_B=(0,1,0)$ 对应的 PPR 稳态分别为 $\mathbf{p}_A$ 与 $\mathbf{p}_B$。说明如何不经迭代直接求得 $\mathbf{q}=(0.4,\ 0.6,\ 0)$ 对应的 PPR 稳态。
+\end{enumerate}
+\begin{answer}
+(1) $\mathbf{L}=\begin{bmatrix}0 & 1 & 0\\ 1/2 & 0 & 1/2\\ 1 & 0 & 0\end{bmatrix}$。
+(2) $\mathbf{p}^* = \frac{1}{159}(63,\; 61,\; 35) \approx (0.396,\; 0.384,\; 0.220)$，排序 $A > B > C$。
+(3) 由 PPR 关于重启分布 $\mathbf{q}$ 的线性性，直接取凸组合 $\mathbf{p} = 0.4\,\mathbf{p}_A + 0.6\,\mathbf{p}_B$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 各节点出度为 $m_A=1,\ m_B=2,\ m_C=1$，故行随机转移矩阵为
+  \[
+    \mathbf{L} =
+    \begin{bmatrix}
+      0 & 1 & 0 \\
+      1/2 & 0 & 1/2 \\
+      1 & 0 & 0
+    \end{bmatrix}.
+  \]
+  \item 均匀跳转底分为 $\frac{1-0.80}{3}=\frac{1}{15}$。由稳态方程 $\mathbf{p}^* = 0.8\mathbf{p}^*\mathbf{L} + (\frac{1}{15},\frac{1}{15},\frac{1}{15})$ 得
+  \[
+    a = \frac{1}{15} + \frac{2}{5}b + \frac{4}{5}c,\qquad
+    b = \frac{1}{15} + \frac{4}{5}a,\qquad
+    c = \frac{1}{15} + \frac{2}{5}b.
+  \]
+  将 $c$ 代入第一式得 $a = \frac{1}{15} + \frac{2}{5}b + \frac{4}{5}\bigl(\frac{1}{15}+\frac{2}{5}b\bigr) = \frac{3}{25} + \frac{18}{25}b$。再代入第二式：
+  \[
+    b = \frac{1}{15} + \frac{4}{5}\left(\frac{3}{25} + \frac{18}{25}b\right)
+    = \frac{61}{375} + \frac{72}{125}b
+    \implies \frac{53}{125}b = \frac{61}{375}
+    \implies b = \frac{61}{159}.
+  \]
+  回代得 $a = \frac{63}{159} = \frac{21}{53}$，$c = \frac{35}{159}$。检验 $\frac{63+61+35}{159}=1$，排序为 $A > B > C$。
+  \item 因 $\mathbf{p} = (1-\alpha)\mathbf{q}(\mathbf{I}-\alpha\mathbf{L})^{-1}$ 是关于 $\mathbf{q}$ 的线性算子，且 $\mathbf{q} = 0.4\mathbf{q}_A + 0.6\mathbf{q}_B$，故无需重新迭代，直接线性叠加即得 $\mathbf{p} = 0.4\,\mathbf{p}_A + 0.6\,\mathbf{p}_B$。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={度折扣边际增量与多路径激活概率手算},level=standard,points=15,tags={Degree Discount,多路径激活,最短路径}]\label{ex:ch10-im-calc}
+完成以下两项影响力计算：
+\begin{enumerate}
+  \item 在无向传播子图中，节点 $1$ 连接三个邻居 $\{2, 3, 9\}$，对应边影响概率为 $p_{12}=0.1,\ p_{13}=0.9,\ p_{19}=0.8$。仅考虑 1-跳直接影响，分别计算种子集 $S=\varnothing$ 时选择节点 $1$ 的增量 $\Delta\sigma(1\mid\varnothing)$，以及当节点 $2$ 已入选（$S=\{2\}$）后再选择节点 $1$ 的折扣增量 $\Delta\sigma(1\mid\{2\})$。
+  \item 在有向传播图中，种子节点 $s$ 可通过两条边不相交的独立路径到达目标节点 $v$：路径 $P_1$ 依次经过边权 $0.8$ 与 $0.5$，路径 $P_2$ 依次经过边权 $0.6$ 与 $0.5$。求激活概率最大的路径及其负自然对数最短路径权重，并求节点 $v$ 被这两条独立路径联合激活的概率。
+\end{enumerate}
+\begin{answer}
+(1) $\Delta\sigma(1\mid\varnothing) = 2.8$，$\Delta\sigma(1\mid\{2\}) = 2.43$。
+(2) 最大概率路径为 $P_1$（激活概率 $0.40$，负对数权重 $-\ln 0.40 \approx 0.916$）；联合激活概率为 $0.58$。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 当 $S=\varnothing$ 时，选定节点 $1$ 可激活自身（贡献 $1$）并以各自概率激活三个邻居，故
+  \[
+    \Delta\sigma(1\mid\varnothing) = 1 + 0.1 + 0.9 + 0.8 = 2.8.
+  \]
+  当 $S=\{2\}$ 时，节点 $2$ 已是种子（不再计入新增覆盖），且节点 $1$ 有 $0.1$ 的概率已被节点 $2$ 激活（此时增量 $0$），仅有 $1-0.1=0.9$ 的概率尚未被激活（此时选 $1$ 可新增激活自身及邻居 $3,9$），故
+  \[
+    \Delta\sigma(1\mid\{2\}) = 0.1\times 0 + (1 - 0.1)\times(1 + 0.9 + 0.8) = 0.9\times 2.7 = 2.43.
+  \]
+  \item 两条路径的激活概率分别为 $pp(P_1) = 0.8\times 0.5 = 0.40$ 与 $pp(P_2) = 0.6\times 0.5 = 0.30$。因此最大概率路径为 $P_1$，其负自然对数边权和为
+  \[
+    w(P_1) = -\ln 0.8 - \ln 0.5 = -\ln(0.40) \approx 0.916.
+  \]
+  因两条路径无公共边、激活事件相互独立，节点 $v$ 至少被其中一条路径激活的概率为
+  \[
+    P(v\text{ 被激活}) = 1 - (1 - 0.40)(1 - 0.30) = 1 - 0.42 = 0.58.
+  \]
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={PageRank 单步逆推与初值可还原性辨析},level=advanced,points=20,tags={PageRank,线性代数,逆推分析}]\label{ex:ch10-pr-reverse}
+沿用四节点有向图 $V=\{A, B, C, D\}$，有向边为 $A\to B,\ B\to C,\ B\to D,\ C\to D,\ D\to A$，阻尼因子 $\alpha = 0.80$，迭代公式为 $\mathbf{p}^{(t)} = 0.8\mathbf{p}^{(t-1)}\mathbf{L} + (0.05, 0.05, 0.05, 0.05)$。
+\begin{enumerate}
+  \item 已知某轮迭代结果为 $\mathbf{p}^{(t)} = (0.09,\; 0.09,\; 0.39,\; 0.43)$，请精确反推出上一轮的分布向量 $\mathbf{p}^{(t-1)}$。
+  \item 若仅告知该图最终收敛的稳态向量 $\mathbf{p}^*$，能否唯一还原初始分布 $\mathbf{p}^{(0)}$？若已知某有限轮结果 $\mathbf{p}^{(t)}$（$t\ge 1$），转移矩阵 $\mathbf{L}$ 满足什么线性代数条件时才能从 $\mathbf{p}^{(t)}$ 唯一反推 $\mathbf{p}^{(t-1)}$？
+\end{enumerate}
+\begin{answer}
+(1) $\mathbf{p}^{(t-1)} = (0.05,\; 0.85,\; 0.05,\; 0.05)$。
+(2) 仅由稳态 $\mathbf{p}^*$ 无法还原 $\mathbf{p}^{(0)}$（所有初值收敛至同一稳态）；有限轮 $\mathbf{p}^{(t)}$ 能唯一反推 $\mathbf{p}^{(t-1)}$ 当且仅当转移矩阵 $\mathbf{L}$ 可逆（满秩，$\det(\mathbf{L})\ne 0$）。
+\end{answer}
+\begin{solution}
+\begin{enumerate}
+  \item 设 $\mathbf{p}^{(t-1)} = (a, b, c, d)$。由迭代公式移项除以 $0.8$ 得
+  \[
+    \mathbf{p}^{(t-1)}\mathbf{L}
+    = \frac{\mathbf{p}^{(t)} - (0.05, 0.05, 0.05, 0.05)}{0.8}
+    = \frac{(0.04,\; 0.04,\; 0.34,\; 0.38)}{0.8}
+    = (0.05,\; 0.05,\; 0.425,\; 0.475).
+  \]
+  又由图的出边关系，$(a,b,c,d)\mathbf{L} = (d,\; a,\; b/2,\; b/2 + c)$。逐分量对应求解：
+  \[
+    d = 0.05,\qquad
+    a = 0.05,\qquad
+    \frac{b}{2} = 0.425 \implies b = 0.85,\qquad
+    c = 0.475 - 0.425 = 0.05.
+  \]
+  检验 $a+b+c+d=1$，故 $\mathbf{p}^{(t-1)} = (0.05,\; 0.85,\; 0.05,\; 0.05)$。
+  \item 对于带阻尼因子的标准 PageRank，任何合法初始概率分布 $\mathbf{p}^{(0)}$ 最终都收敛到\textbf{同一个}唯一稳态 $\mathbf{p}^*$，初始信息在 $t\to\infty$ 过程中被彻底遗忘，因此绝不可能仅从 $\mathbf{p}^*$ 反推 $\mathbf{p}^{(0)}$。而在有限步 $t$，方程 $\mathbf{p}^{(t-1)}\mathbf{L} = \frac{1}{\alpha}\bigl(\mathbf{p}^{(t)} - \frac{1-\alpha}{n}\mathbf{1}^\top\bigr)$ 存在唯一解 $\mathbf{p}^{(t-1)}$ 的充要条件是方阵 $\mathbf{L}$ 可逆（即 $\det(\mathbf{L})\ne 0$；例如本题中 $\det(\mathbf{L})=1/2\ne 0$，故可唯一逆推；若图中存在两个出边结构完全相同的节点或悬空节点导致 $\mathbf{L}$ 秩亏，则无法唯一反推）。
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}[title={独立级联（IC）蒙特卡洛估计与次模贪心算法实现},level=advanced,points=20,tags={IC模型,蒙特卡洛,贪心算法,NetworkX}]\label{ex:ch10-im-code}
+给定带边权属性 \lcinline{prob}（表示影响概率 $p_{uv}\in[0,1]$）的 \lcinline{NetworkX} 有向图 \lcinline{G}，编写完整的 Python 代码实现：
+\begin{enumerate}
+  \item 函数 \lcinline{ic\_once(G, seeds, rng)}：执行一次独立级联（IC）传播模拟，返回最终被激活的节点数；
+  \item 函数 \lcinline{estimate\_spread(G, seeds, R=500, seed=42)}：执行 $R$ 次独立蒙特卡洛模拟并返回平均影响范围 $\hat{\sigma}(S)$；
+  \item 函数 \lcinline{greedy\_im(G, k, R=500)}：基于贪心策略选出预算为 $k$ 的近似最优种子集合 $S$。
+\end{enumerate}
+\begin{answer}
+见完整解答中的队列式 IC 单次模拟、蒙特卡洛期望估计与贪心种子选择参考实现。
+\end{answer}
+\begin{solution}
+参考实现如下：
+\begin{quote}\ttfamily\small
+import numpy as np\\
+import networkx as nx\\[4pt]
+def ic\_once(G, seeds, rng):\\
+\quad activated = set(seeds)\\
+\quad frontier = list(seeds)\\
+\quad while frontier:\\
+\quad\quad next\_frontier = []\\
+\quad\quad for u in frontier:\\
+\quad\quad\quad for v in G.successors(u):\\
+\quad\quad\quad\quad if v not in activated:\\
+\quad\quad\quad\quad\quad if rng.random() < G[u][v]["prob"]:\\
+\quad\quad\quad\quad\quad\quad activated.add(v)\\
+\quad\quad\quad\quad\quad\quad next\_frontier.append(v)\\
+\quad\quad frontier = next\_frontier\\
+\quad return len(activated)\\[4pt]
+def estimate\_spread(G, seeds, R=500, seed=42):\\
+\quad rng = np.random.default\_rng(seed)\\
+\quad return float(np.mean([ic\_once(G, seeds, rng) for \_ in range(R)]))\\[4pt]
+def greedy\_im(G, k, R=500):\\
+\quad seeds = []\\
+\quad for \_ in range(k):\\
+\quad\quad base = estimate\_spread(G, seeds, R=R) if seeds else 0.0\\
+\quad\quad best\_node, best\_gain = None, -1.0\\
+\quad\quad for v in G.nodes():\\
+\quad\quad\quad if v in seeds:\\
+\quad\quad\quad\quad continue\\
+\quad\quad\quad gain = estimate\_spread(G, seeds + [v], R=R) - base\\
+\quad\quad\quad if gain > best\_gain:\\
+\quad\quad\quad\quad best\_node, best\_gain = v, gain\\
+\quad\quad seeds.append(best\_node)\\
+\quad return seeds
+\end{quote}
+\end{solution}
+\end{exercise}

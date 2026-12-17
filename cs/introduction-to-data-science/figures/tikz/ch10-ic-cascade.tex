@@ -1,0 +1,48 @@
+\begin{tikzpicture}[
+  seed/.style={circle, draw=lc-force, fill=lc-force!20, line width=1.0pt, minimum size=6.5mm, inner sep=0pt, font=\scriptsize\bfseries, text=lc-force},
+  act/.style={circle, draw=lc-def, fill=lc-def!18, line width=0.9pt, minimum size=6.5mm, inner sep=0pt, font=\scriptsize\bfseries, text=lc-def},
+  inact/.style={circle, draw=lc-note, fill=lc-subtle, line width=0.7pt, minimum size=6.5mm, inner sep=0pt, font=\scriptsize, text=lc-note},
+  succ/.style={-{Stealth[length=2mm]}, draw=lc-force, line width=0.9pt},
+  fail/.style={-{Stealth[length=2mm]}, draw=lc-note, dashed, line width=0.7pt},
+  idle/.style={-{Stealth[length=2mm]}, draw=lc-ink!45, line width=0.7pt},
+  lbl/.style={font=\scriptsize, text=lc-note, align=center}
+]
+  % Stage t=0
+  \begin{scope}[xshift=0cm]
+    \node[seed] (a0) at (0, 1.4) {$u_1$};
+    \node[inact] (b0) at (1.5, 2.0) {$u_2$};
+    \node[inact] (c0) at (1.5, 0.8) {$u_3$};
+    \node[inact] (d0) at (2.8, 1.4) {$u_4$};
+    \draw[idle] (a0) -- node[above, sloped, lbl] {$0.8$} (b0);
+    \draw[idle] (a0) -- node[below, sloped, lbl] {$0.3$} (c0);
+    \draw[idle] (b0) -- node[above, sloped, lbl] {$0.7$} (d0);
+    \draw[idle] (c0) -- node[below, sloped, lbl] {$0.5$} (d0);
+    \node[lbl, below=3mm] at (1.4, 0.4) {\textbf{$t=0$：选定种子}\\$A_0=\{u_1\}$};
+  \end{scope}
+
+  % Stage t=1
+  \begin{scope}[xshift=4.3cm]
+    \node[seed] (a1) at (0, 1.4) {$u_1$};
+    \node[act] (b1) at (1.5, 2.0) {$u_2$};
+    \node[inact] (c1) at (1.5, 0.8) {$u_3$};
+    \node[inact] (d1) at (2.8, 1.4) {$u_4$};
+    \draw[succ] (a1) -- node[above, sloped, lbl, text=lc-force] {成功} (b1);
+    \draw[fail] (a1) -- node[below, sloped, lbl] {失败} (c1);
+    \draw[idle] (b1) -- node[above, sloped, lbl] {$0.7$} (d1);
+    \draw[idle] (c1) -- node[below, sloped, lbl] {$0.5$} (d1);
+    \node[lbl, below=3mm] at (1.4, 0.4) {\textbf{$t=1$：单次尝试}\\$u_2$ 激活，$u_3$ 未激活};
+  \end{scope}
+
+  % Stage t=2
+  \begin{scope}[xshift=8.6cm]
+    \node[seed] (a2) at (0, 1.4) {$u_1$};
+    \node[act] (b2) at (1.5, 2.0) {$u_2$};
+    \node[inact] (c2) at (1.5, 0.8) {$u_3$};
+    \node[act] (d2) at (2.8, 1.4) {$u_4$};
+    \draw[idle] (a2) -- (b2);
+    \draw[fail] (a2) -- (c2);
+    \draw[succ] (b2) -- node[above, sloped, lbl, text=lc-force] {成功} (d2);
+    \draw[idle] (c2) -- (d2);
+    \node[lbl, below=3mm] at (1.4, 0.4) {\textbf{$t=2$：级联终止}\\影响范围 $\{u_1,u_2,u_4\}$};
+  \end{scope}
+\end{tikzpicture}

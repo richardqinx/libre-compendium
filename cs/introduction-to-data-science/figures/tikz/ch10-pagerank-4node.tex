@@ -1,0 +1,37 @@
+\begin{tikzpicture}[
+  vnode/.style={
+    circle, draw=lc-def, fill=lc-def!12, line width=0.9pt,
+    minimum size=8.5mm, inner sep=0pt, font=\small\bfseries, text=lc-def
+  },
+  topnode/.style={
+    circle, draw=lc-force, fill=lc-force!14, line width=1.1pt,
+    minimum size=8.5mm, inner sep=0pt, font=\small\bfseries, text=lc-force
+  },
+  arr/.style={-{Stealth[length=2.3mm]}, draw=lc-ink, line width=0.85pt},
+  lbl/.style={font=\scriptsize, text=lc-note, align=center}
+]
+  % 4-node directed graph (square layout)
+  \node[vnode] (A) at (0, 2.2) {$A$};
+  \node[topnode] (D) at (3.2, 2.2) {$D$};
+  \node[vnode] (B) at (0, 0) {$B$};
+  \node[vnode] (C) at (3.2, 0) {$C$};
+
+  \draw[arr] (A) -- node[left=2pt, lbl] {$1$} (B);
+  \draw[arr] (B) -- node[below=2pt, lbl] {$1/2$} (C);
+  \draw[arr] (B) -- node[pos=0.45, above=1pt, sloped, lbl] {$1/2$} (D);
+  \draw[arr] (C) -- node[right=2pt, lbl] {$1$} (D);
+  \draw[arr] (D) -- node[above=2pt, lbl] {$1$} (A);
+
+  % Steady-state summary box on the right
+  \node[
+    rectangle, rounded corners=3pt, draw=lc-method, fill=lc-method!8,
+    line width=0.8pt, align=left, font=\footnotesize, text=lc-ink,
+    inner sep=6pt
+  ] at (7.5, 1.1) {
+    \textbf{稳态结果（$\alpha=0.80$，均匀跳转）}\\[3pt]
+    $p_D = \frac{387}{1348} \approx 0.287$（最高）\\[2pt]
+    $p_A = \frac{377}{1348} \approx 0.280$\\[2pt]
+    $p_B = \frac{369}{1348} \approx 0.274$\\[2pt]
+    $p_C = \frac{215}{1348} \approx 0.159$
+  };
+\end{tikzpicture}

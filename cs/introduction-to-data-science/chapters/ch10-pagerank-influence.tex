@@ -1,0 +1,285 @@
+% libre-compendium
+%
+% Copyright (C) 2026 Richard Qin
+%
+% This document is dual-licensed under either:
+% - GNU Free Documentation License, Version 1.3 or any later version
+%   published by the Free Software Foundation; with no Invariant Sections,
+%   no Front-Cover Texts, and no Back-Cover Texts (see COPYING.DOC); or
+% - Creative Commons Attribution-ShareAlike 4.0 International License
+%   (see LICENSE-CC-BY-SA-4.0).
+\ProvidesFile{ch10-pagerank-influence.tex}[2026/12/18 v0.2.9 PageRank 与社交影响力分析]
+
+\chapter{PageRank 与社交影响力分析}\label{ch:pagerank-influence}
+
+上一章在无向图框架下讨论了基于度数与最短路径的节点中心性，以及基于模块度的社区发现。然而在万维网超链接图、微博关注图与学术引文网络等大规模\textbf{有向图}中，节点的重要程度不仅取决于“有多少人指向它”，更取决于“指向它的人本身有多权威”，以及信息如何在网络上通过人际互动发生级联扩散。本章围绕有向网络的两大核心算法展开：前半部分从递归投票与马尔可夫链平稳分布视角剖析 Google 的经典 \textbf{PageRank} 及\textbf{个性化 PageRank（PPR）}；后半部分建立社交信息传播的\textbf{独立级联（IC）模型}，系统推导影响力最大化问题中的\textbf{度折扣（Degree Discount）}启发式、最大概率路径转化以及具有 $(1-1/\e)$ 近似保证的\textbf{次模贪心算法}。
+
+% ====================================================================
+\section{PageRank 算法与马尔可夫链视角}\label{sec:pagerank}
+% ====================================================================
+
+\subsection{从入度中心性到递归加权投票}
+
+在有向图 $G=(V,E)$ 中，衡量节点重要性的最朴素方法是入度中心性——将每条指向节点 $i$ 的入边视为一票，得票越多越重要。但这种做法对所有投票一视同仁，极易受到低质量“水军”或垃圾网页的操纵。
+
+Larry Page 与 Sergey Brin 提出的 \textbf{PageRank} 赋予不同入边以不同权重，遵循两条递归原则：
+\begin{enumerate}
+  \item \textbf{权威背书原则}：指向节点 $i$ 的源节点 $j$ 自身 PageRank 值越高，该入边对 $i$ 的贡献越大；
+  \item \textbf{出度均摊原则}：源节点 $j$ 的总出度 $m_j$ 越大，它分摊到每条出边上的投票权重 $p_j/m_j$ 越低。
+\end{enumerate}
+
+设邻接矩阵 $\mathbf{A}=\{L_{ji}\}\in\{0,1\}^{n\times n}$（$L_{ji}=1$ 表示存在有向边 $j\to i$），节点 $j$ 的出度为 $m_j = \sum_{i=1}^{n} L_{ji}$，记各节点 PageRank 值构成行向量 $\mathbf{p} = (p_1, p_2, \dots, p_n)$（满足 $\sum_{i=1}^{n} p_i = 1$）。若所有节点出度均大于 $0$，则上述思想写为递推公式：
+\begin{equation}\label{eq:pr-naive}
+  p_i = \sum_{j\to i} \frac{p_j}{m_j} = \sum_{j=1}^{n} p_j \frac{L_{ji}}{m_j}.
+\end{equation}
+令出度对角矩阵 $\mathbf{M} = \mathrm{diag}(m_1,\dots,m_n)$，定义\textbf{行随机转移矩阵} $\mathbf{L} = \mathbf{M}^{-1}\mathbf{A}$（第 $j$ 行第 $i$ 列元素为 $L_{ji}/m_j$，每行之和为 $1$），则一轮同步更新可紧凑写作矩阵乘法（\textbf{幂迭代}）：
+\begin{equation}\label{eq:pr-power}
+  \mathbf{p}^{(t+1)} = \mathbf{p}^{(t)} \mathbf{L}.
+\end{equation}
+当迭代收敛至稳定状态 $\mathbf{p}^{(t+1)}=\mathbf{p}^{(t)}=\mathbf{p}$ 时，必满足左特征方程 $\mathbf{p} = \mathbf{p}\mathbf{L}$，即稳态向量 $\mathbf{p}$ 是矩阵 $\mathbf{L}$ 对应特征值 $\lambda=1$ 的左特征向量。
+
+\subsection{马尔可夫链、病态结构与阻尼因子}
+
+如何确保特征值 $1$ 对应的稳态向量 $\mathbf{p}$ 必然存在、唯一且与初值 $\mathbf{p}^{(0)}$ 无关？这需要借助\textbf{离散时间马尔可夫链}的视角：把网页浏览者视作在图上按转移矩阵 $\mathbf{L}$ 游走的随机游走者（Random Walker），其状态序列 $\{X_t\}$ 满足马尔可夫性 $\Pr(X_{t+1}=x\mid X_1,\dots,X_t)=\Pr(X_{t+1}=x\mid X_t)$。根据马尔可夫链遍历定理，有限状态马尔可夫链存在\textbf{唯一稳态分布}且对任意初值均收敛，当且仅当该链是\textbf{不可约（图强连通）}且\textbf{非周期}（任意节点回到自身的所有路径长度的最大公约数为 $1$）的遍历链。
+
+然而，真实万维网或社交图往往违背遍历性，存在三类典型病态结构：
+\begin{itemize}
+  \item \textbf{不连通分量}：例如一个 3-环与一个 2-环互不连通时，$\mathbf{p}_1=(\frac{1}{3},\frac{1}{3},\frac{1}{3},0,0)$ 与 $\mathbf{p}_2=(0,0,0,\frac{1}{2},\frac{1}{2})$ 都是 $\mathbf{p}=\mathbf{p}\mathbf{L}$ 的合法解，稳态不唯一且完全依赖初值；
+  \item \textbf{悬空节点（Dangling Nodes）}：出度为 $0$ 的节点没有出边，随机游走进入后发生“概率泄漏”，导致全图分值总和逐渐归零；
+  \item \textbf{纯周期循环}：如 $A\to B\to A$，概率分布会在 $(1,0)$ 与 $(0,1)$ 之间永久震荡而不收敛。
+\end{itemize}
+
+为彻底消除上述病态，\textbf{标准 PageRank} 引入\textbf{阻尼系数（Damping Parameter）} $\alpha\in(0,1)$（经验常取 $\alpha=0.85$）：每一步随机游走者以概率 $\alpha$ 沿当前节点出边随机跳转，以概率 $1-\alpha$ 放弃当前链接、\textbf{均匀随机传送（teleport）}到全图任意节点（若处于悬空节点，则以概率 $1$ 均匀随机传送）：
+\begin{equation}\label{eq:pr-standard}
+  p_i = \frac{1-\alpha}{n} + \alpha\sum_{j\to i}\frac{p_j}{m_j}, \qquad
+  \mathbf{p} = \alpha\mathbf{p}\mathbf{L} + \frac{1-\alpha}{n}\mathbf{p}\mathbf{E} = \mathbf{p}\left(\alpha\mathbf{L} + \frac{1-\alpha}{n}\mathbf{E}\right),
+\end{equation}
+其中 $\mathbf{E}\in\mathbb{R}^{n\times n}$ 为全 $1$ 矩阵（且悬空节点在 $\mathbf{L}$ 中的对应行替换为全 $1/n$）。修正后的 Google 转移矩阵 $\mathbf{G}=\alpha\mathbf{L}+\frac{1-\alpha}{n}\mathbf{E}$ 所有元素严格为正，从而天然保证强连通且非周期，必然在任意初值下收敛到唯一的确定性稳态分布（\emph{Random Walk $\to$ Deterministic Answer}）。
+
+在大规模稀疏图上，切忌显式构造稠密矩阵 $\mathbf{E}$，而应采用 \cref{alg:pagerank} 所示的邻接表幂迭代，每轮时间复杂度仅为 $O(n+m)$。
+
+\begin{algorithm}[标准 PageRank 的稀疏图幂迭代算法]\label{alg:pagerank}
+  \alginput{有向图 $G=(V,E)$（$|V|=n,\ |E|=m$），阻尼系数 $\alpha\in(0,1)$，容差 $\varepsilon > 0$}
+  \algoutput{稳态 PageRank 分布向量 $\mathbf{p}$}
+  \begin{algsteps}
+    \State 初始化 $\mathbf{p} \gets (1/n,\dots,1/n)$，统计每个节点出度 $m_u$
+    \Repeat
+      \State 汇总全部悬空节点（$m_u=0$）的分值 $D \gets \sum_{u:\,m_u=0} p_u$
+      \State 计算公共随机跳转底分 $b \gets \bigl((1-\alpha) + \alpha D\bigr) / n$，令 $\mathbf{p}^{\mathrm{new}} \gets (b,\dots,b)$
+      \For{每条有向边 $(u, v) \in E$}
+        \State $p^{\mathrm{new}}_v \gets p^{\mathrm{new}}_v + \alpha \cdot p_u / m_u$
+      \EndFor
+      \State $\mathrm{err} \gets \sum_{v=1}^{n}\abs{p^{\mathrm{new}}_v - p_v}$，$\mathbf{p} \gets \mathbf{p}^{\mathrm{new}}$
+    \Until{$\mathrm{err} < \varepsilon$}
+    \State \Return $\mathbf{p}$
+  \end{algsteps}
+\end{algorithm}
+
+\begin{example}[title={四节点有向图 PageRank 两轮手算与精确稳态求解}]\label{eg:pr-4node}
+考虑如 \cref{fig:pagerank-4node} 所示的四节点有向图，有向边为 $A\to B,\ B\to C,\ B\to D,\ C\to D,\ D\to A$，取 $\alpha = 0.80$（均匀跳转底分 $\frac{1-0.80}{4}=0.05$）与初值 $\mathbf{p}^{(0)}=(1,0,0,0)$。
+\begin{enumerate}
+  \item \textbf{行随机转移矩阵}：各点出度为 $m_A=1,\ m_B=2,\ m_C=1,\ m_D=1$，故
+  \[
+    \mathbf{L} =
+    \begin{bmatrix}
+      0 & 1 & 0 & 0 \\
+      0 & 0 & 1/2 & 1/2 \\
+      0 & 0 & 0 & 1 \\
+      1 & 0 & 0 & 0
+    \end{bmatrix}.
+  \]
+  每轮由旧向量 $(a,b,c,d)$ 沿边更新为 $(0.05+0.8d,\; 0.05+0.8a,\; 0.05+0.4b,\; 0.05+0.4b+0.8c)$。
+  \item \textbf{前两轮迭代}：
+  \[
+    \mathbf{p}^{(1)} = (0.05,\; 0.85,\; 0.05,\; 0.05),\qquad
+    \mathbf{p}^{(2)} = (0.09,\; 0.09,\; 0.39,\; 0.43).
+  \]
+  \item \textbf{精确稳态求解}：令 $\mathbf{p}^{(t+1)}=\mathbf{p}^{(t)}=(a,b,c,d)$，解线性方程组
+  \[
+    a = 0.05 + 0.8d,\quad b = 0.05 + 0.8a = 0.09 + 0.64d,\quad c = 0.05 + 0.4b = 0.086 + 0.256d,
+  \]
+  代入 $d = 0.05 + 0.4b + 0.8c = 0.1548 + 0.4608d$，解得 $0.5392d = 0.1548 \implies d = \frac{387}{1348}$。回代即得精确稳态
+  \[
+    \mathbf{p}^* = \frac{1}{1348}(377,\; 369,\; 215,\; 387) \approx (0.280,\; 0.274,\; 0.159,\; 0.287),
+  \]
+  节点重要性排序为 $D > A > B > C$。
+\end{enumerate}
+\end{example}
+
+\lcfigure[
+  caption={四节点有向图的行随机转移概率（$\mathbf{L}$）与 $\alpha=0.80$ 下的精确稳态 PageRank 分布},
+  label={fig:pagerank-4node},
+  placement=htbp
+]{ch10-pagerank-4node}
+
+% ====================================================================
+\section{个性化 PageRank（Personalized PageRank）}\label{sec:ppr}
+% ====================================================================
+
+标准 PageRank 对所有用户输出同一套全局排序。但在推荐系统或个性化检索中，若某用户已收藏节点集合（如偏好网页 $D$ 与 $F$），我们希望计算“相对于该用户偏好而言”各节点的关联重要度。\textbf{个性化 PageRank（Personalized PageRank, PPR）}（又称\textbf{带重启的随机游走}，Random Walk with Restart, RWR）只需将标准 PageRank 中的均匀跳转向量替换为固定的用户偏好分布 $\mathbf{q}\in\mathbb{R}^{1\times n}$（$\sum_i q_i = 1,\ q_i\ge 0$）：
+\begin{equation}\label{eq:ppr}
+  \mathbf{p}^{(t+1)} = \alpha\mathbf{p}^{(t)}\mathbf{L} + (1-\alpha)\mathbf{q}.
+\end{equation}
+
+\begin{pitfall}[严格区分初始向量 $\mathbf{p}^{(0)}$ 与重启分布 $\mathbf{q}$]\label{pit:ppr-init-vs-q}
+在 \lcinline{NetworkX} 的 \lcinline{nx.pagerank} 中，参数 \lcinline{nstart} 指定迭代起点 $\mathbf{p}^{(0)}$，而 \lcinline{personalization} 指定每一步的重启分布 $\mathbf{q}$。只要 $\mathbf{q}$ 固定不变，无论 $\mathbf{p}^{(0)}$ 如何初始化，算法最终都会收敛到\textbf{同一个}稳态分布；只有修改重启分布 $\mathbf{q}$，才会真正改变稳态平衡方程与最终排序。
+\end{pitfall}
+
+\begin{proposition}[个性化 PageRank 关于重启分布 $\mathbf{q}$ 的线性性]\label{prop:ppr-linearity}
+设 $\mathbf{p}_1, \mathbf{p}_2$ 分别为偏好分布 $\mathbf{q}_1, \mathbf{q}_2$ 对应的 PPR 稳态向量（同一阻尼系数 $\alpha\in(0,1)$ 与行随机矩阵 $\mathbf{L}$）。则对任意凸组合权重 $\lambda\in[0,1]$，偏好分布 $\mathbf{q} = \lambda\mathbf{q}_1 + (1-\lambda)\mathbf{q}_2$ 对应的 PPR 稳态向量恰好为
+\[
+  \mathbf{p} = \lambda\mathbf{p}_1 + (1-\lambda)\mathbf{p}_2.
+\]
+\end{proposition}
+\begin{proof}
+因 $\mathbf{L}$ 为行随机矩阵，其谱半径 $\rho(\mathbf{L})=1$，故 $\rho(\alpha\mathbf{L})=\alpha < 1$，矩阵 $\mathbf{I}-\alpha\mathbf{L}$ 必可逆。由稳态方程 $\mathbf{p}(\mathbf{I}-\alpha\mathbf{L}) = (1-\alpha)\mathbf{q}$ 解得唯一闭式解 $\mathbf{p} = (1-\alpha)\mathbf{q}(\mathbf{I}-\alpha\mathbf{L})^{-1}$，它是关于 $\mathbf{q}$ 的线性映射。于是
+\[
+  (1-\alpha)\bigl(\lambda\mathbf{q}_1 + (1-\lambda)\mathbf{q}_2\bigr)(\mathbf{I}-\alpha\mathbf{L})^{-1}
+  = \lambda\mathbf{p}_1 + (1-\lambda)\mathbf{p}_2. \qedhere
+\]
+\end{proof}
+
+这一性质极具工程价值：在推荐系统中，可以预先离线计算单节点重启基向量 $\mathbf{p}_v$，在线面对多兴趣用户 $\mathbf{q}=\sum_v q_v \mathbf{e}_v$ 时直接线性叠加即可瞬时得到个性化排序！\cref{lst:nx-pagerank} 演示了使用 \lcinline{NetworkX} 计算标准 PageRank 与 PPR。
+
+\begin{codeblock}[language=Python, caption={使用 NetworkX 计算标准 PageRank 与个性化 PageRank}, label={lst:nx-pagerank}]
+import networkx as nx
+
+DiG = nx.DiGraph()
+DiG.add_edges_from([("A", "B"), ("B", "C"), ("B", "D"), ("C", "D"), ("D", "A")])
+
+# 1. 标准 PageRank (alpha=0.80)
+pr = nx.pagerank(DiG, alpha=0.80)
+print("Standard PR:", {k: round(v, 4) for k, v in pr.items()})
+
+# 2. 个性化 PageRank：重启分布集中在节点 A
+ppr_A = nx.pagerank(DiG, alpha=0.85, personalization={"A": 1.0, "B": 0.0, "C": 0.0, "D": 0.0})
+print("PPR(q=A):  ", {k: round(v, 4) for k, v in ppr_A.items()})
+\end{codeblock}
+
+% ====================================================================
+\section{社交信息传播与影响力最大化}\label{sec:ic-im}
+% ====================================================================
+
+网络中的另一大核心问题是\textbf{社交影响力（Social Influence）}——个体的观点、情绪或消费决策如何通过社交关系在人群中扩散，广泛应用于病毒营销与谣言防控（如社交媒体上短时间内发酵的虚假信息事件）。
+
+\subsection{独立级联（Independent Cascade, IC）模型}
+
+建立有向传播图 $G=(V,E,p)$：注意边方向代表\textbf{信息流动方向}（若用户在微博上 $A$ 关注了 $B$，则 $B$ 的消息传给 $A$，存在有向边 $B\to A$），每条边 $(u,v)\in E$ 附带一个影响概率 $p_{uv}\in[0,1]$（可由历史转发/互动日志估计）。
+
+\begin{definition}[独立级联模型（IC Model）与影响力最大化]\label{def:ic-im}
+在\textbf{独立级联模型}中，每个节点处于\textbf{已激活（Active）}或\textbf{未激活（Inactive）}两种状态之一（激活不可逆）。给定初始激活的\textbf{种子集合（Seed Set）} $S\subseteq V$：
+\begin{enumerate}
+  \item 在时间步 $t=0$，令新激活集合 $A_0 = S$；
+  \item 在时间步 $t\ge 1$，对于上一轮新激活的每个节点 $u\in A_{t-1}$，它对每个当前仍未激活的出邻居 $v$ 拥有\textbf{唯一一次}尝试激活的机会，并以概率 $p_{uv}$ 独立成功（若多个父节点同时尝试激活 $v$，各自独立进行）；所有本轮新激活的节点构成 $A_t$；
+  \item 当 $A_t = \varnothing$ 时传播终止，最终被激活的总节点数称为本次模拟的影响范围。
+\end{enumerate}
+定义种子集 $S$ 的\textbf{期望影响范围（Expected Spread）} $\sigma(S)$ 为上述随机过程最终激活节点数的数学期望。给定预算 $k\in\mathbb{N}^+$，\textbf{影响力最大化（Influence Maximization, IM）}问题旨在寻找最优种子集：
+\begin{equation}\label{eq:im-problem}
+  S^* = \argmax_{S\subseteq V,\;|S|\le k} \sigma(S).
+\end{equation}
+\end{definition}
+
+\cref{fig:ic-cascade} 展示了 IC 模型在三步离散时间内的典型级联传播与终止过程。
+
+\lcfigure[
+  caption={独立级联（IC）模型传播过程示意图：每个新激活节点对其未激活出邻居仅有一次按概率 $p_{uv}$ 尝试激活的机会，直至无新节点激活},
+  label={fig:ic-cascade},
+  placement=htbp
+]{ch10-ic-cascade}
+
+影响力最大化面临双重计算壁垒：第一，寻找最优 $k$ 节点子集 $S^*$ 是 \textbf{NP-hard} 问题；第二，即便给定一个固定的种子集 $S$，精确计算其期望影响范围 $\sigma(S)$ 本身也是 \textbf{\#P-hard} 问题（工程中通常需通过成千上万次蒙特卡洛模拟来近似估计）。
+
+% ====================================================================
+\section{影响力最大化求解：度折扣与次模贪心算法}\label{sec:im-algorithms}
+% ====================================================================
+
+\subsection{度折扣启发式算法（Degree Discount）}
+
+最直观的启发式算法是直接选取度数（或 PageRank）最大的 $k$ 个节点，但这往往导致选出的头部节点彼此相邻或共享同一批粉丝，\textbf{影响范围严重重叠}。为此，Chen 等人（2009）提出\textbf{度折扣算法（Degree Discount）}：在局部 1-跳传播近似下，每当一个节点进入种子集 $S$，就对其未入选邻居的“有效度数”打折，以主动规避影响重叠。
+
+\begin{proposition}[均匀边权下的度折扣边际增量推导]\label{prop:degree-discount}
+在无向图（每条边影响概率均为 $p$）的 1-跳近似下，设候选节点 $v\notin S$ 的度数为 $d_v$，其邻居中已有 $t_v$ 个节点入选种子集 $S$。则将 $v$ 加入 $S$ 带来的期望边际影响增量为
+\begin{equation}\label{eq:dd-exact}
+  \Delta\sigma(v\mid S) = (1 - p)^{t_v}\bigl[1 + (d_v - t_v)p\bigr].
+\end{equation}
+当 $t_v p \ll 1$ 时，作二项一阶近似 $(1-p)^{t_v}\approx 1 - t_v p$，可得度折扣准则：
+\begin{equation}\label{eq:dd-approx}
+  \Delta\sigma(v\mid S) \approx 1 + \Bigl[d_v - 2t_v - (d_v - t_v)t_v p\Bigr]p,
+\end{equation}
+其中括号内的 $dd_v = d_v - 2t_v - (d_v - t_v)t_v p$ 即为节点 $v$ 的\textbf{折扣度数}。
+\end{proposition}
+\begin{proof}
+考察节点 $v$ 尚未被直接选为种子时的两种互斥事件：（1）$v$ 被其 $t_v$ 个已入选种子邻居中的至少一个激活（概率 $1-(1-p)^{t_v}$），此时再把 $v$ 选作种子不会产生额外 1-跳覆盖，边际增量为 $0$；（2）$v$ 未被任何已有种子邻居激活（概率 $(1-p)^{t_v}$），此时把 $v$ 选作种子可确定激活 $v$ 自身（贡献 $1$），并以概率 $p$ 分别激活其剩余 $d_v - t_v$ 个非种子邻居（期望贡献 $(d_v - t_v)p$）。由全期望公式即得 \cref{eq:dd-exact}。将 $(1-p)^{t_v} = 1 - t_v p + o(t_v p)$ 代入展开：
+\[
+  \Delta\sigma(v\mid S)
+  = \bigl(1 - t_v p + o(t_v p)\bigr)\bigl(1 + (d_v - t_v)p\bigr)
+  = 1 + \bigl[d_v - 2t_v - (d_v - t_v)t_v p\bigr]p + o(t_v p). \qedhere
+\]
+\end{proof}
+
+当各边概率 $p_{uv}$ 不相同时，可将 \cref{eq:dd-exact} 直接推广为一般递推形式：为每个节点维护“尚未被现有种子激活的概率” $pp_v$（初始 $1$）与“剩余未选邻居权重和加自身” $d_v = 1 + \sum_{w\in N(v)} p_{vw}$；每当节点 $u$ 入选种子集 $S$，对其每个未选邻居 $v$ 更新 $pp_v \gets pp_v (1 - p_{uv})$、$d_v \gets d_v - p_{uv}$，并按折扣分值 $dd_v = pp_v \cdot d_v$ 贪心挑选下一枚种子。
+
+\subsection{间接多跳影响：最大概率路径与负对数最短路径转化}
+
+度折扣算法仅考虑 1-跳直接邻居，忽略了多跳级联的间接影响力。若考虑从节点 $s$ 经多跳路径 $P=(e_1,e_2,\dots,e_\ell)$ 激活节点 $t$，路径总激活概率为边概率连乘 $pp(P) = \prod_{e\in P} p(e)$。为高效找出激活概率最大的主干传播路径，只需对路径概率取负对数：
+\begin{equation}\label{eq:log-shortest-path}
+  -\log pp(P) = \sum_{e\in P} \bigl(-\log p(e)\bigr).
+\end{equation}
+由于 $p(e)\in(0,1]$，变换后的新边权 $w(e) = -\log p(e) \ge 0$ 恒非负，因此\textbf{最大化路径激活概率严格等价于在非负权图上求最短路径}（可直接调用 Dijkstra 算法）。设定概率剪枝阈值 $\theta$（忽略 $pp(P)<\theta$ 的微弱路径）后，可为每个节点构建局部最大影响树；当目标节点 $v$ 同时受到多条独立路径或父节点集合影响时，其联合激活概率递归汇总为 $1 - \prod_{u}(1 - p_u)$，再对全图求和 $\sigma(S) = \sum_{v\in V} pp(S\to\cdots\to v)$ 即可快速估计多跳影响力。
+
+\subsection{次模贪心算法与近似保证}
+
+除了启发式方法外，Kempe、Kleinberg 与 Tardos（2003）证明了 IC 模型下的影响力函数满足优美的\textbf{单调次模性}，从而使简单贪心算法具备严格的理论近似比保证。
+
+\begin{definition}[集合函数的单调性与次模性]\label{def:submodular}
+设集合函数 $f: 2^V \to \mathbb{R}_{\ge 0}$ 满足 $f(\varnothing)=0$：
+\begin{enumerate}
+  \item \textbf{单调性（Monotonicity）}：对任意 $S_1 \subseteq S_2 \subseteq V$，均有 $f(S_1) \le f(S_2)$；
+  \item \textbf{次模性（Submodularity，边际收益递减）}：对任意 $S_1 \subseteq S_2 \subseteq V$ 及任意元素 $u\in V\setminus S_2$，均有
+  \begin{equation}\label{eq:submodular}
+    f(S_1 \cup \{u\}) - f(S_1) \ge f(S_2 \cup \{u\}) - f(S_2).
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[IC 模型期望影响范围的单调次模性与贪心近似比]\label{thm:ic-submodular}
+在独立级联（IC）模型下，期望影响范围 $\sigma(S)$ 是非负、单调且次模的集合函数。由此，每次贪心选取最大边际增益节点的 \cref{alg:greedy-im} 所返回的种子集 $S_{\mathrm{greedy}}$ 满足
+\begin{equation}\label{eq:greedy-approx}
+  \sigma(S_{\mathrm{greedy}}) \ge \left(1 - \frac{1}{\e}\right)\sigma(S^*) \approx 0.632\,\sigma(S^*).
+\end{equation}
+\end{theorem}
+\begin{proof}[单调性与次模性的活边图（Live-Edge）证明]
+注意到在 IC 模型中，每条有向边 $e=(u,v)$ 最多只会被尝试激活一次，因此我们可以等价地\textbf{预先}对全图每条边 $e\in E$ 独立抛掷一枚正面概率为 $p_e$ 的硬币：正面则保留该边为“活边”，反面则删除，由此得到一个随机确定子图 $G_X$。对任意固定的样本图 $G_X$，从种子集 $S$ 出发最终能激活的节点集合恰好是 $G_X$ 中从 $S$ 出发的有向可达集合 $R_X(S)$，记 $\sigma_X(S) = |R_X(S)|$，则 $\sigma(S) = \E_X[\sigma_X(S)]$。
+\begin{itemize}
+  \item \textbf{单调性}：对任意 $S_1 \subseteq S_2$，显然 $R_X(S_1)\subseteq R_X(S_2)$，故 $\sigma_X(S_1)\le \sigma_X(S_2)$。
+  \item \textbf{次模性}：对任意 $S_1\subseteq S_2$ 与 $u\notin S_2$，增量 $\sigma_X(S_1\cup\{u\}) - \sigma_X(S_1) = \abs{R_X(\{u\}) \setminus R_X(S_1)}$ 是“从 $u$ 可达但尚未从 $S_1$ 可达”的节点数；由于 $R_X(S_1)\subseteq R_X(S_2)$，必有 $R_X(\{u\})\setminus R_X(S_2) \subseteq R_X(\{u\})\setminus R_X(S_1)$，从而
+  \[
+    \sigma_X(S_1\cup\{u\}) - \sigma_X(S_1) \ge \sigma_X(S_2\cup\{u\}) - \sigma_X(S_2).
+  \]
+\end{itemize}
+因为非负线性组合（取数学期望）保持单调性与次模性，故 $\sigma(S)=\E_X[\sigma_X(S)]$ 亦单调且次模。最后，由 Nemhauser--Wolsey--Fisher 定理即得贪心算法的 $(1-1/\e)$ 近似比保证。
+\end{proof}
+
+\begin{algorithm}[影响力最大化的贪心算法]\label{alg:greedy-im}
+  \alginput{有向传播图 $G=(V,E,p)$，种子预算 $k$}
+  \algoutput{近似最优种子集合 $S$（$|S|=k$）}
+  \begin{algsteps}
+    \State 初始化 $S \gets \varnothing$
+    \For{$i = 1, 2, \dots, k$}
+      \State 选择使边际影响增益最大的节点：$u^* \gets \argmax_{w\in V\setminus S}\bigl(\sigma(S\cup\{w\}) - \sigma(S)\bigr)$
+      \State $S \gets S \cup \{u^*\}$
+    \EndFor
+    \State \Return $S$
+  \end{algsteps}
+\end{algorithm}
+
+实践中，标准贪心算法每轮需评估 $O(n)$ 个候选节点（每次蒙特卡洛估计耗时较高），工程上常结合次模性衍生的\textbf{惰性评估（CELF）}或\textbf{反向可达集采样（RIS/IMM）}将运行速度提升数个数量级。
+
+\begin{summary}[本章核心要点回顾]\label{sum:ch10}
+\begin{enumerate}
+  \item \textbf{PageRank 与马尔可夫链}：PageRank 以递归加权投票衡量有向图节点权威，本质是求解行随机转移矩阵 $\mathbf{L}$ 的主左特征向量；引入阻尼因子 $\alpha$（随机传送）使 Google 矩阵严格正，克服不连通、悬空节点与周期震荡，确保任意初值均收敛到唯一稳态。
+  \item \textbf{个性化 PageRank（PPR）}：通过将均匀跳转替换为固定偏好向量 $\mathbf{q}$ 实现带重启随机游走，稳态仅取决于 $\mathbf{q}$ 而与初值 $\mathbf{p}^{(0)}$ 无关，且关于 $\mathbf{q}$ 满足线性叠加性。
+  \item \textbf{IC 模型与影响力最大化}：独立级联模型刻画社交网络的概率单次激活扩散，影响力最大化兼具 NP-hard 与 \#P-hard 双重计算难度。
+  \item \textbf{启发式与次模贪心}：度折扣通过折扣邻域重叠度高效逼近 1-跳最优；负对数边权将最大概率多跳路径转化为最短路径；基于活边图可证 $\sigma(S)$ 单调次模，赋予贪心算法 $(1-1/\e)\approx 63.2\%$ 的理论近似保证。
+\end{enumerate}
+\end{summary}
